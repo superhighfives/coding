@@ -1,0 +1,10 @@
+# Copy to .dev.vars. Everything here is optional locally.
+
+# Real feedback from Claude. Without it, answers get a placeholder 3/5.
+ANTHROPIC_API_KEY=
+
+# Guards POST /coding/api/cron/daily.
+CRON_SECRET=dev-secret
+
+# Optional: route Claude calls through Cloudflare AI Gateway.
+# ANTHROPIC_BASE_URL=https://gateway.ai.cloudflare.com/v1/<account>/<gateway>/anthropic

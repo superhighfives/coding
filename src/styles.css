@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial,
+		sans-serif;
+	--font-mono:
+		ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
+		monospace;
+}
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+html {
+	color-scheme: light dark;
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings: "tnum";
+}
+
+/* Markdown from the question bank. */
+.md {
+	@apply prose prose-zinc max-w-none text-[15px] leading-relaxed dark:prose-invert;
+	@apply prose-headings:font-mono prose-headings:font-medium prose-headings:tracking-tight;
+	@apply prose-code:font-mono prose-code:text-[13px] prose-code:before:content-none prose-code:after:content-none;
+	@apply prose-pre:rounded-md prose-pre:border prose-pre:border-zinc-200 prose-pre:bg-zinc-50 prose-pre:text-zinc-900 prose-pre:text-[13px] prose-pre:leading-6;
+	@apply dark:prose-pre:border-zinc-800 dark:prose-pre:bg-zinc-900 dark:prose-pre:text-zinc-100;
+}
+.md :not(pre) > code {
+	@apply rounded bg-zinc-100 px-1 py-0.5 dark:bg-zinc-800;
+}
+
+/* CodeMirror */
+.cm-editor {
+	@apply rounded-md border border-zinc-300 bg-white text-[13px] dark:border-zinc-700 dark:bg-zinc-950;
+}
+.cm-editor.cm-focused {
+	@apply outline-none ring-2 ring-zinc-900/10 dark:ring-white/15;
+}
+.cm-scroller {
+	min-height: 16rem;
+	max-height: 70vh;
+}
+.cm-gutters {
+	@apply rounded-l-md border-r-0! bg-transparent! text-zinc-400 dark:text-zinc-600;
+}
+.cm-activeLine,
+.cm-activeLineGutter {
+	@apply bg-zinc-100/60! dark:bg-zinc-800/40!;
+}

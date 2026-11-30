@@ -1,0 +1,164 @@
+import type { Difficulty, Kind, Level } from "#/db/schema";
+
+/**
+ * Parses questions/questions.md (format in questions/FORMAT.md). Throws with
+ * the question id and a reason on anything malformed, so a bad edit fails the
+ * seed loudly instead of seeding half a question.
+ */
+
+export interface ParsedQuestion {
+	id: string;
+	num: number;
+	title: string;
+	topic: string;
+	difficulty: Difficulty;
+	kind: Kind;
+	intro: string;
+	levels: Level[];
+}
+
+const DIFFICULTIES: Difficulty[] = ["Easy", "Medium", "Hard"];
+const KINDS: Kind[] = ["Build", "Classic"];
+
+export function difficultyRank(d: Difficulty): number {
+	return DIFFICULTIES.indexOf(d);
+}
+
+export function parseQuestions(md: string): ParsedQuestion[] {
+	const blocks = splitOutsideFences(md.replace(/\r\n/g, "\n"));
+	const out: ParsedQuestion[] = [];
+	const seen = new Set<string>();
+	for (const block of blocks) {
+		if (!block.trim()) continue;
+		// Anything before the first question (a file header) is ignored.
+		const start = block.search(/^## Q\d+/m);
+		if (start === -1) continue;
+		const q = parseQuestion(block.slice(start));
+		if (seen.has(q.id)) throw new Error(`${q.id}: duplicate id`);
+		seen.add(q.id);
+		out.push(q);
+	}
+	return out;
+}
+
+/** Splits on lines that are exactly `---`, ignoring any inside ``` fences. */
+function splitOutsideFences(md: string): string[] {
+	const blocks: string[] = [];
+	let current: string[] = [];
+	let fence: string | null = null;
+	for (const line of md.split("\n")) {
+		const f = line.match(/^\s*(`{3,}|~{3,})/);
+		if (f) {
+			if (fence === null) fence = f[1];
+			else if (line.trim().startsWith(fence)) fence = null;
+		}
+		if (fence === null && line.trim() === "---") {
+			blocks.push(current.join("\n"));
+			current = [];
+		} else {
+			current.push(line);
+		}
+	}
+	blocks.push(current.join("\n"));
+	return blocks;
+}
+
+function parseQuestion(block: string): ParsedQuestion {
+	const lines = block.split("\n");
+	const head = lines[0].match(/^## (Q(\d+))\s*·\s*(.+?)\s*$/);
+	if (!head) throw new Error(`Bad heading: ${lines[0]}`);
+	const [, id, num, title] = head;
+
+	const field = (name: string) => {
+		const m = block.match(
+			new RegExp(`^\\*\\*${name}:\\*\\*\\s*(.+?)\\s*$`, "m"),
+		);
+		if (!m) throw new Error(`${id}: missing **${name}:**`);
+		return m[1];
+	};
+	const topic = field("Topic");
+	const difficulty = field("Difficulty") as Difficulty;
+	const kind = field("Kind") as Kind;
+	if (!DIFFICULTIES.includes(difficulty))
+		throw new Error(`${id}: difficulty must be ${DIFFICULTIES.join(", ")}`);
+	if (!KINDS.includes(kind))
+		throw new Error(`${id}: kind must be ${KINDS.join(", ")}`);
+
+	const sections = splitHeadings(lines.slice(1), "### ");
+	const intro = stripFields(sections.preamble).trim();
+	if (sections.parts.length === 0) throw new Error(`${id}: no levels`);
+
+	const levels = sections.parts.map((part, i): Level => {
+		const m = part.heading.match(/^Level (\d+)\s*·\s*(.+)$/);
+		if (!m) throw new Error(`${id}: bad level heading "${part.heading}"`);
+		const n = Number(m[1]);
+		if (n !== i + 1) throw new Error(`${id}: levels must be numbered 1..n`);
+		const sub = splitHeadings(part.body, "#### ");
+		const get = (name: string) => {
+			const body = sub.parts
+				.find((p) => p.heading === name)
+				?.body.join("\n")
+				.trim();
+			if (!body) throw new Error(`${id} level ${n}: missing #### ${name}`);
+			return body;
+		};
+		return {
+			n,
+			name: m[2].trim(),
+			prompt: get("Prompt"),
+			hints: parseHints(get("Hints")),
+			answer: get("Model answer"),
+		};
+	});
+
+	return {
+		id,
+		num: Number(num),
+		title,
+		topic,
+		difficulty,
+		kind,
+		intro,
+		levels,
+	};
+}
+
+interface Sections {
+	preamble: string;
+	parts: { heading: string; body: string[] }[];
+}
+
+/** Splits lines on headings with the given prefix, outside code fences. */
+function splitHeadings(lines: string[], prefix: string): Sections {
+	const pre: string[] = [];
+	const parts: Sections["parts"] = [];
+	let fence = false;
+	for (const line of lines) {
+		if (/^\s*(`{3,}|~{3,})/.test(line)) fence = !fence;
+		if (!fence && line.startsWith(prefix)) {
+			parts.push({ heading: line.slice(prefix.length).trim(), body: [] });
+		} else if (parts.length) {
+			parts[parts.length - 1].body.push(line);
+		} else {
+			pre.push(line);
+		}
+	}
+	return { preamble: pre.join("\n"), parts };
+}
+
+function stripFields(text: string): string {
+	return text.replace(/^\*\*(Topic|Difficulty|Kind):\*\*.*$/gm, "");
+}
+
+/** A numbered (or bulleted) list; continuation lines join their item. */
+function parseHints(text: string): string[] {
+	const hints: string[] = [];
+	for (const line of text.split("\n")) {
+		const m = line.match(/^\s*(?:\d+[.)]|[-*])\s+(.*)$/);
+		if (m) hints.push(m[1]);
+		else if (line.trim() && hints.length)
+			hints[hints.length - 1] += `\n${line.trim()}`;
+	}
+	if (hints.length === 0) throw new Error("hints must be a list");
+	return hints;
+}

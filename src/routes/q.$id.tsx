@@ -1,0 +1,341 @@
+import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
+import { useState } from "react";
+import { clearDraft, Editor } from "#/components/editor";
+import {
+	Button,
+	InlineText,
+	Label,
+	Markdown,
+	Pill,
+	Score,
+} from "#/components/ui";
+import {
+	type AttemptRow,
+	getQuestion,
+	type QuestionView,
+	showAnswer,
+	showHint,
+	skipLevel,
+	startQuestion,
+	submitAnswer,
+	type VisibleLevel,
+} from "#/lib/api";
+
+export const Route = createFileRoute("/q/$id")({
+	loader: async ({ params }) => {
+		const q = await getQuestion({ data: params.id });
+		if (!q) throw notFound();
+		return q;
+	},
+	head: ({ loaderData }) => ({
+		meta: [
+			{
+				title: loaderData
+					? `${loaderData.id} · ${loaderData.title} · coding`
+					: "coding",
+			},
+		],
+	}),
+	component: QuestionPage,
+});
+
+function QuestionPage() {
+	const q = Route.useLoaderData();
+	const router = useRouter();
+	const run = q.run;
+	const active = run?.status === "active";
+
+	async function start() {
+		await startQuestion({ data: q.id });
+		router.invalidate();
+	}
+
+	return (
+		<main className="space-y-10">
+			<header>
+				<p className="font-mono text-xs text-zinc-400">{q.id}</p>
+				<h1 className="mt-1 font-mono text-2xl font-medium tracking-tight">
+					{q.title}
+				</h1>
+				<p className="mt-3 flex flex-wrap items-center gap-1.5">
+					<Pill>{q.topic}</Pill>
+					<Pill>{q.difficulty}</Pill>
+					<Pill>
+						{q.totalLevels > 1 ? `${q.totalLevels} levels` : "1 level"}
+					</Pill>
+					<span className="ml-2">
+						<Score value={q.best} />
+					</span>
+				</p>
+			</header>
+
+			{q.intro && <Markdown>{q.intro}</Markdown>}
+
+			{!run && (
+				<section className="rounded-lg border border-dashed border-zinc-300 p-6 dark:border-zinc-700">
+					<p className="text-sm text-zinc-500">
+						Not started. Levels are revealed one at a time; each unlocks at 3/5.
+					</p>
+					<ol className="mt-3 space-y-1 font-mono text-xs text-zinc-400">
+						{q.levelNames.map((name, i) => (
+							<li key={name}>
+								L{i + 1} {i === 0 ? name : "· · ·"}
+							</li>
+						))}
+					</ol>
+					<Button variant="primary" className="mt-4" onClick={start}>
+						Start
+					</Button>
+				</section>
+			)}
+
+			{run && !active && (
+				<section className="flex items-center justify-between rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+					<span className="font-mono text-sm">
+						Finished · <Score value={run.score} />
+					</span>
+					<Button onClick={start}>Go again from level 1</Button>
+				</section>
+			)}
+
+			{q.levels.map((l) => (
+				<LevelSection
+					key={l.n}
+					level={l}
+					q={q}
+					current={active && run?.level === l.n}
+					attempts={q.attempts.filter(
+						(a) => a.runId === run?.id && a.level === l.n,
+					)}
+				/>
+			))}
+
+			<History attempts={q.attempts} q={q} />
+		</main>
+	);
+}
+
+function LevelSection(props: {
+	level: VisibleLevel;
+	q: QuestionView;
+	current: boolean;
+	attempts: AttemptRow[];
+}) {
+	const { level: l, q, current } = props;
+	const latest = props.attempts[0];
+	return (
+		<section className={current ? "" : "opacity-80"}>
+			<div className="mb-4 flex items-baseline gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+				<h2 className="font-mono text-sm font-medium">
+					Level {l.n}
+					{q.totalLevels > 1 && (
+						<span className="text-zinc-400">/{q.totalLevels}</span>
+					)}{" "}
+					· {l.name}
+				</h2>
+				{latest && (
+					<Score value={Math.max(...props.attempts.map((a) => a.score))} />
+				)}
+			</div>
+			<Markdown>{l.prompt}</Markdown>
+
+			{l.hints.length > 0 && (
+				<ol className="mt-4 space-y-1.5 border-l-2 border-amber-300 pl-4 text-sm text-zinc-600 dark:border-amber-700 dark:text-zinc-400">
+					{l.hints.map((h, i) => (
+						<li key={h}>
+							<span className="mr-2 font-mono text-xs text-zinc-400">
+								hint {i + 1}
+							</span>
+							<InlineText>{h}</InlineText>
+						</li>
+					))}
+				</ol>
+			)}
+
+			{current && latest && <FeedbackCard attempt={latest} />}
+			{current && q.run && (
+				<Workspace runId={q.run.id} level={l} key={`${q.run.id}-${l.n}`} />
+			)}
+
+			{l.answer && (
+				<details
+					className="mt-6 rounded-md border border-zinc-200 dark:border-zinc-800"
+					open={!current}
+				>
+					<summary className="cursor-pointer select-none px-4 py-2 font-mono text-xs text-zinc-500">
+						Model answer
+					</summary>
+					<div className="border-t border-zinc-200 px-4 py-2 dark:border-zinc-800">
+						<Markdown>{l.answer}</Markdown>
+					</div>
+				</details>
+			)}
+		</section>
+	);
+}
+
+function Workspace({ runId, level }: { runId: number; level: VisibleLevel }) {
+	const router = useRouter();
+	const [text, setText] = useState("");
+	const [busy, setBusy] = useState<null | "grading" | "other">(null);
+	const [error, setError] = useState<string | null>(null);
+	const key = `coding:${runId}:${level.n}`;
+	const hintsLeft = level.totalHints - level.hints.length;
+
+	async function act(kind: "grading" | "other", fn: () => Promise<unknown>) {
+		setBusy(kind);
+		setError(null);
+		try {
+			await fn();
+			await router.invalidate();
+		} catch (e) {
+			setError(e instanceof Error ? e.message : String(e));
+		} finally {
+			setBusy(null);
+		}
+	}
+
+	const submit = () => {
+		if (!text.trim() || busy) return;
+		act("grading", async () => {
+			const r = await submitAnswer({ data: { runId, answer: text } });
+			if (r.outcome.kind !== "retry") clearDraft(key);
+		});
+	};
+
+	return (
+		<div className="mt-6 space-y-3">
+			<Editor
+				storageKey={key}
+				onChange={setText}
+				onSubmit={submit}
+				disabled={!!busy}
+			/>
+			<div className="flex flex-wrap items-center gap-2">
+				<Button
+					variant="primary"
+					onClick={submit}
+					disabled={!text.trim() || !!busy}
+				>
+					{busy === "grading" ? "Reviewing…" : "Submit ⌘↵"}
+				</Button>
+				<Button
+					onClick={() => act("other", () => showHint({ data: { runId } }))}
+					disabled={!!busy || hintsLeft <= 0}
+				>
+					Hint{hintsLeft > 0 ? ` (${hintsLeft} left)` : "s used"}
+				</Button>
+				<Button
+					onClick={() => act("other", () => showAnswer({ data: { runId } }))}
+					disabled={!!busy || !!level.answer}
+				>
+					Show answer
+				</Button>
+				<Button
+					onClick={() => act("other", () => skipLevel({ data: { runId } }))}
+					disabled={!!busy}
+				>
+					Skip level
+				</Button>
+				{error && (
+					<span className="font-mono text-xs text-red-600">{error}</span>
+				)}
+			</div>
+		</div>
+	);
+}
+
+function FeedbackCard({ attempt: a }: { attempt: AttemptRow }) {
+	const f = a.feedback;
+	return (
+		<div className="mt-6 rounded-lg border border-zinc-200 p-5 text-sm dark:border-zinc-800">
+			<div className="flex items-center justify-between">
+				<Score value={a.score} size="lg" />
+				<span className="font-mono text-xs text-zinc-400">
+					{new Date(a.createdAt).toLocaleString()} · {a.source}
+				</span>
+			</div>
+			<p className="mt-3">
+				<InlineText>{f.summary}</InlineText>
+			</p>
+			<FeedbackList title="What works" items={f.works} />
+			<FeedbackList title="Bugs, edge cases, design" items={f.issues} />
+			<FeedbackBlock title="Complexity" text={f.complexity} />
+			<FeedbackBlock title="Going further" text={f.goingFurther} />
+			{a.score < 3 && (
+				<p className="mt-4 font-mono text-xs text-zinc-500">
+					The next level unlocks at 3/5. Revise and submit again, or skip.
+				</p>
+			)}
+		</div>
+	);
+}
+
+function FeedbackList({ title, items }: { title: string; items: string[] }) {
+	if (!items.length) return null;
+	return (
+		<div className="mt-4">
+			<h3 className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+				{title}
+			</h3>
+			<ul className="mt-1.5 list-disc space-y-1 pl-5">
+				{items.map((i) => (
+					<li key={i}>
+						<InlineText>{i}</InlineText>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+}
+
+function FeedbackBlock({ title, text }: { title: string; text: string }) {
+	return (
+		<div className="mt-4">
+			<h3 className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+				{title}
+			</h3>
+			<p className="mt-1.5">
+				<InlineText>{text}</InlineText>
+			</p>
+		</div>
+	);
+}
+
+function History({ attempts, q }: { attempts: AttemptRow[]; q: QuestionView }) {
+	if (!attempts.length) return null;
+	const runIds = [...new Set(attempts.map((a) => a.runId))];
+	return (
+		<section className="border-t border-zinc-200 pt-6 dark:border-zinc-800">
+			<Label>Every attempt · {attempts.length}</Label>
+			<ul className="space-y-2">
+				{attempts.map((a) => (
+					<li key={a.id}>
+						<details className="rounded-md border border-zinc-200 dark:border-zinc-800">
+							<summary className="flex cursor-pointer select-none items-center gap-3 px-4 py-2 font-mono text-xs">
+								<Score value={a.score} />
+								<span>
+									L{a.level} · {q.levelNames[a.level - 1]}
+								</span>
+								{runIds.length > 1 && (
+									<span className="text-zinc-400">
+										run {runIds.length - runIds.indexOf(a.runId)}
+									</span>
+								)}
+								<span className="ml-auto text-zinc-400">
+									{new Date(a.createdAt).toLocaleDateString()} · {a.source}
+								</span>
+							</summary>
+							<div className="border-t border-zinc-200 px-4 py-3 dark:border-zinc-800">
+								<pre className="overflow-x-auto rounded bg-zinc-50 p-3 font-mono text-[13px] leading-6 dark:bg-zinc-900">
+									{a.answer}
+								</pre>
+								<FeedbackCard attempt={a} />
+							</div>
+						</details>
+					</li>
+				))}
+			</ul>
+		</section>
+	);
+}
