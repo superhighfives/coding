@@ -3,6 +3,9 @@
 # Real feedback from Claude. Without it, answers get a placeholder 3/5.
 ANTHROPIC_API_KEY=
 
+# Only if your key isn't scoped to a workspace: the workspace to bill.
+# ANTHROPIC_WORKSPACE_ID=
+
 # Guards POST /api/cron/daily.
 CRON_SECRET=dev-secret
 

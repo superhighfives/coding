@@ -4,6 +4,7 @@ declare namespace Cloudflare {
 	interface Env {
 		ANTHROPIC_API_KEY?: string;
 		ANTHROPIC_BASE_URL?: string;
+		ANTHROPIC_WORKSPACE_ID?: string;
 		CRON_SECRET?: string;
 	}
 }

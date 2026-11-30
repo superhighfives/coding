@@ -9,6 +9,7 @@ export function appDeps(env: Cloudflare.Env = workerEnv) {
 		grade: createGrader({
 			apiKey: env.ANTHROPIC_API_KEY,
 			baseURL: env.ANTHROPIC_BASE_URL,
+			workspaceId: env.ANTHROPIC_WORKSPACE_ID,
 		}),
 		env,
 	};

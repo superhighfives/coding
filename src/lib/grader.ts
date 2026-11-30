@@ -92,11 +92,15 @@ function describe(input: GradeInput): string {
 export function createGrader(opts: {
 	apiKey?: string;
 	baseURL?: string;
+	workspaceId?: string; // for keys that aren't scoped to a workspace
 }): Grader {
 	if (!opts.apiKey) return placeholderGrader;
 	const client = new Anthropic({
 		apiKey: opts.apiKey,
 		baseURL: opts.baseURL || undefined,
+		defaultHeaders: opts.workspaceId
+			? { "anthropic-workspace-id": opts.workspaceId }
+			: undefined,
 	});
 	return async (input) => {
 		const response = await client.beta.messages.parse({
