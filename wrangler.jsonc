@@ -17,8 +17,8 @@
 		"APP_URL": "https://coding.superhighfives.com",
 		// Cloudflare Access, for the web view. Until both are set the web view
 		// refuses everyone (email still works). See SETUP.md, step 5.
-		"ACCESS_TEAM_DOMAIN": "",
-		"ACCESS_AUD": ""
+		"ACCESS_TEAM_DOMAIN": "charliegleason.cloudflareaccess.com",
+		"ACCESS_AUD": "bf3851ea6167d810156409e1382d62d4f806a3253f8b18acac21768792eb6bc0"
 	},
 	"d1_databases": [
 		{
