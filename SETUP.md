@@ -5,7 +5,7 @@ Everything here creates something in your Cloudflare account or touches DNS, so 
 ## 0. Before you start
 
 - If you're running your own copy, first set `OWNER_EMAIL`, `FROM_EMAIL`, `FROM_NAME`, `APP_URL` and the route in `wrangler.jsonc` to your own addresses and domain. The steps below use `superhighfives.com`; swap in yours.
-- `superhighfives.com` must be a zone on your Cloudflare account (the Worker is on a zone route, `superhighfives.com/coding*`).
+- `superhighfives.com` must be a zone on your Cloudflare account (the Worker gets its own custom domain, `coding.superhighfives.com`, created on deploy).
 - **Email Sending:** on the Workers Free plan you can only send to verified addresses. Either verify your own inbox as a destination in Email Routing (enough for this app, since it only mails you), or be on Workers Paid.
 
 ## 1. Put the code on GitHub
@@ -45,7 +45,7 @@ Dashboard → **Compute & AI → Email Service → Email Sending → Onboard Dom
 
 Zero Trust → **Access → Applications → Add → Self-hosted**:
 
-- Domain `superhighfives.com`, path `coding`
+- Domain `coding.superhighfives.com`, no path
 - Policy: Allow, emails = your address (one-time PIN is fine)
 
 Then copy the app's **Application Audience (AUD) tag** and your team domain (`<team>.cloudflareaccess.com`) into `ACCESS_AUD` and `ACCESS_TEAM_DOMAIN` in `wrangler.jsonc`. Until both are set, the web view refuses everyone (the email side still works).
@@ -70,7 +70,7 @@ Or let GitHub do it: add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACC
 ## 8. Check it
 
 ```sh
-curl -X POST https://superhighfives.com/coding/api/cron/daily -H "x-cron-secret: <CRON_SECRET>"
+curl -X POST https://coding.superhighfives.com/api/cron/daily -H "x-cron-secret: <CRON_SECRET>"
 ```
 
 You should get the first question within a minute. Reply to it, and feedback comes back in the same thread. After that the cron sends one at 7 AM Pacific (`0 15 * * *` UTC, so 8 AM during daylight time; change it in `wrangler.jsonc`).

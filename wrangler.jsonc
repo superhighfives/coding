@@ -5,21 +5,16 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"main": "src/server.ts",
 	"observability": { "enabled": true },
-	// Served under a path on an existing zone. Change the pattern (and BASE_PATH
-	// below, and `base` in vite.config.ts) to host it somewhere else.
-	"routes": [
-		{
-			"pattern": "superhighfives.com/coding*",
-			"zone_name": "superhighfives.com"
-		}
-	],
+	// Its own hostname, so it doesn't collide with the main site's custom
+	// domain. Change this (and APP_URL) to host it somewhere else.
+	"routes": [{ "pattern": "coding.superhighfives.com", "custom_domain": true }],
 	"vars": {
 		// Where the questions come from, and where they go. Replies are only
 		// accepted from OWNER_EMAIL.
 		"OWNER_EMAIL": "hi@charliegleason.com",
 		"FROM_EMAIL": "coding@mail.superhighfives.com",
 		"FROM_NAME": "coding",
-		"APP_URL": "https://superhighfives.com/coding",
+		"APP_URL": "https://coding.superhighfives.com",
 		// Cloudflare Access, for the web view. Until both are set the web view
 		// refuses everyone (email still works). See SETUP.md, step 5.
 		"ACCESS_TEAM_DOMAIN": "",

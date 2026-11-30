@@ -25,7 +25,7 @@ bun install
 cp .dev.vars.example .dev.vars          # add ANTHROPIC_API_KEY to get real feedback
 bun run db:migrate:local
 bun run seed:local
-bun run dev                              # http://localhost:3000/coding
+bun run dev                              # http://localhost:3000
 ```
 
 Without an API key every answer gets a placeholder 3/5, so you can still click through every level.
@@ -34,7 +34,7 @@ Try the jobs against the dev server:
 
 ```sh
 # the daily email
-curl -X POST localhost:3000/coding/api/cron/daily -H "x-cron-secret: dev-secret"
+curl -X POST localhost:3000/api/cron/daily -H "x-cron-secret: dev-secret"
 curl "localhost:3000/cdn-cgi/handler/scheduled?cron=0+15+*+*+*"
 
 # a reply (put the token from the sent subject, e.g. [#k3x9q2], in reply.eml's subject)
@@ -61,7 +61,7 @@ After editing it, run `bun run seed:remote`. Seeding upserts by id, so it never 
 
 ## Run your own
 
-Fork it, then change the few places that name me: `OWNER_EMAIL`, `FROM_EMAIL`, `APP_URL` and the route in `wrangler.jsonc`, and `base` in `vite.config.ts` if you serve it somewhere other than `/coding`. Then follow [SETUP.md](SETUP.md).
+Fork it, then change the few places that name me: `OWNER_EMAIL`, `FROM_EMAIL`, `APP_URL` and the route in `wrangler.jsonc`. Then follow [SETUP.md](SETUP.md).
 
 ## Deploying
 

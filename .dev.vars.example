@@ -3,7 +3,7 @@
 # Real feedback from Claude. Without it, answers get a placeholder 3/5.
 ANTHROPIC_API_KEY=
 
-# Guards POST /coding/api/cron/daily.
+# Guards POST /api/cron/daily.
 CRON_SECRET=dev-secret
 
 # Optional: route Claude calls through Cloudflare AI Gateway.

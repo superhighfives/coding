@@ -5,8 +5,6 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-	// Served under superhighfives.com/coding. The router's basepath follows this.
-	base: "/coding/",
 	resolve: { tsconfigPaths: true },
 	plugins: [
 		cloudflare({ viteEnvironment: { name: "ssr" } }),
