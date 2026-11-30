@@ -182,7 +182,7 @@ export async function handleInbound(opts: {
 						? await upfrontHelp(deps, run, question, result.outcome.next)
 						: undefined;
 				await respond(
-					feedbackEmail({ ...ctx, ...result, nextHelp }),
+					feedbackEmail({ ...ctx, ...result, answer: reply.text, nextHelp }),
 					run.id,
 					"feedback",
 				);

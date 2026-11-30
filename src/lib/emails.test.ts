@@ -5,6 +5,7 @@ import { parseQuestions } from "./questions-md";
 
 const [q] = parseQuestions(SAMPLE_BANK);
 const base = { q, token: "abc234", appUrl: "https://example.com/coding" };
+const answer = "function count(s: string) {\n\treturn s.length;\n}";
 const feedback = {
 	score: 4,
 	summary: "Solid.",
@@ -29,6 +30,7 @@ describe("emails", () => {
 		const e = feedbackEmail({
 			...base,
 			level: 1,
+			answer,
 			feedback,
 			outcome: { kind: "advance", next: 2 },
 		});
@@ -42,10 +44,12 @@ describe("emails", () => {
 		const e = feedbackEmail({
 			...base,
 			level: 1,
+			answer,
 			feedback: { ...feedback, score: 2 },
 			outcome: { kind: "retry" },
 		});
 		expect(e.text).toContain("Level 2 unlocks at 3/5");
+		expect(e.text).toContain(`**Your answer**\n\n\`\`\`ts\n${answer}\n\`\`\``);
 		expect(e.text).not.toContain("const m = new Map");
 		expect(e.text).not.toContain("Return the top word.");
 	});
@@ -54,10 +58,24 @@ describe("emails", () => {
 		const e = feedbackEmail({
 			...base,
 			level: 2,
+			answer,
 			feedback,
 			outcome: { kind: "finished", score: 3.5 },
 		});
 		expect(e.text).toContain("Counter: 3.5/5 across 2 levels");
+	});
+
+	it("keeps your answer in one code block when it has its own fences", () => {
+		const fenced = "```ts\nconst x = 1;\n```";
+		const e = feedbackEmail({
+			...base,
+			level: 1,
+			answer: fenced,
+			feedback,
+			outcome: { kind: "retry" },
+		});
+		expect(e.text).toContain(`\`\`\`\`ts\n${fenced}\n\`\`\`\``);
+		expect(e.html.match(/<pre/g)).toHaveLength(1);
 	});
 
 	it("reveals hints one at a time, then points at the answer", () => {

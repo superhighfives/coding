@@ -52,8 +52,14 @@ function helpBlock(help?: LevelHelp): string[] {
 	return out;
 }
 
+/** The fence is longer than any backtick run inside, so pasted fences can't close it early. */
 function fence(code: string): string {
-	return `\`\`\`ts\n${code.trim()}\n\`\`\``;
+	const longest = Math.max(
+		0,
+		...(code.match(/`+/g) ?? []).map((r) => r.length),
+	);
+	const ticks = "`".repeat(Math.max(3, longest + 1));
+	return `${ticks}ts\n${code.trim()}\n${ticks}`;
 }
 
 function levelBlock(q: QuestionInfo, n: number): string {
@@ -88,6 +94,7 @@ export function feedbackEmail(opts: {
 	token: string;
 	appUrl: string;
 	level: number;
+	answer: string;
 	feedback: Feedback;
 	outcome:
 		| { kind: "retry" }
@@ -106,6 +113,8 @@ export function feedbackEmail(opts: {
 		parts.push(`**Bugs, edge cases, design**\n\n${list(f.issues)}`);
 	parts.push(`**Complexity**\n\n${f.complexity}`);
 	parts.push(`**Going further**\n\n${f.goingFurther}`);
+	// Your submission, so you can copy it into the next reply without digging through sent mail.
+	parts.push(`**Your answer**\n\n${fence(opts.answer)}`);
 
 	if (outcome.kind === "retry") {
 		parts.push(
