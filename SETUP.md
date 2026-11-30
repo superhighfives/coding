@@ -69,8 +69,6 @@ Or let GitHub do it: add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACC
 
 ## 8. Check it
 
-```sh
-curl -X POST https://coding.superhighfives.com/api/cron/daily -H "x-cron-secret: <CRON_SECRET>"
-```
+Open `https://coding.superhighfives.com`, sign in through Access, and press **Email me one now**. The first question should arrive within a minute. Reply to it, and feedback comes back in the same thread. After that the cron sends one at 7 AM Pacific (`0 15 * * *` UTC, so 8 AM during daylight time; change it in `wrangler.jsonc`).
 
-You should get the first question within a minute. Reply to it, and feedback comes back in the same thread. After that the cron sends one at 7 AM Pacific (`0 15 * * *` UTC, so 8 AM during daylight time; change it in `wrangler.jsonc`).
+`/api/cron/daily` sits behind Access too, so curling it from outside only works if you add an Access bypass for that path (it's still guarded by `CRON_SECRET`).
