@@ -26,6 +26,12 @@ describe("pickNext", () => {
 		expect(pickNext(bank, [run("Q02", 5, 1), run("Q04", 5, 2)])).toBe("Q03");
 	});
 
+	it("sends the foundations track before everything else", () => {
+		expect(
+			pickNext([...bank, { id: "Q65", num: 65, difficulty: "Intro" }], []),
+		).toBe("Q65");
+	});
+
 	it("then brings back the lowest best score", () => {
 		const history = [
 			run("Q01", 4, 1),

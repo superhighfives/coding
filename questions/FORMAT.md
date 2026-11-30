@@ -7,6 +7,7 @@
 **Topic:** Hash maps
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, classes, time
 
 Optional one-paragraph intro, shown above level 1. Sets the scene: what you're building and how the levels relate.
 
@@ -38,7 +39,28 @@ Why it works, edge cases, time and space complexity.
 ````
 
 - **Id:** `Qnn`, two digits or more, unique. Ids are stable: seeding upserts by id.
-- **Difficulty:** `Easy`, `Medium` or `Hard` (the whole question). New questions go out easiest first, then by id.
+- **Difficulty:** `Intro`, `Easy`, `Medium` or `Hard` (the whole question). New questions go out easiest first, then by id. `Intro` is the foundations track: small, single-skill problems that teach one pattern each.
+- **Skills:** one to three from this list, most important first. Training wheels fade per skill as you improve.
+  - `arrays`: loops, indexes, `map`/`filter`/`reduce`
+  - `strings`: slicing, splitting, building strings
+  - `maps`: `Map`, `Set` and objects as lookups and counters
+  - `sorting`: comparators, sorting by several keys
+  - `two-pointers`: two indexes moving through a sequence
+  - `sliding-window`: a window over a sequence that grows and shrinks
+  - `binary-search`: halving a sorted search space
+  - `stacks-queues`: last-in-first-out and first-in-first-out
+  - `linked-lists`: nodes and pointers
+  - `recursion`: functions that call themselves, backtracking
+  - `trees`: binary trees, tries, nested structures
+  - `graphs`: nodes and edges, BFS, DFS, topological order
+  - `heaps`: priority queues, top-k
+  - `intervals`: ranges, overlaps, sweeps
+  - `dp`: dynamic programming
+  - `parsing`: turning text into structure
+  - `classes`: designing a class with state and methods
+  - `time`: timestamps, expiry, windows of time
+  - `async`: promises, timers, concurrency
+  - `js`: JavaScript and TypeScript semantics, generics, types
 - **Kind:** `Build` (3 or 4 levels, each extending the last) or `Classic` (usually one level).
 - Levels are revealed one at a time. A level unlocks once the previous one scores 3 or more, or you reply `next level`.
 - Every question ends with a line containing only `---`. Don't use `---` anywhere else.

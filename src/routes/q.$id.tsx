@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { clearDraft, Editor } from "#/components/editor";
+import { LearnPanel } from "#/components/learn";
 import {
 	Button,
 	InlineText,
@@ -154,7 +155,12 @@ function LevelSection(props: {
 
 			{current && latest && <FeedbackCard attempt={latest} />}
 			{current && q.run && (
-				<Workspace runId={q.run.id} level={l} key={`${q.run.id}-${l.n}`} />
+				<Workspace
+					runId={q.run.id}
+					level={l}
+					q={q}
+					key={`${q.run.id}-${l.n}`}
+				/>
 			)}
 
 			{l.answer && (
@@ -174,9 +180,18 @@ function LevelSection(props: {
 	);
 }
 
-function Workspace({ runId, level }: { runId: number; level: VisibleLevel }) {
+function Workspace({
+	runId,
+	level,
+	q,
+}: {
+	runId: number;
+	level: VisibleLevel;
+	q: QuestionView;
+}) {
 	const router = useRouter();
 	const [text, setText] = useState("");
+	const [editorVersion, setEditorVersion] = useState(0);
 	const [busy, setBusy] = useState<null | "grading" | "other">(null);
 	const [error, setError] = useState<string | null>(null);
 	const key = `coding:${runId}:${level.n}`;
@@ -205,7 +220,20 @@ function Workspace({ runId, level }: { runId: number; level: VisibleLevel }) {
 
 	return (
 		<div className="mt-6 space-y-3">
+			{q.learning && (
+				<LearnPanel
+					runId={runId}
+					tier={q.tier}
+					learning={q.learning}
+					draft={text}
+					onUseStarter={(code) => {
+						localStorage.setItem(key, code);
+						setEditorVersion((v) => v + 1);
+					}}
+				/>
+			)}
 			<Editor
+				key={editorVersion}
 				storageKey={key}
 				onChange={setText}
 				onSubmit={submit}

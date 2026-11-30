@@ -8,9 +8,15 @@ import {
 	feedbackEmail,
 	hintEmail,
 	noticeEmail,
-	subjectFor,
+	primerEmail,
+	skipEmail,
+	starterEmail,
+	stepEmail,
+	tutorEmail,
 } from "./emails";
 import type { Grader } from "./grader";
+import type { GuideWriter } from "./guide";
+import { askTutor, guideFor, nextStep, noteHelp, upfrontHelp } from "./learn";
 import { type MailEnv, sendMail } from "./mailer";
 import {
 	htmlToText,
@@ -19,6 +25,7 @@ import {
 	tokenFromSubject,
 } from "./reply";
 import { advance, loadRun, revealAnswer, revealHint, submit } from "./runs";
+import type { Tutor } from "./tutor";
 
 /**
  * Handles a reply that Email Routing hands to the Worker. Only mail from
@@ -33,8 +40,10 @@ export async function handleInbound(opts: {
 	db: Db;
 	env: InboundEnv;
 	grade: Grader;
+	writeGuide: GuideWriter;
+	tutor: Tutor;
 }): Promise<string> {
-	const { message, db, env, grade } = opts;
+	const { message, db, env, grade, writeGuide, tutor } = opts;
 
 	if (!isTrustedSender(message, env.OWNER_EMAIL)) {
 		message.setReject("Not accepted");
@@ -46,7 +55,7 @@ export async function handleInbound(opts: {
 	const body = mail.text ?? (mail.html ? htmlToText(mail.html) : "");
 	const reply = parseReply(body);
 	const subject = mail.subject ?? message.headers.get("subject") ?? "";
-	const deps = { db, grade };
+	const deps = { db, grade, writeGuide, tutor };
 	const respond = (
 		email: Parameters<typeof sendMail>[0]["email"],
 		runId?: number,
@@ -54,7 +63,7 @@ export async function handleInbound(opts: {
 	) => sendMail({ db, env, email, runId, kind, reply: message });
 
 	if (reply.kind === "next") {
-		const sent = await sendDaily({ db, env });
+		const sent = await sendDaily({ db, env, writeGuide });
 		if (!sent.sent) {
 			await respond(
 				noticeEmail(
@@ -125,10 +134,41 @@ export async function handleInbound(opts: {
 				"answer",
 			);
 			return "answer";
+		case "step": {
+			const result = await nextStep(deps, run, question);
+			await respond(
+				stepEmail({ ...ctx, level: run.level, ...result }),
+				run.id,
+				"step",
+			);
+			return `step ${result.opened}`;
+		}
+		case "primer":
+		case "starter": {
+			const guide = await guideFor(deps, question, run.level);
+			await noteHelp(deps, run, (u) => ({ ...u, [reply.kind]: true }));
+			await respond(
+				reply.kind === "primer"
+					? primerEmail({ ...ctx, level: run.level, primer: guide.primer })
+					: starterEmail({ ...ctx, level: run.level, starter: guide.starter }),
+				run.id,
+				reply.kind,
+			);
+			return reply.kind;
+		}
+		case "tutor": {
+			const answer = await askTutor(deps, run, question, reply.text, "email");
+			await respond(tutorEmail({ ...ctx, reply: answer }), run.id, "tutor");
+			return "tutor";
+		}
 		case "next-level": {
 			const outcome = await advance(deps, run, question);
+			const nextHelp =
+				outcome.kind === "advance"
+					? await upfrontHelp(deps, run, question, outcome.next)
+					: undefined;
 			await respond(
-				feedbackSkip({ ...ctx, level: run.level, outcome }),
+				skipEmail({ ...ctx, level: run.level, outcome, nextHelp }),
 				run.id,
 				"skip",
 			);
@@ -137,7 +177,15 @@ export async function handleInbound(opts: {
 		case "submit": {
 			try {
 				const result = await submit(deps, run, question, reply.text, "email");
-				await respond(feedbackEmail({ ...ctx, ...result }), run.id, "feedback");
+				const nextHelp =
+					result.outcome.kind === "advance"
+						? await upfrontHelp(deps, run, question, result.outcome.next)
+						: undefined;
+				await respond(
+					feedbackEmail({ ...ctx, ...result, nextHelp }),
+					run.id,
+					"feedback",
+				);
 				return `graded ${result.feedback.score}`;
 			} catch (err) {
 				const reason = err instanceof Error ? err.message : String(err);
@@ -153,40 +201,6 @@ export async function handleInbound(opts: {
 			}
 		}
 	}
-}
-
-function feedbackSkip(opts: {
-	q: Parameters<typeof feedbackEmail>[0]["q"];
-	token: string;
-	appUrl: string;
-	level: number;
-	outcome: Awaited<ReturnType<typeof advance>>;
-}) {
-	const { q, level, outcome } = opts;
-	const lines = [
-		`Skipped level ${level}. Here's its model answer.`,
-		`### Model answer · Level ${level}`,
-		q.levels[level - 1].answer,
-		"***",
-	];
-	if (outcome.kind === "advance") {
-		const l = q.levels[outcome.next - 1];
-		lines.push(
-			`### Level ${outcome.next} of ${q.levels.length} · ${l.name}`,
-			l.prompt,
-			"***",
-			"Reply with your code, or `hint`, `answer`, `skip` or `next`.",
-		);
-	} else if (outcome.kind === "finished") {
-		lines.push(
-			`**Done.** ${q.title}: ${outcome.score}/5. Reply \`next\` for another question.`,
-		);
-	}
-	return noticeEmail(
-		`Re: ${subjectFor(q, opts.token)}`,
-		lines.join("\n\n"),
-		opts.appUrl,
-	);
 }
 
 /** In-Reply-To/References first, then the token in the subject. */

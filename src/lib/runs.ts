@@ -1,6 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import type { Db } from "#/db";
 import { attempts, type Feedback, questions, runs } from "#/db/schema";
+import { helpLevel } from "./fading";
 import type { Grader } from "./grader";
 import { PASS_SCORE, pickNext, runScore } from "./picker";
 
@@ -139,6 +140,7 @@ export async function submit(
 		score: feedback.score,
 		feedback,
 		source,
+		help: helpLevel(run.help[level], run.hintsShown[level] ?? 0),
 		createdAt: new Date(now(d)),
 	});
 	const outcome =

@@ -1,5 +1,7 @@
 import type { Db } from "#/db";
 import { questionEmail } from "./emails";
+import type { GuideWriter } from "./guide";
+import { upfrontHelp } from "./learn";
 import { type MailEnv, sendMail } from "./mailer";
 import { startNext } from "./runs";
 
@@ -11,16 +13,18 @@ import { startNext } from "./runs";
 export async function sendDaily(opts: {
 	db: Db;
 	env: MailEnv & { APP_URL: string };
+	writeGuide: GuideWriter;
 }): Promise<
 	{ sent: false } | { sent: true; questionId: string; token: string }
 > {
 	const started = await startNext({ db: opts.db });
 	if (!started) return { sent: false };
 	const { run, question } = started;
+	const help = await upfrontHelp(opts, run, question, 1);
 	await sendMail({
 		db: opts.db,
 		env: opts.env,
-		email: questionEmail(question, run.token, opts.env.APP_URL),
+		email: questionEmail(question, run.token, opts.env.APP_URL, help),
 		runId: run.id,
 		kind: "question",
 	});

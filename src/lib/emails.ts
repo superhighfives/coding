@@ -1,4 +1,4 @@
-import type { Feedback, Level } from "#/db/schema";
+import type { Feedback, GuideStep, Level } from "#/db/schema";
 import { escapeHtml, renderMarkdown } from "./markdown";
 
 /**
@@ -27,8 +27,27 @@ export function subjectFor(q: QuestionInfo, token: string): string {
 
 const COMMANDS = [
 	"Reply with your code (or pseudocode, or a plan). Feedback comes back in this thread.",
-	"Or reply with one word: `hint`, `answer` (the model answer), `skip` (move on to the next level) or `next` (a new question).",
+	"Stuck? Reply `step` to walk through it one step at a time, or `stuck:` followed by what's confusing you to talk it through.",
+	"Or one word: `hint`, `primer` (the idea behind it), `starter` (starter code), `answer` (the model answer), `skip` (next level) or `next` (a new question).",
 ].join("\n\n");
+
+/** The training wheels that come with a level, depending on your tier. */
+export interface LevelHelp {
+	primer?: string;
+	starter?: string;
+}
+
+function helpBlock(help?: LevelHelp): string[] {
+	if (!help) return [];
+	const out: string[] = [];
+	if (help.primer) out.push("### Before you start", help.primer);
+	if (help.starter) out.push("### Starter code", fence(help.starter));
+	return out;
+}
+
+function fence(code: string): string {
+	return `\`\`\`ts\n${code.trim()}\n\`\`\``;
+}
 
 function levelBlock(q: QuestionInfo, n: number): string {
 	const l = q.levels[n - 1];
@@ -40,6 +59,7 @@ export function questionEmail(
 	q: QuestionInfo,
 	token: string,
 	appUrl: string,
+	help?: LevelHelp,
 ): Email {
 	const meta = `${q.topic} · ${q.difficulty}${q.levels.length > 1 ? ` · ${q.levels.length} levels` : ""}`;
 	const md = [
@@ -47,6 +67,7 @@ export function questionEmail(
 		`_${meta}_`,
 		q.intro,
 		levelBlock(q, 1),
+		...helpBlock(help),
 		"***",
 		COMMANDS,
 	]
@@ -65,6 +86,7 @@ export function feedbackEmail(opts: {
 		| { kind: "retry" }
 		| { kind: "advance"; next: number }
 		| { kind: "finished"; score: number };
+	nextHelp?: LevelHelp;
 }): Email {
 	const { q, level, feedback: f, outcome } = opts;
 	const lvl = q.levels[level - 1];
@@ -86,7 +108,13 @@ export function feedbackEmail(opts: {
 	} else {
 		parts.push("***", `### Model answer · Level ${level}`, lvl.answer);
 		if (outcome.kind === "advance") {
-			parts.push("***", levelBlock(q, outcome.next), "***", COMMANDS);
+			parts.push(
+				"***",
+				levelBlock(q, outcome.next),
+				...helpBlock(opts.nextHelp),
+				"***",
+				COMMANDS,
+			);
 		} else {
 			parts.push(
 				"***",
@@ -138,6 +166,143 @@ export function answerEmail(opts: {
 		"You can still reply with your own version for feedback (scored out of 3 now that you've seen this), or `skip` to move on.",
 	].join("\n\n");
 	return build(`Re: ${subjectFor(q, opts.token)}`, md, opts.appUrl, q.id);
+}
+
+export function skipEmail(opts: {
+	q: QuestionInfo;
+	token: string;
+	appUrl: string;
+	level: number;
+	outcome:
+		| { kind: "retry" }
+		| { kind: "advance"; next: number }
+		| { kind: "finished"; score: number };
+	nextHelp?: LevelHelp;
+}): Email {
+	const { q, level, outcome } = opts;
+	const parts = [
+		`Skipped level ${level}. Here's its model answer.`,
+		`### Model answer · Level ${level}`,
+		q.levels[level - 1].answer,
+		"***",
+	];
+	if (outcome.kind === "advance") {
+		parts.push(
+			levelBlock(q, outcome.next),
+			...helpBlock(opts.nextHelp),
+			"***",
+			COMMANDS,
+		);
+	} else if (outcome.kind === "finished") {
+		parts.push(
+			`**Done.** ${q.title}: ${outcome.score}/5. Reply \`next\` for another question.`,
+		);
+	}
+	return build(
+		`Re: ${subjectFor(q, opts.token)}`,
+		parts.join("\n\n"),
+		opts.appUrl,
+		q.id,
+	);
+}
+
+export function stepEmail(opts: {
+	q: QuestionInfo;
+	token: string;
+	appUrl: string;
+	level: number;
+	opened: number;
+	total: number;
+	step: GuideStep | null;
+	previous: GuideStep | null;
+}): Email {
+	const parts: string[] = [];
+	if (opts.previous) {
+		parts.push(
+			`### Step ${opts.opened - 1}: ${opts.previous.title}, worked through`,
+			opts.previous.reveal,
+		);
+	}
+	if (opts.step) {
+		if (opts.previous) parts.push("***");
+		parts.push(
+			`### Step ${opts.opened} of ${opts.total}: ${opts.step.title}`,
+			opts.step.task,
+			"***",
+			"Have a go, then reply `step` to see how to think about it and get the next one. Or reply `stuck:` with what's confusing you.",
+		);
+	} else {
+		parts.push(
+			"***",
+			`That's the whole walkthrough for level ${opts.level}. Reply with your code when you're ready, or \`stuck:\` if something still isn't clicking.`,
+		);
+	}
+	return build(
+		`Re: ${subjectFor(opts.q, opts.token)}`,
+		parts.join("\n\n"),
+		opts.appUrl,
+		opts.q.id,
+	);
+}
+
+export function primerEmail(opts: {
+	q: QuestionInfo;
+	token: string;
+	appUrl: string;
+	level: number;
+	primer: string;
+}): Email {
+	const md = [
+		`### The idea behind level ${opts.level}`,
+		opts.primer,
+		"***",
+		"Reply `step` to walk through it, or `starter` for starter code.",
+	].join("\n\n");
+	return build(
+		`Re: ${subjectFor(opts.q, opts.token)}`,
+		md,
+		opts.appUrl,
+		opts.q.id,
+	);
+}
+
+export function starterEmail(opts: {
+	q: QuestionInfo;
+	token: string;
+	appUrl: string;
+	level: number;
+	starter: string;
+}): Email {
+	const md = [
+		`### Starter code · level ${opts.level}`,
+		"Fill in the TODOs, then reply with the whole thing.",
+		fence(opts.starter),
+	].join("\n\n");
+	return build(
+		`Re: ${subjectFor(opts.q, opts.token)}`,
+		md,
+		opts.appUrl,
+		opts.q.id,
+	);
+}
+
+export function tutorEmail(opts: {
+	q: QuestionInfo;
+	token: string;
+	appUrl: string;
+	reply: string;
+}): Email {
+	const md = [
+		opts.reply,
+		"***",
+		"Reply `stuck:` to keep talking it through, `step` for the walkthrough, or send your code when you're ready.",
+	].join("\n\n");
+	return build(
+		`Re: ${subjectFor(opts.q, opts.token)}`,
+		md,
+		opts.appUrl,
+		opts.q.id,
+	);
 }
 
 export function noticeEmail(

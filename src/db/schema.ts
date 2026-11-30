@@ -2,10 +2,12 @@ import { sql } from "drizzle-orm";
 import {
 	index,
 	integer,
+	primaryKey,
 	real,
 	sqliteTable,
 	text,
 } from "drizzle-orm/sqlite-core";
+import type { Skill } from "#/lib/questions-md";
 
 /** One level of a question, as parsed from questions/questions.md. */
 export interface Level {
@@ -16,7 +18,7 @@ export interface Level {
 	answer: string;
 }
 
-export type Difficulty = "Easy" | "Medium" | "Hard";
+export type Difficulty = "Intro" | "Easy" | "Medium" | "Hard";
 export type Kind = "Build" | "Classic";
 
 /** The bank. Seeded from questions/questions.md, upserted by id. */
@@ -27,6 +29,10 @@ export const questions = sqliteTable("questions", {
 	topic: text("topic").notNull(),
 	difficulty: text("difficulty").$type<Difficulty>().notNull(),
 	kind: text("kind").$type<Kind>().notNull(),
+	skills: text("skills", { mode: "json" })
+		.$type<Skill[]>()
+		.notNull()
+		.default([]),
 	intro: text("intro").notNull().default(""),
 	levels: text("levels", { mode: "json" }).$type<Level[]>().notNull(),
 	updatedAt: integer("updated_at", { mode: "timestamp_ms" })
@@ -59,6 +65,11 @@ export const runs = sqliteTable(
 			.$type<Record<string, boolean>>()
 			.notNull()
 			.default({}),
+		// Training wheels used, per level: { "1": { primer: true, steps: 2 } }
+		help: text("help", { mode: "json" })
+			.$type<Record<string, HelpUse>>()
+			.notNull()
+			.default({}),
 		// Average of the best score on every level, unreached levels counting 0.
 		score: real("score"),
 		startedAt: integer("started_at", { mode: "timestamp_ms" }).notNull(),
@@ -80,9 +91,48 @@ export const attempts = sqliteTable(
 		score: integer("score").notNull(),
 		feedback: text("feedback", { mode: "json" }).$type<Feedback>().notNull(),
 		source: text("source").$type<"email" | "web">().notNull(),
+		// How much help was used before this attempt. Doesn't change the score,
+		// but only "none" and "light" attempts count towards fading the help.
+		help: text("help").$type<HelpLevel>().notNull().default("none"),
 		createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
 	},
 	(t) => [index("attempts_run_idx").on(t.runId)],
+);
+
+/**
+ * Training wheels for one level, written by Claude the first time they're
+ * needed and kept, so every later look is instant and the same.
+ */
+export const guides = sqliteTable(
+	"guides",
+	{
+		questionId: text("question_id")
+			.notNull()
+			.references(() => questions.id),
+		level: integer("level").notNull(),
+		primer: text("primer").notNull(),
+		starter: text("starter").notNull(),
+		steps: text("steps", { mode: "json" }).$type<GuideStep[]>().notNull(),
+		createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.questionId, t.level] })],
+);
+
+/** The back-and-forth with the tutor, per run and level. */
+export const messages = sqliteTable(
+	"messages",
+	{
+		id: integer("id").primaryKey({ autoIncrement: true }),
+		runId: integer("run_id")
+			.notNull()
+			.references(() => runs.id),
+		level: integer("level").notNull(),
+		role: text("role").$type<"you" | "tutor">().notNull(),
+		content: text("content").notNull(),
+		source: text("source").$type<"email" | "web">().notNull(),
+		createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+	},
+	(t) => [index("messages_run_idx").on(t.runId)],
 );
 
 /** Outbound mail, so a reply's In-Reply-To finds its run. */
@@ -98,6 +148,22 @@ export const emails = sqliteTable(
 	},
 	(t) => [index("emails_run_idx").on(t.runId)],
 );
+
+export interface GuideStep {
+	title: string;
+	task: string; // what to try or think about, before reading on
+	reveal: string; // how to think about it, once you've tried
+}
+
+export interface HelpUse {
+	primer?: boolean;
+	starter?: boolean;
+	steps?: number;
+	chat?: number;
+}
+
+/** none: nothing. light: primer, starter or hints. heavy: walkthrough or tutor. */
+export type HelpLevel = "none" | "light" | "heavy";
 
 export interface Feedback {
 	score: number;

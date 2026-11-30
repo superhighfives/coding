@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { today, bank, done } = Route.useLoaderData();
+	const { today, bank, done, skills } = Route.useLoaderData();
 	const router = useRouter();
 	const [sending, setSending] = useState<"idle" | "sending" | "sent" | "empty">(
 		"idle",
@@ -22,7 +22,10 @@ function Home() {
 		router.invalidate();
 	}
 
-	const order = { Easy: 0, Medium: 1, Hard: 2 } as Record<string, number>;
+	const order = { Intro: 0, Easy: 1, Medium: 2, Hard: 3 } as Record<
+		string,
+		number
+	>;
 	const sorted = [...bank].sort(
 		(a, b) =>
 			order[a.difficulty] - order[b.difficulty] ||
@@ -93,6 +96,38 @@ function Home() {
 					</ul>
 				</section>
 			)}
+
+			<section>
+				<Label>Training wheels</Label>
+				<p className="mb-3 max-w-prose text-sm text-zinc-500">
+					Help fades per skill. Two scores of 4+ (without the walkthrough or
+					tutor) and the primer stops coming; four and the starter code stops
+					too. Everything stays available on request.
+				</p>
+				<ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 font-mono text-xs sm:grid-cols-4">
+					{skills.map((s) => (
+						<li
+							key={s.skill}
+							className="flex items-center justify-between gap-2"
+						>
+							<span>{s.skill}</span>
+							<span
+								className={
+									s.tier === "full"
+										? "text-amber-600 dark:text-amber-400"
+										: s.tier === "light"
+											? "text-sky-600 dark:text-sky-400"
+											: "text-emerald-600 dark:text-emerald-400"
+								}
+								title={`${s.solid} solid score${s.solid === 1 ? "" : "s"}`}
+							>
+								{s.tier === "full" ? "●●" : s.tier === "light" ? "●○" : "○○"}{" "}
+								{s.solid}
+							</span>
+						</li>
+					))}
+				</ul>
+			</section>
 
 			<section>
 				<Label>

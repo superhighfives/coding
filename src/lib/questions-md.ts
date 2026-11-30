@@ -13,11 +13,37 @@ export interface ParsedQuestion {
 	topic: string;
 	difficulty: Difficulty;
 	kind: Kind;
+	skills: Skill[];
 	intro: string;
 	levels: Level[];
 }
 
-const DIFFICULTIES: Difficulty[] = ["Easy", "Medium", "Hard"];
+const DIFFICULTIES: Difficulty[] = ["Intro", "Easy", "Medium", "Hard"];
+
+/** The fixed skill list (see questions/FORMAT.md). Training wheels fade per skill. */
+export const SKILLS = [
+	"arrays",
+	"strings",
+	"maps",
+	"sorting",
+	"two-pointers",
+	"sliding-window",
+	"binary-search",
+	"stacks-queues",
+	"linked-lists",
+	"recursion",
+	"trees",
+	"graphs",
+	"heaps",
+	"intervals",
+	"dp",
+	"parsing",
+	"classes",
+	"time",
+	"async",
+	"js",
+] as const;
+export type Skill = (typeof SKILLS)[number];
 const KINDS: Kind[] = ["Build", "Classic"];
 
 export function difficultyRank(d: Difficulty): number {
@@ -83,6 +109,15 @@ function parseQuestion(block: string): ParsedQuestion {
 		throw new Error(`${id}: difficulty must be ${DIFFICULTIES.join(", ")}`);
 	if (!KINDS.includes(kind))
 		throw new Error(`${id}: kind must be ${KINDS.join(", ")}`);
+	const skills = field("Skills")
+		.split(",")
+		.map((s) => s.trim())
+		.filter(Boolean) as Skill[];
+	const unknown = skills.filter((s) => !SKILLS.includes(s));
+	if (skills.length === 0 || skills.length > 3 || unknown.length)
+		throw new Error(
+			`${id}: skills must be one to three of ${SKILLS.join(", ")}${unknown.length ? ` (unknown: ${unknown.join(", ")})` : ""}`,
+		);
 
 	const sections = splitHeadings(lines.slice(1), "### ");
 	const intro = stripFields(sections.preamble).trim();
@@ -118,6 +153,7 @@ function parseQuestion(block: string): ParsedQuestion {
 		topic,
 		difficulty,
 		kind,
+		skills,
 		intro,
 		levels,
 	};
@@ -147,7 +183,7 @@ function splitHeadings(lines: string[], prefix: string): Sections {
 }
 
 function stripFields(text: string): string {
-	return text.replace(/^\*\*(Topic|Difficulty|Kind):\*\*.*$/gm, "");
+	return text.replace(/^\*\*(Topic|Difficulty|Kind|Skills):\*\*.*$/gm, "");
 }
 
 /** A numbered (or bulleted) list; continuation lines join their item. */

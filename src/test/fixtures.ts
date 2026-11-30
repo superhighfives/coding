@@ -6,6 +6,7 @@ Header text that isn't a question.
 **Topic:** Hash maps
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** maps, sorting
 
 Build a counter.
 
@@ -44,6 +45,7 @@ Sort by count.
 **Topic:** Arrays
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** maps, arrays
 
 ### Level 1 · Find a pair
 #### Prompt

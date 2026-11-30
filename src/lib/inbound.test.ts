@@ -1,6 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { desc } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
@@ -9,8 +10,10 @@ import { SAMPLE_BANK } from "#/test/fixtures";
 import { upsertSql } from "../../scripts/seed-sql";
 import { sendDaily } from "./daily";
 import type { Grader } from "./grader";
+import type { GuideWriter } from "./guide";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { parseQuestions } from "./questions-md";
+import type { Tutor } from "./tutor";
 
 /**
  * End to end against a real (local, throwaway) D1: the daily send, then replies
@@ -34,6 +37,19 @@ const grade: Grader = async () => ({
 	complexity: "O(n).",
 	goingFurther: "What next?",
 });
+const writeGuide: GuideWriter = async ({ level }) => ({
+	primer: `PRIMER for level ${level}`,
+	starter: `// STARTER for level ${level}`,
+	steps: [
+		{ title: "Trace it", task: "TASK one", reveal: "REVEAL one" },
+		{ title: "Pick a Map", task: "TASK two", reveal: "REVEAL two" },
+	],
+});
+const tutorSaw: string[][] = [];
+const tutor: Tutor = async (input) => {
+	tutorSaw.push(input.conversation.map((m) => `${m.role}: ${m.content}`));
+	return `TUTOR reply ${input.conversation.length}`;
+};
 let counter = 0;
 const env = {
 	OWNER_EMAIL: OWNER,
@@ -109,7 +125,7 @@ function inbound(opts: {
 		},
 	} as unknown as ForwardableEmailMessage;
 	return {
-		run: () => handleInbound({ message, db, env, grade }),
+		run: () => handleInbound({ message, db, env, grade, writeGuide, tutor }),
 		rejected: () => rejected,
 	};
 }
@@ -117,11 +133,13 @@ function inbound(opts: {
 describe("inbound replies", () => {
 	let token = "";
 
-	it("sends the easiest unseen question first", async () => {
-		const r = await sendDaily({ db, env });
+	it("sends the easiest unseen question first, with full training wheels", async () => {
+		const r = await sendDaily({ db, env, writeGuide });
 		expect(r).toMatchObject({ sent: true, questionId: "Q01" });
 		if (r.sent) token = r.token;
 		expect(sent.at(-1)?.subject).toBe(`Q01 · Pairs [#${token}]`);
+		expect(sent.at(-1)?.text).toContain("PRIMER for level 1");
+		expect(sent.at(-1)?.text).toContain("// STARTER for level 1");
 	});
 
 	it("rejects mail that isn't from the owner or failed DMARC", async () => {
@@ -172,7 +190,7 @@ describe("inbound replies", () => {
 	});
 
 	it("a low score keeps you on the level; skip moves on", async () => {
-		const next = await sendDaily({ db, env });
+		const next = await sendDaily({ db, env, writeGuide });
 		expect(next).toMatchObject({ sent: true, questionId: "Q02" });
 		const subject = next.sent ? `Re: Q02 · Counter [#${next.token}]` : "";
 
@@ -199,10 +217,57 @@ describe("inbound replies", () => {
 		expect(run).toMatchObject({ status: "done", score: 3.5 }); // (2 + 5) / 2
 	});
 
+	it("walks through steps and talks it through with the tutor", async () => {
+		const run = await db.query.runs.findFirst({
+			where: (r, { eq }) => eq(r.questionId, "Q02"),
+		});
+		// Q02 is done by now, so start a fresh question to learn on.
+		expect(run?.status).toBe("done");
+		const fresh = await sendDaily({ db, env, writeGuide });
+		const subject = fresh.sent
+			? `Re: ${fresh.questionId} [#${fresh.token}]`
+			: "";
+
+		expect(await inbound({ body: "step", subject }).run()).toBe("step 1");
+		expect(sent.at(-1)?.text).toContain("Step 1 of 2: Trace it");
+		expect(sent.at(-1)?.text).toContain("TASK one");
+		expect(sent.at(-1)?.text).not.toContain("REVEAL one");
+
+		expect(await inbound({ body: "step", subject }).run()).toBe("step 2");
+		expect(sent.at(-1)?.text).toContain("REVEAL one");
+		expect(sent.at(-1)?.text).toContain("TASK two");
+
+		expect(await inbound({ body: "step", subject }).run()).toBe("step 3");
+		expect(sent.at(-1)?.text).toContain("REVEAL two");
+		expect(sent.at(-1)?.text).toContain("whole walkthrough");
+
+		expect(
+			await inbound({ body: "stuck: what goes in the Map?", subject }).run(),
+		).toBe("tutor");
+		expect(sent.at(-1)?.text).toContain("TUTOR reply 1");
+		expect(await inbound({ body: "help", subject }).run()).toBe("tutor");
+		expect(tutorSaw.at(-1)).toEqual([
+			"you: what goes in the Map?",
+			"tutor: TUTOR reply 1",
+			"you: I'm stuck and don't know where to start.",
+		]);
+
+		nextScore = 5;
+		expect(await inbound({ body: "const m = new Map();", subject }).run()).toBe(
+			"graded 5",
+		);
+		const [latest] = await db
+			.select()
+			.from(attempts)
+			.orderBy(desc(attempts.id))
+			.limit(1);
+		expect(latest.help).toBe("heavy");
+	});
+
 	it("`next` starts a new question; with all seen, the lowest score returns", async () => {
-		expect(await inbound({ body: "next" }).run()).toBe("sent Q02");
+		expect(await inbound({ body: "next" }).run()).toMatch(/^sent Q0[12]$/);
 		const all = await db.select().from(runs);
-		expect(all).toHaveLength(3);
+		expect(all).toHaveLength(4);
 	});
 
 	it("explains when it can't find the question", async () => {

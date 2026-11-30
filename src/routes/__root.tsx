@@ -13,7 +13,7 @@ export const Route = createRootRoute({
 		meta: [
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
-			{ title: "coding" },
+			{ title: "coding/ · Charlie Gleason" },
 			{ name: "robots", content: "noindex" },
 		],
 		links: [{ rel: "stylesheet", href: appCss }],
@@ -39,7 +39,9 @@ function Shell({ children }: { children: ReactNode }) {
 						<Link to="/" className="font-semibold tracking-tight">
 							coding<span className="text-zinc-400">/</span>
 						</Link>
-						<span className="text-zinc-400">one problem a day</span>
+						<span className="text-zinc-400 text-sm">
+							one typescript problem a day
+						</span>
 					</header>
 					{children}
 				</div>

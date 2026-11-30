@@ -19,6 +19,29 @@ describe("parseReply", () => {
 		expect(parseReply("skip!")).toEqual({ kind: "next-level" });
 	});
 
+	it("recognises training-wheel commands", () => {
+		expect(parseReply("step")).toEqual({ kind: "step" });
+		expect(parseReply("Next step.")).toEqual({ kind: "step" });
+		expect(parseReply("primer")).toEqual({ kind: "primer" });
+		expect(parseReply("starter code")).toEqual({ kind: "starter" });
+	});
+
+	it("sends stuck, help and ? to the tutor", () => {
+		expect(parseReply("stuck")).toEqual({
+			kind: "tutor",
+			text: "I'm stuck and don't know where to start.",
+		});
+		expect(parseReply("Stuck: how do I store the fields?\n\n> quoted")).toEqual(
+			{ kind: "tutor", text: "how do I store the fields?" },
+		);
+		expect(parseReply("? why a Map and not an object")).toEqual({
+			kind: "tutor",
+			text: "why a Map and not an object",
+		});
+		expect(parseReply("helper(x);")).toMatchObject({ kind: "submit" });
+		expect(parseReply("stuckCount++;")).toMatchObject({ kind: "submit" });
+	});
+
 	it("treats anything else as an answer", () => {
 		const r = parseReply("function f() {\n  return 1;\n}\n");
 		expect(r).toEqual({

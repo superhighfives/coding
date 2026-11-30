@@ -6,6 +6,7 @@ One question per section, in the format described in [FORMAT.md](FORMAT.md). Aft
 **Topic:** Hash maps
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, classes, time
 
 You're building a small in-memory store where each record is identified by a key and holds any number of named fields, each with a string value (think of a hash of hashes). Each level adds a feature on top of the same class: listing fields, then expiry, then point-in-time backups.
 
@@ -443,6 +444,7 @@ Complexity: `backup` and `restore` are O(total fields); `restore` also spends O(
 **Topic:** Hash maps and sorting
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, sorting, classes
 
 You're writing the core of a small banking ledger. Every operation takes a `timestamp` first (an integer, strictly increasing across calls), which doesn't matter much at level 1 but drives scheduled payments and balance history later. Amounts are integers (think cents).
 
@@ -937,6 +939,7 @@ Complexity: `getBalance` is O(log h) for h history points; `mergeAccounts` is O(
 **Topic:** Hash maps and sorting
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** maps, sorting, classes
 
 You're building a flat, in-memory file store: files are identified by their full path string (like `"/docs/a.txt"`) and have a size in bytes. There are no real directories; "prefix" queries treat paths as plain strings. Later levels add users with storage quotas and per-user backups.
 
@@ -1365,6 +1368,7 @@ Complexity: `backupUser` O(files of user); `restoreUser` O(current files + backe
 **Topic:** Sliding windows and time
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** time, sliding-window, maps
 
 You're building the rate limiter that sits in front of an API. Each request has a key (an API key, a user id, an IP) and a timestamp in milliseconds, passed in explicitly so behaviour is deterministic. Timestamps never decrease across calls, but several requests can share one. Each level swaps or extends the limiting strategy behind the same `allow(key, timestamp)` call.
 
@@ -1812,6 +1816,7 @@ Complexity: bucket operations are O(1); window operations as in level 3. Memory 
 **Topic:** Hash maps and linked lists
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** maps, linked-lists, classes
 
 You're writing a least-recently-used cache: when it's full, the entry that hasn't been read or written for the longest gets evicted. Later levels add expiry, entries with different sizes, and observability. Time is passed in as a `now` argument (milliseconds) so behaviour is deterministic.
 
@@ -2243,6 +2248,7 @@ Complexity: unchanged; O(1) per `get`, amortised O(1) per `put`, plus the callba
 **Topic:** Strings and state management
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** strings, stacks-queues, classes
 
 You're writing the buffer behind a simple text editor: a string of text plus a cursor, and the operations a user performs on them. Later levels add selections and a clipboard, undo/redo, and finally several open documents sharing one clipboard. Positions are string indices (UTF-16 code units), from 0 to `text.length`.
 
@@ -2832,6 +2838,7 @@ Complexity: `open`/`close` O(1); `documents` O(d); clipboard operations O(1) for
 **Topic:** Sorting and hash maps
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** sorting, maps, time
 
 You're building the leaderboard for a game. Players earn points over time; the board answers "who's on top" and "where do I stand". Later levels make tie-breaking fairer and add a "recent activity" view.
 
@@ -3174,6 +3181,7 @@ Complexity: `topInWindow` O(log m + w + p log p) for m events, w events in the w
 **Topic:** Intervals and sorting
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** intervals, sorting, time
 
 You're building the scheduling logic for a calendar app. Times are integer minutes from a fixed starting point (minute 0 is Monday 00:00 of week 0, so 540 is Monday 09:00). Meetings are half-open intervals `[start, end)`: a meeting ending at 600 doesn't clash with one starting at 600. Later levels find free time, coordinate several people, and add weekly repeats.
 
@@ -3654,6 +3662,7 @@ Complexity: a clash check against a series costs O(1) occurrences for a one-off 
 **Topic:** Priority queues and state machines
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** heaps, stacks-queues, time
 
 You're building an in-memory job queue like the ones behind background workers: producers enqueue tasks, workers take them, and the queue makes sure failed or abandoned work is retried. From level 2 on, every method takes a `timestamp` in milliseconds (non-decreasing across calls) so timeouts are deterministic.
 
@@ -4438,6 +4447,7 @@ Complexity: `dequeue` is O(t + log n) for t types, which is small in practice. E
 **Topic:** Hash maps
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** maps, arrays
 
 Finding two numbers that add up to a target is the "hello world" of trading memory for speed. Level 2 turns the same idea into a running count over a stream.
 
@@ -4550,6 +4560,7 @@ Complexity: O(1) per `add`, O(distinct values) space.
 **Topic:** Stacks
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** stacks-queues, strings
 
 Editors, linters and config parsers all need to know whether brackets match up. Level 1 checks; level 2 says how much repair a broken string needs.
 
@@ -4659,6 +4670,7 @@ Complexity: O(n) time, O(1) space.
 **Topic:** Sorting and intervals
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** intervals, sorting
 
 Time ranges, IP ranges and byte ranges all end up needing the same cleanup: combine the ones that overlap. Level 2 keeps a merged list up to date as new ranges arrive.
 
@@ -4775,6 +4787,7 @@ Complexity: O(n) time and space. Going further: binary search finds where the ov
 **Topic:** Hash maps and strings
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** maps, strings, sorting
 
 Words are anagrams if they use the same letters the same number of times, like "listen" and "silent". Grouping them is a neat exercise in picking a good map key.
 
@@ -4828,6 +4841,7 @@ Complexity: O(n · k log k) for n words of length up to k. Going further: for lo
 **Topic:** Sliding window
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** sliding-window, strings, maps
 
 Finding the longest stretch of a string with no repeated character is the standard introduction to the sliding window technique: grow a window on the right, shrink it on the left just enough to keep it valid.
 
@@ -4893,6 +4907,7 @@ Complexity: O(n) time, O(min(n, alphabet)) space for the map, plus O(n) for the 
 **Topic:** Timers, closures and generics
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** async, js
 
 Debounce and throttle both limit how often a function runs when it's called rapidly (keystrokes, scroll events, resize). Debounce waits for calls to stop; throttle runs at most once per interval. Writing them well means getting timers, closures and TypeScript generics right.
 
@@ -5158,6 +5173,7 @@ Complexity: O(1) for every operation.
 **Topic:** Async/await and concurrency
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** async
 
 You often have many async jobs (HTTP requests, file uploads, database writes) and want to run them in parallel, but not all at once. A promise pool runs at most N at a time. Each level adds a production concern: timeouts, retries, then cancellation.
 
@@ -5641,6 +5657,7 @@ Complexity: unchanged; one controller, one combined signal and at most one timer
 **Topic:** Hash maps and state
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, classes, time
 
 You're building the stock-keeping core of a small online shop. It starts as a counter per SKU and grows into all-or-nothing orders, checkout reservations that expire, and a low-stock report. Keep the stock data in one place, and the later levels slot in without a rewrite.
 
@@ -6197,6 +6214,7 @@ Going further: fire a callback the moment a SKU crosses below its threshold, by 
 **Topic:** Hash maps and queues
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, stacks-queues, time
 
 A small lending library: books with a number of copies, members who borrow them, a waiting list when everything is out, then due dates, fines and borrowing history. Each level adds a little state to the same model.
 
@@ -6858,6 +6876,7 @@ Going further: if `topBorrowed` is called much more often than books are lent, k
 **Topic:** Hash maps and encoding
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, strings, time
 
 The core of a link shortener, with no server around it: turn URLs into short ids and back, then add custom aliases, per-day click counts, and expiry and deletion. Ids must be deterministic so the examples are reproducible.
 
@@ -7354,6 +7373,7 @@ Time: O(1) amortised per call. Space: O(every id ever issued), the cost of never
 **Topic:** Parsing and streaming aggregation
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** parsing, maps, sorting
 
 You're writing a small analytics module for an HTTP service's access logs. It parses lines into typed records, then keeps running counts, a sliding-window error rate and latency percentiles. Lines arrive one at a time, as if tailing a file, so every level works incrementally.
 
@@ -7923,6 +7943,7 @@ Going further: to bound memory, use fixed latency buckets (a histogram) and read
 **Topic:** Parsing and dependency graphs
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** parsing, graphs, recursion
 
 A tiny spreadsheet engine with no UI: cells addressed like `A1`, numbers, then formulas, then dependency-driven recalculation, then cycle detection. Each level reuses the last one's parser and storage, so it pays to keep "what's in a cell" separate from "what a cell evaluates to".
 
@@ -8648,6 +8669,7 @@ Time: `setCell` is O(F + V + E) for the check plus the recalculation from level 
 **Topic:** Graphs and snapshots
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** graphs, maps, classes
 
 You're building the in-memory core of a toy version control system. A commit is a full snapshot of files (path to contents) plus its parents. You'll add commits and history, then branches, then diffs, then a three-way merge that reports conflicts. Getting the commit graph right at level 1 is what makes the merge at level 4 manageable.
 
@@ -9264,6 +9286,7 @@ Going further: let the caller pass resolutions for each conflicting path and the
 **Topic:** Graphs and topological sort
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** graphs, recursion
 
 A miniature package manager resolver. It starts with "what order do I install these in?", then finds cycles, then picks versions from semver ranges, then reports when no single version can satisfy everyone. The graph code from the first two levels carries the rest.
 
@@ -9816,6 +9839,7 @@ Going further: real resolvers treat this as a constraint satisfaction problem an
 **Topic:** Parsing
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** parsing, recursion
 
 Evaluate arithmetic typed by a person, the kind of thing a calculator field or a config file accepts. It grows from the four operators to parentheses, variables and function calls, and ends with errors that point at the exact character that's wrong. Keeping each token's position from level 1 makes the last level easy.
 
@@ -10421,6 +10445,7 @@ Going further: add a `formatError(expr, err)` that prints the input with a `^` u
 **Topic:** Tries and async control flow
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** trees, strings, async
 
 The routing core of a small web framework, without a real server. You'll match static paths, then `:params`, then wildcards with clear precedence rules, and finally run an async middleware chain around the matched handler. The router is generic over the handler type, so the first three levels can use plain strings as handlers and the last can plug in real async functions.
 
@@ -11040,6 +11065,7 @@ Time: O(segments) to match, plus O(middleware) to run the chain. Space: O(middle
 **Topic:** Tries
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** trees, sorting
 
 The engine behind a search box's suggestions. It starts as a plain prefix tree, then ranks suggestions by popularity, then learns from what people pick (while keeping lookups fast), and finally tolerates one typo.
 
@@ -11544,6 +11570,7 @@ Going further: allow transpositions as one edit (Damerau distance), or allow two
 **Topic:** Linked lists
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** linked-lists, recursion
 
 An editor keeps its undo history as a singly linked list, newest action first. To replay the history from the beginning, you need it oldest first, without copying it.
 
@@ -11721,6 +11748,7 @@ Going further: write it recursively (reverse the first group, then recurse on th
 **Topic:** Breadth-first search
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** graphs, stacks-queues
 
 A warehouse robot moves on a grid of floor cells (`.`) and shelving (`#`). It moves one cell at a time, up, down, left or right, and you need the fewest moves to get it from one cell to another.
 
@@ -11905,6 +11933,7 @@ Going further: if breaking a wall cost extra time instead of using up a budget, 
 **Topic:** Grid traversal
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** graphs, recursion
 
 A satellite survey comes back as a grid of `1` (land) and `0` (water). Land cells that touch up, down, left or right belong to the same island. Diagonal contact doesn't count.
 
@@ -12091,6 +12120,7 @@ Time: O(rows × cols). Space: O(rows × cols) for the labels.
 **Topic:** Topological sort
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** graphs, stacks-queues
 
 A training platform has courses with prerequisites. Before publishing a learning path, it needs an order in which every course comes after everything it requires, or confirmation that no such order exists.
 
@@ -12173,6 +12203,7 @@ Going further: when the result is `null`, report which courses are stuck (those 
 **Topic:** Heaps
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** heaps, maps, sorting
 
 A search team wants the k most common query terms from a day of logs. The terms are already tokenised and lower-cased. There may be millions of them, but k is small.
 
@@ -12301,6 +12332,7 @@ Time: O(n + m log k). Space: O(m) for the counts, plus O(k) for the heap.
 **Topic:** TypeScript generics and async
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** js, async, classes
 
 Write a small, type-safe event emitter, the kind you'd use to decouple modules in an app. The type parameter maps event names to payload types, so `emit("saved", ...)` only accepts a `saved` payload, and listeners get the right type without annotations.
 
@@ -12563,6 +12595,7 @@ Going further: add a `concurrency` option to `emitAsync` that runs listeners in 
 **Topic:** Object modelling
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** classes, maps, time
 
 You're writing the software behind a parking garage: where cars go, what they pay, and later how to handle several floors and reservations. Each level adds one requirement to the same class, so a clear model of "spots" and "who is in them" pays off early.
 
@@ -13096,6 +13129,7 @@ Complexity: amortised O(1) per call for expiry (each hold is removed once), plus
 **Topic:** State and change-making
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** classes, dp
 
 A snack machine that takes coins, sells products, gives change, and reports sales. All money is in integer cents. The machine accepts 5, 10, 25 and 100 cent coins.
 
@@ -13705,6 +13739,7 @@ Complexity: `report` is O(s log s) for s slots.
 **Topic:** State machines
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** classes, time, sorting
 
 Timed auctions with bids, reserve prices, automatic proxy bidding and protection against last-second bids. Every method that depends on time takes a `timestamp` in seconds, so behaviour is deterministic and easy to test.
 
@@ -14202,6 +14237,7 @@ Complexity: O(1) per call.
 **Topic:** Intervals and dates
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** intervals, classes
 
 A small hotel reservation system. Dates are `"YYYY-MM-DD"` strings. A stay is a half-open range: `checkIn` is the first night, `checkOut` is the morning the guest leaves, so a stay from the 1st to the 4th is three nights and a new guest can check in on the 4th.
 
@@ -14794,6 +14830,7 @@ Complexity: a quote is O(N x R x k) for N nights, R rooms and k bookings per roo
 **Topic:** Logs and queues
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** stacks-queues, classes, maps
 
 An in-memory, append-only message log in the style of a streaming platform. Publishers append to topics; consumers pull messages and track how far they've read. Later levels add replay, partitions with consumer groups, and retention. Timestamps are passed in, never read from a clock.
 
@@ -15475,6 +15512,7 @@ Complexity: `publish` is O(P + d) where d is the number of messages dropped; `cl
 **Topic:** Hashing and configuration
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** maps, strings, classes
 
 A feature-flag service: turn features on and off without a deploy, then target them at specific users, a percentage of users, and users matching rules. The important property throughout is that the same user gets the same answer every time.
 
@@ -15927,6 +15965,7 @@ Complexity: O(rules x conditions) per evaluation, plus the hash.
 **Topic:** Graphs and access control
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** graphs, strings, maps
 
 Role-based access control for a document app. Roles bundle permissions, users are granted roles, and the app asks "can this user do this?". Later levels add role inheritance, resource scopes with wildcards, and an explanation of every decision.
 
@@ -16404,6 +16443,7 @@ Complexity: O(grants x (V + E) x permissions x match cost), same as level 3, plu
 **Topic:** Sorted data and aggregation
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** time, binary-search, maps
 
 An in-memory store for metrics like CPU usage or temperature: insert points, query ranges, aggregate into buckets, then shrink old data without losing the ability to answer questions about it. Timestamps are plain numbers (say, seconds).
 
@@ -17040,6 +17080,7 @@ Complexity: O(policies) per series to find its policy, plus O(n) per series for 
 **Topic:** Dynamic programming
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** dp, strings
 
 Build a small version of `diff`: find what two versions of a file have in common, turn that into an edit script, print it as a unified diff with context, and finally apply such a patch to get the new file back. Files are given as arrays of lines.
 
@@ -17539,6 +17580,7 @@ Complexity: O(n + patch size).
 **Topic:** Memory management
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** arrays, classes
 
 Write the allocator behind `malloc` and `free`, managing a fixed `Uint8Array` as the heap. Block bookkeeping lives in ordinary JavaScript objects beside the array (a real allocator would store headers inside the heap). Addresses are byte offsets into the array.
 
@@ -18066,6 +18108,7 @@ Complexity: O(b + bytes moved).
 **Topic:** Text processing
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** strings, maps
 
 Build a byte-pair encoding (BPE) tokenizer, the kind language models use to turn text into integer ids. It learns which symbol pairs occur together most often and glues them into new tokens. Words are split on whitespace, each word is split into characters, and each word ends with a special end-of-word symbol `</w>` so the tokenizer knows where words stop.
 
@@ -18688,6 +18731,7 @@ Complexity: as in level 3.
 **Topic:** Trees
 **Difficulty:** Easy
 **Kind:** Classic
+**Skills:** trees, recursion
 
 A binary search tree stays fast only while its ordering rule holds. You'll write the check that catches a broken tree, then repair the most common corruption: two values that were swapped.
 
@@ -18837,6 +18881,7 @@ Complexity: O(n) time, O(h) space. Going further: Morris traversal does the same
 **Topic:** Trees
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** trees, recursion
 
 In an org chart, the lowest common manager of two people is the person furthest down the chart who has both of them in their reporting line. Count a person as being in their own reporting line, so the answer for a manager and one of their reports is the manager.
 
@@ -19007,6 +19052,7 @@ Complexity: O(n) time and O(n) space for the counts map. Going further: when you
 **Topic:** Dynamic programming
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** dp
 
 A post office sells stamps in a few fixed values, in unlimited supply. Customers want exact postage.
 
@@ -19117,6 +19163,7 @@ Complexity: O(amount x values) time, O(amount) space (bigint additions grow with
 **Topic:** Dynamic programming
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** dp, strings
 
 A command-line tool wants to say "did you mean `commit`?" when someone types `comit`. The usual measure is edit distance: the fewest single-character insertions, deletions and replacements that turn one string into the other.
 
@@ -19286,6 +19333,7 @@ Complexity: O(n x m) time and space. Going further: Hirschberg's algorithm recov
 **Topic:** JavaScript semantics
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** js, recursion, maps
 
 Two utilities every codebase ends up needing, and both are mostly about knowing JavaScript's types well: what counts as "the same", which built-ins need special handling, and how to survive objects that refer to themselves.
 
@@ -19566,6 +19614,7 @@ Complexity: O(total size) time and space. Recursion depth equals nesting depth; 
 **Topic:** Async concurrency
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** async, graphs
 
 You're writing the crawl loop for a site checker. The network part is injected: `fetchLinks(url)` resolves to the raw `href` values found on that page (relative or absolute) and may reject. Every level extends the same `crawl` function, so keep the queue, the "seen" set and the per-page work separate from the start.
 
@@ -20109,6 +20158,7 @@ Time O(P · (retries + 1) + L); space O(P).
 **Topic:** Scheduling and queues
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** heaps, stacks-queues, time
 
 An inference server can only hold so many tokens in memory at once. You're writing the scheduler in front of it: requests arrive with a token count, and the scheduler decides which ones run together. Each level adds a real-world pressure (priorities, requests that finish at different times, urgent work that can't wait) to the same class.
 
@@ -20651,6 +20701,7 @@ Time O(n log n + m log m) per `admit` for n waiting and m running; O(1) per `fin
 **Topic:** Hashing and binary search
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** binary-search, maps
 
 You're spreading cache keys across a pool of servers. With `hash(key) % servers.length`, adding one server reassigns almost every key. A hash ring fixes that: servers and keys are hashed onto the same circle of 32-bit numbers, and each key belongs to the first server clockwise from it. Use this hash in every level so the examples are reproducible:
 
@@ -21214,6 +21265,7 @@ Time O(log(n·r) + steps · n) where steps is usually close to n for small n; wo
 **Topic:** Hashing and grouping
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** maps, async
 
 You're writing the core of a disk-space tool that finds duplicate files. The file system is injected so it can be tested in memory. Every level uses this interface and helper; levels 1 to 3 ignore `inode`.
 
@@ -21796,6 +21848,7 @@ Time O(n log n + bytes read); space O(n + chunkSize).
 **Topic:** Interpreters
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** parsing, stacks-queues
 
 You're building a tiny stack-based virtual machine, the kind that sits at the bottom of a scripting language or a rules engine. Programs are arrays of instruction objects; the last level adds an assembler so they can be written as text. Keep the instruction set a discriminated union and the interpreter a single loop with a `switch`, and each level is a few new cases.
 
@@ -22526,6 +22579,7 @@ Edge cases: comment-only lines, a label and instruction on one line, `push -2.5`
 **Topic:** Command pattern
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** stacks-queues, classes
 
 You're building the editing core of a simple drawing app. Every change to the canvas goes through a command object that knows how to apply itself and how to reverse itself. Get that shape right in level 1 and undo, transactions and merged drags each become a small addition.
 
@@ -23527,6 +23581,7 @@ Edge cases: moves of different shapes interleaved never merge; equal timestamps 
 **Topic:** API design
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** sorting, binary-search, strings
 
 You're writing the list endpoint for a product catalogue, minus the HTTP layer. It starts with the obvious offset pagination, and each level fixes a problem real clients hit: duplicates when data changes between pages, sorting and filtering, and clients that edit cursors.
 
@@ -24227,6 +24282,7 @@ Time and space as level 3, plus O(cursor length) to encode and decode.
 **Topic:** Game state and simulation
 **Difficulty:** Easy
 **Kind:** Build
+**Skills:** classes, stacks-queues
 
 You're writing the engine for a snake game, with no rendering: a UI or a test calls `turn` and `step` and reads the state back. Coordinates are `{ x, y }` with `(0, 0)` at the top left and `y` growing downwards. Each level adds a rule to the same `SnakeGame` class, ending with deterministic replays.
 
@@ -24981,6 +25037,7 @@ Edge cases: turns logged after the final step aren't applied (they wouldn't chan
 **Topic:** Parsing
 **Difficulty:** Hard
 **Kind:** Build
+**Skills:** parsing, recursion, strings
 
 `JSON.parse` exists, but writing a parser by hand is the best way to learn recursive descent, and the same structure handles config formats, query languages and template syntaxes. You'll build a strict JSON parser in stages, from scalars up to error messages that point at the exact line and column. Results should match `JSON.parse` on valid input.
 
@@ -25752,6 +25809,7 @@ Going further: include a snippet of the offending line with a `^` under the colu
 **Topic:** Parsing and streams
 **Difficulty:** Medium
 **Kind:** Build
+**Skills:** parsing, async, strings
 
 You're writing the import path for CSV exports: product lists, bank statements, logs. Splitting on commas and newlines breaks on the first quoted field, so you'll write a real parser, then make it typed, streaming, and finally able to summarise a file too big to hold in memory.
 
@@ -26625,6 +26683,7 @@ Edge cases: a column that is entirely empty (`min`, `max`, `mean` are `null`), a
 **Topic:** Binary search
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** binary-search
 
 A monitoring agent keeps the last N sequence numbers in a ring buffer. When it crashes, it dumps the buffer's backing array as-is: the values were written in increasing order, but the dump starts wherever the write pointer happened to be, so you get a sorted array rotated by an unknown amount.
 
@@ -26742,6 +26801,7 @@ Going further: return the smallest index of the target (search for the rotation 
 **Topic:** Selection and heaps
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** heaps, sorting
 
 You're building a latency report: "what was the 3rd slowest request?" or "what's the 50th largest payload?". Sorting everything works but does more than needed.
 
@@ -26903,6 +26963,7 @@ Edge cases: `k = 1` (running maximum), equal values, fewer than k values so far.
 **Topic:** Dynamic programming
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** dp, strings, recursion
 
 Hashtags and domain names arrive without spaces: `#bestcoffeeinlondon`, `fastcarhire.com`. Before indexing them, a search pipeline wants to know whether a string can be split into dictionary words, and then what the possible splits are.
 
@@ -27019,6 +27080,7 @@ Time O(n·L^2 + total output size); space the same. Going further: return the sp
 **Topic:** Backtracking
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** recursion
 
 A test harness wants to exercise a service under every combination of feature flags, and a migration tool wants to check that startup steps work in every order. Both are exhaustive enumeration, and both are naturally written as backtracking: build a candidate one choice at a time, record it, undo the last choice, try the next.
 
@@ -27163,6 +27225,7 @@ Edge cases: all items equal (one ordering), no duplicates (same as `permutations
 **Topic:** Intervals and sweep lines
 **Difficulty:** Medium
 **Kind:** Classic
+**Skills:** intervals, heaps, sorting
 
 An office booking system has a day's meetings and needs to know how many rooms they take, then which room each one goes in. Times are minutes since midnight, and a meeting occupies `[start, end)`: one ending at 10:00 frees its room for one starting at 10:00.
 
@@ -27355,6 +27418,7 @@ Edge cases: ties in start time (input order decides), back-to-back meetings reus
 **Topic:** Graphs and shortest paths
 **Difficulty:** Hard
 **Kind:** Classic
+**Skills:** graphs, heaps
 
 A rail-ticket site has a list of point-to-point fares between stations and wants the cheapest way to get from A to B, then the cheapest way with a limit on how many times the traveller changes trains.
 
@@ -27563,3 +27627,2793 @@ Edge cases: `maxStops` of 0 (direct fares only), `from === to` (0), unreachable 
 ---
 
 
+
+## Q65 · Count the words
+**Topic:** Hash maps and strings
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** maps, strings
+
+Counting things with a `Map` is one of the most useful patterns there is: word frequencies, page views per URL, errors per type. You walk the input once and keep a running tally keyed by the thing you're counting.
+
+### Level 1 · Tally every word
+#### Prompt
+Write a function that counts how many times each word appears in a sentence.
+
+```ts
+function countWords(sentence: string): Map<string, number>;
+```
+
+Rules:
+- Compare words case-insensitively: lowercase everything first.
+- Words are separated by any amount of whitespace (spaces, tabs, newlines). Don't worry about punctuation.
+- The map's entries should be in the order each word first appears.
+- An empty or all-whitespace sentence returns an empty map.
+
+Examples:
+
+```ts
+countWords("the cat and the hat");
+// Map { "the" => 2, "cat" => 1, "and" => 1, "hat" => 1 }
+
+countWords("  Go go   GO  ");
+// Map { "go" => 3 }
+
+countWords("");
+// Map {}
+```
+
+#### Hints
+1. This is a counting problem: look at each word once, and keep a tally you can look up by the word itself.
+2. Turn the sentence into an array of words first (`toLowerCase`, then `split`), then loop over it with a `Map<string, number>` as the tally.
+3. `words = sentence.toLowerCase().split(/\s+/)`, drop any empty strings, then for each word: `counts.set(word, (counts.get(word) ?? 0) + 1)`.
+
+#### Model answer
+```ts
+function countWords(sentence: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  const words = sentence.toLowerCase().split(/\s+/);
+  for (const word of words) {
+    if (word === "") continue; // leading/trailing whitespace makes empty strings
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return counts;
+}
+```
+
+We split the sentence into words, then visit each word exactly once. The map remembers how many times we've seen each word so far: if the word isn't there yet, `counts.get(word)` is `undefined`, `?? 0` turns that into 0, and we store 1. Next time we find it, we store 2, and so on.
+
+The regular expression `/\s+/` means "one or more whitespace characters", so several spaces in a row count as one separator. Splitting `"  go  "` still gives `["", "go", ""]` because of the whitespace at each end, which is why we skip empty strings. That same check handles the empty sentence: `"".split(/\s+/)` is `[""]`, which we skip, leaving an empty map.
+
+Time: O(n), where n is the length of the sentence: we lowercase, split and loop over it a fixed number of times, and each `Map` lookup takes constant time on average. Space: O(n) for the array of words and the map, which in the worst case (all words different) holds every word.
+
+JavaScript detail: a `Map` keeps its keys in insertion order, so iterating it gives words in the order they first appeared. A plain object would mostly do the same, but it has traps: a key like `"constructor"` already exists on every object through its prototype, and integer-like keys such as `"10"` get reordered to the front. `Map` has neither problem, which is why it's the better default for counting.
+
+### Level 2 · The most common word
+#### Prompt
+Now return the single most common word.
+
+```ts
+function mostCommonWord(sentence: string): string | null;
+```
+
+- Use the same rules as level 1 for what a word is.
+- If two or more words tie for the highest count, return the one that comes first alphabetically.
+- Return `null` for an empty sentence.
+
+Examples:
+
+```ts
+mostCommonWord("the cat and the hat"); // "the"
+mostCommonWord("b a b a c");           // "a"  (a and b both appear twice; a comes first)
+mostCommonWord("   ");                 // null
+```
+
+#### Hints
+1. You already have the counts from level 1. Now you need the "best" entry, by a rule with a tie-breaker.
+2. Loop over `counts` with `for (const [word, count] of counts)` and keep track of the best word and its count so far.
+3. Replace the best when `count > bestCount`, or when `count === bestCount && word < bestWord`. Start with `best = null` so an empty map returns `null`.
+
+#### Model answer
+```ts
+function countWords(sentence: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const word of sentence.toLowerCase().split(/\s+/)) {
+    if (word === "") continue;
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return counts;
+}
+
+function mostCommonWord(sentence: string): string | null {
+  let bestWord: string | null = null;
+  let bestCount = 0;
+  for (const [word, count] of countWords(sentence)) {
+    const better =
+      count > bestCount ||
+      (count === bestCount && bestWord !== null && word < bestWord);
+    if (better) {
+      bestWord = word;
+      bestCount = count;
+    }
+  }
+  return bestWord;
+}
+```
+
+We reuse the counting from level 1, then make one pass over the counts, holding on to the best word seen so far. A word beats the current best if it appears more often, or if it appears equally often and sorts earlier. Because the comparison includes the tie-breaker, the order we visit words in doesn't matter: the answer is always the same.
+
+Edge cases: an empty sentence gives an empty map, the loop never runs, and `bestWord` stays `null`. A sentence with one word returns that word.
+
+Time: O(n) for counting plus one pass over the distinct words, so still O(n) in the length of the sentence. Space: O(n) for the map.
+
+JavaScript detail: `<` on two strings compares them character by character by UTF-16 code unit, which is alphabetical for plain lowercase English letters. For accented or mixed-case text, `a.localeCompare(b) < 0` gives a human-friendly order instead.
+
+Going further: sorting the entries (`[...counts].sort(...)`) would also work and lets you return the top 3, but it costs O(k log k) for k distinct words where a single pass costs O(k).
+
+---
+
+## Q66 · Spot the duplicates
+**Topic:** Sets and hash maps
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** maps, arrays
+
+"Have I seen this before?" is a question programs ask constantly: deduplicating search results, catching a repeated ID in an import, skipping an event you already handled. A `Set` answers it in constant time.
+
+### Level 1 · Any repeats?
+#### Prompt
+Return `true` if any value appears more than once in the array, `false` otherwise.
+
+```ts
+function hasDuplicates(values: number[]): boolean;
+```
+
+An empty array has no duplicates.
+
+Examples:
+
+```ts
+hasDuplicates([3, 1, 4, 1, 5]); // true  (1 appears twice)
+hasDuplicates([2, 7, 1, 8]);    // false
+hasDuplicates([]);              // false
+```
+
+#### Hints
+1. You could compare every pair of values, but that's slow. Instead, remember what you've already seen as you go.
+2. A `Set` stores values with no repeats and answers `has(value)` instantly. Loop once over the array.
+3. For each value: if `seen.has(value)` return `true`; otherwise `seen.add(value)`. After the loop, return `false`.
+
+#### Model answer
+```ts
+function hasDuplicates(values: number[]): boolean {
+  const seen = new Set<number>();
+  for (const value of values) {
+    if (seen.has(value)) return true;
+    seen.add(value);
+  }
+  return false;
+}
+```
+
+The set holds every value we've already passed. When we reach a value that's already in the set, we've found a repeat and can stop right away; there's no need to look at the rest of the array. If we get to the end without that happening, every value was new.
+
+Edge cases: an empty array never enters the loop and returns `false`. A single value also returns `false`.
+
+Time: O(n), where n is the number of values: each one is checked and added once, and `Set` operations take constant time on average. The pairwise approach would be O(n²): for 10,000 values that's about 50 million comparisons instead of 10,000. Space: O(n), since the set can end up holding every value.
+
+JavaScript detail: there's also a one-liner, `new Set(values).size !== values.length`, which is fine but always processes the whole array. And a `Set` compares objects by reference, not by contents: `new Set([{ a: 1 }, { a: 1 }]).size` is 2, because they're two different objects.
+
+### Level 2 · Which values repeat?
+#### Prompt
+Return each value that appears more than once, listed once each, in the order the value first appears in the input.
+
+```ts
+function findDuplicates(values: number[]): number[];
+```
+
+Return `[]` if there are no duplicates (including for an empty array).
+
+Examples:
+
+```ts
+findDuplicates([3, 1, 3, 2, 1, 1]); // [3, 1]
+findDuplicates([1, 2, 2, 1]);       // [1, 2]  (1 appears first in the input)
+findDuplicates([5, 6, 7]);          // []
+```
+
+#### Hints
+1. A `Set` only tells you yes or no. To know which values repeat, count them.
+2. Use a `Map<number, number>` from value to count. A `Map` remembers the order keys were first added, which is exactly the order you need.
+3. Count every value with `counts.set(v, (counts.get(v) ?? 0) + 1)`, then loop over `counts` and collect each value whose count is greater than 1.
+
+#### Model answer
+```ts
+function hasDuplicates(values: number[]): boolean {
+  const seen = new Set<number>();
+  for (const value of values) {
+    if (seen.has(value)) return true;
+    seen.add(value);
+  }
+  return false;
+}
+
+function findDuplicates(values: number[]): number[] {
+  const counts = new Map<number, number>();
+  for (const value of values) {
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  const duplicates: number[] = [];
+  for (const [value, count] of counts) {
+    if (count > 1) duplicates.push(value);
+  }
+  return duplicates;
+}
+```
+
+The first loop counts how often each value appears. Because a `Map` keeps keys in the order they were first inserted, the second loop visits values in order of first appearance, and we keep those with a count above 1. Each duplicate is listed once because it's only one key in the map.
+
+In `[1, 2, 2, 1]` the second 2 shows up before the second 1, so if you pushed values the moment you saw a repeat you'd get `[2, 1]`. Counting first and reading the map afterwards gives `[1, 2]`, which is what the spec asks for.
+
+Time: O(n) for n values, two passes that each do constant work per item. Space: O(n) for the map.
+
+JavaScript detail: a `Map` with number keys keeps insertion order, but a plain object with number-like keys doesn't: `Object.keys({ 3: 0, 1: 0 })` is `["1", "3"]`, sorted numerically, and the keys have become strings. That's a good reason to reach for `Map` when keys aren't strings.
+
+---
+
+## Q67 · Sort the guest list
+**Topic:** Sorting with comparators
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** sorting, arrays, js
+
+Sorting records by one field and then another is everyday work: tables in a UI, leaderboards, reports. The key idea is the comparator, a small function that says which of two items comes first.
+
+### Level 1 · By age, then name
+#### Prompt
+Return the guests sorted by age (youngest first). Guests with the same age are sorted by name, alphabetically. Don't change the input array.
+
+```ts
+interface Guest {
+  name: string;
+  age: number;
+}
+
+function sortGuests(guests: readonly Guest[]): Guest[];
+```
+
+An empty list returns `[]`.
+
+Examples:
+
+```ts
+sortGuests([
+  { name: "Zoe", age: 30 },
+  { name: "Ann", age: 25 },
+  { name: "Bob", age: 30 },
+]);
+// [{ name: "Ann", age: 25 }, { name: "Bob", age: 30 }, { name: "Zoe", age: 30 }]
+
+sortGuests([{ name: "Kit", age: 9 }, { name: "Lu", age: 10 }]);
+// [{ name: "Kit", age: 9 }, { name: "Lu", age: 10 }]
+```
+
+#### Hints
+1. `sort` takes a comparator `(a, b) => number`: negative means `a` goes first, positive means `b` goes first, zero means they're equal.
+2. For numbers, `a.age - b.age` is a comparator. For strings, `a.name.localeCompare(b.name)` is one. Only use the name when the ages are equal.
+3. `return [...guests].sort((a, b) => a.age - b.age || a.name.localeCompare(b.name))`. Copy first, because `sort` changes the array it's called on.
+
+#### Model answer
+```ts
+interface Guest {
+  name: string;
+  age: number;
+}
+
+function sortGuests(guests: readonly Guest[]): Guest[] {
+  return guests.toSorted(
+    (a, b) => a.age - b.age || a.name.localeCompare(b.name),
+  );
+}
+```
+
+The comparator answers "which comes first?" for any two guests. `a.age - b.age` is negative when `a` is younger, positive when older, and zero when they're the same age. Zero is falsy, so `||` moves on to the tie-breaker, `localeCompare`, which returns a negative, positive or zero number the same way for strings. The sort algorithm calls this comparator as many times as it needs to put everything in order.
+
+`toSorted` returns a new sorted array and leaves the original alone, which is what "don't change the input" asks for. `[...guests].sort(...)` does the same thing in older environments: copy, then sort the copy.
+
+Edge cases: an empty array and a single guest both come back as a new array, unchanged.
+
+Time: O(n log n) for n guests, which is the cost of any general-purpose sort: roughly n × log₂(n) comparisons, about 10,000 for 1,000 guests. Space: O(n) for the new array.
+
+JavaScript detail: without a comparator, `sort` converts everything to strings and compares those, so `[10, 9, 1].sort()` gives `[1, 10, 9]`. Always pass a comparator when sorting numbers.
+
+### Level 2 · Sort by any keys
+#### Prompt
+Now let the caller choose. Sort by a list of keys, each with its own direction. The first key matters most; later keys only break ties. Still don't change the input.
+
+```ts
+interface SortKey {
+  key: keyof Guest; // "name" or "age"
+  direction: "asc" | "desc";
+}
+
+function sortBy(guests: readonly Guest[], keys: readonly SortKey[]): Guest[];
+```
+
+Compare `age` as a number and `name` with `localeCompare`. With no keys, return a copy in the original order.
+
+Examples:
+
+```ts
+const guests = [
+  { name: "Zoe", age: 30 },
+  { name: "Ann", age: 25 },
+  { name: "Bob", age: 30 },
+];
+
+sortBy(guests, [{ key: "age", direction: "desc" }, { key: "name", direction: "asc" }]);
+// Bob 30, Zoe 30, Ann 25
+
+sortBy(guests, [{ key: "name", direction: "desc" }]);
+// Zoe 30, Bob 30, Ann 25
+
+sortBy(guests, []);
+// Zoe 30, Ann 25, Bob 30 (unchanged order)
+```
+
+#### Hints
+1. Write one comparator that loops over the keys, and returns as soon as one key tells the two guests apart.
+2. For each key, compare the two values (number subtraction or `localeCompare`), then flip the sign if the direction is `"desc"`.
+3. `for (const { key, direction } of keys) { const c = compare(a[key], b[key]); if (c !== 0) return direction === "asc" ? c : -c; } return 0;`
+
+#### Model answer
+```ts
+interface Guest {
+  name: string;
+  age: number;
+}
+
+interface SortKey {
+  key: keyof Guest;
+  direction: "asc" | "desc";
+}
+
+function sortGuests(guests: readonly Guest[]): Guest[] {
+  return guests.toSorted(
+    (a, b) => a.age - b.age || a.name.localeCompare(b.name),
+  );
+}
+
+function compareValues(a: string | number, b: string | number): number {
+  if (typeof a === "number" && typeof b === "number") return a - b;
+  return String(a).localeCompare(String(b));
+}
+
+function sortBy(guests: readonly Guest[], keys: readonly SortKey[]): Guest[] {
+  return guests.toSorted((a, b) => {
+    for (const { key, direction } of keys) {
+      const c = compareValues(a[key], b[key]);
+      if (c !== 0) return direction === "asc" ? c : -c;
+    }
+    return 0;
+  });
+}
+```
+
+This is level 1's `||` chain written as a loop. For each pair of guests, we try the keys in order. The first key where they differ decides the result; flipping the sign turns ascending into descending. If every key is equal, we return 0, meaning "keep them as they are".
+
+With an empty `keys` list, every comparison returns 0, and because JavaScript's sort is stable (equal items keep their original relative order), the result is a copy in the original order.
+
+Time: O(n log n × k) for n guests and k keys, since each comparison may look at every key; with one or two keys that's just the normal sort cost. Space: O(n) for the copied array.
+
+JavaScript detail: `keyof Guest` is the type `"name" | "age"`, so `a[key]` has type `string | number`, and TypeScript rejects a key like `"email"` at compile time. Sort has been guaranteed stable since ES2019; before that, the empty-keys case could have shuffled equal items.
+
+Going further: instead of a `key`, accept a function `(guest) => string | number`, so callers can sort by computed values like `name.length`.
+
+---
+
+## Q68 · Palindromes
+**Topic:** Two pointers on strings
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** two-pointers, strings
+
+Two indexes, one at each end, walking towards each other: this "two pointers" shape shows up in reversing arrays, merging sorted lists and many string problems. A palindrome check is the simplest place to learn it.
+
+### Level 1 · Is it a palindrome?
+#### Prompt
+Return `true` if the string reads the same forwards and backwards, ignoring case and ignoring every character that isn't a letter `a` to `z`. Use two indexes moving inward rather than building a reversed copy.
+
+```ts
+function isPalindrome(s: string): boolean;
+```
+
+A string with no letters (including the empty string) counts as a palindrome.
+
+Examples:
+
+```ts
+isPalindrome("A man, a plan, a canal: Panama"); // true
+isPalindrome("hello");                          // false
+isPalindrome("");                               // true
+isPalindrome("?!");                             // true
+```
+
+#### Hints
+1. Put one index at the start and one at the end. Compare the letters they point at, then move both inward.
+2. Use a `while (left < right)` loop. Before comparing, move `left` forward past non-letters, and `right` backward past non-letters.
+3. Inside the loop: skip non-letters on each side (staying within `left < right`), then if `s[left].toLowerCase() !== s[right].toLowerCase()` return `false`; else `left++` and `right--`. Return `true` after the loop.
+
+#### Model answer
+```ts
+function isLetter(ch: string): boolean {
+  return /[a-z]/i.test(ch);
+}
+
+function isPalindrome(s: string): boolean {
+  let left = 0;
+  let right = s.length - 1;
+  while (left < right) {
+    if (!isLetter(s[left])) {
+      left++;
+    } else if (!isLetter(s[right])) {
+      right--;
+    } else if (s[left].toLowerCase() !== s[right].toLowerCase()) {
+      return false;
+    } else {
+      left++;
+      right--;
+    }
+  }
+  return true;
+}
+```
+
+`left` starts at the first character and `right` at the last. Each time round the loop we do exactly one thing: skip a non-letter on the left, skip one on the right, give up on a mismatch, or step both inward after a match. When the indexes meet or cross, every pair of letters has matched, so the string is a palindrome. An odd-length string has a middle letter that never gets compared, which is fine: it matches itself.
+
+Edge cases: for `""`, `right` starts at -1, the loop never runs, and we return `true`. For `"?!"` the loop skips both characters and returns `true`.
+
+Time: O(n) for a string of length n: each step moves at least one index, and together they cover the string once. Space: O(1), just two numbers, which is the advantage over cleaning and reversing a copy of the string.
+
+JavaScript detail: `s[i]` gives a single UTF-16 code unit. That's fine for `a` to `z`, but emoji and some other characters take two code units, so for general text you'd iterate with `[...s]`, which splits by code point.
+
+### Level 2 · One removal allowed
+#### Prompt
+Return `true` if the string is a palindrome, or could become one by removing at most one letter. Same rules as level 1: ignore case and non-letters.
+
+```ts
+function almostPalindrome(s: string): boolean;
+```
+
+Examples:
+
+```ts
+almostPalindrome("abca");       // true  (remove "b" or "c")
+almostPalindrome("Race a car"); // true  ("raceacar" without the "e" is "racacar")
+almostPalindrome("racecar");    // true  (already a palindrome)
+almostPalindrome("abc");        // false
+```
+
+#### Hints
+1. Walk inward as before. The interesting moment is the first mismatch: one of those two letters has to be the one you remove.
+2. On a mismatch at `left` and `right`, try both options: is the range `left + 1 .. right` a palindrome, or `left .. right - 1`?
+3. Clean the string first (`letters = s.toLowerCase()` keeping only `a`–`z`) so the indexes are simple. Write `isRange(letters, i, j)` with the level 1 loop, then on the first mismatch `return isRange(letters, l + 1, r) || isRange(letters, l, r - 1)`.
+
+#### Model answer
+```ts
+function isLetter(ch: string): boolean {
+  return /[a-z]/i.test(ch);
+}
+
+function isPalindrome(s: string): boolean {
+  let left = 0;
+  let right = s.length - 1;
+  while (left < right) {
+    if (!isLetter(s[left])) {
+      left++;
+    } else if (!isLetter(s[right])) {
+      right--;
+    } else if (s[left].toLowerCase() !== s[right].toLowerCase()) {
+      return false;
+    } else {
+      left++;
+      right--;
+    }
+  }
+  return true;
+}
+
+// Is letters[left..right] (inclusive) a palindrome?
+function isRange(letters: string, left: number, right: number): boolean {
+  while (left < right) {
+    if (letters[left] !== letters[right]) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+function almostPalindrome(s: string): boolean {
+  const letters = s.toLowerCase().replace(/[^a-z]/g, "");
+  let left = 0;
+  let right = letters.length - 1;
+  while (left < right) {
+    if (letters[left] !== letters[right]) {
+      return (
+        isRange(letters, left + 1, right) || isRange(letters, left, right - 1)
+      );
+    }
+    left++;
+    right--;
+  }
+  return true;
+}
+```
+
+This time we clean the string up front so the two-pointer loop only deals with letters. Everything outside `left` and `right` has already matched, so when we hit the first mismatch, the only way to fix it with one removal is to remove one of those two letters. We try skipping the left one and skipping the right one; if either leaves a palindrome in the middle, the answer is `true`. We don't get a second chance inside `isRange`, which matches "at most one".
+
+Edge cases: an empty or letter-free string gives `letters === ""` and returns `true`. A string that's already a palindrome never mismatches and returns `true`.
+
+Time: O(n) for a string of length n: the main loop plus at most two `isRange` calls, each covering the string at most once. The tempting alternative, trying every possible removal and checking each, is O(n²). Space: O(n) for the cleaned copy; you could avoid it by skipping non-letters as in level 1, at the cost of fiddlier code.
+
+JavaScript detail: `replace` with a regex only replaces the first match unless you add the `g` (global) flag. `s.replaceAll(/[^a-z]/g, "")` also works, and throws if you forget the `g`, which is a helpful safety net.
+
+---
+
+## Q69 · Running totals
+**Topic:** Array loops and accumulators
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** arrays
+
+Many problems come down to walking an array once while carrying something along: a running total, the best value so far, the length of the current streak. This question practises that "carry a little state through a loop" shape.
+
+### Level 1 · Totals and the best day
+#### Prompt
+You get the amount earned each day (some days can be negative). Write two functions:
+
+```ts
+// The total so far at the end of each day.
+function runningTotals(amounts: number[]): number[];
+
+// The index of the day with the largest amount. On a tie, the earliest day.
+// Returns null for an empty array.
+function bestDay(amounts: number[]): number | null;
+```
+
+`runningTotals([])` returns `[]`.
+
+Examples:
+
+```ts
+runningTotals([5, -2, 10, 3]); // [5, 3, 13, 16]
+bestDay([5, -2, 10, 3]);       // 2
+
+runningTotals([-4, -1]);       // [-4, -5]
+bestDay([-4, -1]);             // 1
+
+runningTotals([]);             // []
+bestDay([]);                   // null
+```
+
+#### Hints
+1. Both are a single loop that carries one value along: the sum so far, or the best index so far.
+2. For totals, keep `let sum = 0` and push `sum` after adding each amount. For the best day, keep the index of the best day, starting from day 0.
+3. `bestDay`: if the array is empty return `null`; set `best = 0`; for `i` from 1, if `amounts[i] > amounts[best]` set `best = i`. Using `>` rather than `>=` keeps the earliest day on ties.
+
+#### Model answer
+```ts
+function runningTotals(amounts: number[]): number[] {
+  const totals: number[] = [];
+  let sum = 0;
+  for (const amount of amounts) {
+    sum += amount;
+    totals.push(sum);
+  }
+  return totals;
+}
+
+function bestDay(amounts: number[]): number | null {
+  if (amounts.length === 0) return null;
+  let best = 0;
+  for (let i = 1; i < amounts.length; i++) {
+    if (amounts[i] > amounts[best]) best = i;
+  }
+  return best;
+}
+```
+
+`runningTotals` carries `sum` through the loop. Each day adds its amount and records the new total, so each output is the previous total plus that day's amount, and we never re-add earlier days.
+
+`bestDay` carries the index of the best day so far. Starting at day 0 (rather than a made-up value like 0 or -Infinity) means it works when every amount is negative. Strictly greater (`>`) means a later day only takes over if it's actually better, so ties go to the earliest day.
+
+Edge cases: the empty array is checked explicitly in `bestDay`; in `runningTotals` the loop simply doesn't run.
+
+Time: O(n) for n days: one pass each, constant work per day. Re-summing from the start for each day would be O(n²). Space: O(n) for the totals array; `bestDay` uses O(1), a single number.
+
+JavaScript detail: you can write the best amount as `Math.max(...amounts)`, but that gives the value, not the day, and `Math.max()` with no arguments returns `-Infinity` rather than failing. It can also throw for very large arrays, since spreading turns each element into a function argument.
+
+### Level 2 · Longest winning streak
+#### Prompt
+Return the length of the longest run of consecutive days where the amount is above zero.
+
+```ts
+function longestPositiveStreak(amounts: number[]): number;
+```
+
+Return `0` if there are no positive days (including for an empty array). A day with exactly 0 breaks a streak.
+
+Examples:
+
+```ts
+longestPositiveStreak([3, 1, 0, 2, 5, 4, -1]); // 3  (2, 5, 4)
+longestPositiveStreak([1, -1, 1]);             // 1
+longestPositiveStreak([0, -2]);                // 0
+longestPositiveStreak([]);                     // 0
+```
+
+#### Hints
+1. Carry two numbers through the loop: the length of the streak you're in right now, and the longest you've seen.
+2. A positive day extends the current streak by one. Any other day resets it to zero.
+3. For each amount: `current = amount > 0 ? current + 1 : 0; longest = Math.max(longest, current)`.
+
+#### Model answer
+```ts
+function runningTotals(amounts: number[]): number[] {
+  const totals: number[] = [];
+  let sum = 0;
+  for (const amount of amounts) {
+    sum += amount;
+    totals.push(sum);
+  }
+  return totals;
+}
+
+function bestDay(amounts: number[]): number | null {
+  if (amounts.length === 0) return null;
+  let best = 0;
+  for (let i = 1; i < amounts.length; i++) {
+    if (amounts[i] > amounts[best]) best = i;
+  }
+  return best;
+}
+
+function longestPositiveStreak(amounts: number[]): number {
+  let current = 0;
+  let longest = 0;
+  for (const amount of amounts) {
+    current = amount > 0 ? current + 1 : 0;
+    longest = Math.max(longest, current);
+  }
+  return longest;
+}
+```
+
+`current` is "how many positive days in a row, ending today". A positive day makes it one longer; anything else resets it to 0. `longest` records the biggest value `current` ever reached. We update `longest` on every day, not only when a streak ends, so a streak that runs to the last day is still counted.
+
+Edge cases: an empty array, or one with no positive days, never raises `current` above 0, so the answer is 0.
+
+Time: O(n) for n days: one pass with constant work per day. Space: O(1), just two numbers however long the input.
+
+JavaScript detail: the same loop could be a `reduce` carrying an object, `amounts.reduce((s, a) => ..., { current: 0, longest: 0 })`. Always give `reduce` a starting value: without one, it uses the first element, and on an empty array it throws a `TypeError`.
+
+Going further: return the start and end day of the longest streak, not just its length.
+
+---
+
+## Q70 · Group by
+**Topic:** Hash maps and generics
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** maps, arrays, js
+
+Grouping a list by some property (orders by customer, files by extension, logs by level) is a `Map` from key to list. Writing it once with generics gives you a helper that works for any kind of item.
+
+### Level 1 · Group items by a key
+#### Prompt
+Group items by the key that `keyOf` returns for each one. Keep groups in the order their key first appears, and items within each group in their original order.
+
+```ts
+function groupBy<T, K>(items: readonly T[], keyOf: (item: T) => K): Map<K, T[]>;
+```
+
+An empty array returns an empty map.
+
+Examples:
+
+```ts
+groupBy(["apple", "fig", "kiwi", "pear", "plum"], (w) => w.length);
+// Map { 5 => ["apple"], 3 => ["fig"], 4 => ["kiwi", "pear", "plum"] }
+
+groupBy([1, 2, 3, 4, 5], (n) => (n % 2 === 0 ? "even" : "odd"));
+// Map { "odd" => [1, 3, 5], "even" => [2, 4] }
+
+groupBy([], (x) => x);
+// Map {}
+```
+
+#### Hints
+1. Each key needs its own list. Look the list up by key; if it doesn't exist yet, create it.
+2. A `Map<K, T[]>` does this. `T` is "whatever type the items are" and `K` is "whatever type the key is"; TypeScript fills them in from the arguments.
+3. For each item: `const key = keyOf(item); let group = groups.get(key); if (!group) { group = []; groups.set(key, group); } group.push(item);`
+
+#### Model answer
+```ts
+function groupBy<T, K>(items: readonly T[], keyOf: (item: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    let group = groups.get(key);
+    if (group === undefined) {
+      group = [];
+      groups.set(key, group);
+    }
+    group.push(item);
+  }
+  return groups;
+}
+```
+
+For every item we work out its key, find that key's list (creating an empty one the first time), and push the item onto it. Because we push into the array stored in the map, there's no need to `set` it again: the map holds a reference to the same array. Map insertion order gives groups in order of first appearance, and pushing in a single forward pass keeps items in their original order.
+
+The generics `<T, K>` mean the function works for any item type and any key type. When you call `groupBy(words, (w) => w.length)`, TypeScript infers `T = string` and `K = number` and the result is `Map<number, string[]>`.
+
+Edge cases: an empty array returns an empty map.
+
+Time: O(n) for n items: `keyOf` is called once per item and each map lookup is constant time on average. Space: O(n), since every item ends up in exactly one group.
+
+JavaScript detail: `Map` keys can be any type and are compared by identity, so number keys stay numbers (an object would turn `5` into `"5"`). Newer runtimes include this exact helper as `Map.groupBy(items, keyOf)` (ES2024), and `Object.groupBy` for string keys.
+
+### Level 2 · Biggest groups first
+#### Prompt
+Now return how many items are in each group, as `[key, count]` pairs sorted by count, largest first. Groups with the same count stay in the order their key first appeared.
+
+```ts
+function groupCounts<T, K>(items: readonly T[], keyOf: (item: T) => K): [K, number][];
+```
+
+An empty array returns `[]`.
+
+Examples:
+
+```ts
+groupCounts(["apple", "fig", "kiwi", "pear", "plum"], (w) => w.length);
+// [[4, 3], [5, 1], [3, 1]]
+
+groupCounts(["a.ts", "b.md", "c.ts", "d.md", "e.css"], (f) => f.split(".").pop());
+// [["ts", 2], ["md", 2], ["css", 1]]
+```
+
+#### Hints
+1. You already have the groups. Each group's count is its array's `length`.
+2. Turn the map into an array of `[key, count]` pairs, then sort that array with a comparator.
+3. `[...groupBy(items, keyOf)].map(([key, group]) => [key, group.length])`, then `.sort((a, b) => b[1] - a[1])`. Stable sorting keeps ties in first-seen order.
+
+#### Model answer
+```ts
+function groupBy<T, K>(items: readonly T[], keyOf: (item: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    let group = groups.get(key);
+    if (group === undefined) {
+      group = [];
+      groups.set(key, group);
+    }
+    group.push(item);
+  }
+  return groups;
+}
+
+function groupCounts<T, K>(items: readonly T[], keyOf: (item: T) => K): [K, number][] {
+  const counts: [K, number][] = [];
+  for (const [key, group] of groupBy(items, keyOf)) {
+    counts.push([key, group.length]);
+  }
+  return counts.sort((a, b) => b[1] - a[1]);
+}
+```
+
+We build the groups as before and record each one's size. The pairs come out of the map in first-seen order. Sorting with `b[1] - a[1]` (note `b` first) puts larger counts first. Because JavaScript's sort is stable, groups with equal counts keep the first-seen order they already had, so we don't need a tie-breaker in the comparator.
+
+Edge cases: an empty input gives an empty map, so `counts` is `[]` and sorting it is harmless.
+
+Time: O(n + g log g) for n items and g groups: grouping touches each item once, and sorting the groups costs g log g. Space: O(n) for the groups.
+
+JavaScript detail: the return type `[K, number][]` is an array of tuples, fixed-length arrays where each position has its own type. If you write `counts.push([key, group.length])` into an array declared without a type, TypeScript infers `(K | number)[][]` and you lose that precision, which is why `counts` is annotated.
+
+Going further: if you only need the counts, you don't need to store the items at all. Count with a `Map<K, number>` directly, as in "Count the words", and save the memory.
+
+---
+
+## Q71 · Undo stack
+**Topic:** Stacks
+**Difficulty:** Intro
+**Kind:** Build
+**Skills:** stacks-queues, classes
+
+Undo is the classic use for a stack: the last thing you did is the first thing you undo. A JavaScript array already works as one, with `push` to add to the top and `pop` to take from it. You'll build a tiny text log with undo, then add redo.
+
+### Level 1 · Add and undo
+#### Prompt
+Build a `TextLog` class:
+
+```ts
+class TextLog {
+  // Appends a line to the log.
+  add(text: string): void;
+
+  // Removes the most recently added line that's still in the log and returns it.
+  // Returns null if the log is empty.
+  undo(): string | null;
+
+  // The current lines, oldest first. Changing the returned array must not change the log.
+  items(): string[];
+}
+```
+
+Examples:
+
+```ts
+const log = new TextLog();
+log.add("hello");
+log.add("world");
+log.items(); // ["hello", "world"]
+log.undo();  // "world"
+log.items(); // ["hello"]
+log.undo();  // "hello"
+log.undo();  // null
+log.items(); // []
+```
+
+#### Hints
+1. The line you undo is always the newest one. That's last in, first out: a stack.
+2. Keep a private `string[]`. `push` adds to the end, and `pop` removes from the end and returns what it removed.
+3. `undo() { return this.lines.pop() ?? null; }` and `items() { return [...this.lines]; }`.
+
+#### Model answer
+```ts
+class TextLog {
+  private readonly lines: string[] = [];
+
+  add(text: string): void {
+    this.lines.push(text);
+  }
+
+  undo(): string | null {
+    return this.lines.pop() ?? null;
+  }
+
+  items(): string[] {
+    return [...this.lines];
+  }
+}
+```
+
+The array's end is the top of the stack. `add` pushes onto the top and `undo` pops the top off, so undo always removes the newest line still present. `items` returns a copy (`[...this.lines]`), so a caller who pushes onto the returned array can't change the log behind its back.
+
+Edge cases: `pop` on an empty array returns `undefined`, and `?? null` turns that into the `null` the spec asks for.
+
+Time: `add` and `undo` are O(1), constant time however long the log, because adding or removing at the end of an array doesn't move any other elements. `items` is O(n) for n lines, because it copies them. Space: O(n) for the lines.
+
+JavaScript detail: `??` only falls back on `null` or `undefined`, while `||` falls back on any falsy value. If someone adds an empty line `""`, `this.lines.pop() || null` would wrongly return `null` for it; `??` returns `""` correctly.
+
+### Level 2 · Redo
+#### Prompt
+Add `redo()`, which puts back the most recently undone line. Adding a new line after undoing clears everything that could have been redone, the way text editors behave.
+
+```ts
+class TextLog {
+  add(text: string): void;
+  undo(): string | null;
+  // Re-adds the most recently undone line and returns it, or null if there's nothing to redo.
+  redo(): string | null;
+  items(): string[];
+}
+```
+
+Examples:
+
+```ts
+const log = new TextLog();
+log.add("a");
+log.add("b");
+log.add("c");
+log.undo();  // "c"
+log.undo();  // "b"
+log.redo();  // "b"
+log.items(); // ["a", "b"]
+log.add("d");
+log.redo();  // null  (adding "d" cleared "c" from the redo stack)
+log.items(); // ["a", "b", "d"]
+```
+
+#### Hints
+1. Undone lines also come back in last-in, first-out order. That's a second stack.
+2. `undo` pops from the lines and pushes onto a `redoStack`. `redo` does the reverse.
+3. In `add`, after pushing the line, empty the redo stack with `this.redoStack.length = 0`.
+
+#### Model answer
+```ts
+class TextLog {
+  private readonly lines: string[] = [];
+  private readonly redoStack: string[] = [];
+
+  add(text: string): void {
+    this.lines.push(text);
+    this.redoStack.length = 0;
+  }
+
+  undo(): string | null {
+    const line = this.lines.pop();
+    if (line === undefined) return null;
+    this.redoStack.push(line);
+    return line;
+  }
+
+  redo(): string | null {
+    const line = this.redoStack.pop();
+    if (line === undefined) return null;
+    this.lines.push(line);
+    return line;
+  }
+
+  items(): string[] {
+    return [...this.lines];
+  }
+}
+```
+
+Two stacks pass lines back and forth. `undo` moves the top line from `lines` to `redoStack`; `redo` moves the top of `redoStack` back. Because both are stacks, several undos followed by several redos replay in the right order: the last thing undone is the first thing redone.
+
+When you `add` after undoing, the redo history no longer makes sense (you've branched off in a new direction), so we clear it. Without that, `redo` could resurrect a line in the wrong place.
+
+Edge cases: undo on an empty log and redo with nothing undone both return `null` and change nothing. We check `=== undefined` instead of using `??`, because we also need to skip the push when there's nothing to move.
+
+Time: `add`, `undo` and `redo` are O(1). Clearing with `length = 0` is constant time from our code's point of view (the engine frees the old elements). `items` is O(n). Space: O(n) for the lines across both stacks.
+
+JavaScript detail: `this.redoStack.length = 0` empties an array in place. We can't write `this.redoStack = []` because the field is `readonly`, and in-place clearing also matters when other code holds a reference to the same array.
+
+Going further: undo could work on any action, not just "add a line", by pushing objects that know how to undo and redo themselves: the command pattern.
+
+---
+
+## Q72 · Ticket queue
+**Topic:** Queues
+**Difficulty:** Intro
+**Kind:** Build
+**Skills:** stacks-queues, classes
+
+A queue is first in, first out: the first person to join the line is the first one served. Job queues, message buses and breadth-first search all use one. You'll build a queue that stays fast however long the line gets, then add a priority lane.
+
+### Level 1 · A fast queue
+#### Prompt
+Build a `TicketQueue` of customer names:
+
+```ts
+class TicketQueue {
+  // Adds a customer to the back of the line.
+  enqueue(name: string): void;
+
+  // Removes and returns the customer at the front, or null if the line is empty.
+  dequeue(): string | null;
+
+  // Returns the customer at the front without removing them, or null if empty.
+  peek(): string | null;
+
+  // How many customers are waiting.
+  size(): number;
+}
+```
+
+Don't use `Array.prototype.shift()`. It removes the first element, but to do that it moves every other element down one slot, so it gets slower the longer the line is. Track the front with an index instead.
+
+Examples:
+
+```ts
+const q = new TicketQueue();
+q.enqueue("Ann");
+q.enqueue("Bob");
+q.peek();    // "Ann"
+q.size();    // 2
+q.dequeue(); // "Ann"
+q.dequeue(); // "Bob"
+q.dequeue(); // null
+q.size();    // 0
+```
+
+#### Hints
+1. Instead of removing from the front of the array, remember where the front is.
+2. Keep an array and a `head` index. `enqueue` pushes onto the end. `dequeue` reads `items[head]` and moves `head` forward by one.
+3. `size()` is `items.length - head`. When the queue becomes empty, reset `items = []` and `head = 0` so the array doesn't grow forever.
+
+#### Model answer
+```ts
+class TicketQueue {
+  private items: string[] = [];
+  private head = 0;
+
+  enqueue(name: string): void {
+    this.items.push(name);
+  }
+
+  dequeue(): string | null {
+    if (this.size() === 0) return null;
+    const name = this.items[this.head];
+    this.head++;
+    if (this.head === this.items.length) {
+      // Empty: start over so the old slots can be freed.
+      this.items = [];
+      this.head = 0;
+    } else if (this.head > 1000 && this.head * 2 > this.items.length) {
+      // Mostly dead space at the front: copy the live part once.
+      this.items = this.items.slice(this.head);
+      this.head = 0;
+    }
+    return name;
+  }
+
+  peek(): string | null {
+    return this.size() === 0 ? null : this.items[this.head];
+  }
+
+  size(): number {
+    return this.items.length - this.head;
+  }
+}
+```
+
+The customers waiting are `items[head]` to the end of the array. Joining pushes onto the end; leaving just moves `head` one step forward. Nothing gets shifted, so both operations take the same tiny amount of time whether 3 or 3 million people are waiting.
+
+The catch is that the slots before `head` are dead space. We clean up in two ways: when the queue empties we start a fresh array, and if more than half the array is dead space (and there's a fair amount of it) we copy the live part into a new array once. That copy is O(n), but it happens rarely enough that, averaged over all the dequeues, each one still costs O(1).
+
+Edge cases: `dequeue` and `peek` on an empty queue return `null`.
+
+Time: `enqueue`, `peek` and `size` are O(1); `dequeue` is O(1) on average. With `shift()`, each dequeue would be O(n) for n waiting customers, so emptying a line of 100,000 would take around 5 billion element moves. Space: O(n) for the customers waiting, plus at most that much again in dead space.
+
+JavaScript detail: some engines optimise `shift()` for small arrays, so it can look fast in a quick test. You can't rely on it in general, and the head-index version is predictable everywhere.
+
+### Level 2 · Priority customers
+#### Prompt
+Add `enqueuePriority(name)`. Priority customers are served before every regular customer, but among themselves they're served in the order they arrived. `peek` and `size` include both kinds.
+
+```ts
+class TicketQueue {
+  enqueue(name: string): void;
+  enqueuePriority(name: string): void;
+  dequeue(): string | null;
+  peek(): string | null;
+  size(): number;
+}
+```
+
+Examples:
+
+```ts
+const q = new TicketQueue();
+q.enqueue("Ann");
+q.enqueue("Bob");
+q.enqueuePriority("Pia");
+q.enqueuePriority("Quin");
+q.size();    // 4
+q.peek();    // "Pia"
+q.dequeue(); // "Pia"
+q.dequeue(); // "Quin"
+q.enqueuePriority("Raj");
+q.dequeue(); // "Raj"
+q.dequeue(); // "Ann"
+q.dequeue(); // "Bob"
+q.dequeue(); // null
+```
+
+#### Hints
+1. Inserting priority customers into the middle of one array would mean shifting elements again. Can you keep the two kinds apart instead?
+2. Use two queues, one for priority customers and one for regulars. Pull the level 1 logic into a small reusable `Queue` class.
+3. `dequeue` returns `this.priority.dequeue() ?? this.regular.dequeue()`; `peek` is the same with `peek`; `size` adds the two sizes.
+
+#### Model answer
+```ts
+class Queue<T> {
+  private items: T[] = [];
+  private head = 0;
+
+  enqueue(item: T): void {
+    this.items.push(item);
+  }
+
+  dequeue(): T | null {
+    if (this.size() === 0) return null;
+    const item = this.items[this.head];
+    this.head++;
+    if (this.head === this.items.length) {
+      this.items = [];
+      this.head = 0;
+    } else if (this.head > 1000 && this.head * 2 > this.items.length) {
+      this.items = this.items.slice(this.head);
+      this.head = 0;
+    }
+    return item;
+  }
+
+  peek(): T | null {
+    return this.size() === 0 ? null : this.items[this.head];
+  }
+
+  size(): number {
+    return this.items.length - this.head;
+  }
+}
+
+class TicketQueue {
+  private readonly priority = new Queue<string>();
+  private readonly regular = new Queue<string>();
+
+  enqueue(name: string): void {
+    this.regular.enqueue(name);
+  }
+
+  enqueuePriority(name: string): void {
+    this.priority.enqueue(name);
+  }
+
+  dequeue(): string | null {
+    return this.priority.dequeue() ?? this.regular.dequeue();
+  }
+
+  peek(): string | null {
+    return this.priority.peek() ?? this.regular.peek();
+  }
+
+  size(): number {
+    return this.priority.size() + this.regular.size();
+  }
+}
+```
+
+The level 1 queue becomes a generic `Queue<T>`, and the ticket queue holds two of them. Each line is first in, first out on its own, which gives "priority customers in their own arrival order" for free. Serving always tries the priority line first and only falls back to the regular line when it's empty.
+
+Edge cases: when both lines are empty, `dequeue` and `peek` return `null` from the regular queue. A priority customer who arrives later still goes ahead of regulars already waiting, as in the example with "Raj".
+
+Time: every method is O(1) (on average for `dequeue`), the same as level 1, because we never insert into the middle of anything. Space: O(n) for n waiting customers.
+
+JavaScript detail: `a ?? b` only evaluates `b` when `a` is `null` or `undefined`, so `this.regular.dequeue()` only runs when the priority line was empty. If it ran every time, it would remove a regular customer by accident. That short-circuiting is doing real work here.
+
+Going further: with many priority levels (not just two), keeping one queue per level gets unwieldy, and a heap (priority queue) is the usual tool.
+
+---
+
+## Q73 · Shopping cart
+**Topic:** Classes and hash maps
+**Difficulty:** Intro
+**Kind:** Build
+**Skills:** classes, maps
+
+A class bundles state with the operations that are allowed to change it. Keeping the state private means the rest of the program can only change it through those methods, which is how you keep it consistent. A shopping cart is a good small example, and it's also a lesson in handling money safely.
+
+### Level 1 · Add, remove, total
+#### Prompt
+Build a `Cart` class. Prices are whole numbers of cents (so $4.99 is `499`), which avoids floating-point rounding errors.
+
+```ts
+class Cart {
+  // Adds qty of an item. If the sku is already in the cart, add to its quantity
+  // and use the new price. qty defaults to 1. Throws a RangeError if qty isn't
+  // a positive whole number.
+  add(sku: string, priceCents: number, qty?: number): void;
+
+  // Removes the item completely. Returns true if it was in the cart.
+  remove(sku: string): boolean;
+
+  // Sum of price × quantity for every item, in cents. 0 for an empty cart.
+  total(): number;
+}
+```
+
+Examples:
+
+```ts
+const cart = new Cart();
+cart.total();               // 0
+cart.add("apple", 50, 3);
+cart.add("bread", 299);
+cart.total();               // 449
+cart.add("apple", 50, 2);
+cart.total();               // 549  (5 apples now)
+cart.remove("bread");       // true
+cart.remove("bread");       // false
+cart.total();               // 250
+cart.add("milk", 120, 0);   // throws RangeError
+```
+
+#### Hints
+1. Store one entry per sku, looked up by sku. The cart's data should be private so it can only change through `add` and `remove`.
+2. A private `Map<string, { priceCents: number; qty: number }>`. In `add`, look up the existing quantity (or 0) and store the new total quantity.
+3. `total` loops over `this.#items.values()` and sums `priceCents * qty`. `Map.prototype.delete` already returns whether the key existed, which is exactly what `remove` needs.
+
+#### Model answer
+```ts
+interface Line {
+  priceCents: number;
+  qty: number;
+}
+
+class Cart {
+  readonly #items = new Map<string, Line>();
+
+  add(sku: string, priceCents: number, qty = 1): void {
+    if (!Number.isInteger(qty) || qty <= 0) {
+      throw new RangeError(`qty must be a positive whole number, got ${qty}`);
+    }
+    const existing = this.#items.get(sku)?.qty ?? 0;
+    this.#items.set(sku, { priceCents, qty: existing + qty });
+  }
+
+  remove(sku: string): boolean {
+    return this.#items.delete(sku);
+  }
+
+  total(): number {
+    let sum = 0;
+    for (const { priceCents, qty } of this.#items.values()) {
+      sum += priceCents * qty;
+    }
+    return sum;
+  }
+}
+```
+
+The cart is a map from sku to a line with its price and quantity. `add` checks the quantity, then stores the old quantity (or 0) plus the new one, with the latest price. `remove` deletes the line, and `delete`'s return value tells us whether it was there. `total` adds up each line's price times its quantity.
+
+The `#items` field is truly private: code outside the class can't read or change it at all, so nothing can, say, set a negative quantity directly. The validation in `add` is the only way in, so the cart is always valid.
+
+Edge cases: an empty cart totals 0 because the loop doesn't run. `this.#items.get(sku)?.qty` is `undefined` for a new sku (`?.` stops instead of throwing), and `?? 0` turns it into 0.
+
+Time: `add` and `remove` are O(1) on average, a single map lookup. `total` is O(k) for k distinct items in the cart. Space: O(k), one entry per distinct sku.
+
+JavaScript detail: `0.1 + 0.2` is `0.30000000000000004` in JavaScript, because numbers are binary floating point. Working in whole cents keeps every sum exact, which is why money is usually stored as integers. Also, TypeScript's `private` keyword is only checked at compile time; `#` private fields are enforced by the JavaScript runtime itself.
+
+### Level 2 · Discount codes
+#### Prompt
+The cart now accepts discount codes. The shop's codes are passed to the constructor. A code is either a percentage off or a fixed amount off. Only one code can be active: applying a new valid code replaces the old one. The total can never go below 0.
+
+```ts
+type Discount =
+  | { kind: "percent"; percent: number }  // e.g. 10 means 10% off
+  | { kind: "fixed"; amountCents: number }; // e.g. 500 means $5 off
+
+class Cart {
+  constructor(codes?: ReadonlyMap<string, Discount>);
+  add(sku: string, priceCents: number, qty?: number): void;
+  remove(sku: string): boolean;
+
+  // Activates the code. Returns false (and changes nothing) if it isn't a known code.
+  applyCode(code: string): boolean;
+
+  // Price × quantity summed, before any discount.
+  subtotal(): number;
+
+  // Subtotal minus the active discount, never below 0. Percentage discounts
+  // are rounded to the nearest cent.
+  total(): number;
+}
+```
+
+Examples:
+
+```ts
+const codes = new Map<string, Discount>([
+  ["SAVE10", { kind: "percent", percent: 10 }],
+  ["FIVER", { kind: "fixed", amountCents: 500 }],
+]);
+const cart = new Cart(codes);
+cart.add("book", 1299);
+cart.add("pen", 150, 2);
+cart.subtotal();          // 1599
+cart.applyCode("SAVE10"); // true
+cart.total();             // 1439  (1599 - 160)
+cart.applyCode("BOGUS");  // false (SAVE10 still active)
+cart.applyCode("FIVER");  // true  (replaces SAVE10)
+cart.total();             // 1099
+cart.remove("book");
+cart.total();             // 0     (300 - 500, but never below 0)
+```
+
+#### Hints
+1. Store the active discount, not the computed total. Work the total out from the current items every time `total()` is called, so adding or removing items later still gives the right answer.
+2. Keep a private `#active: Discount | null`. In `total`, check `discount.kind` to decide which formula to use.
+3. `off = kind === "percent" ? Math.round(subtotal * percent / 100) : amountCents`, then `return Math.max(0, subtotal - off)`.
+
+#### Model answer
+```ts
+interface Line {
+  priceCents: number;
+  qty: number;
+}
+
+type Discount =
+  | { kind: "percent"; percent: number }
+  | { kind: "fixed"; amountCents: number };
+
+class Cart {
+  readonly #items = new Map<string, Line>();
+  readonly #codes: ReadonlyMap<string, Discount>;
+  #active: Discount | null = null;
+
+  constructor(codes: ReadonlyMap<string, Discount> = new Map()) {
+    this.#codes = codes;
+  }
+
+  add(sku: string, priceCents: number, qty = 1): void {
+    if (!Number.isInteger(qty) || qty <= 0) {
+      throw new RangeError(`qty must be a positive whole number, got ${qty}`);
+    }
+    const existing = this.#items.get(sku)?.qty ?? 0;
+    this.#items.set(sku, { priceCents, qty: existing + qty });
+  }
+
+  remove(sku: string): boolean {
+    return this.#items.delete(sku);
+  }
+
+  applyCode(code: string): boolean {
+    const discount = this.#codes.get(code);
+    if (discount === undefined) return false;
+    this.#active = discount;
+    return true;
+  }
+
+  subtotal(): number {
+    let sum = 0;
+    for (const { priceCents, qty } of this.#items.values()) {
+      sum += priceCents * qty;
+    }
+    return sum;
+  }
+
+  total(): number {
+    const subtotal = this.subtotal();
+    const discount = this.#active;
+    if (discount === null) return subtotal;
+    const off =
+      discount.kind === "percent"
+        ? Math.round((subtotal * discount.percent) / 100)
+        : discount.amountCents;
+    return Math.max(0, subtotal - off);
+  }
+}
+```
+
+The cart remembers which discount is active, and `total` works out the price fresh each time from the current items. That's the important design choice: if `applyCode` had stored a discounted total, removing an item afterwards would leave the total wrong. Storing the inputs and computing the result keeps everything consistent.
+
+`applyCode` looks the code up and, if it exists, replaces whatever was active, so there's only ever one. An unknown code returns `false` and leaves the current discount alone. `Math.max(0, ...)` is the floor that stops a $5 voucher on a $3 cart producing a negative total. Percentages are rounded once, at the end, so the result is a whole number of cents again.
+
+Edge cases: an empty cart with any code totals 0. A cart without codes passed in uses an empty map, so every code is unknown.
+
+Time: `applyCode` is O(1), a map lookup; `subtotal` and `total` are O(k) for k distinct items. Space: O(k) for the items, plus the codes map you passed in.
+
+JavaScript detail: `Discount` is a discriminated union. Inside the `discount.kind === "percent"` branch, TypeScript knows `discount` has a `percent` field; in the other branch it knows it has `amountCents`. Try reading `discount.percent` outside the check and you'll get a compile error, which is the point: the type makes you handle both kinds.
+
+Going further: add a minimum spend to codes (for example, "FIVER only applies to orders over $20") and decide what `applyCode` should do when the cart doesn't qualify yet.
+
+---
+
+## Q74 · Flatten it
+**Topic:** Recursion
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** recursion, arrays
+
+Recursion means solving a problem by handing a smaller copy of it back to the same function. Nested data (JSON, comment threads, menus, folders) is where it shows up most in everyday code, because you can't know ahead of time how many loops deep you'd need to go.
+
+### Level 1 · Flatten everything
+#### Prompt
+A `Nested` value is either a number or an array of more `Nested` values, to any depth. Write `flatten`, which returns every number in order, in one flat array.
+
+```ts
+type Nested = number | Nested[];
+
+function flatten(items: Nested[]): number[];
+```
+
+Examples:
+
+```ts
+flatten([1, [2, [3, [4]]], 5]); // [1, 2, 3, 4, 5]
+flatten([[1, 2], [], [[3]]]);   // [1, 2, 3]
+flatten([]);                    // []
+```
+
+Try to say out loud, before you write code, what the *base case* is (the case you can answer without recursing) and what the *recursive case* is.
+
+#### Hints
+1. Look at one item at a time. Either it's a number (easy: keep it) or it's an array, which is exactly the same kind of problem you're already solving, just smaller.
+2. Loop over `items`. Use `Array.isArray(item)` to tell the two cases apart. For an array, call `flatten` on it and add what comes back to your result.
+3. `out = []`; for each `item`: if `Array.isArray(item)`, push every number from `flatten(item)` into `out`; otherwise push `item`. Return `out`.
+
+#### Model answer
+```ts
+type Nested = number | Nested[];
+
+function flatten(items: Nested[]): number[] {
+  const out: number[] = [];
+
+  function walk(list: Nested[]): void {
+    for (const item of list) {
+      if (Array.isArray(item)) {
+        walk(item); // recursive case: an array is a smaller version of the same problem
+      } else {
+        out.push(item); // base case: a plain number, nothing left to unwrap
+      }
+    }
+  }
+
+  walk(items);
+  return out;
+}
+
+console.log(flatten([1, [2, [3, [4]]], 5])); // [1, 2, 3, 4, 5]
+console.log(flatten([[1, 2], [], [[3]]]));   // [1, 2, 3]
+console.log(flatten([]));                    // []
+```
+
+The base case is a number: you can deal with it immediately by pushing it. The recursive case is an array: you trust `walk` to handle it, because it's the same problem with less nesting. Every call goes one level deeper, and eventually every path reaches plain numbers, so the recursion always stops. An empty array is handled for free: the loop runs zero times.
+
+The inner `walk` pushes into one shared `out` array. The simpler version, `out.push(...flatten(item))`, is also correct, but it builds and copies a new array at every level of nesting.
+
+Edge cases: empty arrays at any depth (they add nothing), and a top-level empty array (returns `[]`).
+
+Time: O(n), where n is the number of numbers plus arrays, because each one is visited exactly once. Space: O(n) for the output, plus O(d) for the call stack, where d is the deepest nesting.
+
+JavaScript detail: use `Array.isArray(item)` rather than `typeof item === "object"`. `typeof` returns `"object"` for arrays, `null` and plain objects alike, while `Array.isArray` is precise, and TypeScript narrows `item` to `Nested[]` inside the `if`. Arrays also have a built-in `items.flat(Infinity)`, which is worth knowing exists, but writing it yourself is the point here.
+
+### Level 2 · Sum to a depth
+#### Prompt
+Now add up the numbers, but only those within `depth` levels. Numbers directly in the top-level array are at depth 1, numbers inside one nested array are at depth 2, and so on. Anything deeper than `depth` is ignored. If `depth` is 0 or less, or the array is empty, return 0.
+
+```ts
+function sumToDepth(items: Nested[], depth: number): number;
+```
+
+Examples:
+
+```ts
+sumToDepth([1, [2, [3]]], 1); // 1
+sumToDepth([1, [2, [3]]], 2); // 3   (1 + 2)
+sumToDepth([1, [2, [3]]], 5); // 6
+sumToDepth([], 3);            // 0
+```
+
+#### Hints
+1. Each time you step into a nested array, you have one fewer level left to spend.
+2. Pass the remaining depth down: the recursive call for a nested array gets `depth - 1`.
+3. If `depth <= 0`, return 0. Otherwise `total = 0`; for each item, add the item if it's a number, or `sumToDepth(item, depth - 1)` if it's an array. Return `total`.
+
+#### Model answer
+```ts
+type Nested = number | Nested[];
+
+function flatten(items: Nested[]): number[] {
+  const out: number[] = [];
+  function walk(list: Nested[]): void {
+    for (const item of list) {
+      if (Array.isArray(item)) walk(item);
+      else out.push(item);
+    }
+  }
+  walk(items);
+  return out;
+}
+
+function sumToDepth(items: Nested[], depth: number): number {
+  if (depth <= 0) return 0; // base case: out of depth budget, so this whole array counts for nothing
+  let total = 0;
+  for (const item of items) {
+    total += Array.isArray(item) ? sumToDepth(item, depth - 1) : item;
+  }
+  return total;
+}
+
+console.log(sumToDepth([1, [2, [3]]], 1)); // 1
+console.log(sumToDepth([1, [2, [3]]], 2)); // 3
+console.log(sumToDepth([1, [2, [3]]], 5)); // 6
+console.log(sumToDepth([], 3));            // 0
+```
+
+The `depth` argument is a budget. The top-level call has `depth` levels to spend; each step into a nested array spends one. When the budget hits 0, the call returns 0 straight away without looking inside, which is both the "ignore deeper numbers" rule and the base case that stops recursion. Passing information down through arguments like this is the most common way recursive functions keep track of where they are.
+
+Edge cases: `depth` of 0 or negative returns 0; a depth larger than the real nesting just sums everything.
+
+Time: O(n) at most, since each value within the allowed depth is visited once and deeper arrays are skipped without being opened. Space: O(min(depth, d)) for the call stack.
+
+JavaScript detail: the ternary `Array.isArray(item) ? … : item` narrows `item` in each branch, so TypeScript knows the second branch is a `number` and the addition type-checks without a cast.
+
+Going further: return the sum at each depth separately, as an array like `[1, 2, 3]`.
+
+---
+
+## Q75 · Walk a tree
+**Topic:** Tree traversal
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** trees, recursion
+
+A tree is a node with children, each of which is a tree. File systems, the DOM, org charts and parsed code are all trees, and most questions about them ("how big?", "how deep?", "list everything") are answered by visiting every node once.
+
+### Level 1 · Size and depth
+#### Prompt
+A folder tree is made of nodes like this. Files have a `size`; folders have `children`. Either may be missing.
+
+```ts
+type Node = { name: string; size?: number; children?: Node[] };
+
+// Sum of every `size` in the tree (missing sizes count as 0).
+function totalSize(node: Node): number;
+
+// Number of nodes on the longest path from this node down to a leaf.
+// A node with no children has depth 1.
+function maxDepth(node: Node): number;
+```
+
+Examples:
+
+```ts
+const tree: Node = {
+  name: "root",
+  children: [
+    {
+      name: "src",
+      children: [
+        { name: "index.ts", size: 120 },
+        { name: "utils.ts", size: 80 },
+      ],
+    },
+    { name: "README.md", size: 40 },
+  ],
+};
+
+totalSize(tree);                         // 240
+maxDepth(tree);                          // 3   (root → src → index.ts)
+totalSize({ name: "a.txt", size: 5 });   // 5
+maxDepth({ name: "empty" });             // 1
+```
+
+#### Hints
+1. The total size of a node is its own size plus the total size of each child. The depth of a node is 1 plus the depth of its deepest child.
+2. Use `node.children ?? []` so a missing list behaves like an empty one, then loop over it calling the same function.
+3. `totalSize`: `sum = node.size ?? 0`, then add `totalSize(child)` for each child. `maxDepth`: `deepest = 0`, take `Math.max(deepest, maxDepth(child))` for each child, return `1 + deepest`.
+
+#### Model answer
+```ts
+type Node = { name: string; size?: number; children?: Node[] };
+
+function totalSize(node: Node): number {
+  let sum = node.size ?? 0;
+  for (const child of node.children ?? []) {
+    sum += totalSize(child);
+  }
+  return sum;
+}
+
+function maxDepth(node: Node): number {
+  let deepest = 0;
+  for (const child of node.children ?? []) {
+    deepest = Math.max(deepest, maxDepth(child));
+  }
+  return 1 + deepest;
+}
+
+const tree: Node = {
+  name: "root",
+  children: [
+    { name: "src", children: [{ name: "index.ts", size: 120 }, { name: "utils.ts", size: 80 }] },
+    { name: "README.md", size: 40 },
+  ],
+};
+console.log(totalSize(tree));                       // 240
+console.log(maxDepth(tree));                        // 3
+console.log(totalSize({ name: "a.txt", size: 5 })); // 5
+console.log(maxDepth({ name: "empty" }));           // 1
+```
+
+Both functions have the same shape: do something with this node, ask each child the same question, and combine the answers. You don't need a separate base case: a node with no children skips the loop, so `totalSize` returns its own size and `maxDepth` returns `1 + 0`. That's where the recursion stops.
+
+Edge cases: a lone file, an empty folder (no `children`, or `children: []`), and a folder that has its own `size` (it's counted too).
+
+Time: O(n) for each function, where n is the number of nodes, since each node is visited once. Space: O(h) for the call stack, where h is the height of the tree.
+
+JavaScript detail: `node.size ?? 0` is right here and `node.size || 0` would also happen to work, but they differ in general: `??` only replaces `null` and `undefined`, while `||` also replaces `0`, `""` and `false`. Reach for `??` when you mean "if it's missing".
+
+### Level 2 · Every path, without recursion
+#### Prompt
+List the path to every leaf (a node with no children), joining names with `/`. Return them in the order a top-to-bottom reading of the tree would give (children in their listed order). This time don't use recursion: keep your own stack.
+
+```ts
+function listPaths(root: Node): string[];
+```
+
+Examples, using `tree` from level 1:
+
+```ts
+listPaths(tree);
+// ["root/src/index.ts", "root/src/utils.ts", "root/README.md"]
+
+listPaths({ name: "a.txt", size: 5 });
+// ["a.txt"]
+
+listPaths({ name: "root", children: [{ name: "empty", children: [] }] });
+// ["root/empty"]
+```
+
+#### Hints
+1. Recursion uses the call stack to remember where to go back to. You can do the same with an array used as a stack: `push` work on, `pop` work off.
+2. Store pairs on the stack: the node and the path that led to it. Start with `{ node: root, path: root.name }`.
+3. While the stack isn't empty: pop an entry. If it has no children, record its path. Otherwise push each child with `path + "/" + child.name`, pushing them in *reverse* order so the first child is popped first.
+
+#### Model answer
+```ts
+type Node = { name: string; size?: number; children?: Node[] };
+
+function totalSize(node: Node): number {
+  let sum = node.size ?? 0;
+  for (const child of node.children ?? []) sum += totalSize(child);
+  return sum;
+}
+
+function maxDepth(node: Node): number {
+  let deepest = 0;
+  for (const child of node.children ?? []) deepest = Math.max(deepest, maxDepth(child));
+  return 1 + deepest;
+}
+
+type Entry = { node: Node; path: string };
+
+function listPaths(root: Node): string[] {
+  const paths: string[] = [];
+  const stack: Entry[] = [{ node: root, path: root.name }];
+
+  let entry: Entry | undefined;
+  while ((entry = stack.pop()) !== undefined) {
+    const children = entry.node.children ?? [];
+    if (children.length === 0) {
+      paths.push(entry.path);
+      continue;
+    }
+    // Reverse so the first child ends up on top of the stack and is visited first.
+    for (const child of children.toReversed()) {
+      stack.push({ node: child, path: `${entry.path}/${child.name}` });
+    }
+  }
+  return paths;
+}
+
+const tree: Node = {
+  name: "root",
+  children: [
+    { name: "src", children: [{ name: "index.ts", size: 120 }, { name: "utils.ts", size: 80 }] },
+    { name: "README.md", size: 40 },
+  ],
+};
+console.log(listPaths(tree)); // ["root/src/index.ts", "root/src/utils.ts", "root/README.md"]
+console.log(listPaths({ name: "a.txt", size: 5 })); // ["a.txt"]
+console.log(listPaths({ name: "root", children: [{ name: "empty", children: [] }] })); // ["root/empty"]
+```
+
+The stack holds "things still to visit", each carrying the path that got there, which is exactly what the call stack holds for you in a recursive version. A stack is last-in-first-out, so to visit children left to right you push them right to left. Swap the stack for a queue (take from the front) and you'd visit the tree level by level instead.
+
+Why bother? Recursion depth is limited by the engine's call stack (often around ten thousand frames), and a very deep tree can overflow it. An explicit array can grow as large as memory allows.
+
+Edge cases: the root itself is a leaf (one path, just its name), and empty folders count as leaves.
+
+Time: O(n × L), where n is the number of nodes and L the path length, because each node is pushed and popped once and each path string is built once. Space: O(n) for the stack and output in the worst case.
+
+JavaScript detail: `children.toReversed()` returns a reversed *copy*. The older `children.reverse()` reverses the array in place, which would quietly reorder the caller's tree. The same pairs exist for sorting and splicing: `toSorted` and `toSpliced` copy, `sort` and `splice` mutate.
+
+---
+
+## Q76 · Guess the number
+**Topic:** Binary search
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** binary-search, arrays
+
+Binary search is the "higher or lower?" game: look in the middle of a sorted range and throw away the half that can't contain the answer. It's how databases find rows in an index, how `git bisect` finds a bad commit, and how you look up a word in a paper dictionary.
+
+### Level 1 · Find the index
+#### Prompt
+Given a sorted array of numbers (smallest first, no duplicates), return the index of `target`, or `-1` if it isn't there. Don't scan every element.
+
+```ts
+function search(nums: number[], target: number): number;
+```
+
+Examples:
+
+```ts
+search([1, 3, 5, 7, 9, 11], 7); // 3
+search([1, 3, 5], 4);           // -1
+search([], 1);                  // -1
+```
+
+#### Hints
+1. Keep track of the range where the target could still be, using two indexes, `lo` and `hi`. Each step, look at the middle of that range.
+2. Start with `lo = 0` and `hi = nums.length - 1`, and loop while `lo <= hi`. Compare `nums[mid]` to `target`.
+3. `mid = Math.floor((lo + hi) / 2)`. If `nums[mid] === target`, return `mid`. If it's smaller than `target`, the answer is to the right: `lo = mid + 1`. Otherwise `hi = mid - 1`. If the loop ends, return `-1`.
+
+#### Model answer
+```ts
+function search(nums: number[], target: number): number {
+  let lo = 0;
+  let hi = nums.length - 1;
+
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const value = nums[mid];
+    if (value === target) return mid;
+    if (value < target) {
+      lo = mid + 1; // target is bigger, so it can only be to the right of mid
+    } else {
+      hi = mid - 1; // target is smaller, so it can only be to the left of mid
+    }
+  }
+  return -1;
+}
+
+console.log(search([1, 3, 5, 7, 9, 11], 7)); // 3
+console.log(search([1, 3, 5], 4));           // -1
+console.log(search([], 1));                  // -1
+```
+
+`lo` and `hi` mark the part of the array where the target could still be, both ends included. Because the array is sorted, one comparison with the middle tells you which half to drop: if `nums[mid]` is too small, everything to its left is too small as well. The `+ 1` and `- 1` matter: `mid` has already been checked, so it's excluded, which guarantees the range shrinks every time and the loop ends. When `lo` passes `hi`, the range is empty and the target isn't there.
+
+Edge cases: an empty array (`hi` starts at -1, so the loop never runs), a one-element array, and targets smaller than the first or larger than the last element.
+
+Time: O(log n), meaning the range halves each step, so a million items take at most about 20 comparisons. Space: O(1), just a few numbers.
+
+JavaScript detail: `/` always does floating-point division in JavaScript, so `(0 + 5) / 2` is `2.5`. `nums[2.5]` is `undefined`, not an error, so forgetting `Math.floor` gives wrong answers rather than a crash.
+
+### Level 2 · Insertion point
+#### Prompt
+Now the array may contain duplicates. Return the first index whose value is greater than or equal to `target`. If every value is smaller, return `nums.length`. This is where you'd insert `target` to keep the array sorted.
+
+```ts
+function lowerBound(nums: number[], target: number): number;
+```
+
+Examples:
+
+```ts
+lowerBound([1, 3, 3, 5], 3); // 1
+lowerBound([1, 3, 3, 5], 4); // 3
+lowerBound([1, 3, 3, 5], 9); // 4
+lowerBound([], 2);           // 0
+```
+
+#### Hints
+1. You can't stop when you find a match, because there might be an equal value further left. Keep shrinking until the range is a single spot.
+2. Use a half-open range: `lo = 0`, `hi = nums.length`, loop while `lo < hi`. The answer is always somewhere in `[lo, hi]`.
+3. If `nums[mid] < target`, the answer is after `mid`: `lo = mid + 1`. Otherwise `mid` might be the answer, so keep it: `hi = mid`. When `lo === hi`, return `lo`.
+
+#### Model answer
+```ts
+function search(nums: number[], target: number): number {
+  let lo = 0;
+  let hi = nums.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (nums[mid] === target) return mid;
+    if (nums[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}
+
+function lowerBound(nums: number[], target: number): number {
+  let lo = 0;
+  let hi = nums.length; // nums.length is a valid answer ("insert at the end")
+
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (nums[mid] < target) {
+      lo = mid + 1; // mid is too small, so the answer is strictly to the right
+    } else {
+      hi = mid; // mid is big enough, so it could be the answer: keep it in range
+    }
+  }
+  return lo;
+}
+
+console.log(lowerBound([1, 3, 3, 5], 3)); // 1
+console.log(lowerBound([1, 3, 3, 5], 4)); // 3
+console.log(lowerBound([1, 3, 3, 5], 9)); // 4
+console.log(lowerBound([], 2));           // 0
+```
+
+Think of the array as a row of "no" (value is smaller than `target`) followed by a row of "yes" (value is big enough). You're looking for the first "yes". Every step either moves `lo` past a "no" or pulls `hi` down onto a "yes", so the answer always stays inside `[lo, hi]`, and the range shrinks until both point at it. `hi` starts at `nums.length` because "after everything" is a legitimate answer.
+
+This version is more useful than plain search: `lowerBound` finds the first of several duplicates, tells you where to insert, and you can get plain search from it by checking whether `nums[i] === target`.
+
+Edge cases: empty array (returns 0), target below everything (returns 0), target above everything (returns `nums.length`).
+
+Time: O(log n), the same halving as before. Space: O(1).
+
+JavaScript detail: with plain `--strict`, `nums[mid]` is typed `number` even though an out-of-range index gives `undefined` at runtime. The `noUncheckedIndexedAccess` compiler option makes it `number | undefined`, which is stricter but more honest; with this loop shape `mid` is always in range.
+
+Going further: write `upperBound` (first index whose value is strictly greater than `target`). Then `upperBound - lowerBound` counts how many times `target` appears.
+
+---
+
+## Q77 · Meet in the middle
+**Topic:** Two pointers
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** two-pointers, arrays
+
+Two pointers means walking two indexes through a sequence and moving whichever one gets you closer to the goal. It turns many "check every pair" problems on sorted data into a single pass, and it's how merge sort combines its halves.
+
+### Level 1 · Pair that adds up
+#### Prompt
+Given a sorted array (smallest first) and a target, return the indexes `[i, j]` (with `i < j`) of two numbers that add up to `target`, or `null` if there are none. If more than one pair works, return any one. Use one pointer starting at each end rather than trying every pair.
+
+```ts
+function pairWithSum(nums: number[], target: number): [number, number] | null;
+```
+
+Examples:
+
+```ts
+pairWithSum([1, 2, 4, 7, 11, 15], 15); // [2, 4]   (4 + 11)
+pairWithSum([3, 3], 6);                // [0, 1]
+pairWithSum([1, 2, 3], 10);            // null
+pairWithSum([], 5);                    // null
+```
+
+#### Hints
+1. Put `left` on the smallest number and `right` on the largest. Their sum is either too small, too big, or just right.
+2. If the sum is too small, the only way to make it bigger is to move `left` right. If it's too big, move `right` left.
+3. `left = 0`, `right = nums.length - 1`; while `left < right`: `sum = nums[left] + nums[right]`; return `[left, right]` if it equals `target`; `left++` if it's smaller; otherwise `right--`. Return `null` after the loop.
+
+#### Model answer
+```ts
+function pairWithSum(nums: number[], target: number): [number, number] | null {
+  let left = 0;
+  let right = nums.length - 1;
+
+  while (left < right) {
+    const sum = nums[left] + nums[right];
+    if (sum === target) return [left, right];
+    if (sum < target) {
+      left++; // need a bigger sum: only moving left rightwards can increase it
+    } else {
+      right--; // need a smaller sum: only moving right leftwards can decrease it
+    }
+  }
+  return null;
+}
+
+console.log(pairWithSum([1, 2, 4, 7, 11, 15], 15)); // [2, 4]
+console.log(pairWithSum([3, 3], 6));                // [0, 1]
+console.log(pairWithSum([1, 2, 3], 10));            // null
+console.log(pairWithSum([], 5));                    // null
+```
+
+Why is it safe to move a pointer and never look back? If `nums[left] + nums[right]` is too small, then `nums[left]` plus *any* number at or before `right` is also too small, because those are all smaller or equal. So `nums[left]` can't be part of any answer, and you can drop it. The same argument, flipped, rules out `nums[right]` when the sum is too big. Every step rules out one number, so you never miss a pair.
+
+Edge cases: fewer than two numbers (the loop never runs), and equal numbers like `[3, 3]` (the `left < right` condition stops you pairing a number with itself).
+
+Time: O(n), because each step moves one pointer inward, so there are at most n steps, compared with about n²/2 for checking every pair. Space: O(1).
+
+JavaScript detail: the return type `[number, number] | null` is a *tuple* type: exactly two numbers. If you wrote `number[]`, TypeScript would allow an array of any length. Returning the literal `[left, right]` matches the tuple because of the declared return type.
+
+### Level 2 · Merge two sorted arrays
+#### Prompt
+Merge two sorted arrays into one sorted array, in a single pass. Don't concatenate and sort. When values are equal, take from `a` first.
+
+```ts
+function mergeSorted(a: number[], b: number[]): number[];
+```
+
+Examples:
+
+```ts
+mergeSorted([1, 4, 7], [2, 3, 9]); // [1, 2, 3, 4, 7, 9]
+mergeSorted([], [1, 2]);           // [1, 2]
+mergeSorted([1, 1], [1]);          // [1, 1, 1]
+mergeSorted([], []);               // []
+```
+
+#### Hints
+1. Use one pointer per array. The smallest remaining value is always at one of the two pointers.
+2. Loop while both pointers are in range: copy the smaller value and move that pointer. Then one array is used up.
+3. `i = 0`, `j = 0`; while `i < a.length && j < b.length`: push `a[i++]` if `a[i] <= b[j]`, else push `b[j++]`. Then push whatever is left of `a` from `i`, and of `b` from `j`.
+
+#### Model answer
+```ts
+function pairWithSum(nums: number[], target: number): [number, number] | null {
+  let left = 0;
+  let right = nums.length - 1;
+  while (left < right) {
+    const sum = nums[left] + nums[right];
+    if (sum === target) return [left, right];
+    if (sum < target) left++;
+    else right--;
+  }
+  return null;
+}
+
+function mergeSorted(a: number[], b: number[]): number[] {
+  const out: number[] = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < a.length && j < b.length) {
+    if (a[i] <= b[j]) {
+      out.push(a[i]); // <= (not <) takes from `a` on ties
+      i++;
+    } else {
+      out.push(b[j]);
+      j++;
+    }
+  }
+  // One array is used up; the rest of the other is already sorted.
+  while (i < a.length) out.push(a[i++]);
+  while (j < b.length) out.push(b[j++]);
+  return out;
+}
+
+console.log(mergeSorted([1, 4, 7], [2, 3, 9])); // [1, 2, 3, 4, 7, 9]
+console.log(mergeSorted([], [1, 2]));           // [1, 2]
+console.log(mergeSorted([1, 1], [1]));          // [1, 1, 1]
+console.log(mergeSorted([], []));               // []
+```
+
+Both arrays are sorted, so the smallest value you haven't used yet is either `a[i]` or `b[j]`: everything after each pointer is at least as big. Taking the smaller one each time keeps `out` sorted. When one array runs out, the rest of the other can be copied straight across.
+
+Edge cases: either or both arrays empty (the first loop never runs, and the tail loops copy the rest), duplicates within and across the arrays, and arrays of very different lengths.
+
+Time: O(n + m), where n and m are the two lengths, because each element is pushed exactly once. Space: O(n + m) for the output.
+
+JavaScript detail: `a[i++]` reads `a[i]` and *then* adds one to `i` (post-increment); `a[++i]` would add first and read the next element. It's compact in the tail loops, but in the main loop separate `i++` lines are easier to read. Also, concatenating and calling `.sort()` would be slower, and without a comparator it would sort numbers as strings: `[10, 9].sort()` gives `[10, 9]`.
+
+Going further: merge k sorted arrays. Merging them pairwise works; a heap does it more efficiently.
+
+---
+
+## Q78 · Best stretch
+**Topic:** Sliding window
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** sliding-window, arrays
+
+A sliding window is a range over a sequence that you move along, updating a running total as items enter and leave instead of recomputing from scratch. It's behind rolling averages, rate limiters, and "busiest five minutes" style questions.
+
+### Level 1 · Best k in a row
+#### Prompt
+Return the largest sum of any `k` consecutive numbers in `nums`. `k` is at least 1. If `nums` has fewer than `k` numbers, return `null`. Numbers may be negative. Don't re-add all `k` numbers at every position.
+
+```ts
+function maxSumOfK(nums: number[], k: number): number | null;
+```
+
+Examples:
+
+```ts
+maxSumOfK([2, 1, 5, 1, 3, 2], 3); // 9    (5 + 1 + 3)
+maxSumOfK([-4, -1, -7], 1);       // -1
+maxSumOfK([1, 2], 3);             // null
+maxSumOfK([], 1);                 // null
+```
+
+#### Hints
+1. Moving the window one step to the right changes only two numbers: one comes in on the right and one leaves on the left.
+2. Add up the first `k` numbers once. Then, for each next position, add the new number and subtract the one that just fell out.
+3. `sum = nums[0] + … + nums[k - 1]`; `best = sum`; for `i` from `k` to the end: `sum += nums[i] - nums[i - k]`; `best = Math.max(best, sum)`. Return `best`.
+
+#### Model answer
+```ts
+function maxSumOfK(nums: number[], k: number): number | null {
+  if (nums.length < k) return null;
+
+  let sum = 0;
+  for (let i = 0; i < k; i++) sum += nums[i];
+
+  let best = sum; // start from a real window, not 0, so all-negative input works
+  for (let i = k; i < nums.length; i++) {
+    sum += nums[i] - nums[i - k]; // nums[i] enters on the right, nums[i - k] leaves on the left
+    best = Math.max(best, sum);
+  }
+  return best;
+}
+
+console.log(maxSumOfK([2, 1, 5, 1, 3, 2], 3)); // 9
+console.log(maxSumOfK([-4, -1, -7], 1));       // -1
+console.log(maxSumOfK([1, 2], 3));             // null
+console.log(maxSumOfK([], 1));                 // null
+```
+
+Neighbouring windows share all but two numbers. Window `[i - k + 1 … i]` is the previous window `[i - k … i - 1]` plus `nums[i]` minus `nums[i - k]`, so each move costs one addition and one subtraction instead of `k` additions.
+
+Edge cases: fewer than `k` numbers (`null`), exactly `k` numbers (one window, the second loop doesn't run), and all-negative numbers. That's why `best` starts as the first window's sum and not 0: starting at 0 would report a sum no window has.
+
+Time: O(n), one pass with constant work per step, compared with O(n × k) for re-adding each window. Space: O(1).
+
+JavaScript detail: if you wrote `nums.slice(i, i + k).reduce((a, b) => a + b, 0)` for each window, it would be correct but O(n × k), and it creates a new array per window. Also remember to pass the `0` start value: `[].reduce((a, b) => a + b)` with no start value throws a `TypeError`.
+
+### Level 2 · Shortest stretch that's enough
+#### Prompt
+All numbers are now positive. Return the length of the shortest run of consecutive numbers whose sum is at least `target`, or `0` if no run is long enough (including for an empty array).
+
+```ts
+function shortestAtLeast(nums: number[], target: number): number;
+```
+
+Examples:
+
+```ts
+shortestAtLeast([2, 3, 1, 2, 4, 3], 7); // 2   ([4, 3])
+shortestAtLeast([1, 4, 4], 4);          // 1
+shortestAtLeast([1, 1, 1], 5);          // 0
+shortestAtLeast([], 1);                 // 0
+```
+
+#### Hints
+1. This window doesn't have a fixed size. Grow it on the right until it's big enough, then shrink it from the left while it stays big enough.
+2. Keep `left`, a running `sum`, and the best length so far. Move `right` through the array one step at a time.
+3. For each `right`: `sum += nums[right]`; then `while (sum >= target)`: record `right - left + 1` if it's shorter than your best, `sum -= nums[left]`, `left++`. Return the best, or 0 if you never recorded one.
+
+#### Model answer
+```ts
+function maxSumOfK(nums: number[], k: number): number | null {
+  if (nums.length < k) return null;
+  let sum = 0;
+  for (let i = 0; i < k; i++) sum += nums[i];
+  let best = sum;
+  for (let i = k; i < nums.length; i++) {
+    sum += nums[i] - nums[i - k];
+    best = Math.max(best, sum);
+  }
+  return best;
+}
+
+function shortestAtLeast(nums: number[], target: number): number {
+  let best = Infinity;
+  let sum = 0;
+  let left = 0;
+
+  for (let right = 0; right < nums.length; right++) {
+    sum += nums[right]; // grow: take in one more number on the right
+    while (sum >= target) {
+      best = Math.min(best, right - left + 1);
+      sum -= nums[left]; // shrink: drop the leftmost number and see if it's still enough
+      left++;
+    }
+  }
+  return best === Infinity ? 0 : best;
+}
+
+console.log(shortestAtLeast([2, 3, 1, 2, 4, 3], 7)); // 2
+console.log(shortestAtLeast([1, 4, 4], 4));          // 1
+console.log(shortestAtLeast([1, 1, 1], 5));          // 0
+console.log(shortestAtLeast([], 1));                 // 0
+```
+
+For each `right`, the inner loop finds the shortest window ending at `right` that's still big enough, recording each length as it shrinks. Positive numbers are what make this safe: adding a number can only increase the sum and removing one can only decrease it. So once the window drops below `target`, shrinking further can't help, and once a `left` has been dropped, no later window needs it back (it would only be longer).
+
+Edge cases: no window is enough (`best` stays `Infinity`, so return 0), a single number that's enough on its own (length 1), and an empty array.
+
+Time: O(n), even with the nested loop, because `left` and `right` each move forward at most n times in total. Space: O(1).
+
+JavaScript detail: `Infinity` is a real number value in JavaScript, so `Math.min(Infinity, 3)` is `3`. It's a handy "nothing found yet" starting value for a minimum, as long as you convert it back before returning.
+
+Going further: with negative numbers allowed this trick breaks, because shrinking might *increase* the sum. That version needs prefix sums and a different technique.
+
+---
+
+## Q79 · Expiring notes
+**Topic:** Time-based expiry
+**Difficulty:** Intro
+**Kind:** Build
+**Skills:** time, maps, classes
+
+Caches, sessions and login tokens all store something with a time-to-live and treat it as gone afterwards. This question builds a tiny version and shows why passing the time in, rather than reading the clock, makes code like this easy to test.
+
+### Level 1 · Set and get with expiry
+#### Prompt
+Build a store whose entries expire. A note set at `timestamp` with `ttl` is available while the current time is less than `timestamp + ttl`, and gone from `timestamp + ttl` onwards. Setting a key again replaces its value and its expiry. `get` only reads: it doesn't need to remove anything. Timestamps are plain numbers (say, milliseconds) and are passed in by the caller.
+
+```ts
+class ExpiringNotes {
+  set(key: string, value: string, timestamp: number, ttl: number): void;
+  // The value if the note exists and hasn't expired at `timestamp`, otherwise null.
+  get(key: string, timestamp: number): string | null;
+}
+```
+
+Examples:
+
+```ts
+const notes = new ExpiringNotes();
+notes.set("a", "hello", 100, 50); // expires at 150
+notes.get("a", 120);              // "hello"
+notes.get("a", 149);              // "hello"
+notes.get("a", 150);              // null
+notes.set("a", "again", 150, 10); // expires at 160
+notes.get("a", 155);              // "again"
+notes.get("missing", 0);          // null
+```
+
+Why do the methods take `timestamp` instead of calling `Date.now()`? Think about it before you look at the model answer.
+
+#### Hints
+1. Store the moment each note stops being valid, not when it was created. Then checking is a single comparison.
+2. A `Map<string, { value: string; expiresAt: number }>` keyed by note key works well.
+3. `set`: store `{ value, expiresAt: timestamp + ttl }`. `get`: look the key up; if it's missing or `timestamp >= expiresAt`, return `null`; otherwise return `value`.
+
+#### Model answer
+```ts
+type Note = { value: string; expiresAt: number };
+
+class ExpiringNotes {
+  private readonly notes = new Map<string, Note>();
+
+  set(key: string, value: string, timestamp: number, ttl: number): void {
+    this.notes.set(key, { value, expiresAt: timestamp + ttl });
+  }
+
+  get(key: string, timestamp: number): string | null {
+    const note = this.notes.get(key);
+    if (note === undefined || timestamp >= note.expiresAt) return null;
+    return note.value;
+  }
+}
+
+const notes = new ExpiringNotes();
+notes.set("a", "hello", 100, 50);
+console.log(notes.get("a", 120));     // "hello"
+console.log(notes.get("a", 149));     // "hello"
+console.log(notes.get("a", 150));     // null
+notes.set("a", "again", 150, 10);
+console.log(notes.get("a", 155));     // "again"
+console.log(notes.get("missing", 0)); // null
+```
+
+Storing `expiresAt` once, at write time, means every read is a single comparison. Calling `set` again simply overwrites the entry, which updates both the value and the expiry. The `>=` matters: the spec says the note is gone *at* `timestamp + ttl`, so 150 is already expired. Off-by-one boundaries like this are the most common bug in time-based code, so it's worth deciding them deliberately.
+
+Why take `timestamp` as a parameter? If the class called `Date.now()` itself, testing "is it gone after 50 ms?" would mean actually waiting, and the result could change depending on how fast the machine runs. With time passed in, a test can jump to any moment instantly and the same inputs always give the same output. The real app just passes `Date.now()`. This is called making time an explicit input, and it's worth doing in any code that depends on the clock.
+
+Edge cases: a missing key, a read exactly at the expiry moment, and a `ttl` of 0 (the note is expired immediately).
+
+Time: O(1) on average for both methods, since a `Map` lookup doesn't depend on how many notes there are. Space: O(n) for n stored notes.
+
+JavaScript detail: `Map.get` returns `undefined` for a missing key, and the method returns `null`. Checking `note === undefined` explicitly (rather than `!note`) makes it clear which "nothing" you mean, and TypeScript narrows `note` to `Note` on the next line.
+
+### Level 2 · Cleanup
+#### Prompt
+Expired notes still take up memory. Add `cleanup(timestamp)`, which removes every note that has expired at `timestamp` and returns how many it removed. `get` still doesn't remove anything; only `cleanup` does.
+
+```ts
+class ExpiringNotes {
+  // ...level 1 methods...
+  cleanup(timestamp: number): number;
+}
+```
+
+Examples:
+
+```ts
+const notes = new ExpiringNotes();
+notes.set("a", "A", 0, 10);  // expires at 10
+notes.set("b", "B", 0, 20);  // expires at 20
+notes.set("c", "C", 5, 100); // expires at 105
+notes.cleanup(15);           // 1   (removes "a")
+notes.cleanup(15);           // 0   (nothing new has expired)
+notes.cleanup(20);           // 1   (removes "b": it expires exactly at 20)
+notes.get("c", 20);          // "C"
+```
+
+#### Hints
+1. You need to look at every note and decide whether it has expired, using the same rule as `get`.
+2. Loop over the map's entries with `for (const [key, note] of this.notes)` and delete the expired ones, counting as you go.
+3. `removed = 0`; for each `[key, note]`: if `timestamp >= note.expiresAt`, `this.notes.delete(key)` and `removed++`. Return `removed`.
+
+#### Model answer
+```ts
+type Note = { value: string; expiresAt: number };
+
+class ExpiringNotes {
+  private readonly notes = new Map<string, Note>();
+
+  set(key: string, value: string, timestamp: number, ttl: number): void {
+    this.notes.set(key, { value, expiresAt: timestamp + ttl });
+  }
+
+  get(key: string, timestamp: number): string | null {
+    const note = this.notes.get(key);
+    if (note === undefined || this.isExpired(note, timestamp)) return null;
+    return note.value;
+  }
+
+  cleanup(timestamp: number): number {
+    let removed = 0;
+    for (const [key, note] of this.notes) {
+      if (this.isExpired(note, timestamp)) {
+        this.notes.delete(key); // safe: deleting during a Map's for...of is allowed
+        removed++;
+      }
+    }
+    return removed;
+  }
+
+  private isExpired(note: Note, timestamp: number): boolean {
+    return timestamp >= note.expiresAt;
+  }
+}
+
+const notes = new ExpiringNotes();
+notes.set("a", "A", 0, 10);
+notes.set("b", "B", 0, 20);
+notes.set("c", "C", 5, 100);
+console.log(notes.cleanup(15));   // 1
+console.log(notes.cleanup(15));   // 0
+console.log(notes.cleanup(20));   // 1
+console.log(notes.get("c", 20));  // "C"
+```
+
+`cleanup` walks every note and removes the ones `get` would already treat as missing. Pulling the rule into one `isExpired` method means `get` and `cleanup` can never disagree about the boundary, which is easy to get wrong if the comparison is written twice.
+
+Edge cases: an empty store (returns 0), calling `cleanup` twice with the same time (the second call finds nothing), and a note expiring exactly at `timestamp` (removed, matching `get`).
+
+Time: O(n) per `cleanup`, since it has to look at every note once. Space: O(1) extra.
+
+JavaScript detail: deleting from a `Map` while looping over it with `for...of` is well defined: the loop just won't visit entries that were deleted. Removing items from an *array* while looping over it by index is a classic bug (you skip the element after each removal), so this is one place where `Map` is friendlier.
+
+Going further: real caches avoid scanning everything by keeping notes ordered by expiry (for example in a heap) so cleanup only touches the ones that have actually expired.
+
+---
+
+## Q80 · Who can I reach?
+**Topic:** Breadth-first search
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** graphs, stacks-queues
+
+A graph is a set of things (nodes) and connections between them (edges). Breadth-first search (BFS) explores a graph outward in rings, nearest first, and it's behind "people you may know", network routing, and finding which parts of a system depend on each other.
+
+### Level 1 · Everyone reachable
+#### Prompt
+Friendships are given as pairs of names, and they go both ways. First build an adjacency list (each person mapped to their direct friends). Then list everyone reachable from `start` through any chain of friendships, not including `start`, sorted alphabetically. Someone with no friends, or not in the list at all, reaches nobody.
+
+```ts
+function buildGraph(pairs: [string, string][]): Map<string, string[]>;
+function reachable(pairs: [string, string][], start: string): string[];
+```
+
+Examples:
+
+```ts
+const pairs: [string, string][] = [
+  ["ana", "ben"],
+  ["ben", "cy"],
+  ["dee", "eli"],
+];
+
+buildGraph(pairs);
+// Map { "ana" => ["ben"], "ben" => ["ana", "cy"], "cy" => ["ben"], "dee" => ["eli"], "eli" => ["dee"] }
+
+reachable(pairs, "ana"); // ["ben", "cy"]
+reachable(pairs, "eli"); // ["dee"]
+reachable(pairs, "zoe"); // []
+```
+
+#### Hints
+1. Use a queue of people to visit, and a set of people you've already seen so you never visit anyone twice (friendships form loops).
+2. Build the graph by adding each pair in both directions. Then start the queue with `start` and mark `start` as seen.
+3. While the queue isn't empty: take the front person, and for each friend not in `seen`, add them to `seen` and to the back of the queue. At the end, `seen` without `start`, sorted, is the answer.
+
+#### Model answer
+```ts
+function buildGraph(pairs: [string, string][]): Map<string, string[]> {
+  const graph = new Map<string, string[]>();
+  const link = (from: string, to: string): void => {
+    const friends = graph.get(from);
+    if (friends === undefined) graph.set(from, [to]);
+    else friends.push(to);
+  };
+  for (const [a, b] of pairs) {
+    link(a, b); // friendship goes both ways, so add both directions
+    link(b, a);
+  }
+  return graph;
+}
+
+function reachable(pairs: [string, string][], start: string): string[] {
+  const graph = buildGraph(pairs);
+  const seen = new Set<string>([start]);
+  const queue: string[] = [start];
+
+  // Read from the front with an index instead of queue.shift(), which is O(n).
+  for (let head = 0; head < queue.length; head++) {
+    const person = queue[head];
+    for (const friend of graph.get(person) ?? []) {
+      if (!seen.has(friend)) {
+        seen.add(friend); // mark when queued, so nobody is queued twice
+        queue.push(friend);
+      }
+    }
+  }
+
+  seen.delete(start);
+  return [...seen].sort();
+}
+
+const pairs: [string, string][] = [["ana", "ben"], ["ben", "cy"], ["dee", "eli"]];
+console.log(buildGraph(pairs));
+console.log(reachable(pairs, "ana")); // ["ben", "cy"]
+console.log(reachable(pairs, "eli")); // ["dee"]
+console.log(reachable(pairs, "zoe")); // []
+```
+
+The adjacency list answers "who are this person's friends?" in one lookup, which is the only question the search ever asks. BFS then works outward from `start`: everyone in the queue is someone you've reached but not yet expanded. The `seen` set is what stops it running forever: ana is ben's friend and ben is ana's, so without it they'd keep adding each other. Marking people as seen when you *queue* them (not when you take them out) means nobody is queued twice.
+
+Edge cases: an unknown `start` (no entry in the graph, so `?? []` gives no friends and the answer is `[]`), separate groups that don't connect, and duplicate pairs (harmless, the set ignores repeats).
+
+Time: O(V + E), where V is the number of people and E the number of friendships, because each person is queued once and each friendship is looked at from both ends once. Space: O(V + E) for the graph, the set and the queue.
+
+JavaScript detail: `queue.shift()` removes the first element but has to move every other element down one place, so it's O(n) on large arrays. Reading with a `head` index that moves forward keeps each step O(1). Also, `.sort()` with no comparator is fine here because these are strings; for numbers it would sort them as text.
+
+### Level 2 · Fewest hops
+#### Prompt
+Return the smallest number of friendships you need to go through to get from `from` to `to`, or `-1` if `to` can't be reached. A person is 0 hops from themselves.
+
+```ts
+function fewestHops(pairs: [string, string][], from: string, to: string): number;
+```
+
+Examples, using `pairs` from level 1:
+
+```ts
+fewestHops(pairs, "ana", "cy");  // 2   (ana → ben → cy)
+fewestHops(pairs, "ana", "ben"); // 1
+fewestHops(pairs, "ana", "ana"); // 0
+fewestHops(pairs, "ana", "eli"); // -1
+```
+
+#### Hints
+1. BFS visits people in order of distance: everyone 1 hop away, then everyone 2 hops away, and so on. So the first time you reach `to` is the shortest way there.
+2. Replace the `seen` set with a `Map<string, number>` from each person to their distance from `from`.
+3. Start with `dist.set(from, 0)`. When you take `person` off the queue, each unseen friend gets `dist.get(person)! + 1`. Return that as soon as the friend is `to`. Return `-1` if the queue runs out.
+
+#### Model answer
+```ts
+function buildGraph(pairs: [string, string][]): Map<string, string[]> {
+  const graph = new Map<string, string[]>();
+  const link = (from: string, to: string): void => {
+    const friends = graph.get(from);
+    if (friends === undefined) graph.set(from, [to]);
+    else friends.push(to);
+  };
+  for (const [a, b] of pairs) {
+    link(a, b);
+    link(b, a);
+  }
+  return graph;
+}
+
+function reachable(pairs: [string, string][], start: string): string[] {
+  const graph = buildGraph(pairs);
+  const seen = new Set<string>([start]);
+  const queue: string[] = [start];
+  for (let head = 0; head < queue.length; head++) {
+    for (const friend of graph.get(queue[head]) ?? []) {
+      if (!seen.has(friend)) {
+        seen.add(friend);
+        queue.push(friend);
+      }
+    }
+  }
+  seen.delete(start);
+  return [...seen].sort();
+}
+
+function fewestHops(pairs: [string, string][], from: string, to: string): number {
+  if (from === to) return 0;
+  const graph = buildGraph(pairs);
+  const dist = new Map<string, number>([[from, 0]]); // doubles as the "seen" set
+  const queue: string[] = [from];
+
+  for (let head = 0; head < queue.length; head++) {
+    const person = queue[head];
+    const next = (dist.get(person) ?? 0) + 1;
+    for (const friend of graph.get(person) ?? []) {
+      if (dist.has(friend)) continue;
+      if (friend === to) return next; // first time we reach `to` is the shortest route
+      dist.set(friend, next);
+      queue.push(friend);
+    }
+  }
+  return -1;
+}
+
+const pairs: [string, string][] = [["ana", "ben"], ["ben", "cy"], ["dee", "eli"]];
+console.log(fewestHops(pairs, "ana", "cy"));  // 2
+console.log(fewestHops(pairs, "ana", "ben")); // 1
+console.log(fewestHops(pairs, "ana", "ana")); // 0
+console.log(fewestHops(pairs, "ana", "eli")); // -1
+```
+
+A queue is first-in-first-out, so BFS finishes everyone at distance 1 before it starts on anyone at distance 2, and so on. That means the first time `to` appears, you got there by the shortest route: any shorter route would have been explored earlier. Each newly found person is exactly one hop further than the person who found them, so the distance map fills in as you go.
+
+Edge cases: `from === to` (0 without searching), unreachable people (the queue empties, return `-1`), and names that aren't in any pair.
+
+Time: O(V + E), the same single pass as level 1, and often less because it stops as soon as it finds `to`. Space: O(V + E).
+
+JavaScript detail: `new Map([[from, 0]])` takes an array of `[key, value]` pairs, the same shape `map.entries()` produces, so you can build a map with starting contents in one expression. The same works for `new Set([start])`.
+
+Going further: return the actual path, not just its length, by storing who found each person and walking that back from `to`.
+
+---
+
+## Q81 · Sleep and wait
+**Topic:** Promises
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** async
+
+A promise is a value that arrives later. Choosing whether to wait for async work one piece at a time or start it all together is one of the most common performance decisions in real code: loading data for a page, calling several APIs, or reading many files.
+
+### Level 1 · One after another, or all at once
+#### Prompt
+Write `sleep(ms)`, a promise that resolves after `ms` milliseconds. Then write two runners. Each takes a list of *task functions* (each returns a promise of a string) and returns the results in the same order as the tasks, plus how many milliseconds the whole run took. `runInSequence` waits for each task before starting the next; `runTogether` starts them all at once. An empty list gives `[]` straight away.
+
+```ts
+function sleep(ms: number): Promise<void>;
+
+type Task = () => Promise<string>;
+type Run = { results: string[]; elapsedMs: number };
+
+function runInSequence(tasks: Task[]): Promise<Run>;
+function runTogether(tasks: Task[]): Promise<Run>;
+```
+
+Examples:
+
+```ts
+const after = (ms: number, name: string): Task => async () => {
+  await sleep(ms);
+  return name;
+};
+const tasks = [after(100, "a"), after(200, "b"), after(50, "c")];
+
+await runInSequence(tasks); // { results: ["a", "b", "c"], elapsedMs: about 350 }
+await runTogether(tasks);   // { results: ["a", "b", "c"], elapsedMs: about 200 }
+await runTogether([]);      // { results: [], elapsedMs: about 0 }
+```
+
+Timings will be a few milliseconds over, because timers are never exact.
+
+#### Hints
+1. `sleep` wraps `setTimeout` in `new Promise`. Note that the tasks are *functions*: a task doesn't start until you call it.
+2. For the sequence, `await` each task inside a `for...of` loop. For running together, call every task first, then wait for all the promises at once.
+3. `runTogether`: `const results = await Promise.all(tasks.map((task) => task()))`. Measure time with `performance.now()` before and after.
+
+#### Model answer
+```ts
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+type Task = () => Promise<string>;
+type Run = { results: string[]; elapsedMs: number };
+
+async function runInSequence(tasks: Task[]): Promise<Run> {
+  const start = performance.now();
+  const results: string[] = [];
+  for (const task of tasks) {
+    results.push(await task()); // the next task isn't started until this one finishes
+  }
+  return { results, elapsedMs: performance.now() - start };
+}
+
+async function runTogether(tasks: Task[]): Promise<Run> {
+  const start = performance.now();
+  // Calling every task starts them all; Promise.all waits for the slowest one.
+  const results = await Promise.all(tasks.map((task) => task()));
+  return { results, elapsedMs: performance.now() - start };
+}
+
+const after = (ms: number, name: string): Task => async () => {
+  await sleep(ms);
+  return name;
+};
+const tasks = [after(100, "a"), after(200, "b"), after(50, "c")];
+
+const seq = await runInSequence(tasks);
+console.log(seq.results, Math.round(seq.elapsedMs)); // ["a", "b", "c"] ~350
+const all = await runTogether(tasks);
+console.log(all.results, Math.round(all.elapsedMs)); // ["a", "b", "c"] ~200
+console.log((await runTogether([])).results);        // []
+```
+
+`sleep` turns a callback-style timer into a promise: `setTimeout` calls `resolve` after `ms`, and anything awaiting the promise carries on. In `runInSequence`, each `await` pauses the loop, so the waits add up: 100 + 200 + 50. In `runTogether`, `tasks.map((task) => task())` starts all three timers immediately, so they wait side by side and the total is the longest one, 200. `Promise.all` returns results in the order of the input array, not the order they finished, which is why "c" (the fastest) still comes last.
+
+This is why the tasks are functions and not promises. A promise is already running by the time you have it, so a list of promises could never be run "in sequence". Wrapping work in a function lets the caller decide when it starts.
+
+Edge cases: an empty list (`Promise.all([])` resolves immediately with `[]`), and a task that rejects: with `Promise.all`, the first rejection rejects the whole thing.
+
+Time: sequence takes the *sum* of the task durations and together takes the *maximum*; the actual CPU work is tiny either way. Space: O(n) for the results.
+
+JavaScript detail: `[1, 2, 3].forEach(async (x) => { await … })` does *not* run in sequence: `forEach` ignores the promises its callback returns, so everything starts at once and nothing waits. Use `for...of` with `await` for sequence, and `Promise.all` with `map` for concurrency.
+
+### Level 2 · Give up after a while
+#### Prompt
+Write `withTimeout`, which resolves or rejects the same way as `promise` if it settles within `ms` milliseconds, and otherwise rejects with `new Error("Timed out after <ms>ms")`. Don't leave the timer running once the promise has settled.
+
+```ts
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T>;
+```
+
+Examples:
+
+```ts
+await withTimeout(sleep(50).then(() => "ok"), 100);   // "ok"
+await withTimeout(sleep(200).then(() => "late"), 100); // rejects: Error("Timed out after 100ms")
+await withTimeout(Promise.reject(new Error("boom")), 100); // rejects: Error("boom")
+```
+
+#### Hints
+1. You want whichever happens first: the promise settles, or the timer fires. `Promise.race` settles the same way as the first promise in its list to settle.
+2. Make a second promise that rejects from inside a `setTimeout`, and race the two. Keep the timer's id so you can cancel it.
+3. `let timer`; `const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error(…)), ms); })`; `return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))`.
+
+#### Model answer
+```ts
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+type Task = () => Promise<string>;
+type Run = { results: string[]; elapsedMs: number };
+
+async function runInSequence(tasks: Task[]): Promise<Run> {
+  const start = performance.now();
+  const results: string[] = [];
+  for (const task of tasks) results.push(await task());
+  return { results, elapsedMs: performance.now() - start };
+}
+
+async function runTogether(tasks: Task[]): Promise<Run> {
+  const start = performance.now();
+  const results = await Promise.all(tasks.map((task) => task()));
+  return { results, elapsedMs: performance.now() - start };
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Timed out after ${ms}ms`)), ms);
+  });
+  // Whichever settles first wins; either way, stop the timer.
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+console.log(await withTimeout(sleep(50).then(() => "ok"), 100)); // "ok"
+try {
+  await withTimeout(sleep(200).then(() => "late"), 100);
+} catch (error) {
+  console.log((error as Error).message); // "Timed out after 100ms"
+}
+try {
+  await withTimeout(Promise.reject(new Error("boom")), 100);
+} catch (error) {
+  console.log((error as Error).message); // "boom"
+}
+```
+
+`Promise.race` settles as soon as the first promise in its list does, copying its result or its error. The `timeout` promise can only ever reject, so if it wins you get the timeout error; if the real promise wins, you get its value or its own error. `.finally` runs in both cases and cancels the timer. Without that, every fast call would leave a timer waiting in the background, and in Node or Bun a pending timer can keep a script from exiting.
+
+The timeout doesn't *stop* the slow work: the `sleep(200)` still finishes in the background, and its result is ignored. Actually cancelling work needs the work to cooperate, usually through an `AbortSignal`.
+
+Edge cases: a promise that rejects quickly (its own error comes through, not the timeout), and `ms` of 0 (anything that isn't already settled times out).
+
+Time: settles after at most about `ms` milliseconds. Space: O(1).
+
+JavaScript detail: `Promise<never>` says "this promise never resolves with a value", which is exactly right for a promise that can only reject. Because `never` disappears in a union, `Promise.race([promise, timeout])` is typed `Promise<T>` with no cast. `ReturnType<typeof setTimeout>` is used for the timer because browsers return a number and Node returns an object.
+
+Going further: write `retry(task, attempts)`, which calls `task` again when it rejects, up to `attempts` times, waiting a little longer between each try.
+
+---
+
+## Q82 · Read the settings
+**Topic:** Parsing
+**Difficulty:** Intro
+**Kind:** Classic
+**Skills:** parsing, strings
+
+Parsing means turning text into structured data. Config files, query strings, cookies and command-line flags are all small formats like this, and the work is mostly splitting carefully and deciding what to do with input that doesn't fit.
+
+### Level 1 · Parse into an object
+#### Prompt
+Settings arrive as one string of `key=value` segments separated by `;`. Parse them into an object:
+
+- Trim whitespace around segments, keys and values.
+- Ignore empty segments (for example from `;;` or a trailing `;`).
+- Split each segment on its *first* `=`, so values may contain `=`.
+- Convert `true` and `false` to booleans, and whole or decimal numbers like `3`, `-2` or `0.5` to numbers. Everything else stays a string.
+- If a segment has no `=` or an empty key, throw an `Error`.
+- If a key appears twice, the last one wins. An empty input gives `{}`.
+
+```ts
+type Settings = Record<string, string | number | boolean>;
+
+function parseSettings(input: string): Settings;
+```
+
+Examples:
+
+```ts
+parseSettings("name=coding; retries=3; debug=true");
+// { name: "coding", retries: 3, debug: true }
+
+parseSettings("  a = 1 ;; b = hello world ; url=x=y; ");
+// { a: 1, b: "hello world", url: "x=y" }
+
+parseSettings("");      // {}
+parseSettings("oops");  // throws Error
+```
+
+#### Hints
+1. Do it in stages: split into segments, clean each one up, split it into a key and a value, then convert the value.
+2. `input.split(";")` gives the segments. For each, `trim()` it, skip it if empty, and find the first `=` with `indexOf("=")`.
+3. `key = segment.slice(0, eq).trim()`, `raw = segment.slice(eq + 1).trim()`. Write a small `convert(raw)`: `"true"` → `true`, `"false"` → `false`, matches `/^-?\d+(\.\d+)?$/` → `Number(raw)`, otherwise `raw`.
+
+#### Model answer
+```ts
+type Settings = Record<string, string | number | boolean>;
+
+function convert(raw: string): string | number | boolean {
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  if (/^-?\d+(\.\d+)?$/.test(raw)) return Number(raw);
+  return raw;
+}
+
+function parseSettings(input: string): Settings {
+  const settings: Settings = {};
+
+  for (const part of input.split(";")) {
+    const segment = part.trim();
+    if (segment === "") continue; // empty segments are allowed and ignored
+
+    const eq = segment.indexOf("="); // first "=" only, so values may contain "="
+    if (eq === -1) throw new Error(`Missing "=" in segment "${segment}"`);
+
+    const key = segment.slice(0, eq).trim();
+    if (key === "") throw new Error(`Empty key in segment "${segment}"`);
+
+    settings[key] = convert(segment.slice(eq + 1).trim());
+  }
+  return settings;
+}
+
+console.log(parseSettings("name=coding; retries=3; debug=true"));
+// { name: "coding", retries: 3, debug: true }
+console.log(parseSettings("  a = 1 ;; b = hello world ; url=x=y; "));
+// { a: 1, b: "hello world", url: "x=y" }
+console.log(parseSettings("")); // {}
+try {
+  parseSettings("oops");
+} catch (error) {
+  console.log((error as Error).message); // Missing "=" in segment "oops"
+}
+```
+
+Each stage does one small job: split, trim, skip blanks, find the key and value, convert. Keeping `convert` separate means the "what type is this?" rules live in one place you can test on their own. Splitting on the first `=` with `indexOf` and `slice` (rather than `split("=")`) keeps values like `x=y` intact.
+
+Edge cases: empty input (`"".split(";")` is `[""]`, which is skipped), trailing or doubled `;`, spaces around `=`, an empty value like `a=` (kept as the empty string `""`), and repeated keys (the later assignment overwrites).
+
+Time: O(n), where n is the length of the input, since each character is looked at a constant number of times by splitting, trimming and slicing. Space: O(n) for the segments and the result.
+
+JavaScript detail: JavaScript's built-in number conversions are surprisingly loose. `Number("")` and `Number("  ")` are both `0`, `Number("0x10")` is `16`, and `parseInt("3abc")` is `3`. That's why the answer checks the shape with a regular expression before calling `Number`, so only text that really looks like a number becomes one.
+
+### Level 2 · Report problems instead of throwing
+#### Prompt
+Throwing on the first bad segment hides any others. Write `parseSettingsSafe`, which keeps every good segment and returns a list of the bad ones. `position` is the segment's 1-based number in `input.split(";")`, counting empty segments too, so it matches what someone would count by eye. `reason` is `"missing ="` or `"empty key"`.
+
+```ts
+type SettingsError = { position: number; segment: string; reason: string };
+
+function parseSettingsSafe(input: string): { settings: Settings; errors: SettingsError[] };
+```
+
+Examples:
+
+```ts
+parseSettingsSafe("a=1; oops; =2; b=x");
+// {
+//   settings: { a: 1, b: "x" },
+//   errors: [
+//     { position: 2, segment: "oops", reason: "missing =" },
+//     { position: 3, segment: "=2", reason: "empty key" },
+//   ],
+// }
+
+parseSettingsSafe("debug=false");
+// { settings: { debug: false }, errors: [] }
+
+parseSettingsSafe("");
+// { settings: {}, errors: [] }
+```
+
+#### Hints
+1. Same loop as before, but where you threw, record the problem and `continue` to the next segment.
+2. You need the segment's number, so loop with an index: `input.split(";").forEach((part, i) => …)` or `for (const [i, part] of parts.entries())`.
+3. Push `{ position: i + 1, segment, reason }` into an `errors` array instead of throwing. Return `{ settings, errors }` at the end.
+
+#### Model answer
+```ts
+type Settings = Record<string, string | number | boolean>;
+type SettingsError = { position: number; segment: string; reason: string };
+
+function convert(raw: string): string | number | boolean {
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  if (/^-?\d+(\.\d+)?$/.test(raw)) return Number(raw);
+  return raw;
+}
+
+function parseSettings(input: string): Settings {
+  const settings: Settings = {};
+  for (const part of input.split(";")) {
+    const segment = part.trim();
+    if (segment === "") continue;
+    const eq = segment.indexOf("=");
+    if (eq === -1) throw new Error(`Missing "=" in segment "${segment}"`);
+    const key = segment.slice(0, eq).trim();
+    if (key === "") throw new Error(`Empty key in segment "${segment}"`);
+    settings[key] = convert(segment.slice(eq + 1).trim());
+  }
+  return settings;
+}
+
+function parseSettingsSafe(input: string): { settings: Settings; errors: SettingsError[] } {
+  const settings: Settings = {};
+  const errors: SettingsError[] = [];
+
+  for (const [i, part] of input.split(";").entries()) {
+    const segment = part.trim();
+    if (segment === "") continue;
+    const position = i + 1; // 1-based, counting empty segments, to match counting by eye
+
+    const eq = segment.indexOf("=");
+    if (eq === -1) {
+      errors.push({ position, segment, reason: "missing =" });
+      continue;
+    }
+    const key = segment.slice(0, eq).trim();
+    if (key === "") {
+      errors.push({ position, segment, reason: "empty key" });
+      continue;
+    }
+    settings[key] = convert(segment.slice(eq + 1).trim());
+  }
+  return { settings, errors };
+}
+
+console.log(JSON.stringify(parseSettingsSafe("a=1; oops; =2; b=x")));
+// {"settings":{"a":1,"b":"x"},"errors":[{"position":2,"segment":"oops","reason":"missing ="},{"position":3,"segment":"=2","reason":"empty key"}]}
+console.log(JSON.stringify(parseSettingsSafe("debug=false")));
+// {"settings":{"debug":false},"errors":[]}
+console.log(JSON.stringify(parseSettingsSafe("")));
+// {"settings":{},"errors":[]}
+```
+
+The structure is identical to level 1; the only change is what happens on bad input. Instead of stopping, each problem becomes a piece of data with enough context (where it was, what it said, what was wrong) for someone to fix their input in one go. This "collect errors and keep going" style is how compilers and form validators report every problem at once rather than one per attempt.
+
+Edge cases: an all-bad input (empty `settings`, every segment in `errors`), empty segments (skipped, but still counted for `position`), and an empty input.
+
+Time: O(n) in the length of the input, the same as level 1. Space: O(n) for the result and the errors.
+
+JavaScript detail: `array.entries()` yields `[index, value]` pairs, so `for (const [i, part] of parts.entries())` gives you the index without falling back to a classic `for (let i = 0; …)` loop. Also, a plain object as a lookup has a gotcha: a key named `__proto__` is treated specially by `{}`. If keys come from untrusted input, a `Map` or `Object.create(null)` avoids that.
+
+Going further: report the *character* offset of each bad segment within `input` instead of its segment number, so an editor could underline it.
+
+---

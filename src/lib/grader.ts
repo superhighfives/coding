@@ -1,7 +1,7 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import type { Feedback, Level } from "#/db/schema";
+import { type ClaudeOptions, createClient, MODEL } from "./claude";
 import { PASS_SCORE } from "./picker";
 
 /**
@@ -10,7 +10,7 @@ import { PASS_SCORE } from "./picker";
  * passes, so the whole flow still works offline.
  */
 
-export const MODEL = "claude-sonnet-5-5";
+export { MODEL };
 
 export interface GradeInput {
 	title: string;
@@ -34,7 +34,7 @@ const FeedbackSchema = z.object({
 	goingFurther: z.string(),
 });
 
-const SYSTEM = `You review answers to daily TypeScript practice problems. The person is brushing up on Node, JavaScript and TypeScript by solving one problem a day and replying with code (sometimes pseudocode or a plan). Problems are often built in levels: each level extends the code from the last, so a design that makes the next level easy matters.
+const SYSTEM = `You review answers to daily TypeScript practice problems. The person is brushing up on Node, JavaScript and TypeScript by solving one problem a day and replying with code (sometimes pseudocode or a plan). Problems are often built in levels: each level extends the code from the last, so a design that makes the next level easy matters. They're newer to this kind of problem solving, so explain the why behind each point in a sentence, the way a patient senior engineer would, and name the general pattern when it helps (for example "this is the classic sliding-window shape").
 
 Score from 1 to 5:
 5: Correct for everything the level specifies, including edge cases. Clean, idiomatic TypeScript a teammate would approve as is.
@@ -89,19 +89,9 @@ function describe(input: GradeInput): string {
 	return parts.join("\n\n");
 }
 
-export function createGrader(opts: {
-	apiKey?: string;
-	baseURL?: string;
-	workspaceId?: string; // for keys that aren't scoped to a workspace
-}): Grader {
-	if (!opts.apiKey) return placeholderGrader;
-	const client = new Anthropic({
-		apiKey: opts.apiKey,
-		baseURL: opts.baseURL || undefined,
-		defaultHeaders: opts.workspaceId
-			? { "anthropic-workspace-id": opts.workspaceId }
-			: undefined,
-	});
+export function createGrader(opts: ClaudeOptions): Grader {
+	const client = createClient(opts);
+	if (!client) return placeholderGrader;
 	return async (input) => {
 		const response = await client.beta.messages.parse({
 			model: MODEL,

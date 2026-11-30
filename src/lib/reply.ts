@@ -8,6 +8,10 @@ export type Reply =
 	| { kind: "answer" } // show the model answer
 	| { kind: "next" } // send a new question now
 	| { kind: "next-level" } // move on without passing
+	| { kind: "step" } // the next walkthrough step
+	| { kind: "primer" }
+	| { kind: "starter" }
+	| { kind: "tutor"; text: string } // "stuck: …", talk it through
 	| { kind: "submit"; text: string }
 	| { kind: "empty" };
 
@@ -17,7 +21,16 @@ const COMMANDS: Record<string, Reply["kind"]> = {
 	next: "next",
 	"next level": "next-level",
 	skip: "next-level",
+	step: "step",
+	"next step": "step",
+	primer: "primer",
+	lesson: "primer",
+	starter: "starter",
+	"starter code": "starter",
 };
+
+/** "stuck", "help" or "?" at the start means you want to talk it through. */
+const TUTOR = /^(?:stuck|help|\?)(?=$|[\s:,.!?-])[\s:,.!?-]*/i;
 
 export function parseReply(body: string): Reply {
 	const text = stripQuoted(body);
@@ -29,6 +42,14 @@ export function parseReply(body: string): Reply {
 		.trim();
 	const command = COMMANDS[word];
 	if (command) return { kind: command } as Reply;
+	const tutor = text.match(TUTOR);
+	if (tutor) {
+		const rest = text.slice(tutor[0].length).trim();
+		return {
+			kind: "tutor",
+			text: rest || "I'm stuck and don't know where to start.",
+		};
+	}
 	return { kind: "submit", text };
 }
 

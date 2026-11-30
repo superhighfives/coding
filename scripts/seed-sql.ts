@@ -9,6 +9,7 @@ export function upsertSql(qs: ParsedQuestion[], now = Date.now()): string {
 		"topic",
 		"difficulty",
 		"kind",
+		"skills",
 		"intro",
 		"levels",
 		"updated_at",
@@ -24,11 +25,12 @@ export function upsertSql(qs: ParsedQuestion[], now = Date.now()): string {
 				s(q.topic),
 				s(q.difficulty),
 				s(q.kind),
+				s(JSON.stringify(q.skills)),
 				s(q.intro),
 				s(JSON.stringify(q.levels)),
 				now,
 			].join(", ");
-			return `INSERT INTO questions (id, num, title, topic, difficulty, kind, intro, levels, updated_at) VALUES (${values}) ON CONFLICT(id) DO UPDATE SET ${updates};`;
+			return `INSERT INTO questions (id, num, title, topic, difficulty, kind, skills, intro, levels, updated_at) VALUES (${values}) ON CONFLICT(id) DO UPDATE SET ${updates};`;
 		})
 		.join("\n");
 }
