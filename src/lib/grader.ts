@@ -10,7 +10,7 @@ import { PASS_SCORE } from "./picker";
  * passes, so the whole flow still works offline.
  */
 
-export const MODEL = "claude-opus-5-5";
+export const MODEL = "claude-sonnet-5-5";
 
 export interface GradeInput {
 	title: string;

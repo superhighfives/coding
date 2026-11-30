@@ -14,7 +14,7 @@ I've never done a coding interview. I picked up a copy of _Cracking the Coding I
 - **Questions stack up:** a new one arrives every morning whether or not you've finished the last. Each thread routes to its own question, so you can work on several at once.
 - **Web view** (behind Cloudflare Access): the latest question, the whole bank with your best scores, a TypeScript editor with hints, skip and the model answer, and every past attempt. "Email me one now" sends one on demand.
 
-It's built with TanStack Start on Cloudflare Workers, D1 with Drizzle, Cloudflare Email Sending (outbound) and Email Routing (inbound), and the Claude API (`claude-opus-5-5`, structured output) for feedback. Tooling is Bun, Biome, Vite, Tailwind and Vitest.
+It's built with TanStack Start on Cloudflare Workers, D1 with Drizzle, Cloudflare Email Sending (outbound) and Email Routing (inbound), and the Claude API (`claude-sonnet-5-5`, structured output) for feedback. Tooling is Bun, Biome, Vite, Tailwind and Vitest.
 
 ## Run it locally
 
@@ -75,7 +75,7 @@ See [SETUP.md](SETUP.md).
 | Daily pick and send                       | `src/lib/daily.ts`, `src/lib/picker.ts`                           |
 | Runs, levels, hints, skips                | `src/lib/runs.ts`                                                 |
 | Inbound replies                           | `src/lib/inbound.ts`, `src/lib/reply.ts`                          |
-| Feedback                                  | `src/lib/grader.ts` (`claude-opus-5-5`, structured JSON output)   |
+| Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output)   |
 | Emails                                    | `src/lib/emails.ts`, `src/lib/markdown.ts`, `src/lib/mailer.ts`   |
 | Web pages                                 | `src/routes/index.tsx`, `src/routes/q.$id.tsx`, `src/components/` |
 | Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                             |
