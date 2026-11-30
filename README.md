@@ -4,6 +4,74 @@ One TypeScript problem a day, by email. Reply with your code and Claude reviews 
 
 I've never done a coding interview. I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell and realised I probably wouldn't do particularly well, so I wanted to brush up on my Node, JavaScript and TypeScript. This is how I'm doing it: a problem lands in my inbox every morning, I reply when I've got something, and I get proper feedback back. It's built to be self-hosted, so you can run your own.
 
+![The web view: the latest question, training wheels by skill, and the question bank](docs/screenshots/home.png)
+
+## What it looks like
+
+### A question arrives
+
+Every morning a question lands in your inbox: the prompt, worked examples and, while you're starting out, a short primer on the idea behind it and starter code to fill in. The same question is on the web view, with an editor.
+
+<p>
+  <img src="docs/screenshots/email-question.png" alt="A question email: the prompt, a primer on counting with a Map, and starter code" width="49%" />
+  <img src="docs/screenshots/question.png" alt="The same question on the web view" width="49%" />
+</p>
+
+### You reply with code, and get a real review
+
+Reply to the email with whatever you've got. Here's a first go at the word-counting question that splits on single spaces:
+
+```ts
+function countWords(sentence: string): Map<string, number> {
+	const counts = new Map<string, number>();
+	for (const word of sentence.toLowerCase().split(" ")) {
+		counts.set(word, (counts.get(word) ?? 0) + 1);
+	}
+	return counts;
+}
+```
+
+A few seconds later, in the same thread:
+
+> **■■□□□ 2/5 · Level 1 · Tally every word**
+>
+> The Map tally loop is the right shape and gets the first example right, but splitting on a single space breaks the whitespace rule, so two of the three examples return wrong results.
+>
+> **Bugs, edge cases, design**
+>
+> - `split(" ")` splits on every single space, so runs of spaces create empty-string tokens that get counted. `countWords("  Go go   GO  ")` returns `Map { "" => 6, "go" => 3 }` instead of `Map { "go" => 3 }`. Fix: split on `/\s+/`, which treats a run of whitespace as one separator.
+> - The empty sentence breaks too: `"".split(" ")` is `[""]`, so `countWords("")` returns `Map { "" => 1 }` instead of an empty map. …
+
+Below 3/5 you revise and resubmit. At 3 or more you get the model answer for that level and the next level unlocks.
+
+<p align="center">
+  <img src="docs/screenshots/email-feedback.png" alt="The full feedback email: what works, bugs and edge cases, complexity, and a question to take it further" width="60%" />
+</p>
+
+### Stuck? Training wheels
+
+Each level can come with a primer on the idea behind it, written for this level but using a different example so it doesn't give the answer away, and starter code with the logic left as plain-English TODOs.
+
+![Training wheels on the web view: a primer on counting with a Map, then picking a winner](docs/screenshots/training-wheels.png)
+
+![Starter code with TODOs describing what each part needs to do](docs/screenshots/starter.png)
+
+Reply `step` (or use the web view) to work through a level one step at a time, trying each step before you see how to think about it. Or say where you're stuck and talk it through. The tutor nudges; it doesn't hand over the answer:
+
+> **You:** stuck: once I have the counts, how do I pick the winner when two words tie?
+>
+> **Tutor:** Good question, and you've already got the hard part if you have the counts. Here's a way to think about it: picture walking through the map one entry at a time, holding a "best so far" word and its count in your hands.
+>
+> Try it on `"b a b a c"`. The counts are `b => 2, a => 2, c => 1`.
+>
+> - You start with no best word.
+> - You look at `b` (2). What do you do?
+> - Then you look at `a` (2). It doesn't have a higher count than `b`. What's the one extra question you'd ask to decide whether `a` should replace `b`?
+
+![The walkthrough and the tutor on the web view](docs/screenshots/walkthrough-and-tutor.png)
+
+As you get the hang of a skill, the help fades: first the primer stops coming up front, then the starter code. It's all still there when you ask.
+
 ## How it works
 
 - **7 AM Pacific:** a cron emails the next question from `questions/questions.md`.

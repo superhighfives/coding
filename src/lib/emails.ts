@@ -40,7 +40,14 @@ export interface LevelHelp {
 function helpBlock(help?: LevelHelp): string[] {
 	if (!help) return [];
 	const out: string[] = [];
-	if (help.primer) out.push("### Before you start", help.primer);
+	// Primers usually open with their own heading; only label the ones that don't.
+	if (help.primer)
+		out.push(
+			...(help.primer.trimStart().startsWith("#")
+				? []
+				: ["### Before you start"]),
+			help.primer,
+		);
 	if (help.starter) out.push("### Starter code", fence(help.starter));
 	return out;
 }
