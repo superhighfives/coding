@@ -29,7 +29,7 @@
 		{
 			"binding": "DB",
 			"database_name": "coding",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "5c868c8c-d0ff-479e-a4b5-316a29a97a5c",
 			"migrations_dir": "drizzle"
 		}
 	],
