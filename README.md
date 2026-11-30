@@ -10,7 +10,7 @@ I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions 
 
 ### A question arrives
 
-Every morning a question lands in your inbox: the prompt, worked examples and, while you're starting out, a short primer on the idea behind it and starter code to fill in. The same question is on the web view, with an editor.
+Every morning a question lands in your inbox: the prompt and worked examples, plus (while you're starting out) a short primer on the idea behind it and starter code to fill in, shown further down. The same question is on the web view, with an editor.
 
 <p>
   <img src="docs/screenshots/email-question.png" alt="A question email: the prompt, a primer on counting with a Map, and starter code" width="49%" />
