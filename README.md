@@ -75,7 +75,7 @@ See [SETUP.md](SETUP.md).
 | Daily pick and send                       | `src/lib/daily.ts`, `src/lib/picker.ts`                           |
 | Runs, levels, hints, skips                | `src/lib/runs.ts`                                                 |
 | Inbound replies                           | `src/lib/inbound.ts`, `src/lib/reply.ts`                          |
-| Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output)   |
+| Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output) |
 | Emails                                    | `src/lib/emails.ts`, `src/lib/markdown.ts`, `src/lib/mailer.ts`   |
 | Web pages                                 | `src/routes/index.tsx`, `src/routes/q.$id.tsx`, `src/components/` |
 | Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                             |
