@@ -140,6 +140,17 @@ Fork it, then change the few places that name me: `OWNER_EMAIL`, `FROM_EMAIL`, `
 
 See [SETUP.md](SETUP.md).
 
+## Future plans
+
+Not built yet, but where this is heading.
+
+- **Tracks.** Right now everything is one bank, sent foundations first, then easiest to hardest. Over time it should split into clearer tracks you can pick between or mix:
+  - **Foundations:** the small, one-pattern problems the bank starts with.
+  - **Classic computer science:** data structures and algorithms (trees, graphs, heaps, dynamic programming) on their own terms.
+  - **Interview-style problems:** the multi-level builds and classic problems in the spirit of *Cracking the Coding Interview*.
+  - **React and front end:** component composition (compound components, render props, context), and React performance patterns: avoiding waterfalls, bundle size, rendering cost.
+- **Choosing a track:** a setting on the web view for which tracks the daily email draws from, with progress and fading shown per track.
+
 ## How it fits together
 
 | Piece                                     | Where                                                                                                       |
