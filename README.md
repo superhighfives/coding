@@ -2,7 +2,7 @@
 
 One TypeScript problem a day, by email. Reply with your code and Claude reviews it in the same thread.
 
-I've never done a coding interview. I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell and realised I probably wouldn't do particularly well, so I wanted to brush up on my Node, JavaScript and TypeScript. This is how I'm doing it: a problem lands in my inbox every morning, I reply when I've got something, and I get proper feedback back. It's built to be self-hosted, so you can run your own.
+I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell at a house party (I am very cool) and I didn't do very well, so I wanted to brush up on my TypeScript and coding questions. This is how I'm doing it: a problem lands in my inbox every morning, I reply when I've got something, and I get proper feedback back. It's built to be self-hosted, so you can run your own.
 
 ![The web view: the latest question, training wheels by skill, and the question bank](docs/screenshots/home.png)
 
