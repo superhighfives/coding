@@ -1,5 +1,6 @@
 import type { Feedback, GuideStep, Level } from "#/db/schema";
-import { escapeHtml, renderMarkdown } from "./markdown";
+import { escapeHtml } from "./html";
+import { renderMarkdown } from "./markdown";
 
 /**
  * Every email the app sends. Each builder returns a subject plus matching

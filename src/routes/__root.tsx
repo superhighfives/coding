@@ -36,12 +36,29 @@ function Shell({ children }: { children: ReactNode }) {
 			<body className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
 				<div className="mx-auto max-w-4xl px-5 pb-24">
 					<header className="flex items-center justify-between py-6 font-mono text-sm">
-						<Link to="/" className="font-semibold tracking-tight">
-							coding<span className="text-zinc-400">/</span>
-						</Link>
-						<span className="text-zinc-400 text-sm">
-							one typescript problem a day
-						</span>
+						<div className="flex items-baseline gap-3">
+							<Link to="/" className="font-semibold tracking-tight">
+								coding<span className="text-zinc-400">/</span>
+							</Link>
+							<span className="hidden text-amber-600 sm:inline dark:text-amber-400">
+								(one typescript problem a day)
+							</span>
+						</div>
+						<nav className="flex items-center gap-4">
+							<Link
+								to="/"
+								activeOptions={{ exact: true }}
+								className="text-zinc-500 hover:text-zinc-900 data-[status=active]:text-zinc-900 dark:hover:text-zinc-100 dark:data-[status=active]:text-zinc-100"
+							>
+								lessons
+							</Link>
+							<Link
+								to="/read"
+								className="text-zinc-500 hover:text-zinc-900 data-[status=active]:text-zinc-900 dark:hover:text-zinc-100 dark:data-[status=active]:text-zinc-100"
+							>
+								reading
+							</Link>
+						</nav>
 					</header>
 					{children}
 				</div>

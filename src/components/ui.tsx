@@ -1,20 +1,4 @@
-import { Marked } from "marked";
 import type { ReactNode } from "react";
-
-const marked = new Marked({ gfm: true });
-
-/** Markdown from the question bank (trusted: it's your own repo). */
-export function Markdown({ children }: { children: string }) {
-	return (
-		<div
-			className="md"
-			// biome-ignore lint/security/noDangerouslySetInnerHtml: bank content from the repo
-			dangerouslySetInnerHTML={{
-				__html: marked.parse(children, { async: false }),
-			}}
-		/>
-	);
-}
 
 /** Model-written text: escaped, with `code` spans kept. */
 export function InlineText({ children }: { children: string }) {

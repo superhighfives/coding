@@ -72,6 +72,17 @@ Reply `step` (or use the web view) to work through a level one step at a time, t
 
 As you get the hang of a skill, the help fades: first the primer stops coming up front, then the starter code. It's all still there when you ask.
 
+### Reading
+
+When you want to brush up rather than solve, `/read` has short pieces on the ideas behind the questions. They read like the primers, but each one stands alone: the idea in plain words, small examples, when to reach for it, what trips people up, and a "try it" with the answer folded away. They use the same four tracks as the future plans further down:
+
+- **Foundations:** values and references, functions and closures, arrays, objects, `Map` and `Set`, strings, types, generics, classes, sorting, promises, the event loop.
+- **Classic computer science:** Big O, two pointers, sliding windows, binary search, stacks and queues, linked lists, recursion, trees, graphs, heaps, dynamic programming.
+- **Interview-style problems:** working a problem from a blank page, designing a class, time and expiry, intervals, parsing.
+- **React and front end:** components and props, composition, state, effects, context, compound components, custom hooks, rendering cost, waterfalls, bundle size. The examples come from this app's own components.
+
+Each piece lists the questions that use its skill, with your best score. Each question links back to its reading, and the skills under training wheels link to theirs. The pieces live in `reading/`, and [reading/FORMAT.md](reading/FORMAT.md) describes the format. They're bundled at build time, so there's nothing to seed.
+
 ## How it works
 
 - **7 AM Pacific:** a cron emails the next question from `questions/questions.md`.
@@ -166,3 +177,4 @@ Not built yet, but where this is heading.
 | Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                                                                       |
 | Schema                                    | `src/db/schema.ts`, `drizzle/`                                                                              |
 | Bank parser and seed                      | `src/lib/questions-md.ts`, `scripts/seed.ts`                                                                |
+| Reading                                   | `reading/`, `src/lib/reading.ts`, `src/routes/read.index.tsx`, `src/routes/read.$slug.tsx`                  |

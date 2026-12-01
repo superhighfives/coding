@@ -102,7 +102,11 @@ function Home() {
 				<p className="mb-3 max-w-prose text-sm text-zinc-500">
 					Help fades per skill. Two scores of 4+ (without the walkthrough or
 					tutor) and the primer stops coming; four and the starter code stops
-					too. Everything stays available on request.
+					too. Everything stays available on request. Each skill links to{" "}
+					<Link to="/read" className="underline underline-offset-4">
+						its reading
+					</Link>
+					.
 				</p>
 				<ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 font-mono text-xs sm:grid-cols-4">
 					{skills.map((s) => (
@@ -110,7 +114,17 @@ function Home() {
 							key={s.skill}
 							className="flex items-center justify-between gap-2"
 						>
-							<span>{s.skill}</span>
+							{s.read ? (
+								<Link
+									to="/read/$slug"
+									params={{ slug: s.read }}
+									className="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 dark:decoration-zinc-700 dark:hover:decoration-zinc-100"
+								>
+									{s.skill}
+								</Link>
+							) : (
+								<span>{s.skill}</span>
+							)}
 							<span
 								className={
 									s.tier === "full"

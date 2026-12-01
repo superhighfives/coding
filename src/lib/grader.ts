@@ -120,7 +120,7 @@ export function createGrader(opts: ClaudeOptions): Grader {
 const placeholderGrader: Grader = async (input) => ({
 	score: PASS_SCORE,
 	summary:
-		"Placeholder feedback: set ANTHROPIC_API_KEY to have Claude review your answer.",
+		"Placeholder feedback: set `ANTHROPIC_API_KEY` to have Claude review your answer.",
 	works: [
 		`Received ${input.answer.split("\n").length} lines for level ${input.level}.`,
 	],

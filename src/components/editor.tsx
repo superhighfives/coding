@@ -1,14 +1,17 @@
 import { indentWithTab } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
+import { indentRange, syntaxHighlighting } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
+import { classHighlighter } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import { useEffect, useRef } from "react";
 
 /**
  * A TypeScript editor. Uncontrolled: it reports changes, and the draft is kept
  * in localStorage under `storageKey` so a reload doesn't lose your work.
- * ⌘/Ctrl+Enter calls onSubmit.
+ * ⌘/Ctrl+Enter calls onSubmit. Pasted code is re-indented to fit, and
+ * ⌘/Ctrl+S re-indents the whole draft.
  */
 export function Editor(props: {
 	storageKey: string;
@@ -39,9 +42,14 @@ export function Editor(props: {
 							},
 						},
 						indentWithTab,
+						{ key: "Mod-s", run: reindentAll },
 					]),
 					basicSetup,
 					javascript({ typescript: true }),
+					// The same tok-* classes as code in the Markdown, so they share colors.
+					// basicSetup's own style is only a fallback, so this replaces it.
+					syntaxHighlighting(classHighlighter),
+					reindentPaste,
 					EditorState.tabSize.of(2),
 					EditorView.theme({
 						".cm-scroller": {
@@ -71,4 +79,24 @@ export function Editor(props: {
 
 export function clearDraft(key: string) {
 	localStorage.removeItem(key);
+}
+
+/** Re-indents pasted code by its syntax, so a flat paste lands nested. */
+const reindentPaste = EditorState.transactionFilter.of((tr) => {
+	if (!tr.isUserEvent("input.paste")) return tr;
+	let from = -1;
+	let to = -1;
+	tr.changes.iterChangedRanges((_fromA, _toA, fromB, toB) => {
+		from = from === -1 ? fromB : Math.min(from, fromB);
+		to = Math.max(to, toB);
+	});
+	if (from === -1) return tr;
+	const changes = indentRange(tr.state, from, to);
+	return changes.empty ? tr : [tr, { changes, sequential: true }];
+});
+
+function reindentAll(view: EditorView): boolean {
+	const changes = indentRange(view.state, 0, view.state.doc.length);
+	if (!changes.empty) view.dispatch({ changes, userEvent: "indent" });
+	return true;
 }

@@ -7,7 +7,9 @@ import {
 	type Tier,
 	talkToTutor,
 } from "#/lib/api";
-import { Button, InlineText, Markdown } from "./ui";
+import { highlight } from "#/lib/highlight";
+import { Markdown } from "./markdown";
+import { Button, InlineText } from "./ui";
 
 /**
  * Training wheels on the web view: the primer, starter code, the step-by-step
@@ -91,9 +93,16 @@ export function LearnPanel(props: {
 			<Section title="Starter code" open={tier !== "off"}>
 				{l.starter ? (
 					<div className="space-y-2">
-						<pre className="overflow-x-auto rounded bg-zinc-50 p-3 font-mono text-[13px] leading-6 dark:bg-zinc-900">
-							{l.starter}
-						</pre>
+						<div className="md">
+							<pre>
+								<code
+									// biome-ignore lint/security/noDangerouslySetInnerHtml: highlight() escapes the code
+									dangerouslySetInnerHTML={{
+										__html: highlight(l.starter, "ts") ?? "",
+									}}
+								/>
+							</pre>
+						</div>
 						<Button onClick={() => l.starter && props.onUseStarter(l.starter)}>
 							{props.draft.trim()
 								? "Replace the editor with this"

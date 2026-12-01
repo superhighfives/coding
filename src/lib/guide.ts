@@ -92,7 +92,7 @@ export function createGuideWriter(opts: ClaudeOptions): GuideWriter {
 const placeholderGuide: GuideWriter = async (input) => {
 	const lvl = input.levels[input.level - 1];
 	return {
-		primer: `Placeholder primer: set ANTHROPIC_API_KEY to have Claude write a real one for ${input.title}, level ${lvl.n}.`,
+		primer: `Placeholder primer: set \`ANTHROPIC_API_KEY\` to have Claude write a real one for ${input.title}, level ${lvl.n}.`,
 		starter: `// TODO: ${lvl.name}\n`,
 		steps: [
 			{

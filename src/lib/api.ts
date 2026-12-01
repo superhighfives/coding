@@ -16,6 +16,7 @@ import { verifyAccess } from "./access";
 import { appDeps } from "./context";
 import { sendDaily } from "./daily";
 import { type Tier, tierFor, tierForCount } from "./fading";
+import { markdownToHtml } from "./highlight";
 import {
 	askTutor,
 	currentSkillCounts,
@@ -24,7 +25,8 @@ import {
 	noteHelp,
 } from "./learn";
 import { bestScore } from "./picker";
-import { SKILLS } from "./questions-md";
+import { difficultyRank, SKILLS } from "./questions-md";
+import { primaryReading, READINGS, TRACKS } from "./reading";
 import {
 	activeRunFor,
 	advance,
@@ -105,8 +107,77 @@ export const getOverview = createServerFn({ method: "GET" })
 			skill: s,
 			solid: counts.get(s) ?? 0,
 			tier: tierForCount(counts.get(s) ?? 0),
+			read: primaryReading(s)?.slug ?? null,
 		}));
 		return { today, bank: rows, done, skills };
+	});
+
+export const getReadingIndex = createServerFn({ method: "GET" })
+	.middleware([access])
+	.handler(() =>
+		TRACKS.map((t) => ({
+			...t,
+			pieces: READINGS.filter((r) => r.track === t.id).map((r) => ({
+				slug: r.slug,
+				title: r.title,
+				summary: r.summary,
+				skills: r.skills,
+			})),
+		})),
+	);
+
+/** One piece, the next one in its track, and the questions that use its skills. */
+export const getReading = createServerFn({ method: "GET" })
+	.middleware([access])
+	.validator((slug: unknown) =>
+		z
+			.string()
+			.regex(/^[a-z0-9-]+$/)
+			.parse(slug),
+	)
+	.handler(async ({ data: slug }) => {
+		const at = READINGS.findIndex((r) => r.slug === slug);
+		if (at === -1) return null;
+		const piece = READINGS[at];
+		const after = READINGS[at + 1];
+		const next = after?.track === piece.track ? after : null;
+		const track = TRACKS.find((t) => t.id === piece.track);
+
+		const { db } = appDeps();
+		const bank = piece.skills.length
+			? (await db.select().from(questions).orderBy(questions.num))
+					.filter((q) => q.skills.some((s) => piece.skills.includes(s)))
+					.sort(
+						(a, b) =>
+							difficultyRank(a.difficulty) - difficultyRank(b.difficulty),
+					)
+			: [];
+		const theirRuns = bank.length
+			? await db
+					.select()
+					.from(runs)
+					.where(
+						inArray(
+							runs.questionId,
+							bank.map((q) => q.id),
+						),
+					)
+			: [];
+		return {
+			title: piece.title,
+			summary: piece.summary,
+			skills: piece.skills,
+			// Highlighted here so the browser never loads the parser.
+			html: markdownToHtml(piece.body),
+			trackName: track?.name ?? piece.track,
+			next: next ? { slug: next.slug, title: next.title } : null,
+			questions: bank.map((q) => ({
+				id: q.id,
+				title: q.title,
+				difficulty: q.difficulty,
+				best: bestScore(theirRuns.filter((r) => r.questionId === q.id)),
+			})),
+		};
 	});
 
 export interface VisibleLevel {
@@ -168,6 +239,15 @@ export const getQuestion = createServerFn({ method: "GET" })
 			tier,
 			learning,
 			skills: q.skills,
+			// One piece per skill, so a three-skill question gets at most three links.
+			reading: [
+				...new Map(
+					q.skills
+						.map(primaryReading)
+						.filter((r) => r !== undefined)
+						.map((r) => [r.slug, { slug: r.slug, title: r.title }]),
+				).values(),
+			],
 			id: q.id,
 			title: q.title,
 			topic: q.topic,

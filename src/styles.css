@@ -48,3 +48,48 @@ html {
 .cm-activeLineGutter {
 	@apply bg-zinc-100/60! dark:bg-zinc-800/40!;
 }
+
+/* "Try it" answers in the reading. */
+.md details {
+	@apply my-4 rounded-md border border-zinc-200 px-4 dark:border-zinc-800;
+}
+.md summary {
+	@apply cursor-pointer select-none py-2 font-mono text-xs text-zinc-500;
+}
+.md details[open] summary {
+	@apply border-b border-zinc-200 dark:border-zinc-800;
+}
+
+/* Syntax highlighting for fenced code (src/lib/highlight.ts) and the editor. */
+.md pre,
+.cm-editor {
+	.tok-comment {
+		@apply text-zinc-400 italic dark:text-zinc-500;
+	}
+	.tok-keyword {
+		@apply text-rose-600 dark:text-rose-400;
+	}
+	.tok-string {
+		@apply text-sky-800 dark:text-sky-300;
+	}
+	.tok-string2 {
+		@apply text-emerald-700 dark:text-emerald-300;
+	}
+	.tok-number,
+	.tok-bool,
+	.tok-atom {
+		@apply text-blue-700 dark:text-blue-300;
+	}
+	.tok-typeName,
+	.tok-className,
+	.tok-namespace {
+		@apply text-amber-700 dark:text-amber-300;
+	}
+	.tok-definition {
+		@apply text-violet-700 dark:text-violet-300;
+	}
+	.tok-operator,
+	.tok-punctuation {
+		@apply text-zinc-500 dark:text-zinc-400;
+	}
+}

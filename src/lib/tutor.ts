@@ -95,6 +95,6 @@ export function createTutor(opts: ClaudeOptions): Tutor {
 }
 
 const placeholderTutor: Tutor = async (input) =>
-	`Placeholder tutor reply: set ANTHROPIC_API_KEY for real help. What does the first example in level ${input.level} need you to remember between calls?`;
+	`Placeholder tutor reply: set \`ANTHROPIC_API_KEY\` for real help. What does the first example in level ${input.level} need you to remember between calls?`;
 
 export { render as renderForTutor };

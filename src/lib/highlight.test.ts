@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { highlight } from "./highlight";
+import { renderMarkdown } from "./markdown";
+
+describe("highlight", () => {
+	it("marks TypeScript tokens and escapes the code", () => {
+		const html = highlight('const tag: string = "<b>"; // hi', "ts");
+		expect(html).toContain('<span class="tok-keyword">const</span>');
+		expect(html).toContain('<span class="tok-typeName">string</span>');
+		expect(html).toContain("&lt;b&gt;");
+		expect(html).toContain('<span class="tok-comment">// hi</span>');
+	});
+
+	it("parses JSX in tsx blocks", () => {
+		expect(highlight("const a = <Panel title={x} />;", "tsx")).toContain(
+			'<span class="tok-typeName">Panel</span>',
+		);
+	});
+
+	it("leaves other languages to the plain renderer", () => {
+		expect(highlight("x = 1", "python")).toBeNull();
+		expect(highlight("x", "")).toBeNull();
+		expect(highlight("x", "constructor")).toBeNull();
+	});
+
+	it("colors email code with inline styles, since clients drop classes", () => {
+		const html = renderMarkdown('```ts\nconst a = "<b>"; // note\n```');
+		expect(html).toContain('<span style="color:#e11d48">const</span>');
+		expect(html).toContain("&lt;b&gt;");
+		expect(html).toContain("font-style:italic");
+		expect(html).not.toContain("class=");
+	});
+});

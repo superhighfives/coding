@@ -1,15 +1,14 @@
-import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Link,
+	notFound,
+	useRouter,
+} from "@tanstack/react-router";
 import { useState } from "react";
 import { clearDraft, Editor } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
-import {
-	Button,
-	InlineText,
-	Label,
-	Markdown,
-	Pill,
-	Score,
-} from "#/components/ui";
+import { Markdown } from "#/components/markdown";
+import { Button, InlineText, Label, Pill, Score } from "#/components/ui";
 import {
 	type AttemptRow,
 	getQuestion,
@@ -68,6 +67,21 @@ function QuestionPage() {
 						<Score value={q.best} />
 					</span>
 				</p>
+				{q.reading.length > 0 && (
+					<p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
+						<span className="text-zinc-400">Read up:</span>
+						{q.reading.map((r) => (
+							<Link
+								key={r.slug}
+								to="/read/$slug"
+								params={{ slug: r.slug }}
+								className="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 dark:decoration-zinc-700 dark:hover:decoration-zinc-100"
+							>
+								{r.title}
+							</Link>
+						))}
+					</p>
+				)}
 			</header>
 
 			{q.intro && <Markdown>{q.intro}</Markdown>}
@@ -268,6 +282,9 @@ function Workspace({
 				{error && (
 					<span className="font-mono text-xs text-red-600">{error}</span>
 				)}
+				<span className="ml-auto font-mono text-xs text-zinc-400">
+					⌘S to fix indenting
+				</span>
 			</div>
 		</div>
 	);
