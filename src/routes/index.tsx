@@ -47,7 +47,12 @@ function Home() {
 							<h1 className="font-mono text-lg font-medium tracking-tight">
 								<span className="text-zinc-400">{today.id}</span> {today.title}
 							</h1>
-							<Score value={today.best} />
+							<span
+								className="shrink-0 font-mono text-xs text-zinc-400"
+								title="Your best run: the average of your best score on each level. Levels you haven't reached count as 0."
+							>
+								Average <Score value={today.best} />
+							</span>
 						</div>
 						<p className="mt-2 flex flex-wrap gap-1.5">
 							<Pill>{today.topic}</Pill>
@@ -158,7 +163,12 @@ function Home() {
 							<th className="hidden py-2 pr-3 font-normal sm:table-cell">
 								Levels
 							</th>
-							<th className="py-2 text-right font-normal">Best</th>
+							<th
+								className="py-2 text-right font-normal"
+								title="Your best run: the average of your best score on each level. Levels you haven't reached count as 0."
+							>
+								Average
+							</th>
 						</tr>
 					</thead>
 					<tbody>

@@ -63,8 +63,16 @@ function QuestionPage() {
 					<Pill>
 						{q.totalLevels > 1 ? `${q.totalLevels} levels` : "1 level"}
 					</Pill>
-					<span className="ml-2">
-						<Score value={q.best} />
+					{q.attempts.length > 0 && (
+						<span className="ml-2 font-mono text-xs text-zinc-400">
+							Latest <Score value={q.attempts[0].score} />
+						</span>
+					)}
+					<span
+						className="ml-2 font-mono text-xs text-zinc-400"
+						title="Your best run: the average of your best score on each level. Levels you haven't reached count as 0."
+					>
+						Average <Score value={q.best} />
 					</span>
 				</p>
 				{q.reading.length > 0 && (
