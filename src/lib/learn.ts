@@ -8,7 +8,7 @@ import {
 	questions,
 	runs,
 } from "#/db/schema";
-import { skillCounts, type Tier, tierFor } from "./fading";
+import { skillCounts } from "./fading";
 import type { Guide, GuideWriter } from "./guide";
 import type { Question, Run, Store } from "./runs";
 import type { Tutor } from "./tutor";
@@ -175,39 +175,4 @@ export async function currentSkillCounts(d: Store) {
 		.innerJoin(runs, eq(attempts.runId, runs.id))
 		.innerJoin(questions, eq(runs.questionId, questions.id));
 	return skillCounts(rows);
-}
-
-/** How much help a question gets up front, right now. */
-export async function tierForQuestion(d: Store, q: Question): Promise<Tier> {
-	return tierFor(q.skills, await currentSkillCounts(d));
-}
-
-/**
- * The help that goes out with a level, by tier: primer and starter (full),
- * starter only (light) or nothing (off). Records what was given, so later
- * attempts are marked as helped. If the guide can't be written, the level
- * goes out without it rather than not at all.
- */
-export async function upfrontHelp(
-	d: Pick<LearnDeps, "db" | "now" | "writeGuide">,
-	run: Run,
-	q: Question,
-	level: number,
-): Promise<{ primer?: string; starter?: string } | undefined> {
-	const tier = await tierForQuestion(d, q);
-	if (tier === "off") return undefined;
-	try {
-		const guide = await guideFor(d, q, level);
-		await noteHelp(d, { ...run, level }, (u) => ({
-			...u,
-			starter: true,
-			primer: u.primer || tier === "full",
-		}));
-		return tier === "full"
-			? { primer: guide.primer, starter: guide.starter }
-			: { starter: guide.starter };
-	} catch (err) {
-		console.error("guide", q.id, level, err);
-		return undefined;
-	}
 }

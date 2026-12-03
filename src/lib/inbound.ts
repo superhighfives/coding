@@ -3,20 +3,8 @@ import PostalMime from "postal-mime";
 import type { Db } from "#/db";
 import { emails } from "#/db/schema";
 import { sendDaily } from "./daily";
-import {
-	answerEmail,
-	feedbackEmail,
-	hintEmail,
-	noticeEmail,
-	primerEmail,
-	skipEmail,
-	starterEmail,
-	stepEmail,
-	tutorEmail,
-} from "./emails";
-import type { Grader } from "./grader";
-import type { GuideWriter } from "./guide";
-import { askTutor, guideFor, nextStep, noteHelp, upfrontHelp } from "./learn";
+import { type DiscussDeps, discussReply } from "./discuss";
+import { discussionEmail, noticeEmail } from "./emails";
 import { type MailEnv, sendMail } from "./mailer";
 import {
 	htmlToText,
@@ -24,26 +12,26 @@ import {
 	referencedIds,
 	tokenFromSubject,
 } from "./reply";
-import { advance, loadRun, revealAnswer, revealHint, submit } from "./runs";
-import type { Tutor } from "./tutor";
+import { loadRun } from "./runs";
 
 /**
  * Handles a reply that Email Routing hands to the Worker. Only mail from
  * OWNER_EMAIL that passed DMARC (as stamped by Cloudflare's MX) gets through:
  * anything else is rejected before it can trigger a send or an API call.
+ *
+ * Email is for talking through ideas. Whatever you write gets a discussion
+ * back; code is written and graded on the site.
  */
 
 export type InboundEnv = MailEnv & { APP_URL: string };
 
-export async function handleInbound(opts: {
-	message: ForwardableEmailMessage;
-	db: Db;
-	env: InboundEnv;
-	grade: Grader;
-	writeGuide: GuideWriter;
-	tutor: Tutor;
-}): Promise<string> {
-	const { message, db, env, grade, writeGuide, tutor } = opts;
+export async function handleInbound(
+	opts: {
+		message: ForwardableEmailMessage;
+		env: InboundEnv;
+	} & Pick<DiscussDeps, "db" | "writeConcepts" | "discuss">,
+): Promise<string> {
+	const { message, db, env } = opts;
 
 	if (!isTrustedSender(message, env.OWNER_EMAIL)) {
 		message.setReject("Not accepted");
@@ -55,7 +43,6 @@ export async function handleInbound(opts: {
 	const body = mail.text ?? (mail.html ? htmlToText(mail.html) : "");
 	const reply = parseReply(body);
 	const subject = mail.subject ?? message.headers.get("subject") ?? "";
-	const deps = { db, grade, writeGuide, tutor };
 	const respond = (
 		email: Parameters<typeof sendMail>[0]["email"],
 		runId?: number,
@@ -63,7 +50,11 @@ export async function handleInbound(opts: {
 	) => sendMail({ db, env, email, runId, kind, reply: message });
 
 	if (reply.kind === "next") {
-		const sent = await sendDaily({ db, env, writeGuide });
+		const sent = await sendDaily({
+			db,
+			env,
+			writeConcepts: opts.writeConcepts,
+		});
 		if (!sent.sent) {
 			await respond(
 				noticeEmail(
@@ -92,114 +83,67 @@ export async function handleInbound(opts: {
 		return "no run";
 	}
 	const { run, question } = found;
-	const ctx = { q: question, token: run.token, appUrl: env.APP_URL };
-
-	if (run.status === "done") {
-		await respond(
-			noticeEmail(
-				`Re: ${subject}`,
-				`You've finished ${question.title}. It'll come back around later if it's one of your lower scores. Reply \`next\` for a new question.`,
-				env.APP_URL,
-			),
-			run.id,
-		);
-		return "already done";
-	}
+	const link = `${env.APP_URL}/q/${question.id}`;
 
 	switch (reply.kind) {
 		case "empty":
 			await respond(
 				noticeEmail(
 					`Re: ${subject}`,
-					"That reply looked empty. Paste your code above the quoted text and send it again.",
+					"That reply looked empty. Write your thinking above the quoted text and send it again.",
 					env.APP_URL,
 				),
 				run.id,
 			);
 			return "empty";
-		case "hint": {
-			const shown = await revealHint(deps, run, question);
-			await respond(
-				hintEmail({ ...ctx, level: run.level, shown }),
-				run.id,
-				"hint",
-			);
-			return `hint ${shown}`;
-		}
+		// The level-by-level help lives on the site now, next to the editor.
+		case "hint":
 		case "answer":
-			await revealAnswer(deps, run);
-			await respond(
-				answerEmail({ ...ctx, level: run.level }),
-				run.id,
-				"answer",
-			);
-			return "answer";
-		case "step": {
-			const result = await nextStep(deps, run, question);
-			await respond(
-				stepEmail({ ...ctx, level: run.level, ...result }),
-				run.id,
-				"step",
-			);
-			return `step ${result.opened}`;
-		}
+		case "step":
 		case "primer":
-		case "starter": {
-			const guide = await guideFor(deps, question, run.level);
-			await noteHelp(deps, run, (u) => ({ ...u, [reply.kind]: true }));
+		case "starter":
+		case "next-level":
 			await respond(
-				reply.kind === "primer"
-					? primerEmail({ ...ctx, level: run.level, primer: guide.primer })
-					: starterEmail({ ...ctx, level: run.level, starter: guide.starter }),
+				noticeEmail(
+					`Re: ${subject}`,
+					`Hints, the walkthrough, starter code and the model answers are on the site now, next to the editor: [${question.id} · ${question.title}](${link}). Reply here with your thinking any time.`,
+					env.APP_URL,
+				),
 				run.id,
-				reply.kind,
 			);
-			return reply.kind;
-		}
-		case "tutor": {
-			const answer = await askTutor(deps, run, question, reply.text, "email");
-			await respond(tutorEmail({ ...ctx, reply: answer }), run.id, "tutor");
-			return "tutor";
-		}
-		case "next-level": {
-			const outcome = await advance(deps, run, question);
-			const nextHelp =
-				outcome.kind === "advance"
-					? await upfrontHelp(deps, run, question, outcome.next)
-					: undefined;
-			await respond(
-				skipEmail({ ...ctx, level: run.level, outcome, nextHelp }),
-				run.id,
-				"skip",
-			);
-			return `skip ${outcome.kind}`;
-		}
-		case "submit": {
+			return `pointed to site (${reply.kind})`;
+		case "tutor":
+		case "submit":
 			try {
-				const result = await submit(deps, run, question, reply.text, "email");
-				const nextHelp =
-					result.outcome.kind === "advance"
-						? await upfrontHelp(deps, run, question, result.outcome.next)
-						: undefined;
-				await respond(
-					feedbackEmail({ ...ctx, ...result, answer: reply.text, nextHelp }),
-					run.id,
-					"feedback",
+				const answer = await discussReply(
+					{ db, writeConcepts: opts.writeConcepts, discuss: opts.discuss },
+					run,
+					question,
+					reply.text,
 				);
-				return `graded ${result.feedback.score}`;
+				await respond(
+					discussionEmail({
+						q: question,
+						token: run.token,
+						appUrl: env.APP_URL,
+						reply: answer,
+					}),
+					run.id,
+					"discussion",
+				);
+				return "discussed";
 			} catch (err) {
 				const reason = err instanceof Error ? err.message : String(err);
 				await respond(
 					noticeEmail(
 						`Re: ${subject}`,
-						`Something went wrong grading that: ${reason}\n\nReply with the same answer to try again.`,
+						`Something went wrong replying to that: ${reason}\n\nSend it again to try again.`,
 						env.APP_URL,
 					),
 					run.id,
 				);
 				return `error: ${reason}`;
 			}
-		}
 	}
 }
 

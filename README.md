@@ -1,8 +1,8 @@
 # coding
 
-One TypeScript problem a day, by email. Reply with your code and Claude reviews it in the same thread.
+One TypeScript problem a day. The email asks about the ideas behind it, and Claude talks your thinking through in the thread. You write the code on the site, where Claude reviews it.
 
-I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell at a house party (I am very cool) and I didn't do very well, so I wanted to brush up on my TypeScript and coding questions. This is how I'm doing it: a problem lands in my inbox every morning, I reply when I've got something, and I get proper feedback back. It's built to be self-hosted, so you can run your own.
+I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell at a house party (I am very cool) and I didn't do very well, so I wanted to brush up on my TypeScript and coding questions. This is how I'm doing it: a problem lands in my inbox every morning, I reply with how I'd think about it, then I build it on the site and get proper feedback. It's built to be self-hosted, so you can run your own.
 
 ![The web view: the latest question, training wheels by skill, and the question bank](docs/screenshots/home.png)
 
@@ -10,16 +10,13 @@ I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions 
 
 ### A question arrives
 
-Every morning a question lands in your inbox: the prompt and worked examples, plus (while you're starting out) a short primer on the idea behind it and starter code to fill in, shown further down. The same question is on the web view, with an editor.
+Every morning a question lands in your inbox: the problem in a paragraph and three questions about the ideas behind it, such as which structure fits, the trap, or a trade-off. Reply with your thinking, a few sentences each, and Claude replies in the thread like a senior engineer in a design chat: what's right, what's missing, one follow-up question, and the level where you'll put it into practice. There's no score by email. The email links to the question on the web view, which has the editor.
 
-<p>
-  <img src="docs/screenshots/email-question.png" alt="A question email: the prompt, a primer on counting with a Map, and starter code" width="49%" />
-  <img src="docs/screenshots/question.png" alt="The same question on the web view" width="49%" />
-</p>
+![The question on the web view](docs/screenshots/question.png)
 
-### You reply with code, and get a real review
+### You build it on the site, and get a real review
 
-Reply to the email with whatever you've got. Here's a first go at the word-counting question that splits on single spaces:
+Submit whatever you've got from the editor on the web view. Here's a first go at the word-counting question that splits on single spaces:
 
 ```ts
 function countWords(sentence: string): Map<string, number> {
@@ -44,10 +41,6 @@ A few seconds later, in the same thread:
 
 Below 3/5 you revise and resubmit. At 3 or more you get the model answer for that level and the next level unlocks.
 
-<p align="center">
-  <img src="docs/screenshots/email-feedback.png" alt="The full feedback email: what works, bugs and edge cases, complexity, and a question to take it further" width="60%" />
-</p>
-
 ### Stuck? Training wheels
 
 Each level can come with a primer on the idea behind it, written for this level but using a different example so it doesn't give the answer away, and starter code with the logic left as plain-English TODOs.
@@ -56,7 +49,7 @@ Each level can come with a primer on the idea behind it, written for this level 
 
 ![Starter code with TODOs describing what each part needs to do](docs/screenshots/starter.png)
 
-Reply `step` (or use the web view) to work through a level one step at a time, trying each step before you see how to think about it. Or say where you're stuck and talk it through. The tutor nudges; it doesn't hand over the answer:
+Open the walkthrough on the web view to work through a level one step at a time, trying each step before you see how to think about it. Or say where you're stuck and talk it through. The tutor nudges; it doesn't hand over the answer:
 
 > **You:** stuck: once I have the counts, how do I pick the winner when two words tie?
 >
@@ -85,18 +78,18 @@ Each piece lists the questions that use its skill, with your best score. Each qu
 
 ## How it works
 
-- **7 AM Pacific:** a cron emails the next question from `questions/questions.md`.
+- **7 AM Pacific:** a cron emails the next question from `questions/questions.md`, as a few questions about its ideas. Claude writes them the first time a question goes out, then they're kept.
+- **Email is for thinking:** reply with your thinking and Claude discusses it in the thread, with no score. If you send code, it says to submit it on the site and discusses the ideas in it. Reply `next` for another question. The level-by-level commands (`hint`, `step`, `answer` and so on) now point you to the site.
 - **Levels:** most questions are small builds in three or four levels: a key-value store, then add expiry, then backups. You get level 1 first. Score 3 or more and the next level comes back with your feedback, along with the model answer for the level you just did. The rest are classic one-level data structure and algorithm problems.
-- **Reply** with code, pseudocode or a plan. Claude scores it from 1 to 5 and replies in the thread with what works, bugs and edge cases, time and space complexity, and a question to take it further.
+- **Submit** on the site with code, pseudocode or a plan. Claude scores it from 1 to 5 with what works, bugs and edge cases, time and space complexity, and a question to take it further.
 - **Training wheels:** for when you don't know where to start. Each level comes with a short primer on the idea behind it (using a `Map` as a tally, a stack for undo, a sliding window) and starter code with the signatures in place and the logic left as plain-English TODOs. Claude writes these the first time a level needs them, then they're kept.
-  - **Walkthrough:** reply `step` and it takes you through the level one step at a time: work an example by hand, pick a data structure, plan, write the core, handle edge cases, check the cost. You try each step before seeing how to think about it.
-  - **Tutor:** reply `stuck:` and say what's confusing you. Claude replies with a nudge and one guiding question, never the answer. On the web view it can see your editor too.
+  - **Walkthrough:** on the site, it takes you through the level one step at a time: work an example by hand, pick a data structure, plan, write the core, handle edge cases, check the cost. You try each step before seeing how to think about it.
+  - **Tutor:** on the site, say what's confusing you. Claude replies with a nudge and one guiding question, never the answer. It can see your editor too.
   - **Fading:** help fades per skill (maps, sorting, recursion, graphs and so on). After two scores of 4 or more without the walkthrough or tutor, the primer stops coming up front; after four, the starter code does too. Everything stays available on request, and using help never changes your score.
-- **React tickets:** twelve tickets in the shape of a front-end screen: a small existing codebase, a text mockup with Figma-style spec values, and a feature to build in levels. The newer ones follow CodeSignal's four-level order: render, interact, fetch from a fake API, then extend. On the web view you edit the codebase's files in tabs next to a live preview and its console. The preview runs React's development build in StrictMode, so it shows the same warnings as a Vite dev server, but it doesn't type-check. Your files carry over from level to level, and Submit sends the files you changed in that level. By email, you build them in a local Vite project and reply with the files you changed. Claude grades them on behavior, where state lives, what's derived, effects, reuse of the codebase, the mockup and accessibility.
+- **React tickets:** twelve tickets in the shape of a front-end screen: a small existing codebase, a text mockup with Figma-style spec values, and a feature to build in levels. The newer ones follow CodeSignal's four-level order: render, interact, fetch from a fake API, then extend. On the web view you edit the codebase's files in tabs next to a live preview and its console. The preview runs React's development build in StrictMode, so it shows the same warnings as a Vite dev server, but it doesn't type-check. Your files carry over from level to level, and Submit sends the files you changed in that level. Claude grades them on behavior, where state lives, what's derived, effects, reuse of the codebase, the mockup and accessibility.
 - **Foundations first:** 18 small problems, one pattern each, come before the main bank: counting with a `Map`, sorting with comparators, two pointers, a stack, a queue, recursion, binary search, BFS, promises and so on.
-- **One-word replies:** `hint` (one more hint), `step` (the walkthrough), `primer`, `starter`, `answer` (the model answer for this level), `skip` (move on to the next level without passing) and `next` (send another question now). `stuck:` (or `help:` or `?`) followed by anything starts a conversation with the tutor.
 - **Order:** every question once, easiest first. After that the ones you scored lowest on come back, starting again from level 1. A question's score is the average across its levels, with levels you didn't reach counting as 0.
-- **Questions stack up:** a new one arrives every morning whether or not you've finished the last. Each thread routes to its own question, so you can work on several at once.
+- **Questions stack up:** a new one arrives every morning whether or not you've finished the last. Each thread routes to its own question, so you can discuss several at once.
 - **Web view** (behind Cloudflare Access): the latest question, the whole bank with your best scores, a TypeScript editor with the training wheels alongside (primer, starter, walkthrough, tutor), hints, skip and the model answer, and every past attempt. It also shows how far the help has faded for each skill. "Email me one now" sends one on demand.
 - **Interview mode** (web view): practise a question like a timed screen. It starts a 90-minute clock, the length of a CodeSignal progressive assessment, and hides every kind of help (primer, starter, walkthrough, tutor, hints, the model answer and skip) until you end it. The clock is kept in your browser per run, so a reload doesn't reset it.
 
@@ -171,7 +164,7 @@ Not built yet, but where this is heading.
 | Worker entry: fetch, `scheduled`, `email` | `src/server.ts`                                                                                             |
 | Daily pick and send                       | `src/lib/daily.ts`, `src/lib/picker.ts`                                                                     |
 | Runs, levels, hints, skips                | `src/lib/runs.ts`                                                                                           |
-| Inbound replies                           | `src/lib/inbound.ts`, `src/lib/reply.ts`                                                                    |
+| Inbound replies, concept questions        | `src/lib/inbound.ts`, `src/lib/reply.ts`, `src/lib/discuss.ts`                                              |
 | Training wheels: guides, tutor, fading    | `src/lib/guide.ts`, `src/lib/tutor.ts`, `src/lib/learn.ts`, `src/lib/fading.ts`, `src/components/learn.tsx` |
 | Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output)                                           |
 | Emails                                    | `src/lib/emails.ts`, `src/lib/markdown.ts`, `src/lib/mailer.ts`                                             |

@@ -118,7 +118,22 @@ export const guides = sqliteTable(
 	(t) => [primaryKey({ columns: [t.questionId, t.level] })],
 );
 
-/** The back-and-forth with the tutor, per run and level. */
+/**
+ * The concept questions in a question's email, written by Claude the first
+ * time the question goes out, and kept.
+ */
+export const concepts = sqliteTable("concepts", {
+	questionId: text("question_id")
+		.primaryKey()
+		.references(() => questions.id),
+	items: text("items", { mode: "json" }).$type<Concept[]>().notNull(),
+	createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+});
+
+/**
+ * The back-and-forth with the tutor, per run and level. Level 0 is the email
+ * discussion of the question's concepts, which covers the whole question.
+ */
 export const messages = sqliteTable(
 	"messages",
 	{
@@ -148,6 +163,12 @@ export const emails = sqliteTable(
 	},
 	(t) => [index("emails_run_idx").on(t.runId)],
 );
+
+export interface Concept {
+	question: string;
+	/** What a strong answer covers. For the reply only, never shown. */
+	notes: string;
+}
 
 export interface GuideStep {
 	title: string;
