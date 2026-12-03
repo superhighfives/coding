@@ -13,9 +13,15 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 html {
+	scrollbar-gutter: stable;
 	color-scheme: light dark;
 	-webkit-font-smoothing: antialiased;
 	font-feature-settings: "tnum";
+}
+
+/* Focus mode on the ticket workspace: the page stops scrolling. */
+html.workspace-locked {
+	overflow: hidden;
 }
 
 /* Markdown from the question bank. */

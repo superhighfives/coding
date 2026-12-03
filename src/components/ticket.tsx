@@ -1,5 +1,12 @@
-import { Plus, RotateCw, Trash2 } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Maximize2, Plus, RotateCw, Trash2, X } from "lucide-react";
+import {
+	type ReactNode,
+	type RefObject,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import type { PreviewMessage } from "#/lib/preview";
 import { changedFiles, type Files, serializeFiles } from "#/lib/ticket-files";
 import { Editor } from "./editor";
@@ -78,6 +85,8 @@ export function TicketEditor(props: {
 	const [active, setActive] = useState("src/App.tsx");
 	const latest = useRef(props);
 	latest.current = props;
+	const section = useRef<HTMLElement>(null);
+	const focus = useFocusMode(section);
 
 	// localStorage only exists in the browser, so read it after hydration.
 	useEffect(() => {
@@ -131,6 +140,7 @@ export function TicketEditor(props: {
 		// On a wide screen the workspace breaks out of the page column to the
 		// width and height of the window, like an IDE.
 		<section
+			ref={section}
 			aria-label="Workspace"
 			className="mt-10 border-t-2 border-zinc-300 pt-5 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col lg:pb-5 dark:border-zinc-700"
 		>
@@ -164,6 +174,23 @@ export function TicketEditor(props: {
 							</button>
 						))}
 						<NewFile onAdd={addFile} />
+						<button
+							type="button"
+							onClick={focus.locked ? focus.exit : focus.enter}
+							className="ml-auto hidden items-center gap-1.5 rounded px-2 py-1 text-zinc-500 hover:text-zinc-900 lg:inline-flex dark:hover:text-zinc-100"
+							title={
+								focus.locked
+									? "Give scrolling back to the page (Esc)"
+									: "Fill the window and stop the page scrolling"
+							}
+						>
+							{focus.locked ? (
+								<X className="size-3.5" aria-hidden />
+							) : (
+								<Maximize2 className="size-3.5" aria-hidden />
+							)}
+							{focus.locked ? "Exit focus" : "Focus"}
+						</button>
 					</div>
 					{/* Fills the column, so the editor matches the preview's height. */}
 					<div className="relative min-h-[36rem] flex-1 lg:min-h-0">
@@ -203,6 +230,89 @@ export function TicketEditor(props: {
 			<div className="mt-3">{props.children}</div>
 		</section>
 	);
+}
+
+/**
+ * Focus mode, on a wide screen. The workspace is as tall as the window, so
+ * scrolling it flush with the top and locking the page makes it work like an
+ * editor: the wheel only moves the code, preview and console. The Focus button
+ * enters it, and so does pausing a scroll with the workspace nearly in view.
+ * Exit or Escape gives scrolling back, and it won't enter on its own again
+ * until the workspace has left the view.
+ */
+function useFocusMode(ref: RefObject<HTMLElement | null>) {
+	const [locked, setLocked] = useState(false);
+	const lockedRef = useRef(false);
+	lockedRef.current = locked;
+	const dismissed = useRef(false);
+
+	const enter = useCallback(() => {
+		const top = ref.current?.getBoundingClientRect().top;
+		if (top === undefined) return;
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+		window.scrollBy({ top, behavior: reduce.matches ? "auto" : "smooth" });
+		setLocked(true);
+	}, [ref]);
+
+	const exit = useCallback(() => {
+		dismissed.current = true;
+		setLocked(false);
+	}, []);
+
+	// Lock the page while focused. Leave on Escape, or if the window narrows.
+	useEffect(() => {
+		if (!locked) return;
+		const root = document.documentElement;
+		const wide = window.matchMedia("(width >= 64rem)");
+		const onKey = (event: KeyboardEvent) => {
+			if (event.key === "Escape" && !event.defaultPrevented) exit();
+		};
+		const onWidth = () => {
+			if (!wide.matches) setLocked(false);
+		};
+		root.classList.add("workspace-locked");
+		window.addEventListener("keydown", onKey);
+		wide.addEventListener("change", onWidth);
+		return () => {
+			root.classList.remove("workspace-locked");
+			window.removeEventListener("keydown", onKey);
+			wide.removeEventListener("change", onWidth);
+		};
+	}, [locked, exit]);
+
+	// Enter when a scroll towards the workspace pauses with it nearly in view.
+	useEffect(() => {
+		const wide = window.matchMedia("(width >= 64rem)");
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		let lastY = window.scrollY;
+		let direction = 0;
+		const near = () => {
+			const top = ref.current?.getBoundingClientRect().top;
+			return top !== undefined && Math.abs(top) < window.innerHeight / 6
+				? top
+				: null;
+		};
+		function onScroll() {
+			const y = window.scrollY;
+			if (y !== lastY) direction = Math.sign(y - lastY);
+			lastY = y;
+			if (lockedRef.current) return;
+			if (near() === null) dismissed.current = false;
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				const top = near();
+				if (top === null || !wide.matches || dismissed.current) return;
+				if (Math.abs(top) <= 1 || Math.sign(top) === direction) enter();
+			}, 200);
+		}
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => {
+			clearTimeout(timer);
+			window.removeEventListener("scroll", onScroll);
+		};
+	}, [ref, enter]);
+
+	return { locked, enter, exit };
 }
 
 function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
