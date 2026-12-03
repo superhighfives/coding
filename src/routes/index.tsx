@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button, Label, Pill, Score } from "#/components/ui";
-import { emailMeOne, getOverview } from "#/lib/api";
+import { type BankRow, emailMeOne, getOverview } from "#/lib/api";
 
 export const Route = createFileRoute("/")({
 	loader: () => getOverview(),
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { today, bank, done, skills } = Route.useLoaderData();
+	const { today, bank, skills } = Route.useLoaderData();
 	const router = useRouter();
 	const [sending, setSending] = useState<"idle" | "sending" | "sent" | "empty">(
 		"idle",
@@ -32,6 +32,8 @@ function Home() {
 			a.id.localeCompare(b.id, undefined, { numeric: true }),
 	);
 	const inProgress = bank.filter((q) => q.active);
+	const tickets = sorted.filter((q) => q.kind === "UI");
+	const rest = sorted.filter((q) => q.kind !== "UI");
 
 	return (
 		<main className="space-y-12">
@@ -150,66 +152,83 @@ function Home() {
 
 			<section>
 				<Label>
-					Bank · {done}/{bank.length} attempted
+					Front-end tickets · {attempted(tickets)}/{tickets.length} attempted
 				</Label>
-				<table className="w-full text-sm">
-					<thead>
-						<tr className="border-b border-zinc-200 text-left font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:border-zinc-800">
-							<th className="py-2 pr-3 font-normal">Id</th>
-							<th className="py-2 pr-3 font-normal">Question</th>
-							<th className="hidden py-2 pr-3 font-normal sm:table-cell">
-								Topic
-							</th>
-							<th className="hidden py-2 pr-3 font-normal sm:table-cell">
-								Levels
-							</th>
-							<th
-								className="py-2 text-right font-normal"
-								title="Your best run: the average of your best score on each level. Levels you haven't reached count as 0."
-							>
-								Average
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{sorted.map((q) => (
-							<tr
-								key={q.id}
-								className="border-b border-zinc-100 dark:border-zinc-900"
-							>
-								<td className="py-2 pr-3 font-mono text-xs text-zinc-400">
-									{q.id}
-								</td>
-								<td className="py-2 pr-3">
-									<Link
-										to="/q/$id"
-										params={{ id: q.id }}
-										className="hover:underline"
-									>
-										{q.title}
-									</Link>
-									{q.active && (
-										<span className="ml-2 font-mono text-[11px] text-amber-600 dark:text-amber-400">
-											L{q.active.level}
-										</span>
-									)}
-								</td>
-								<td className="hidden py-2 pr-3 text-zinc-500 sm:table-cell">
-									{q.topic}{" "}
-									<span className="text-zinc-300 dark:text-zinc-700">·</span>{" "}
-									<span className="text-xs">{q.difficulty}</span>
-								</td>
-								<td className="hidden py-2 pr-3 font-mono text-xs text-zinc-500 sm:table-cell">
-									{q.levels}
-								</td>
-								<td className="py-2 text-right">
-									<Score value={q.best} />
-								</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
+				<p className="mb-3 max-w-prose text-sm text-zinc-500">
+					A small React codebase, a mockup and a feature to build, like a
+					front-end screen. Try one in interview mode.
+				</p>
+				<BankTable rows={tickets} />
+			</section>
+
+			<section>
+				<Label>
+					Bank · {attempted(rest)}/{rest.length} attempted
+				</Label>
+				<BankTable rows={rest} />
 			</section>
 		</main>
+	);
+}
+
+function attempted(rows: BankRow[]) {
+	return rows.filter((q) => q.best !== null).length;
+}
+
+function BankTable({ rows }: { rows: BankRow[] }) {
+	return (
+		<table className="w-full text-sm">
+			<thead>
+				<tr className="border-b border-zinc-200 text-left font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:border-zinc-800">
+					<th className="py-2 pr-3 font-normal">Id</th>
+					<th className="py-2 pr-3 font-normal">Question</th>
+					<th className="hidden py-2 pr-3 font-normal sm:table-cell">Topic</th>
+					<th className="hidden py-2 pr-3 font-normal sm:table-cell">Levels</th>
+					<th
+						className="py-2 text-right font-normal"
+						title="Your best run: the average of your best score on each level. Levels you haven't reached count as 0."
+					>
+						Average
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				{rows.map((q) => (
+					<tr
+						key={q.id}
+						className="border-b border-zinc-100 dark:border-zinc-900"
+					>
+						<td className="py-2 pr-3 font-mono text-xs text-zinc-400">
+							{q.id}
+						</td>
+						<td className="py-2 pr-3">
+							<Link
+								to="/q/$id"
+								params={{ id: q.id }}
+								className="hover:underline"
+							>
+								{q.title}
+							</Link>
+							{q.active && (
+								<span className="ml-2 font-mono text-[11px] text-amber-600 dark:text-amber-400">
+									L{q.active.level}
+								</span>
+							)}
+						</td>
+						<td className="hidden py-2 pr-3 text-zinc-500 sm:table-cell">
+							{q.topic}{" "}
+							<span className="text-zinc-300 dark:text-zinc-700">·</span>{" "}
+							<span className="text-xs">{q.difficulty}</span>
+						</td>
+						<td className="hidden py-2 pr-3 font-mono text-xs text-zinc-500 sm:table-cell">
+							{q.levels}
+						</td>
+						<td className="py-2 text-right">
+							<Score value={q.best} />
+						</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
 	);
 }

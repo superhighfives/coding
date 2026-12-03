@@ -100,7 +100,6 @@ export const getOverview = createServerFn({ method: "GET" })
 		const today = latest
 			? (rows.find((r) => r.id === latest.questionId) ?? null)
 			: null;
-		const done = rows.filter((r) => r.best !== null).length;
 		const counts = await currentSkillCounts({ db });
 		const used = new Set(bank.flatMap((q) => q.skills));
 		const skills = SKILLS.filter((s) => used.has(s)).map((s) => ({
@@ -109,7 +108,7 @@ export const getOverview = createServerFn({ method: "GET" })
 			tier: tierForCount(counts.get(s) ?? 0),
 			read: primaryReading(s)?.slug ?? null,
 		}));
-		return { today, bank: rows, done, skills };
+		return { today, bank: rows, skills };
 	});
 
 export const getReadingIndex = createServerFn({ method: "GET" })
