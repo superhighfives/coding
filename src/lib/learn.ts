@@ -35,6 +35,7 @@ export async function guideFor(
 	if (found) return found;
 	const guide = await d.writeGuide({
 		title: q.title,
+		kind: q.kind,
 		intro: q.intro,
 		skills: q.skills,
 		levels: q.levels,
@@ -132,6 +133,7 @@ export async function askTutor(
 		: undefined;
 	const reply = await d.tutor({
 		title: q.title,
+		kind: q.kind,
 		intro: q.intro,
 		skills: q.skills,
 		levels: q.levels,

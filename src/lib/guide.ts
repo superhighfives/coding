@@ -1,6 +1,6 @@
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { GuideStep, Level } from "#/db/schema";
+import type { GuideStep, Kind, Level } from "#/db/schema";
 import {
 	type ClaudeOptions,
 	createClient,
@@ -22,6 +22,7 @@ export interface Guide {
 
 export interface GuideInput {
 	title: string;
+	kind: Kind;
 	intro: string;
 	skills: string[];
 	levels: Level[];
@@ -59,6 +60,14 @@ Good walkthroughs go: restate the problem and trace a worked example by hand; ch
 
 Write simply and warmly, like a patient senior engineer pairing with them. Use \`backticks\` for identifiers. Don't mention interviews or hiring.`;
 
+// Added to SYSTEM for front-end tickets, where the answer is a React component, not a function.
+const UI_ADDENDUM = `
+
+This problem is a front-end ticket: a small existing React and TypeScript codebase, a mockup with spec values, and a feature to build. Adapt the three parts to that:
+- primer: teach the React idea this level needs, such as lifting state up, computing a value instead of storing it, an effect with a cleanup, a controlled input, or a key that resets a subtree. The tiny example is a few lines of TSX in a fenced tsx block, about something other than this feature.
+- starter: the file or files this level changes, as TSX that compiles. Include the props and state with their types, the JSX structure with class names from the codebase's CSS, and \`// TODO\` comments in each handler and wherever behaviour goes. Start each file with a \`// src/...\` comment. Reuse the codebase's components. For levels after the first, show only what changes.
+- steps: go from ticket to working UI. List the interactions and states the ticket and mockup ask for; decide what state is needed, where it lives and what can be computed; build the static markup to match the mockup with what the codebase already has; wire up the interactions; handle the empty states, edge cases and accessibility the ticket names; check every example.`;
+
 export function createGuideWriter(opts: ClaudeOptions): GuideWriter {
 	const client = createClient(opts);
 	if (!client) return placeholderGuide;
@@ -74,7 +83,7 @@ export function createGuideWriter(opts: ClaudeOptions): GuideWriter {
 				effort: "high",
 				format: betaZodOutputFormat(GuideSchema),
 			},
-			system: SYSTEM,
+			system: input.kind === "UI" ? SYSTEM + UI_ADDENDUM : SYSTEM,
 			messages: [
 				{
 					role: "user",

@@ -1,4 +1,4 @@
-import type { Level } from "#/db/schema";
+import type { Kind, Level } from "#/db/schema";
 import {
 	type ClaudeOptions,
 	createClient,
@@ -13,6 +13,7 @@ import {
 
 export interface TutorInput {
 	title: string;
+	kind: Kind;
 	intro: string;
 	skills: string[];
 	levels: Level[];
@@ -36,6 +37,11 @@ How to reply:
 - Keep it short: under 150 words. Warm, plain language, no flattery. Use \`backticks\` for identifiers. Don't mention interviews or hiring.
 
 The model answer is included for your reference only. Don't reveal it or quote it.`;
+
+// Added to SYSTEM for front-end tickets, where the answer is a React component, not a function.
+const UI_ADDENDUM = `
+
+This problem is a front-end ticket: extend a small React codebase to match a mockup. Nudge with the questions a front-end engineer asks: what does the user do, what has to be remembered between renders, which component needs it, can it be computed from other state instead of stored, and is anything outside React (the network, a timer, the URL, storage)? Point them at components, helpers and CSS classes the codebase already has. A tiny generic React example, such as how a controlled input or an effect cleanup works, is fine. Never write their component.`;
 
 function render(input: TutorInput): string {
 	const lvl = input.levels[input.level - 1];
@@ -78,7 +84,7 @@ export function createTutor(opts: ClaudeOptions): Tutor {
 			fallbacks: "default",
 			thinking: { type: "adaptive" },
 			output_config: { effort: "medium" },
-			system: SYSTEM,
+			system: input.kind === "UI" ? SYSTEM + UI_ADDENDUM : SYSTEM,
 			messages: [{ role: "user", content: render(input) }],
 		});
 		if (response.stop_reason === "refusal") {
