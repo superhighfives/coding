@@ -2,6 +2,7 @@ import {
 	createFileRoute,
 	Link,
 	notFound,
+	redirect,
 	useRouter,
 } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
@@ -44,6 +45,10 @@ export const Route = createFileRoute("/q/$id")({
 	loader: async ({ params }) => {
 		const q = await getQuestion({ data: params.id });
 		if (!q) throw notFound();
+		// An old id ("Q19") or a lowercase one: go to the page's real address.
+		if (q.id !== params.id) {
+			throw redirect({ to: "/q/$id", params: { id: q.id }, replace: true });
+		}
 		return q;
 	},
 	head: ({ loaderData }) => ({

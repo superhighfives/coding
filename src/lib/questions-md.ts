@@ -60,9 +60,9 @@ export function parseQuestions(md: string): ParsedQuestion[] {
 	for (const block of blocks) {
 		if (!block.trim()) continue;
 		// Anything before the first question (a file header) is ignored.
-		const start = block.search(/^## Q\d+/m);
+		const start = block.search(/^## [A-Z]{3} ·/m);
 		if (start === -1) continue;
-		const q = parseQuestion(block.slice(start));
+		const q = parseQuestion(block.slice(start), out.length + 1);
 		if (seen.has(q.id)) throw new Error(`${q.id}: duplicate id`);
 		seen.add(q.id);
 		out.push(q);
@@ -92,11 +92,12 @@ function splitOutsideFences(md: string): string[] {
 	return blocks;
 }
 
-function parseQuestion(block: string): ParsedQuestion {
+/** `num` is the question's place in the file, which orders the bank. */
+function parseQuestion(block: string, num: number): ParsedQuestion {
 	const lines = block.split("\n");
-	const head = lines[0].match(/^## (Q(\d+))\s*·\s*(.+?)\s*$/);
+	const head = lines[0].match(/^## ([A-Z]{3})\s*·\s*(.+?)\s*$/);
 	if (!head) throw new Error(`Bad heading: ${lines[0]}`);
-	const [, id, num, title] = head;
+	const [, id, title] = head;
 
 	const field = (name: string) => {
 		const m = block.match(
@@ -151,7 +152,7 @@ function parseQuestion(block: string): ParsedQuestion {
 
 	return {
 		id,
-		num: Number(num),
+		num,
 		title,
 		topic,
 		difficulty,

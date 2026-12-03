@@ -23,8 +23,8 @@ export type Kind = "Build" | "Classic" | "UI";
 
 /** The bank. Seeded from questions/questions.md, upserted by id. */
 export const questions = sqliteTable("questions", {
-	id: text("id").primaryKey(), // "Q07"
-	num: integer("num").notNull(), // 7, for ordering
+	id: text("id").primaryKey(), // "KVS"
+	num: integer("num").notNull(), // place in questions.md, for ordering
 	title: text("title").notNull(),
 	topic: text("topic").notNull(),
 	difficulty: text("difficulty").$type<Difficulty>().notNull(),

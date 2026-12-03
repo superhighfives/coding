@@ -199,20 +199,29 @@ export interface AttemptRow {
 	createdAt: number;
 }
 
+/**
+ * Questions have 3-letter ids, such as "KVS". They used to be "Q19", and the
+ * number was the question's place in the bank, which `num` still is. So links
+ * in old emails still find their question; the page redirects to the new id.
+ */
 export const getQuestion = createServerFn({ method: "GET" })
 	.middleware([access])
 	.validator((id: unknown) =>
 		z
 			.string()
-			.regex(/^Q\d+$/)
+			.regex(/^([A-Za-z]{3}|Q\d+)$/)
 			.parse(id),
 	)
-	.handler(async ({ data: id }) => {
+	.handler(async ({ data }) => {
 		const deps = appDeps();
+		const old = data.match(/^Q(\d+)$/);
 		const q = await deps.db.query.questions.findFirst({
-			where: eq(questions.id, id),
+			where: old
+				? eq(questions.num, Number(old[1]))
+				: eq(questions.id, data.toUpperCase()),
 		});
 		if (!q) return null;
+		const id = q.id;
 		const mine = await deps.db
 			.select()
 			.from(runs)
@@ -367,7 +376,7 @@ export const startQuestion = createServerFn({ method: "POST" })
 	.validator((id: unknown) =>
 		z
 			.string()
-			.regex(/^Q\d+$/)
+			.regex(/^[A-Z]{3}$/)
 			.parse(id),
 	)
 	.handler(async ({ data: id }) => {

@@ -135,9 +135,9 @@ describe("inbound replies", () => {
 
 	it("sends the easiest unseen question first, with full training wheels", async () => {
 		const r = await sendDaily({ db, env, writeGuide });
-		expect(r).toMatchObject({ sent: true, questionId: "Q01" });
+		expect(r).toMatchObject({ sent: true, questionId: "PRS" });
 		if (r.sent) token = r.token;
-		expect(sent.at(-1)?.subject).toBe(`Q01 · Pairs [#${token}]`);
+		expect(sent.at(-1)?.subject).toBe(`PRS · Pairs [#${token}]`);
 		expect(sent.at(-1)?.text).toContain("PRIMER for level 1");
 		expect(sent.at(-1)?.text).toContain("// STARTER for level 1");
 	});
@@ -178,8 +178,8 @@ describe("inbound replies", () => {
 	it("grades an answer and finishes a one-level question", async () => {
 		nextScore = 4;
 		const r = await inbound({
-			body: "const seen = new Map();\n\nOn Mon, 1 Dec 2026, coding <coding@mail.example.com> wrote:\n> Q01",
-			subject: `Re: Q01 · Pairs [#${token}]`,
+			body: "const seen = new Map();\n\nOn Mon, 1 Dec 2026, coding <coding@mail.example.com> wrote:\n> PRS",
+			subject: `Re: PRS · Pairs [#${token}]`,
 		}).run();
 		expect(r).toBe("graded 4");
 		expect(sent.at(-1)?.text).toContain("Done.");
@@ -191,37 +191,37 @@ describe("inbound replies", () => {
 
 	it("a low score keeps you on the level; skip moves on", async () => {
 		const next = await sendDaily({ db, env, writeGuide });
-		expect(next).toMatchObject({ sent: true, questionId: "Q02" });
-		const subject = next.sent ? `Re: Q02 · Counter [#${next.token}]` : "";
+		expect(next).toMatchObject({ sent: true, questionId: "CTR" });
+		const subject = next.sent ? `Re: CTR · Counter [#${next.token}]` : "";
 
 		nextScore = 2;
 		expect(await inbound({ body: "let x;", subject }).run()).toBe("graded 2");
 		expect(sent.at(-1)?.text).toContain("Level 2 unlocks at 3/5");
 		let run = await db.query.runs.findFirst({
-			where: (r, { eq }) => eq(r.questionId, "Q02"),
+			where: (r, { eq }) => eq(r.questionId, "CTR"),
 		});
 		expect(run?.level).toBe(1);
 
 		expect(await inbound({ body: "skip", subject }).run()).toBe("skip advance");
 		expect(sent.at(-1)?.text).toContain("Return the top word.");
 		run = await db.query.runs.findFirst({
-			where: (r, { eq }) => eq(r.questionId, "Q02"),
+			where: (r, { eq }) => eq(r.questionId, "CTR"),
 		});
 		expect(run?.level).toBe(2);
 
 		nextScore = 5;
 		expect(await inbound({ body: "sort it", subject }).run()).toBe("graded 5");
 		run = await db.query.runs.findFirst({
-			where: (r, { eq }) => eq(r.questionId, "Q02"),
+			where: (r, { eq }) => eq(r.questionId, "CTR"),
 		});
 		expect(run).toMatchObject({ status: "done", score: 3.5 }); // (2 + 5) / 2
 	});
 
 	it("walks through steps and talks it through with the tutor", async () => {
 		const run = await db.query.runs.findFirst({
-			where: (r, { eq }) => eq(r.questionId, "Q02"),
+			where: (r, { eq }) => eq(r.questionId, "CTR"),
 		});
-		// Q02 is done by now, so start a fresh question to learn on.
+		// CTR is done by now, so start a fresh question to learn on.
 		expect(run?.status).toBe("done");
 		const fresh = await sendDaily({ db, env, writeGuide });
 		const subject = fresh.sent
@@ -265,7 +265,7 @@ describe("inbound replies", () => {
 	});
 
 	it("`next` starts a new question; with all seen, the lowest score returns", async () => {
-		expect(await inbound({ body: "next" }).run()).toMatch(/^sent Q0[12]$/);
+		expect(await inbound({ body: "next" }).run()).toMatch(/^sent (CTR|PRS)$/);
 		const all = await db.select().from(runs);
 		expect(all).toHaveLength(4);
 	});

@@ -2,7 +2,7 @@ export const SAMPLE_BANK = `# Bank
 
 Header text that isn't a question.
 
-## Q02 · Counter
+## CTR · Counter
 **Topic:** Hash maps
 **Difficulty:** Medium
 **Kind:** Build
@@ -41,7 +41,7 @@ Sort by count.
 
 ---
 
-## Q01 · Pairs
+## PRS · Pairs
 **Topic:** Arrays
 **Difficulty:** Easy
 **Kind:** Classic

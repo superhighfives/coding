@@ -2,7 +2,7 @@
 
 One question per section, in the format described in [FORMAT.md](FORMAT.md). After editing, run `bun run seed:remote`.
 
-## Q01 · Count the words
+## WRD · Count the words
 **Topic:** Hash maps and strings
 **Difficulty:** Intro
 **Kind:** Classic
@@ -127,7 +127,7 @@ Going further: sorting the entries (`[...counts].sort(...)`) would also work and
 
 ---
 
-## Q02 · Spot the duplicates
+## DUP · Spot the duplicates
 **Topic:** Sets and hash maps
 **Difficulty:** Intro
 **Kind:** Classic
@@ -235,7 +235,7 @@ JavaScript detail: a `Map` with number keys keeps insertion order, but a plain o
 
 ---
 
-## Q03 · Sort the guest list
+## GST · Sort the guest list
 **Topic:** Sorting with comparators
 **Difficulty:** Intro
 **Kind:** Classic
@@ -386,7 +386,7 @@ Going further: instead of a `key`, accept a function `(guest) => string | number
 
 ---
 
-## Q04 · Palindromes
+## PAL · Palindromes
 **Topic:** Two pointers on strings
 **Difficulty:** Intro
 **Kind:** Classic
@@ -534,7 +534,7 @@ JavaScript detail: `replace` with a regex only replaces the first match unless y
 
 ---
 
-## Q05 · Running totals
+## SUM · Running totals
 **Topic:** Array loops and accumulators
 **Difficulty:** Intro
 **Kind:** Classic
@@ -675,7 +675,7 @@ Going further: return the start and end day of the longest streak, not just its 
 
 ---
 
-## Q06 · Group by
+## GRP · Group by
 **Topic:** Hash maps and generics
 **Difficulty:** Intro
 **Kind:** Classic
@@ -800,7 +800,7 @@ Going further: if you only need the counts, you don't need to store the items at
 
 ---
 
-## Q07 · Undo stack
+## UND · Undo stack
 **Topic:** Stacks
 **Difficulty:** Intro
 **Kind:** Build
@@ -952,7 +952,7 @@ Going further: undo could work on any action, not just "add a line", by pushing 
 
 ---
 
-## Q08 · Ticket queue
+## TKT · Ticket queue
 **Topic:** Queues
 **Difficulty:** Intro
 **Kind:** Build
@@ -1156,7 +1156,7 @@ Going further: with many priority levels (not just two), keeping one queue per l
 
 ---
 
-## Q09 · Shopping cart
+## CRT · Shopping cart
 **Topic:** Classes and hash maps
 **Difficulty:** Intro
 **Kind:** Build
@@ -1371,7 +1371,7 @@ Going further: add a minimum spend to codes (for example, "FIVER only applies to
 
 ---
 
-## Q10 · Flatten it
+## FLT · Flatten it
 **Topic:** Recursion
 **Difficulty:** Intro
 **Kind:** Classic
@@ -1505,7 +1505,7 @@ Going further: return the sum at each depth separately, as an array like `[1, 2,
 
 ---
 
-## Q11 · Walk a tree
+## WLK · Walk a tree
 **Topic:** Tree traversal
 **Difficulty:** Intro
 **Kind:** Classic
@@ -1684,7 +1684,7 @@ JavaScript detail: `children.toReversed()` returns a reversed *copy*. The older 
 
 ---
 
-## Q12 · Guess the number
+## GES · Guess the number
 **Topic:** Binary search
 **Difficulty:** Intro
 **Kind:** Classic
@@ -1816,7 +1816,7 @@ Going further: write `upperBound` (first index whose value is strictly greater t
 
 ---
 
-## Q13 · Meet in the middle
+## MID · Meet in the middle
 **Topic:** Two pointers
 **Difficulty:** Intro
 **Kind:** Classic
@@ -1952,7 +1952,7 @@ Going further: merge k sorted arrays. Merging them pairwise works; a heap does i
 
 ---
 
-## Q14 · Best stretch
+## STR · Best stretch
 **Topic:** Sliding window
 **Difficulty:** Intro
 **Kind:** Classic
@@ -2082,7 +2082,7 @@ Going further: with negative numbers allowed this trick breaks, because shrinkin
 
 ---
 
-## Q15 · Expiring notes
+## EXP · Expiring notes
 **Topic:** Time-based expiry
 **Difficulty:** Intro
 **Kind:** Build
@@ -2244,7 +2244,7 @@ Going further: real caches avoid scanning everything by keeping notes ordered by
 
 ---
 
-## Q16 · Who can I reach?
+## RCH · Who can I reach?
 **Topic:** Breadth-first search
 **Difficulty:** Intro
 **Kind:** Classic
@@ -2426,7 +2426,7 @@ Going further: return the actual path, not just its length, by storing who found
 
 ---
 
-## Q17 · Sleep and wait
+## SLP · Sleep and wait
 **Topic:** Promises
 **Difficulty:** Intro
 **Kind:** Classic
@@ -2596,7 +2596,7 @@ Going further: write `retry(task, attempts)`, which calls `task` again when it r
 
 ---
 
-## Q18 · Read the settings
+## CFG · Read the settings
 **Topic:** Parsing
 **Difficulty:** Intro
 **Kind:** Classic
@@ -2792,7 +2792,7 @@ Going further: report the *character* offset of each bad segment within `input` 
 
 ---
 
-## Q19 · Key-value store
+## KVS · Key-value store
 **Topic:** Hash maps
 **Difficulty:** Easy
 **Kind:** Build
@@ -3230,7 +3230,7 @@ Complexity: `backup` and `restore` are O(total fields); `restore` also spends O(
 
 ---
 
-## Q20 · Bank accounts
+## BNK · Bank accounts
 **Topic:** Hash maps and sorting
 **Difficulty:** Easy
 **Kind:** Build
@@ -3725,7 +3725,7 @@ Complexity: `getBalance` is O(log h) for h history points; `mergeAccounts` is O(
 
 ---
 
-## Q21 · Leaderboard
+## LDB · Leaderboard
 **Topic:** Sorting and hash maps
 **Difficulty:** Easy
 **Kind:** Build
@@ -4068,7 +4068,7 @@ Complexity: `topInWindow` O(log m + w + p log p) for m events, w events in the w
 
 ---
 
-## Q22 · Two-sum and friends
+## TWO · Two-sum and friends
 **Topic:** Hash maps
 **Difficulty:** Easy
 **Kind:** Classic
@@ -4181,7 +4181,7 @@ Complexity: O(1) per `add`, O(distinct values) space.
 
 ---
 
-## Q23 · Balanced brackets
+## BRK · Balanced brackets
 **Topic:** Stacks
 **Difficulty:** Easy
 **Kind:** Classic
@@ -4291,7 +4291,7 @@ Complexity: O(n) time, O(1) space.
 
 ---
 
-## Q24 · Merge intervals
+## MRG · Merge intervals
 **Topic:** Sorting and intervals
 **Difficulty:** Easy
 **Kind:** Classic
@@ -4408,7 +4408,7 @@ Complexity: O(n) time and space. Going further: binary search finds where the ov
 
 ---
 
-## Q25 · Group anagrams
+## ANA · Group anagrams
 **Topic:** Hash maps and strings
 **Difficulty:** Easy
 **Kind:** Classic
@@ -4462,7 +4462,7 @@ Complexity: O(n · k log k) for n words of length up to k. Going further: for lo
 
 ---
 
-## Q26 · Inventory and orders
+## INV · Inventory and orders
 **Topic:** Hash maps and state
 **Difficulty:** Easy
 **Kind:** Build
@@ -5019,7 +5019,7 @@ Going further: fire a callback the moment a SKU crosses below its threshold, by 
 
 ---
 
-## Q27 · Library checkout
+## LIB · Library checkout
 **Topic:** Hash maps and queues
 **Difficulty:** Easy
 **Kind:** Build
@@ -5681,7 +5681,7 @@ Going further: if `topBorrowed` is called much more often than books are lent, k
 
 ---
 
-## Q28 · URL shortener
+## URL · URL shortener
 **Topic:** Hash maps and encoding
 **Difficulty:** Easy
 **Kind:** Build
@@ -6178,7 +6178,7 @@ Time: O(1) amortised per call. Space: O(every id ever issued), the cost of never
 
 ---
 
-## Q29 · Reverse a linked list
+## REV · Reverse a linked list
 **Topic:** Linked lists
 **Difficulty:** Easy
 **Kind:** Classic
@@ -6356,7 +6356,7 @@ Going further: write it recursively (reverse the first group, then recurse on th
 
 ---
 
-## Q30 · Count islands
+## ISL · Count islands
 **Topic:** Grid traversal
 **Difficulty:** Easy
 **Kind:** Classic
@@ -6543,7 +6543,7 @@ Time: O(rows × cols). Space: O(rows × cols) for the labels.
 
 ---
 
-## Q31 · Event emitter
+## EVT · Event emitter
 **Topic:** TypeScript generics and async
 **Difficulty:** Easy
 **Kind:** Classic
@@ -6805,7 +6805,7 @@ Going further: add a `concurrency` option to `emitAsync` that runs listeners in 
 
 ---
 
-## Q32 · Parking garage
+## PRK · Parking garage
 **Topic:** Object modelling
 **Difficulty:** Easy
 **Kind:** Build
@@ -7339,7 +7339,7 @@ Complexity: amortised O(1) per call for expiry (each hold is removed once), plus
 
 ---
 
-## Q33 · Vending machine
+## VND · Vending machine
 **Topic:** State and change-making
 **Difficulty:** Easy
 **Kind:** Build
@@ -7949,7 +7949,7 @@ Complexity: `report` is O(s log s) for s slots.
 
 ---
 
-## Q34 · Feature flags
+## FLG · Feature flags
 **Topic:** Hashing and configuration
 **Difficulty:** Easy
 **Kind:** Build
@@ -8402,7 +8402,7 @@ Complexity: O(rules x conditions) per evaluation, plus the hash.
 
 ---
 
-## Q35 · Validate a binary search tree
+## BST · Validate a binary search tree
 **Topic:** Trees
 **Difficulty:** Easy
 **Kind:** Classic
@@ -8552,7 +8552,7 @@ Complexity: O(n) time, O(h) space. Going further: Morris traversal does the same
 
 ---
 
-## Q36 · Undo/redo commands
+## CMD · Undo/redo commands
 **Topic:** Command pattern
 **Difficulty:** Easy
 **Kind:** Build
@@ -9554,7 +9554,7 @@ Edge cases: moves of different shapes interleaved never merge; equal timestamps 
 
 ---
 
-## Q37 · Snake engine
+## SNK · Snake engine
 **Topic:** Game state and simulation
 **Difficulty:** Easy
 **Kind:** Build
@@ -10309,7 +10309,7 @@ Edge cases: turns logged after the final step aren't applied (they wouldn't chan
 
 ---
 
-## Q38 · In-memory file system
+## FSY · In-memory file system
 **Topic:** Hash maps and sorting
 **Difficulty:** Medium
 **Kind:** Build
@@ -10739,7 +10739,7 @@ Complexity: `backupUser` O(files of user); `restoreUser` O(current files + backe
 
 ---
 
-## Q39 · Rate limiter
+## RTL · Rate limiter
 **Topic:** Sliding windows and time
 **Difficulty:** Medium
 **Kind:** Build
@@ -11187,7 +11187,7 @@ Complexity: bucket operations are O(1); window operations as in level 3. Memory 
 
 ---
 
-## Q40 · LRU cache
+## LRU · LRU cache
 **Topic:** Hash maps and linked lists
 **Difficulty:** Medium
 **Kind:** Build
@@ -11619,7 +11619,7 @@ Complexity: unchanged; O(1) per `get`, amortised O(1) per `put`, plus the callba
 
 ---
 
-## Q41 · Text editor buffer
+## BUF · Text editor buffer
 **Topic:** Strings and state management
 **Difficulty:** Medium
 **Kind:** Build
@@ -12210,7 +12210,7 @@ Complexity: `open`/`close` O(1); `documents` O(d); clipboard operations O(1) for
 
 ---
 
-## Q42 · Calendar scheduler
+## CAL · Calendar scheduler
 **Topic:** Intervals and sorting
 **Difficulty:** Medium
 **Kind:** Build
@@ -12691,7 +12691,7 @@ Complexity: a clash check against a series costs O(1) occurrences for a one-off 
 
 ---
 
-## Q43 · Task queue with retries
+## RTY · Task queue with retries
 **Topic:** Priority queues and state machines
 **Difficulty:** Medium
 **Kind:** Build
@@ -13477,7 +13477,7 @@ Complexity: `dequeue` is O(t + log n) for t types, which is small in practice. E
 
 ---
 
-## Q44 · Longest unique substring
+## LUS · Longest unique substring
 **Topic:** Sliding window
 **Difficulty:** Medium
 **Kind:** Classic
@@ -13543,7 +13543,7 @@ Complexity: O(n) time, O(min(n, alphabet)) space for the map, plus O(n) for the 
 
 ---
 
-## Q45 · Implement debounce and throttle
+## DBN · Implement debounce and throttle
 **Topic:** Timers, closures and generics
 **Difficulty:** Medium
 **Kind:** Classic
@@ -13809,7 +13809,7 @@ Complexity: O(1) for every operation.
 
 ---
 
-## Q46 · Promise pool
+## POL · Promise pool
 **Topic:** Async/await and concurrency
 **Difficulty:** Medium
 **Kind:** Build
@@ -14293,7 +14293,7 @@ Complexity: unchanged; one controller, one combined signal and at most one timer
 
 ---
 
-## Q47 · Log analytics
+## LOG · Log analytics
 **Topic:** Parsing and streaming aggregation
 **Difficulty:** Medium
 **Kind:** Build
@@ -14863,7 +14863,7 @@ Going further: to bound memory, use fixed latency buckets (a histogram) and read
 
 ---
 
-## Q48 · Dependency resolver
+## DEP · Dependency resolver
 **Topic:** Graphs and topological sort
 **Difficulty:** Medium
 **Kind:** Build
@@ -15416,7 +15416,7 @@ Going further: real resolvers treat this as a constraint satisfaction problem an
 
 ---
 
-## Q49 · Expression evaluator
+## EXR · Expression evaluator
 **Topic:** Parsing
 **Difficulty:** Medium
 **Kind:** Build
@@ -16022,7 +16022,7 @@ Going further: add a `formatError(expr, err)` that prints the input with a `^` u
 
 ---
 
-## Q50 · HTTP router
+## RTR · HTTP router
 **Topic:** Tries and async control flow
 **Difficulty:** Medium
 **Kind:** Build
@@ -16642,7 +16642,7 @@ Time: O(segments) to match, plus O(middleware) to run the chain. Space: O(middle
 
 ---
 
-## Q51 · Autocomplete
+## AUT · Autocomplete
 **Topic:** Tries
 **Difficulty:** Medium
 **Kind:** Build
@@ -17147,7 +17147,7 @@ Going further: allow transpositions as one edit (Damerau distance), or allow two
 
 ---
 
-## Q52 · Shortest path in a grid
+## GRD · Shortest path in a grid
 **Topic:** Breadth-first search
 **Difficulty:** Medium
 **Kind:** Classic
@@ -17332,7 +17332,7 @@ Going further: if breaking a wall cost extra time instead of using up a budget, 
 
 ---
 
-## Q53 · Course order
+## CRS · Course order
 **Topic:** Topological sort
 **Difficulty:** Medium
 **Kind:** Classic
@@ -17415,7 +17415,7 @@ Going further: when the result is `null`, report which courses are stuck (those 
 
 ---
 
-## Q54 · Top k frequent words
+## TOP · Top k frequent words
 **Topic:** Heaps
 **Difficulty:** Medium
 **Kind:** Classic
@@ -17544,7 +17544,7 @@ Time: O(n + m log k). Space: O(m) for the counts, plus O(k) for the heap.
 
 ---
 
-## Q55 · Auction house
+## AUC · Auction house
 **Topic:** State machines
 **Difficulty:** Medium
 **Kind:** Build
@@ -18042,7 +18042,7 @@ Complexity: O(1) per call.
 
 ---
 
-## Q56 · Hotel booking
+## HTL · Hotel booking
 **Topic:** Intervals and dates
 **Difficulty:** Medium
 **Kind:** Build
@@ -18635,7 +18635,7 @@ Complexity: a quote is O(N x R x k) for N nights, R rooms and k bookings per roo
 
 ---
 
-## Q57 · Pub/sub message log
+## PUB · Pub/sub message log
 **Topic:** Logs and queues
 **Difficulty:** Medium
 **Kind:** Build
@@ -19317,7 +19317,7 @@ Complexity: `publish` is O(P + d) where d is the number of messages dropped; `cl
 
 ---
 
-## Q58 · Permissions
+## PRM · Permissions
 **Topic:** Graphs and access control
 **Difficulty:** Medium
 **Kind:** Build
@@ -19795,7 +19795,7 @@ Complexity: O(grants x (V + E) x permissions x match cost), same as level 3, plu
 
 ---
 
-## Q59 · Time-series store
+## TSS · Time-series store
 **Topic:** Sorted data and aggregation
 **Difficulty:** Medium
 **Kind:** Build
@@ -20432,7 +20432,7 @@ Complexity: O(policies) per series to find its policy, plus O(n) per series for 
 
 ---
 
-## Q60 · Tokenizer
+## TOK · Tokenizer
 **Topic:** Text processing
 **Difficulty:** Medium
 **Kind:** Build
@@ -21055,7 +21055,7 @@ Complexity: as in level 3.
 
 ---
 
-## Q61 · Lowest common ancestor
+## LCA · Lowest common ancestor
 **Topic:** Trees
 **Difficulty:** Medium
 **Kind:** Classic
@@ -21226,7 +21226,7 @@ Complexity: O(n) time and O(n) space for the counts map. Going further: when you
 
 ---
 
-## Q62 · Coin change
+## COI · Coin change
 **Topic:** Dynamic programming
 **Difficulty:** Medium
 **Kind:** Classic
@@ -21337,7 +21337,7 @@ Complexity: O(amount x values) time, O(amount) space (bigint additions grow with
 
 ---
 
-## Q63 · Edit distance
+## EDT · Edit distance
 **Topic:** Dynamic programming
 **Difficulty:** Medium
 **Kind:** Classic
@@ -21507,7 +21507,7 @@ Complexity: O(n x m) time and space. Going further: Hirschberg's algorithm recov
 
 ---
 
-## Q64 · Deep equal and deep clone
+## DEQ · Deep equal and deep clone
 **Topic:** JavaScript semantics
 **Difficulty:** Medium
 **Kind:** Classic
@@ -21788,7 +21788,7 @@ Complexity: O(total size) time and space. Recursion depth equals nesting depth; 
 
 ---
 
-## Q65 · Web crawler
+## WEB · Web crawler
 **Topic:** Async concurrency
 **Difficulty:** Medium
 **Kind:** Build
@@ -22332,7 +22332,7 @@ Time O(P · (retries + 1) + L); space O(P).
 
 ---
 
-## Q66 · Consistent hashing
+## HSH · Consistent hashing
 **Topic:** Hashing and binary search
 **Difficulty:** Medium
 **Kind:** Build
@@ -22896,7 +22896,7 @@ Time O(log(n·r) + steps · n) where steps is usually close to n for small n; wo
 
 ---
 
-## Q67 · Duplicate files
+## DFL · Duplicate files
 **Topic:** Hashing and grouping
 **Difficulty:** Medium
 **Kind:** Build
@@ -23479,7 +23479,7 @@ Time O(n log n + bytes read); space O(n + chunkSize).
 
 ---
 
-## Q68 · Paginated API
+## PAG · Paginated API
 **Topic:** API design
 **Difficulty:** Medium
 **Kind:** Build
@@ -24180,7 +24180,7 @@ Time and space as level 3, plus O(cursor length) to encode and decode.
 
 ---
 
-## Q69 · CSV stream
+## CSV · CSV stream
 **Topic:** Parsing and streams
 **Difficulty:** Medium
 **Kind:** Build
@@ -25054,7 +25054,7 @@ Edge cases: a column that is entirely empty (`min`, `max`, `mean` are `null`), a
 
 ---
 
-## Q70 · Binary search in a rotated array
+## ROT · Binary search in a rotated array
 **Topic:** Binary search
 **Difficulty:** Medium
 **Kind:** Classic
@@ -25172,7 +25172,7 @@ Going further: return the smallest index of the target (search for the rotation 
 
 ---
 
-## Q71 · Kth largest element
+## KTH · Kth largest element
 **Topic:** Selection and heaps
 **Difficulty:** Medium
 **Kind:** Classic
@@ -25334,7 +25334,7 @@ Edge cases: `k = 1` (running maximum), equal values, fewer than k values so far.
 
 ---
 
-## Q72 · Word break
+## WBK · Word break
 **Topic:** Dynamic programming
 **Difficulty:** Medium
 **Kind:** Classic
@@ -25451,7 +25451,7 @@ Time O(n·L^2 + total output size); space the same. Going further: return the sp
 
 ---
 
-## Q73 · Subsets and permutations
+## SUB · Subsets and permutations
 **Topic:** Backtracking
 **Difficulty:** Medium
 **Kind:** Classic
@@ -25596,7 +25596,7 @@ Edge cases: all items equal (one ordering), no duplicates (same as `permutations
 
 ---
 
-## Q74 · Meeting rooms
+## MTG · Meeting rooms
 **Topic:** Intervals and sweep lines
 **Difficulty:** Medium
 **Kind:** Classic
@@ -25789,7 +25789,7 @@ Edge cases: ties in start time (input order decides), back-to-back meetings reus
 
 ---
 
-## Q75 · Spreadsheet
+## SHT · Spreadsheet
 **Topic:** Parsing and dependency graphs
 **Difficulty:** Hard
 **Kind:** Build
@@ -26515,7 +26515,7 @@ Time: `setCell` is O(F + V + E) for the check plus the recalculation from level 
 
 ---
 
-## Q76 · Mini version control
+## VCS · Mini version control
 **Topic:** Graphs and snapshots
 **Difficulty:** Hard
 **Kind:** Build
@@ -27132,7 +27132,7 @@ Going further: let the caller pass resolutions for each conflicting path and the
 
 ---
 
-## Q77 · Line diff
+## DIF · Line diff
 **Topic:** Dynamic programming
 **Difficulty:** Hard
 **Kind:** Build
@@ -27632,7 +27632,7 @@ Complexity: O(n + patch size).
 
 ---
 
-## Q78 · Memory allocator
+## MEM · Memory allocator
 **Topic:** Memory management
 **Difficulty:** Hard
 **Kind:** Build
@@ -28160,7 +28160,7 @@ Complexity: O(b + bytes moved).
 
 ---
 
-## Q79 · Batch scheduler
+## BAT · Batch scheduler
 **Topic:** Scheduling and queues
 **Difficulty:** Hard
 **Kind:** Build
@@ -28703,7 +28703,7 @@ Time O(n log n + m log m) per `admit` for n waiting and m running; O(1) per `fin
 
 ---
 
-## Q80 · Stack VM
+## VMS · Stack VM
 **Topic:** Interpreters
 **Difficulty:** Hard
 **Kind:** Build
@@ -29434,7 +29434,7 @@ Edge cases: comment-only lines, a label and instruction on one line, `push -2.5`
 
 ---
 
-## Q81 · JSON parser
+## JSN · JSON parser
 **Topic:** Parsing
 **Difficulty:** Hard
 **Kind:** Build
@@ -30206,7 +30206,7 @@ Going further: include a snippet of the offending line with a `^` under the colu
 
 ---
 
-## Q82 · Cheapest route
+## RTE · Cheapest route
 **Topic:** Graphs and shortest paths
 **Difficulty:** Hard
 **Kind:** Classic
@@ -30418,7 +30418,7 @@ Edge cases: `maxStops` of 0 (direct fares only), `from === to` (0), unreachable 
 
 ---
 
-## Q83 · Settings tabs
+## TAB · Settings tabs
 **Topic:** React components and state
 **Difficulty:** Easy
 **Kind:** UI
@@ -30939,7 +30939,7 @@ For this shape of problem, `useSyncExternalStore` is the more exact tool. It rea
 
 ---
 
-## Q84 · Shopping list
+## LST · Shopping list
 **Topic:** React state and forms
 **Difficulty:** Easy
 **Kind:** UI
@@ -31557,7 +31557,7 @@ Saving is an effect because `localStorage` is outside React. The `[items]` depen
 
 ---
 
-## Q85 · Shop and cart
+## SHP · Shop and cart
 **Topic:** React state and composition
 **Difficulty:** Medium
 **Kind:** UI
@@ -32261,7 +32261,7 @@ The stock limit is enforced twice, on purpose. The reducer makes it impossible t
 
 ---
 
-## Q86 · City search
+## CTY · City search
 **Topic:** React effects and data fetching
 **Difficulty:** Medium
 **Kind:** UI
@@ -32964,7 +32964,7 @@ The listbox stays rendered, but empty, during "Searching…" and the other statu
 
 ---
 
-## Q87 · Sign-up form
+## SGN · Sign-up form
 **Topic:** React forms and validation
 **Difficulty:** Medium
 **Kind:** UI
@@ -33666,7 +33666,7 @@ The Back button is `type="button"`, which is the codebase `Button`'s default, so
 
 ---
 
-## Q88 · Comment thread
+## THR · Comment thread
 **Topic:** React components, recursion and immutable updates
 **Difficulty:** Hard
 **Kind:** UI

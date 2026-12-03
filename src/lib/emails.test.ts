@@ -18,12 +18,12 @@ const feedback = {
 describe("emails", () => {
 	it("sends only level 1, with the token in the subject", () => {
 		const e = questionEmail(q, "abc234", base.appUrl);
-		expect(e.subject).toBe("Q02 · Counter [#abc234]");
+		expect(e.subject).toBe("CTR · Counter [#abc234]");
 		expect(e.text).toContain("Level 1 of 2 · Count");
 		expect(e.text).not.toContain("Return the top word.");
 		expect(e.text).not.toContain("const m = new Map");
 		expect(e.html).toContain("<pre");
-		expect(e.text).toContain("https://example.com/coding/q/Q02");
+		expect(e.text).toContain("https://example.com/coding/q/CTR");
 	});
 
 	it("labels the cost section by kind", () => {
@@ -48,7 +48,7 @@ describe("emails", () => {
 			feedback,
 			outcome: { kind: "advance", next: 2 },
 		});
-		expect(e.subject).toBe("Re: Q02 · Counter [#abc234]");
+		expect(e.subject).toBe("Re: CTR · Counter [#abc234]");
 		expect(e.text).toContain("4/5");
 		expect(e.text).toContain("const m = new Map");
 		expect(e.text).toContain("Return the top word.");

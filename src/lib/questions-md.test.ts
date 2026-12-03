@@ -6,13 +6,13 @@ describe("parseQuestions", () => {
 	const qs = parseQuestions(SAMPLE_BANK);
 
 	it("parses every question, ignoring the file header", () => {
-		expect(qs.map((q) => q.id)).toEqual(["Q02", "Q01"]);
+		expect(qs.map((q) => q.id)).toEqual(["CTR", "PRS"]);
 	});
 
 	it("reads fields, intro and levels", () => {
 		const [q] = qs;
 		expect(q).toMatchObject({
-			num: 2,
+			num: 1,
 			title: "Counter",
 			topic: "Hash maps",
 			difficulty: "Medium",
@@ -42,13 +42,13 @@ describe("parseQuestions", () => {
 			"**Difficulty:** Easy",
 			"**Difficulty:** Trivial",
 		);
-		expect(() => parseQuestions(bad)).toThrow(/Q01: difficulty/);
+		expect(() => parseQuestions(bad)).toThrow(/PRS: difficulty/);
 		const missing = SAMPLE_BANK.replace(
 			"#### Model answer\nSort by count.",
 			"",
 		);
 		expect(() => parseQuestions(missing)).toThrow(
-			/Q02 level 2: missing #### Model answer/,
+			/CTR level 2: missing #### Model answer/,
 		);
 		const misnumbered = SAMPLE_BANK.replace(
 			"### Level 2 · Top",

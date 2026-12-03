@@ -82,7 +82,7 @@ function trimBlankLines(lines: string[]): string[] {
 	return lines.slice(start, end).map((l) => l.replace(/\s+$/, ""));
 }
 
-/** The run token in a subject, e.g. "Q07 · Key-value store [#k3x9q2]". */
+/** The run token in a subject, e.g. "KVS · Key-value store [#k3x9q2]". */
 export function tokenFromSubject(subject: string): string | null {
 	return subject.match(/\[#([a-z0-9]{6})\]/i)?.[1].toLowerCase() ?? null;
 }
