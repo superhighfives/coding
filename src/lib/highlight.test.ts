@@ -17,6 +17,13 @@ describe("highlight", () => {
 		);
 	});
 
+	it("marks CSS properties, custom properties and selectors", () => {
+		const html = highlight(".card { padding: var(--space-4); }", "css");
+		expect(html).toContain('<span class="tok-className">card</span>');
+		expect(html).toContain('<span class="tok-propertyName">padding</span>');
+		expect(html).toContain('<span class="tok-variableName">--space-4</span>');
+	});
+
 	it("leaves other languages to the plain renderer", () => {
 		expect(highlight("x = 1", "python")).toBeNull();
 		expect(highlight("x", "")).toBeNull();

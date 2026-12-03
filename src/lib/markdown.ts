@@ -24,6 +24,8 @@ const TOKEN_STYLES = new Map([
 	["tok-className", "color:#b45309"],
 	["tok-namespace", "color:#b45309"],
 	["tok-definition", "color:#6d28d9"],
+	["tok-propertyName", "color:#6d28d9"],
+	["tok-variableName", "color:#047857"],
 	["tok-operator", "color:#71717a"],
 	["tok-punctuation", "color:#71717a"],
 ]);

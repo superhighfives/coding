@@ -85,8 +85,12 @@ html {
 	.tok-namespace {
 		@apply text-amber-700 dark:text-amber-300;
 	}
-	.tok-definition {
+	.tok-definition,
+	.tok-propertyName {
 		@apply text-violet-700 dark:text-violet-300;
+	}
+	.tok-variableName {
+		@apply text-emerald-700 dark:text-emerald-300;
 	}
 	.tok-operator,
 	.tok-punctuation {

@@ -1,3 +1,4 @@
+import { parser as cssParser } from "@lezer/css";
 import { classHighlighter, highlightCode } from "@lezer/highlight";
 import { parser } from "@lezer/javascript";
 import { Marked } from "marked";
@@ -17,6 +18,7 @@ const PARSERS = new Map([
 	["js", parser],
 	["javascript", parser],
 	["jsx", parser.configure({ dialect: "jsx" })],
+	["css", cssParser],
 ]);
 
 /** Writes one token as HTML. `classes` is Lezer's tok-* classes, or "" for plain text. */
