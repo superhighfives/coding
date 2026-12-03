@@ -31034,6 +31034,7 @@ body { margin: 0; }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 .input {
   height: 36px;
+  box-sizing: border-box;
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -33119,6 +33120,7 @@ body { margin: 0; }
 .label { font-size: 13px; font-weight: 500; }
 .input {
   height: 36px;
+  box-sizing: border-box;
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -33658,7 +33660,7 @@ All the values live in one object, whatever step is showing. Back and Continue o
 
 There's still one `validate`, and each step checks only its own fields with `every`. Resetting `submitted` in `goTo` means a step's errors show only after you try to leave that step. When the server rejects the email, the code goes back to step 0 without calling `goTo`. `submitted` stays true, so the taken error shows straight away.
 
-`key={step}` is what makes `autoFocus` work. Without it, React compares the two steps, sees a `TextField` in the first position of both, and reuses the same input. Nothing mounts, so nothing gets focus. A different key tells React it's a different subtree and must mount it again. This also resets any input state the browser kept inside the old fields.
+`key={step}` is what makes `autoFocus` work. Without it, React compares the two steps, sees a `TextField` in the first position of both, and reuses the same input node, so `autoFocus` never runs again. If focus was already in that first field, it stays there by luck. But if you press Enter in Password or click Continue, the focused element is removed, and focus falls to `<body>`. A different key tells React it's a different subtree and must mount it again. This also resets any input state the browser kept inside the old fields.
 
 The Back button is `type="button"`, which is the codebase `Button`'s default, so it doesn't submit the form.
 
@@ -34459,8 +34461,11 @@ function ReplyBox(props: { author: string; onPost: (body: string) => void; onCan
 Add to `styles.css`, and remove the now-unused `.score` rule:
 
 ```css
+.actions { margin-left: calc(var(--space-2) * -1); }
 .actions .voted { color: var(--accent); }
 ```
+
+The negative margin keeps the ▲ text in line with the body text, as in the mockup. Without it, the button's 8px padding pushes the whole row right.
 
 Votes are a set of ids, and the score you see is derived: `comment.score` from the server, plus 1 if you voted. The stored thread never changes, so removing a vote can't drift. A server would also keep "the count" and "did I vote" apart.
 
