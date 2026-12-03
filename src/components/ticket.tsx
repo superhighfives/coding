@@ -1,0 +1,343 @@
+import { useEffect, useRef, useState } from "react";
+import type { PreviewMessage } from "#/lib/preview";
+import { changedFiles, type Files, serializeFiles } from "#/lib/ticket-files";
+import { Editor } from "./editor";
+
+/**
+ * The files of a run live in localStorage, one key per file, so the code
+ * carries on from level to level the way it would in a real codebase. Each
+ * level also keeps the files it started with: the answer is what changed since.
+ */
+const listKey = (runId: number) => `coding:files:${runId}`;
+const fileKey = (runId: number, path: string) =>
+	`coding:files:${runId}:${path}`;
+const baseKey = (runId: number, level: number) =>
+	`coding:files:${runId}:base:${level}`;
+
+function loadFiles(runId: number): Files | null {
+	const list = localStorage.getItem(listKey(runId));
+	if (!list) return null;
+	const files: Files = {};
+	for (const path of JSON.parse(list) as string[]) {
+		files[path] = localStorage.getItem(fileKey(runId, path)) ?? "";
+	}
+	return files;
+}
+
+/** Replaces the run's files. Remount the TicketEditor to show them. */
+export function saveFiles(runId: number, files: Files) {
+	const old = loadFiles(runId) ?? {};
+	for (const path of Object.keys(old)) {
+		if (!(path in files)) localStorage.removeItem(fileKey(runId, path));
+	}
+	for (const [path, text] of Object.entries(files)) {
+		localStorage.setItem(fileKey(runId, path), text);
+	}
+	localStorage.setItem(
+		listKey(runId),
+		JSON.stringify(Object.keys(files).sort()),
+	);
+}
+
+/** Also makes `files` the level's starting point, so only later edits count. */
+export function resetFiles(runId: number, level: number, files: Files) {
+	saveFiles(runId, files);
+	localStorage.setItem(baseKey(runId, level), JSON.stringify(files));
+}
+
+/** Starts the run's files from `files` if this browser has none yet. */
+export function loadOrStartFiles(runId: number, files: Files): Files {
+	const saved = loadFiles(runId);
+	if (saved) return saved;
+	saveFiles(runId, files);
+	return files;
+}
+
+/**
+ * A small IDE for a front-end ticket: the codebase's files in tabs, a live
+ * preview of the app and its console. Reports the answer to submit, which is
+ * every file that changed since the level started.
+ */
+export function TicketEditor(props: {
+	runId: number;
+	level: number;
+	/** Where the files start if this browser has none for the run. */
+	start: Files;
+	/** The intro's files. Only files added since then can be deleted. */
+	codebase: Files;
+	onAnswer: (answer: string) => void;
+	onSubmit: () => void;
+	disabled: boolean;
+}) {
+	const { runId, level } = props;
+	const [files, setFiles] = useState<Files | null>(null);
+	const [base, setBase] = useState<Files>({});
+	const [active, setActive] = useState("src/App.tsx");
+	const latest = useRef(props);
+	latest.current = props;
+
+	// localStorage only exists in the browser, so read it after hydration.
+	useEffect(() => {
+		const loaded = loadOrStartFiles(runId, latest.current.start);
+		const savedBase = localStorage.getItem(baseKey(runId, level));
+		const levelBase = savedBase ? (JSON.parse(savedBase) as Files) : loaded;
+		if (!savedBase)
+			localStorage.setItem(baseKey(runId, level), JSON.stringify(loaded));
+		setFiles(loaded);
+		setBase(levelBase);
+		setActive((a) => (a in loaded ? a : (Object.keys(loaded).sort()[0] ?? a)));
+	}, [runId, level]);
+
+	useEffect(() => {
+		if (files)
+			latest.current.onAnswer(serializeFiles(files, changedFiles(files, base)));
+	}, [files, base]);
+
+	if (!files) {
+		return (
+			<p className="font-mono text-xs text-zinc-400">Loading the codebase…</p>
+		);
+	}
+
+	const paths = Object.keys(files).sort();
+	const changed = new Set(changedFiles(files, base));
+
+	function addFile(name: string) {
+		if (!files) return false;
+		const path = name.startsWith("src/") ? name : `src/${name}`;
+		if (!/^src\/[\w./-]+\.(tsx|ts|css)$/.test(path) || path in files)
+			return false;
+		const next = { ...files, [path]: "" };
+		saveFiles(runId, next);
+		setFiles(next);
+		setActive(path);
+		return true;
+	}
+
+	function deleteFile(path: string) {
+		if (!files || !window.confirm(`Delete ${path}?`)) return;
+		const { [path]: _, ...next } = files;
+		saveFiles(runId, next);
+		setFiles(next);
+		setActive(
+			"src/App.tsx" in next ? "src/App.tsx" : (Object.keys(next)[0] ?? ""),
+		);
+	}
+
+	return (
+		<div className="grid gap-3 lg:relative lg:left-1/2 lg:w-[min(88rem,calc(100vw-2.5rem))] lg:-translate-x-1/2 lg:grid-cols-2">
+			<div className="min-w-0 space-y-2">
+				<div className="flex flex-wrap items-center gap-1 font-mono text-xs">
+					{paths.map((path) => (
+						<button
+							key={path}
+							type="button"
+							onClick={() => setActive(path)}
+							className={`rounded px-2 py-1 ${
+								path === active
+									? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+									: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+							}`}
+							title={changed.has(path) ? `${path} (changed this level)` : path}
+						>
+							{path.replace(/^src\//, "")}
+							{changed.has(path) && (
+								<span className="ml-1 text-amber-600">●</span>
+							)}
+						</button>
+					))}
+					<NewFile onAdd={addFile} />
+				</div>
+				<div className="[&_.cm-scroller]:h-[36rem]">
+					<Editor
+						key={active}
+						storageKey={fileKey(runId, active)}
+						language={
+							active.endsWith(".css")
+								? "css"
+								: active.endsWith(".tsx")
+									? "tsx"
+									: "ts"
+						}
+						onChange={(text) =>
+							setFiles((f) =>
+								f && f[active] !== text ? { ...f, [active]: text } : f,
+							)
+						}
+						onSubmit={() => latest.current.onSubmit()}
+						disabled={props.disabled}
+					/>
+				</div>
+				{!(active in props.codebase) && (
+					<button
+						type="button"
+						onClick={() => deleteFile(active)}
+						className="font-mono text-xs text-zinc-400 hover:text-red-600"
+					>
+						Delete {active}
+					</button>
+				)}
+			</div>
+			<Preview files={files} />
+		</div>
+	);
+}
+
+function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
+	const [name, setName] = useState<string | null>(null);
+	if (name === null) {
+		return (
+			<button
+				type="button"
+				onClick={() => setName("")}
+				className="rounded px-2 py-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+			>
+				+ File
+			</button>
+		);
+	}
+	return (
+		<form
+			onSubmit={(e) => {
+				e.preventDefault();
+				if (onAdd(name.trim())) setName(null);
+			}}
+		>
+			<input
+				// biome-ignore lint/a11y/noAutofocus: the field opens on click, so focus follows the click.
+				autoFocus
+				value={name}
+				onChange={(e) => setName(e.target.value)}
+				onKeyDown={(e) => e.key === "Escape" && setName(null)}
+				onBlur={() => !name && setName(null)}
+				placeholder="Name.tsx, then Enter"
+				aria-label="New file name"
+				className="w-44 rounded border border-zinc-300 bg-transparent px-2 py-0.5 dark:border-zinc-700"
+			/>
+		</form>
+	);
+}
+
+type LogLine = { id: number; level: PreviewMessage["level"]; text: string };
+
+function Preview({ files }: { files: Files }) {
+	const frame = useRef<HTMLIFrameElement>(null);
+	const [html, setHtml] = useState<string | null>(null);
+	const [buildError, setBuildError] = useState<string | null>(null);
+	const [reloads, setReloads] = useState(0);
+	const [logs, setLogs] = useState<LogLine[]>([]);
+	const nextId = useRef(0);
+
+	// Rebuild a moment after typing stops. The preview module is large, so it
+	// loads only here.
+	useEffect(() => {
+		let cancelled = false;
+		const timer = setTimeout(async () => {
+			const { buildPreview } = await import("#/lib/preview");
+			if (cancelled) return;
+			const build = buildPreview(files);
+			if (build.ok) {
+				setBuildError(null);
+				setHtml(build.html);
+				setLogs([]);
+			} else {
+				setBuildError(`${build.file}: ${build.message}`);
+			}
+		}, 400);
+		return () => {
+			cancelled = true;
+			clearTimeout(timer);
+		};
+	}, [files]);
+
+	useEffect(() => {
+		function onMessage(e: MessageEvent) {
+			const data = e.data as PreviewMessage | undefined;
+			if (
+				e.source !== frame.current?.contentWindow ||
+				data?.source !== "coding-preview"
+			)
+				return;
+			const id = nextId.current++;
+			setLogs((l) => [
+				...l.slice(-199),
+				{ id, level: data.level, text: data.text },
+			]);
+		}
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
+	}, []);
+
+	const problems = logs.filter(
+		(l) => l.level === "error" || l.level === "warn",
+	).length;
+
+	return (
+		<div className="flex min-w-0 flex-col gap-2">
+			<div className="flex items-center justify-between font-mono text-xs text-zinc-500">
+				<span>Preview · React dev build, StrictMode</span>
+				<button
+					type="button"
+					onClick={() => {
+						setLogs([]);
+						setReloads((r) => r + 1);
+					}}
+					className="rounded px-2 py-1 hover:text-zinc-900 dark:hover:text-zinc-100"
+				>
+					Reload
+				</button>
+			</div>
+			{buildError && (
+				<pre className="overflow-x-auto whitespace-pre-wrap rounded-md border border-red-300 bg-red-50 p-3 font-mono text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+					{buildError}
+				</pre>
+			)}
+			<div className="h-[24rem] overflow-hidden rounded-md border border-zinc-200 bg-white dark:border-zinc-800">
+				{html ? (
+					<iframe
+						key={reloads}
+						ref={frame}
+						title="Preview"
+						srcDoc={html}
+						className="h-full w-full"
+					/>
+				) : (
+					<p className="p-4 font-mono text-xs text-zinc-400">Building…</p>
+				)}
+			</div>
+			<div className="flex min-h-0 flex-col rounded-md border border-zinc-200 dark:border-zinc-800">
+				<div className="flex items-center justify-between border-b border-zinc-200 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:border-zinc-800">
+					<span>
+						Console
+						{problems > 0 && (
+							<span className="ml-2 text-amber-600">{problems}</span>
+						)}
+					</span>
+					<button
+						type="button"
+						onClick={() => setLogs([])}
+						className="uppercase hover:text-zinc-900 dark:hover:text-zinc-100"
+					>
+						Clear
+					</button>
+				</div>
+				<ol className="h-[10rem] overflow-auto font-mono text-xs">
+					{logs.map((l) => (
+						<li
+							key={l.id}
+							className={`whitespace-pre-wrap border-b border-zinc-100 px-3 py-1 dark:border-zinc-900 ${
+								l.level === "error"
+									? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300"
+									: l.level === "warn"
+										? "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+										: ""
+							}`}
+						>
+							{l.text}
+						</li>
+					))}
+				</ol>
+			</div>
+		</div>
+	);
+}

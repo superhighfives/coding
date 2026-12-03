@@ -8,6 +8,12 @@ import { useEffect, useState } from "react";
 import { clearDraft, Editor } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
 import { Markdown } from "#/components/markdown";
+import {
+	loadOrStartFiles,
+	resetFiles,
+	saveFiles,
+	TicketEditor,
+} from "#/components/ticket";
 import { Button, InlineText, Label, Pill, Score } from "#/components/ui";
 import {
 	type AttemptRow,
@@ -20,6 +26,7 @@ import {
 	submitAnswer,
 	type VisibleLevel,
 } from "#/lib/api";
+import { parseFiles, stageFiles } from "#/lib/ticket-files";
 
 /** Interview mode: the length of a typical front-end screen. */
 const INTERVIEW_MINUTES = 45;
@@ -318,9 +325,50 @@ function Workspace({
 		if (!text.trim() || busy) return;
 		act("grading", async () => {
 			const r = await submitAnswer({ data: { runId, answer: text } });
-			if (r.outcome.kind !== "retry") clearDraft(key);
+			// A ticket's files carry on to the next level, so only clear text drafts.
+			if (r.outcome.kind !== "retry" && !ticket) clearDraft(key);
 		});
 	};
+
+	// A front-end ticket edits the codebase's files in place. They start from
+	// the codebase plus the model answers you can already see for earlier levels.
+	const ticket = q.kind === "UI";
+	const start = ticket
+		? stageFiles(
+				q.intro,
+				q.levels.flatMap((l) => (l.n < level.n && l.answer ? [l.answer] : [])),
+			)
+		: {};
+	// Model answers to reset to: each level whose answer, and every earlier one, is visible.
+	const resets = q.levels
+		.filter((_, i) => q.levels.slice(0, i + 1).every((l) => l.answer))
+		.map((l) => l.n);
+
+	function resetTo(throughLevel: number) {
+		const label =
+			throughLevel === 0
+				? "the codebase"
+				: `the level ${throughLevel} model answer`;
+		if (!window.confirm(`Replace all your files with ${label}?`)) return;
+		const answers = q.levels.flatMap((l) =>
+			l.n <= throughLevel && l.answer ? [l.answer] : [],
+		);
+		resetFiles(runId, level.n, stageFiles(q.intro, answers));
+		setEditorVersion((v) => v + 1);
+	}
+
+	function applyStarter(code: string) {
+		if (ticket) {
+			const files = loadOrStartFiles(runId, start);
+			const parsed = parseFiles(code, files);
+			const named = Object.keys(parsed).some((p) => parsed[p] !== files[p]);
+			// The starter should name its files. Keep it anyway if it doesn't.
+			saveFiles(runId, named ? parsed : { ...files, "src/Starter.tsx": code });
+		} else {
+			localStorage.setItem(key, code);
+		}
+		setEditorVersion((v) => v + 1);
+	}
 
 	return (
 		<div className="mt-6 space-y-3">
@@ -330,19 +378,29 @@ function Workspace({
 					tier={q.tier}
 					learning={q.learning}
 					draft={text}
-					onUseStarter={(code) => {
-						localStorage.setItem(key, code);
-						setEditorVersion((v) => v + 1);
-					}}
+					onUseStarter={applyStarter}
 				/>
 			)}
-			<Editor
-				key={editorVersion}
-				storageKey={key}
-				onChange={setText}
-				onSubmit={submit}
-				disabled={!!busy}
-			/>
+			{ticket ? (
+				<TicketEditor
+					key={editorVersion}
+					runId={runId}
+					level={level.n}
+					start={start}
+					codebase={parseFiles(q.intro)}
+					onAnswer={setText}
+					onSubmit={submit}
+					disabled={!!busy}
+				/>
+			) : (
+				<Editor
+					key={editorVersion}
+					storageKey={key}
+					onChange={setText}
+					onSubmit={submit}
+					disabled={!!busy}
+				/>
+			)}
 			<div className="flex flex-wrap items-center gap-2">
 				<Button
 					variant="primary"
@@ -378,8 +436,27 @@ function Workspace({
 				{error && (
 					<span className="font-mono text-xs text-red-600">{error}</span>
 				)}
+				{ticket && (
+					<select
+						value=""
+						onChange={(e) => resetTo(Number(e.target.value))}
+						disabled={!!busy}
+						aria-label="Reset files"
+						className="rounded-md border border-zinc-300 bg-transparent px-2 py-1.5 font-mono text-xs text-zinc-500 dark:border-zinc-700"
+					>
+						<option value="" disabled>
+							Reset files to…
+						</option>
+						<option value="0">The codebase</option>
+						{resets.map((n) => (
+							<option key={n} value={n}>
+								Level {n} model answer
+							</option>
+						))}
+					</select>
+				)}
 				<span className="ml-auto font-mono text-xs text-zinc-400">
-					⌘S to fix indenting
+					{ticket && !text && "Change a file to submit · "}⌘S to fix indenting
 				</span>
 			</div>
 		</div>

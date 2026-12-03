@@ -1,4 +1,5 @@
 import { indentWithTab } from "@codemirror/commands";
+import { css } from "@codemirror/lang-css";
 import { javascript } from "@codemirror/lang-javascript";
 import { indentRange, syntaxHighlighting } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
@@ -8,7 +9,7 @@ import { basicSetup } from "codemirror";
 import { useEffect, useRef } from "react";
 
 /**
- * A TypeScript editor. Uncontrolled: it reports changes, and the draft is kept
+ * A TypeScript editor (or TSX or CSS, with `language`). Uncontrolled: it reports changes, and the draft is kept
  * in localStorage under `storageKey` so a reload doesn't lose your work.
  * ⌘/Ctrl+Enter calls onSubmit. Pasted code is re-indented to fit, and
  * ⌘/Ctrl+S re-indents the whole draft.
@@ -18,6 +19,7 @@ export function Editor(props: {
 	onChange: (value: string) => void;
 	onSubmit: () => void;
 	disabled?: boolean;
+	language?: "ts" | "tsx" | "css";
 }) {
 	const host = useRef<HTMLDivElement>(null);
 	const view = useRef<EditorView | null>(null);
@@ -45,7 +47,9 @@ export function Editor(props: {
 						{ key: "Mod-s", run: reindentAll },
 					]),
 					basicSetup,
-					javascript({ typescript: true }),
+					props.language === "css"
+						? css()
+						: javascript({ typescript: true, jsx: props.language === "tsx" }),
 					// The same tok-* classes as code in the Markdown, so they share colors.
 					// basicSetup's own style is only a fallback, so this replaces it.
 					syntaxHighlighting(classHighlighter),
@@ -68,7 +72,7 @@ export function Editor(props: {
 		});
 		view.current = v;
 		return () => v.destroy();
-	}, [props.storageKey]);
+	}, [props.storageKey, props.language]);
 
 	useEffect(() => {
 		view.current?.dom.toggleAttribute("inert", !!props.disabled);
