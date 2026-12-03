@@ -210,28 +210,70 @@ export function TicketEditor(props: {
 
 /**
  * On a wide screen the workspace is as tall as the window. When scrolling stops
- * with it nearly in view, this scrolls it the rest of the way. CSS scroll snap
+ * with it nearly in view, this eases it the rest of the way. CSS scroll snap
  * can't: at the bottom of the page the browser keeps the end of the page.
+ *
+ * It only moves in the direction you were already scrolling, so it never pulls
+ * you back when you scroll away. Any wheel, touch or key input stops it.
  */
 function useSnapIntoView(ref: React.RefObject<HTMLElement | null>) {
 	useEffect(() => {
 		const wide = window.matchMedia("(width >= 64rem)");
 		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 		let timer: ReturnType<typeof setTimeout> | undefined;
+		let frame = 0;
+		let lastY = window.scrollY;
+		let direction = 0;
+
+		function stop() {
+			cancelAnimationFrame(frame);
+			frame = 0;
+		}
+
+		function glide(distance: number) {
+			if (reduce.matches) {
+				window.scrollBy({ top: distance });
+				return;
+			}
+			const from = window.scrollY;
+			const duration = Math.min(600, 250 + Math.abs(distance) * 1.5);
+			const start = performance.now();
+			const step = (now: number) => {
+				const t = Math.min(1, (now - start) / duration);
+				// Ease out cubic: starts at scrolling speed and settles gently.
+				window.scrollTo(0, from + distance * (1 - (1 - t) ** 3));
+				frame = t < 1 ? requestAnimationFrame(step) : 0;
+			};
+			frame = requestAnimationFrame(step);
+		}
+
 		function settle() {
 			const top = ref.current?.getBoundingClientRect().top;
 			if (top === undefined || !wide.matches) return;
-			if (Math.abs(top) > 1 && Math.abs(top) < window.innerHeight / 4) {
-				window.scrollBy({ top, behavior: reduce.matches ? "auto" : "smooth" });
-			}
+			const close = Math.abs(top) > 1 && Math.abs(top) < window.innerHeight / 6;
+			if (close && Math.sign(top) === direction) glide(top);
 		}
+
 		function onScroll() {
+			const y = window.scrollY;
+			if (frame) {
+				lastY = y;
+				return;
+			}
+			if (y !== lastY) direction = Math.sign(y - lastY);
+			lastY = y;
 			clearTimeout(timer);
-			timer = setTimeout(settle, 150);
+			timer = setTimeout(settle, 250);
 		}
+
+		const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+		for (const name of inputs)
+			window.addEventListener(name, stop, { passive: true });
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => {
 			clearTimeout(timer);
+			stop();
+			for (const name of inputs) window.removeEventListener(name, stop);
 			window.removeEventListener("scroll", onScroll);
 		};
 	}, [ref]);
