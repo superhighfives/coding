@@ -37,8 +37,8 @@ import {
 } from "#/lib/api";
 import { parseFiles, stageFiles } from "#/lib/ticket-files";
 
-/** Interview mode: the length of a typical front-end screen. */
-const INTERVIEW_MINUTES = 45;
+/** Interview mode: the length of a CodeSignal progressive assessment, all levels. */
+const INTERVIEW_MINUTES = 90;
 const interviewKey = (runId: number) => `coding:interview:${runId}`;
 
 export const Route = createFileRoute("/q/$id")({

@@ -30424,9 +30424,9 @@ Edge cases: `maxStops` of 0 (direct fares only), `from === to` (0), unreachable 
 **Kind:** UI
 **Skills:** react-components, react-state
 
-A settings page shows three sections stacked one above the other. Design wants them as tabs. You'll build a `Tabs` component that matches the mockup, then make it work with a keyboard and a screen reader, then link each tab to the URL. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+A settings page shows three sections stacked one above the other. Design wants them as tabs. You'll build a `Tabs` component that matches the mockup, then make it work with a keyboard and a screen reader, then link each tab to the URL. To practise for a timed screen, use interview mode: 90 minutes for every level.
 
-**Set up:** run `bun create vite settings --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -30945,9 +30945,9 @@ For this shape of problem, `useSyncExternalStore` is the more exact tool. It rea
 **Kind:** UI
 **Skills:** react-state
 
-A shopping list: add items, tick them off as you buy them, filter, and keep the list when the page reloads. It looks small, but it covers most of what an interviewer checks in a state question: controlled inputs, immutable updates, derived values and lists with keys. To practise for a timed screen, give yourself 45 minutes for levels 1 to 3.
+A shopping list: add items, tick them off as you buy them, filter, and keep the list when the page reloads. It looks small, but it covers most of what an interviewer checks in a state question: controlled inputs, immutable updates, derived values and lists with keys. To practise for a timed screen, use interview mode: 90 minutes for every level.
 
-**Set up:** run `bun create vite shopping --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -31563,9 +31563,9 @@ Saving is an effect because `localStorage` is outside React. The `[items]` depen
 **Kind:** UI
 **Skills:** react-state, react-components
 
-A small shop: a grid of products and a cart button in the header. You'll add products to a cart, build the cart panel from the mockup, then respect stock limits and move the cart logic into a reducer. The main questions are where the cart state lives and what is derived from it. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+A small shop: a grid of products and a cart button in the header. You'll add products to a cart, build the cart panel from the mockup, then respect stock limits and move the cart logic into a reducer. The main questions are where the cart state lives and what is derived from it. To practise for a timed screen, use interview mode: 90 minutes for every level.
 
-**Set up:** run `bun create vite shop --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -32267,9 +32267,9 @@ The stock limit is enforced twice, on purpose. The reducer makes it impossible t
 **Kind:** UI
 **Skills:** react-effects, react-state
 
-A search box that suggests cities as you type. The fake API answers after a random delay, so responses can come back out of order, the same way a real network does. You'll fetch results, handle loading, errors and empty results, fix race conditions, debounce the requests, and make the list work from the keyboard. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+A search box that suggests cities as you type. The fake API answers after a random delay, so responses can come back out of order, the same way a real network does. You'll fetch results, handle loading, errors and empty results, fix race conditions, debounce the requests, and make the list work from the keyboard. To practise for a timed screen, use interview mode: 90 minutes for every level.
 
-**Set up:** run `bun create vite cities --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -32970,9 +32970,9 @@ The listbox stays rendered, but empty, during "Searching…" and the other statu
 **Kind:** UI
 **Skills:** react-state, react-components
 
-A sign-up form: validate it, submit it to a fake API with loading and error states, then split it into two steps. Forms test whether you can keep state small. Errors, "can submit" and "is this step valid" can all be derived from the values. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+A sign-up form: validate it, submit it to a fake API with loading and error states, then split it into two steps. Forms test whether you can keep state small. Errors, "can submit" and "is this step valid" can all be derived from the values. To practise for a timed screen, use interview mode: 90 minutes for every level.
 
-**Set up:** run `bun create vite signup --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -33672,9 +33672,9 @@ The Back button is `type="button"`, which is the codebase `Button`'s default, so
 **Kind:** UI
 **Skills:** react-components, react-state, trees
 
-A nested comment thread: render it as a tree, collapse replies, reply in place, and vote with sorting. The data is recursive, so the components are recursive too. Every update has to copy only the path from the root to the changed comment. To practise for a timed screen, give yourself 45 minutes for levels 1 to 3.
+A nested comment thread: render it as a tree, collapse replies, reply in place, and vote with sorting. The data is recursive, so the components are recursive too. Every update has to copy only the path from the root to the changed comment. To practise for a timed screen, use interview mode: 90 minutes for every level.
 
-**Set up:** run `bun create vite thread --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -34474,5 +34474,5382 @@ The order is derived too. Each `CommentList` sorts a copy of its own siblings on
 The comparator uses the shown score, so a vote moves a comment straight away. That can make a comment jump away from under the mouse. Many products sort once on load and then keep the order until the next refresh. That's a good trade-off to raise if the interviewer asks what you'd change.
 
 The three set toggles now share `toggleIn`. That's a real duplication removed, not an abstraction added early. `aria-pressed` makes the vote a toggle button for screen readers, and `aria-label` gives it a name that's clearer than "▲ 15".
+
+---
+
+## FAQ · FAQ accordion
+**Topic:** React components and state
+**Difficulty:** Easy
+**Kind:** UI
+**Skills:** react-components, react-state, react-effects
+
+A help page lists every question with its answer, which makes it long. Design wants an accordion. You'll render the questions in groups, open and close them, make the accordion accessible, load the questions from a fake API, and add search and links to a question. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 90 minutes for every level.
+
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { FaqPage } from "./FaqPage";
+import "./styles.css";
+
+export default function App() {
+  return <FaqPage />;
+}
+```
+
+```tsx
+// src/FaqPage.tsx
+export function FaqPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Frequently asked questions</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export interface Faq {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+}
+
+/** Use this directly until level 3. From level 3, load it with fetchFaqs. */
+export const FAQS: Faq[] = [
+  { id: "change-order", category: "Orders", question: "How do I change my order?", answer: "Open Orders, pick the order and choose Edit. You can change it until it ships." },
+  { id: "cancel-order", category: "Orders", question: "Can I cancel an order?", answer: "Yes, within an hour of placing it. After that, return it when it arrives." },
+  { id: "order-status", category: "Orders", question: "Where can I see my order status?", answer: "Orders shows every order with its status and a tracking link once it ships." },
+  { id: "shipping-time", category: "Shipping", question: "How long does shipping take?", answer: "Two to four working days in most places, and up to seven for remote areas." },
+  { id: "shipping-cost", category: "Shipping", question: "How much does shipping cost?", answer: "Shipping is free over $50. Under that it costs $5." },
+  { id: "international", category: "Shipping", question: "Do you ship internationally?", answer: "We ship to 30 countries. The checkout lists them." },
+  { id: "return-window", category: "Returns", question: "How long do I have to return something?", answer: "30 days from delivery, unused and in its box." },
+  { id: "refund-time", category: "Returns", question: "When will I get my refund?", answer: "Five working days after the return reaches us, to the card you paid with." },
+];
+
+/**
+ * Pretends to be a server. It answers after 300 to 900ms with a fresh copy of
+ * FAQS. About one call in four fails, so you can see your error state: reload
+ * the preview to try again. Each call logs to the console. Aborting the signal
+ * rejects with an AbortError.
+ */
+export function fetchFaqs(signal?: AbortSignal): Promise<Faq[]> {
+  console.log("fetchFaqs");
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (Math.random() < 0.25) {
+        reject(new Error("Couldn't load the questions."));
+        return;
+      }
+      resolve(FAQS.map((faq) => ({ ...faq })));
+    }, 300 + Math.random() * 600);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    });
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 560px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover { background: var(--subtle); color: var(--text); }
+.input {
+  width: 100%;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+```
+
+**The mockup**
+
+```text
+Frequently asked questions
+
+ORDERS
+┌──────────────────────────────────────────────┐
+│ How do I change my order?                  ▾ │
+├──────────────────────────────────────────────┤
+│ Can I cancel an order?                     ▴ │  ← open
+│ Yes, within an hour of placing it. After     │
+│ that, return it when it arrives.             │
+├──────────────────────────────────────────────┤
+│ Where can I see my order status?           ▾ │
+└──────────────────────────────────────────────┘
+
+SHIPPING
+┌──────────────────────────────────────────────┐
+│ …                                            │
+```
+
+- **Category heading:** 12px, weight 600, uppercase, letter spacing 0.04em, `--muted`. `--space-2` (8px) above its card. Groups are `--space-6` (24px) apart.
+- **Card:** 1px `--border` and `--radius` corners. A 1px `--border` line between questions.
+- **Question row:** the whole row is clickable. Padding `--space-4` (16px), weight 500, text on the left and a `--muted` ▾ on the right. Hover: `--subtle` background.
+- **Open question:** the ▾ turns to point up. The answer shows below the question in `--muted`, with `--space-4` padding at the sides and bottom and none on top.
+- Categories appear in the order they first appear in the data.
+
+### Level 1 · Render the questions
+#### Prompt
+Render the questions from `FAQS` as in the mockup.
+
+- Group the questions by `category`, under a heading for each category, in the order the categories first appear.
+- Every question starts closed. Clicking a question opens it and shows its answer. Clicking it again closes it. Several questions can be open at once.
+- Each question row is a real `<button>`.
+- Match the mockup, including hover. Put new styles in `styles.css` and use the existing variables.
+
+Examples:
+
+- Load the page: three groups, Orders, Shipping and Returns, with every answer hidden.
+- Click "Can I cancel an order?": its answer shows and its ▾ points up.
+- Then click "How long does shipping take?": both answers show.
+
+#### Hints
+1. The only thing that changes is which questions are open. What is the smallest value that records that?
+2. Keep a `Set` of open ids in state. To toggle, copy the set, add or delete the id, and set the copy. Changing the set in place won't re-render.
+3. Group with a `Map<string, Faq[]>`. A `Map` keeps insertion order, so `[...map]` gives the categories in the order they first appear.
+
+#### Model answer
+```tsx
+// src/FaqPage.tsx
+import { useState } from "react";
+import { FAQS, type Faq } from "./api";
+
+export function FaqPage() {
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+
+  function toggle(id: string) {
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Frequently asked questions</h1>
+      {groupByCategory(FAQS).map(([category, faqs]) => (
+        <section key={category} className="faq-group">
+          <h2 className="faq-category">{category}</h2>
+          <div className="faq-card">
+            {faqs.map((faq) => (
+              <div key={faq.id} className="faq-item">
+                <button type="button" className="faq-question" onClick={() => toggle(faq.id)}>
+                  {faq.question}
+                  <span className={open.has(faq.id) ? "chevron open" : "chevron"} aria-hidden="true">
+                    ▾
+                  </span>
+                </button>
+                {open.has(faq.id) && <p className="faq-answer">{faq.answer}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
+
+function groupByCategory(faqs: Faq[]): [string, Faq[]][] {
+  const groups = new Map<string, Faq[]>();
+  for (const faq of faqs) {
+    const group = groups.get(faq.category);
+    if (group) group.push(faq);
+    else groups.set(faq.category, [faq]);
+  }
+  return [...groups];
+}
+```
+
+Add to `styles.css`:
+
+```css
+.faq-group + .faq-group { margin-top: var(--space-6); }
+.faq-category {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.faq-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.faq-item + .faq-item { border-top: 1px solid var(--border); }
+.faq-question {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-question:hover { background: var(--subtle); }
+.chevron { color: var(--muted); transition: transform 150ms; }
+.chevron.open { transform: rotate(180deg); }
+.faq-answer { margin: 0; padding: 0 var(--space-4) var(--space-4); color: var(--muted); }
+```
+
+The only state is the set of open ids. The groups, and whether each question is open, are worked out while rendering. A `Set` of ids lets several questions be open at once and makes the check `open.has(id)`. An index would break if the list were reordered, and a boolean on each question would mean copying the data into state.
+
+`toggle` uses the updater form and makes a new `Set`. React compares state by reference, so adding to the old set in place would change nothing on screen. `ReadonlySet` in the type makes TypeScript catch that mistake.
+
+`groupByCategory` uses a `Map` because it keeps insertion order. An object would keep it too for these keys, but a `Map` says what it's for. It runs on every render, which is fine for eight items. Don't reach for `useMemo` until something is slow.
+
+`text-align: left` and `font: inherit` matter, because buttons centre their text and don't inherit the page font. The chevron rotates instead of changing character, so it can animate.
+
+### Level 2 · Accessible and expand all
+#### Prompt
+Make the accordion follow the WAI-ARIA accordion pattern, and add an "Expand all" button.
+
+- Wrap each question's button in an `<h3>` with no styles of its own, so a screen reader can list the questions as headings.
+- The button has `aria-expanded` and `aria-controls`, which points at the answer. The answer has `role="region"`, an `id`, and `aria-labelledby`, which points at the button. Use `useId` so ids are unique.
+- Keep the answer in the page when it's closed, with the `hidden` attribute, so `aria-controls` always points at something.
+- Show a 2px `--accent` focus ring inside the row when the button has keyboard focus.
+- Put a ghost `Button` on the right of the title, on the same line. It says "Expand all" and opens every question. When every question is open, it says "Collapse all" and closes them all.
+
+Examples:
+
+- Click "Expand all": every answer shows and the button says "Collapse all".
+- Then close one question: the button says "Expand all" again.
+- With a screen reader, a closed question reads as "How do I change my order?, collapsed, button".
+
+#### Hints
+1. Move one question into its own `FaqItem` component. Then it can call `useId` once and build both ids from it.
+2. "Every question is open" is derived: `FAQS.every((faq) => open.has(faq.id))`. Don't store it.
+3. Style the open chevron from the button's state with `.faq-question[aria-expanded="true"] .chevron`. Then the ARIA attribute and the look can't disagree.
+
+#### Model answer
+```tsx
+// src/FaqPage.tsx
+import { useId, useState } from "react";
+import { FAQS, type Faq } from "./api";
+import { Button } from "./ui";
+
+export function FaqPage() {
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const allOpen = FAQS.every((faq) => open.has(faq.id));
+
+  function toggle(id: string) {
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleAll() {
+    setOpen(allOpen ? new Set() : new Set(FAQS.map((faq) => faq.id)));
+  }
+
+  return (
+    <main className="page">
+      <div className="faq-header">
+        <h1 className="title">Frequently asked questions</h1>
+        <Button variant="ghost" onClick={toggleAll}>
+          {allOpen ? "Collapse all" : "Expand all"}
+        </Button>
+      </div>
+      {groupByCategory(FAQS).map(([category, faqs]) => (
+        <section key={category} className="faq-group">
+          <h2 className="faq-category">{category}</h2>
+          <div className="faq-card">
+            {faqs.map((faq) => (
+              <FaqItem key={faq.id} faq={faq} open={open.has(faq.id)} onToggle={() => toggle(faq.id)} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
+
+function FaqItem({ faq, open, onToggle }: { faq: Faq; open: boolean; onToggle: () => void }) {
+  const id = useId();
+  return (
+    <div className="faq-item">
+      <h3 className="faq-heading">
+        <button
+          type="button"
+          id={`${id}-question`}
+          className="faq-question"
+          aria-expanded={open}
+          aria-controls={`${id}-answer`}
+          onClick={onToggle}
+        >
+          {faq.question}
+          <span className="chevron" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+      </h3>
+      <div id={`${id}-answer`} role="region" aria-labelledby={`${id}-question`} className="faq-answer" hidden={!open}>
+        {faq.answer}
+      </div>
+    </div>
+  );
+}
+
+function groupByCategory(faqs: Faq[]): [string, Faq[]][] {
+  const groups = new Map<string, Faq[]>();
+  for (const faq of faqs) {
+    const group = groups.get(faq.category);
+    if (group) group.push(faq);
+    else groups.set(faq.category, [faq]);
+  }
+  return [...groups];
+}
+```
+
+In `styles.css`, replace `.chevron.open` with the last rule here, and add the rest:
+
+```css
+.faq-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.faq-heading { margin: 0; font: inherit; }
+.faq-question:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.faq-question[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+```
+
+`aria-expanded` tells a screen reader whether the question is open, and the heading lets someone jump from question to question. The answer stays in the page with `hidden`, so `aria-controls` never points at nothing. `hidden` also removes it from the accessibility tree, the same as not rendering it.
+
+`allOpen` is derived from the open set, so the button's label can't drift from what's on screen. "Expand all" makes a set of every id, and "Collapse all" makes an empty one. The single toggle doesn't change.
+
+`FaqItem` exists because it owns something: its `useId` and its markup. `useId` makes ids that are unique even with two accordions on a page, and the same on the server and the client. The focus ring sits inside the row (`outline-offset: -2px`), because the card's `overflow: hidden` would clip a ring outside it.
+
+### Level 3 · Load from the API
+#### Prompt
+Load the questions with `fetchFaqs` in place of importing `FAQS`.
+
+- While loading, show "Loading questions…" in `--muted` where the groups go. Hide the "Expand all" button until the questions have loaded.
+- If the request fails, show the error message and a primary "Try again" button on one line, `--space-3` (12px) apart. "Try again" shows the loading text and requests again.
+- If the component unmounts while a request is running, abort the request and don't set state.
+- The loading line and the error line both have a role a screen reader announces: `status` for loading, `alert` for the error.
+
+Examples:
+
+- Load the page: "Loading questions…", then the groups.
+- The request fails: "Couldn't load the questions." and "Try again". Click it: "Loading questions…", then the groups.
+- The console shows `fetchFaqs` twice on load in development. Say why in your answer.
+
+#### Hints
+1. The request can be loading, failed or done, and only one at a time. Store it as one value with a `status` field, not three booleans.
+2. Fetch in a `useEffect`. Create an `AbortController` in the effect, pass its signal, and abort it in the cleanup.
+3. To retry, keep a counter in state, put it in the effect's dependency list, and increase it from the button. Set the loading status in the click handler, not in the effect.
+
+#### Model answer
+```tsx
+// src/FaqPage.tsx
+import { useEffect, useId, useState } from "react";
+import { type Faq, fetchFaqs } from "./api";
+import { Button } from "./ui";
+
+type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; faqs: Faq[] };
+
+export function FaqPage() {
+  const [load, setLoad] = useState<Load>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchFaqs(controller.signal).then(
+      (faqs) => setLoad({ status: "ready", faqs }),
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        setLoad({ status: "error", message: error instanceof Error ? error.message : "Something went wrong." });
+      },
+    );
+    return () => controller.abort();
+  }, [attempt]);
+
+  function retry() {
+    setLoad({ status: "loading" });
+    setAttempt((n) => n + 1);
+  }
+
+  const faqs = load.status === "ready" ? load.faqs : [];
+  const allOpen = faqs.every((faq) => open.has(faq.id));
+
+  function toggle(id: string) {
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleAll() {
+    setOpen(allOpen ? new Set() : new Set(faqs.map((faq) => faq.id)));
+  }
+
+  return (
+    <main className="page">
+      <div className="faq-header">
+        <h1 className="title">Frequently asked questions</h1>
+        {load.status === "ready" && (
+          <Button variant="ghost" onClick={toggleAll}>
+            {allOpen ? "Collapse all" : "Expand all"}
+          </Button>
+        )}
+      </div>
+      {load.status === "loading" && (
+        <p className="status" role="status">
+          Loading questions…
+        </p>
+      )}
+      {load.status === "error" && (
+        <div className="status" role="alert">
+          <p>{load.message}</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      )}
+      {groupByCategory(faqs).map(([category, items]) => (
+        <section key={category} className="faq-group">
+          <h2 className="faq-category">{category}</h2>
+          <div className="faq-card">
+            {items.map((faq) => (
+              <FaqItem key={faq.id} faq={faq} open={open.has(faq.id)} onToggle={() => toggle(faq.id)} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
+
+function FaqItem({ faq, open, onToggle }: { faq: Faq; open: boolean; onToggle: () => void }) {
+  const id = useId();
+  return (
+    <div className="faq-item">
+      <h3 className="faq-heading">
+        <button
+          type="button"
+          id={`${id}-question`}
+          className="faq-question"
+          aria-expanded={open}
+          aria-controls={`${id}-answer`}
+          onClick={onToggle}
+        >
+          {faq.question}
+          <span className="chevron" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+      </h3>
+      <div id={`${id}-answer`} role="region" aria-labelledby={`${id}-question`} className="faq-answer" hidden={!open}>
+        {faq.answer}
+      </div>
+    </div>
+  );
+}
+
+function groupByCategory(faqs: Faq[]): [string, Faq[]][] {
+  const groups = new Map<string, Faq[]>();
+  for (const faq of faqs) {
+    const group = groups.get(faq.category);
+    if (group) group.push(faq);
+    else groups.set(faq.category, [faq]);
+  }
+  return [...groups];
+}
+```
+
+Add to `styles.css`:
+
+```css
+.status { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--muted); }
+.status p { margin: 0; }
+```
+
+The request is one value, `Load`, with a `status` field. Three booleans (`loading`, `error`, `data`) allow states that can't happen, such as loading with an error. With a union, TypeScript only lets you read `faqs` once the status is `"ready"`.
+
+The effect starts the request and its cleanup aborts it. In development, `StrictMode` mounts, unmounts and mounts again, so the effect runs twice. That's why the console shows `fetchFaqs` twice. The first request is aborted, and its handler returns early because `controller.signal.aborted` is true, so it can't set state. The same cleanup covers a real unmount.
+
+`attempt` exists only to run the effect again. "Try again" sets the loading status itself, in the event handler. Setting it at the top of the effect would also work, but it renders once more and puts a state update in an effect where an event handler can do it.
+
+`faqs` is an empty array until the data is ready, so the grouping and "Expand all" logic don't need their own checks.
+
+### Level 4 · Search and links
+#### Prompt
+Design has extended the page. Add a search box, and let people link to a question.
+
+```text
+Frequently asked questions                Expand all
+┌──────────────────────────────────────────────────┐
+│ Search questions                                 │
+└──────────────────────────────────────────────────┘
+
+ORDERS
+…
+```
+
+- **Search:** an `.input` with the placeholder and `aria-label` "Search questions", `--space-6` (24px) below the title. Show it once the questions have loaded.
+  - Show only questions whose question or answer contains the search text, ignoring case and spaces at the ends. Hide a category with no matches.
+  - With no matches, show `No questions match "<text>".` in the `.status` style.
+  - "Expand all" and "Collapse all" act on the questions you can see.
+- **Links:** opening a question sets the URL hash to its id, such as `#cancel-order`. Closing it removes the hash if it's that question's. Don't add browser history entries.
+  - If the page loads with a question's hash, open that question and scroll it into view once the questions have loaded.
+
+Examples:
+
+- Type "refund": only "When will I get my refund?" shows, under Returns.
+- Type "  SHIP  ": the three Shipping questions show, plus the two Orders questions whose answers say "ships".
+- Type "zzz": `No questions match "zzz".`
+- Load the preview with `#return-window`: the Returns question is open and on screen.
+
+#### Hints
+1. The visible questions are derived from `faqs` and the search text. Filter while rendering, and pass the result to both the grouping and `allOpen`.
+2. `history.replaceState(null, "", "#" + id)` changes the hash without a history entry. To clear it, replace with `location.pathname + location.search`.
+3. The question you link to isn't in the page until the data arrives. Read the hash once when the component first renders, open that question when the data arrives, and scroll it into view in an effect that runs after the render that shows it.
+
+#### Model answer
+```tsx
+// src/FaqPage.tsx
+import { useEffect, useId, useRef, useState } from "react";
+import { type Faq, fetchFaqs } from "./api";
+import { Button } from "./ui";
+
+type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; faqs: Faq[] };
+
+export function FaqPage() {
+  const [load, setLoad] = useState<Load>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const [query, setQuery] = useState("");
+  // The question in the URL when the page loaded. Cleared once it's on screen.
+  const linked = useRef(location.hash.slice(1));
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchFaqs(controller.signal).then(
+      (faqs) => {
+        setLoad({ status: "ready", faqs });
+        if (faqs.some((faq) => faq.id === linked.current)) setOpen(new Set([linked.current]));
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        setLoad({ status: "error", message: error instanceof Error ? error.message : "Something went wrong." });
+      },
+    );
+    return () => controller.abort();
+  }, [attempt]);
+
+  useEffect(() => {
+    if (load.status !== "ready" || !linked.current) return;
+    document.getElementById(linked.current)?.scrollIntoView({ block: "start" });
+    linked.current = "";
+  }, [load]);
+
+  function retry() {
+    setLoad({ status: "loading" });
+    setAttempt((n) => n + 1);
+  }
+
+  const faqs = load.status === "ready" ? load.faqs : [];
+  const search = query.trim().toLowerCase();
+  const visible = search
+    ? faqs.filter((faq) => `${faq.question}\n${faq.answer}`.toLowerCase().includes(search))
+    : faqs;
+  const allOpen = visible.every((faq) => open.has(faq.id));
+
+  function toggle(id: string) {
+    const opening = !open.has(id);
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (opening) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+    if (opening) history.replaceState(null, "", `#${id}`);
+    else if (location.hash === `#${id}`) history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  function toggleAll() {
+    setOpen((prev) => {
+      const next = new Set(prev);
+      for (const faq of visible) {
+        if (allOpen) next.delete(faq.id);
+        else next.add(faq.id);
+      }
+      return next;
+    });
+  }
+
+  return (
+    <main className="page">
+      <div className="faq-header">
+        <h1 className="title">Frequently asked questions</h1>
+        {load.status === "ready" && visible.length > 0 && (
+          <Button variant="ghost" onClick={toggleAll}>
+            {allOpen ? "Collapse all" : "Expand all"}
+          </Button>
+        )}
+      </div>
+      {load.status === "loading" && (
+        <p className="status" role="status">
+          Loading questions…
+        </p>
+      )}
+      {load.status === "error" && (
+        <div className="status" role="alert">
+          <p>{load.message}</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      )}
+      {load.status === "ready" && (
+        <input
+          className="input faq-search"
+          type="search"
+          placeholder="Search questions"
+          aria-label="Search questions"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      )}
+      {load.status === "ready" && visible.length === 0 && (
+        <p className="status">No questions match "{query.trim()}".</p>
+      )}
+      {groupByCategory(visible).map(([category, items]) => (
+        <section key={category} className="faq-group">
+          <h2 className="faq-category">{category}</h2>
+          <div className="faq-card">
+            {items.map((faq) => (
+              <FaqItem key={faq.id} faq={faq} open={open.has(faq.id)} onToggle={() => toggle(faq.id)} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
+
+function FaqItem({ faq, open, onToggle }: { faq: Faq; open: boolean; onToggle: () => void }) {
+  const id = useId();
+  return (
+    <div id={faq.id} className="faq-item">
+      <h3 className="faq-heading">
+        <button
+          type="button"
+          id={`${id}-question`}
+          className="faq-question"
+          aria-expanded={open}
+          aria-controls={`${id}-answer`}
+          onClick={onToggle}
+        >
+          {faq.question}
+          <span className="chevron" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+      </h3>
+      <div id={`${id}-answer`} role="region" aria-labelledby={`${id}-question`} className="faq-answer" hidden={!open}>
+        {faq.answer}
+      </div>
+    </div>
+  );
+}
+
+function groupByCategory(faqs: Faq[]): [string, Faq[]][] {
+  const groups = new Map<string, Faq[]>();
+  for (const faq of faqs) {
+    const group = groups.get(faq.category);
+    if (group) group.push(faq);
+    else groups.set(faq.category, [faq]);
+  }
+  return [...groups];
+}
+```
+
+Add to `styles.css`:
+
+```css
+.faq-search { margin-bottom: var(--space-6); }
+```
+
+The visible list is derived from two pieces of state, the data and the search text. Nothing else stores it, so typing can't leave a stale list behind. The search joins question and answer with a newline, so a match can't span the two. `trim` and `toLowerCase` make "  SHIP  " match "shipping".
+
+"Expand all" now acts on what you can see. It adds or removes only the visible ids, so questions you've opened and then filtered away keep their state. The button hides when nothing matches, because "Collapse all" over nothing means nothing.
+
+`toggle` works out `opening` from the current render's `open`, because it also updates the URL, and an updater function must not have side effects. `replaceState` changes the hash without adding history entries, so the back button still leaves the page.
+
+The linked question needs two steps, because its element doesn't exist until the data has rendered. The fetch handler opens it with the data, in the same batch. An effect that depends on `load` runs after that render, when `getElementById` can find it. The ref clears after the first scroll, so a retry or a re-render doesn't scroll again. A ref, not state, because changing it shouldn't render anything.
+
+---
+
+## TBL · Team directory table
+**Topic:** React state and data fetching
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-state, react-effects, react-components
+
+A team directory shows everyone in a table. You'll render the table from the mockup, sort it by clicking the column headings, move sorting and paging to a fake server, then add filters and keep the table's state in the URL. The main question is what state the page needs. One query object turns out to drive almost everything. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 90 minutes for every level.
+
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { DirectoryPage } from "./DirectoryPage";
+import "./styles.css";
+
+export default function App() {
+  return <DirectoryPage />;
+}
+```
+
+```tsx
+// src/DirectoryPage.tsx
+export function DirectoryPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Team</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export interface Person {
+  id: number;
+  name: string;
+  email: string;
+  team: string;
+  /** "2021-03-05" */
+  startDate: string;
+}
+
+export type SortKey = "name" | "team" | "startDate";
+export type Direction = "asc" | "desc";
+
+export interface PeopleQuery {
+  /** Starts at 1. */
+  page: number;
+  pageSize: number;
+  sort: SortKey;
+  direction: Direction;
+  /** Only people in this team. Leave it out for everyone. */
+  team?: string;
+}
+
+export interface PeoplePage {
+  rows: Person[];
+  /** How many people match, across every page. */
+  total: number;
+}
+
+export const TEAMS = ["Design", "Engineering", "Sales", "Support"];
+
+const NAMES = [
+  "Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Linus Torvalds", "Margaret Hamilton",
+  "Tim Berners-Lee", "Radia Perlman", "Dennis Ritchie", "Barbara Liskov", "Ken Thompson", "Frances Allen",
+  "Guido van Rossum", "Hedy Lamarr", "Donald Knuth", "Karen Spärck Jones", "John McCarthy", "Annie Easley",
+  "Edsger Dijkstra", "Mary Kenneth Keller", "Bjarne Stroustrup", "Shafi Goldwasser", "Vint Cerf", "Lynn Conway",
+];
+
+/** 24 people, 6 in each team. Use this directly until level 3. */
+export const PEOPLE: Person[] = NAMES.map((name, i) => ({
+  id: i + 1,
+  name,
+  email: `${name.toLowerCase().normalize("NFD").replace(/[^a-z ]/g, "").replace(/ /g, ".")}@example.com`,
+  team: TEAMS[(i * 3) % 4],
+  startDate: `${2016 + (i % 8)}-${String(((i * 5) % 12) + 1).padStart(2, "0")}-${String(((i * 7) % 28) + 1).padStart(2, "0")}`,
+}));
+
+/**
+ * Pretends to be a server. It filters, sorts (ties by name) and pages PEOPLE,
+ * and answers after 200 to 1000ms, so responses can arrive out of order. About
+ * one call in seven fails. Each call logs its query to the console. Aborting
+ * the signal rejects with an AbortError.
+ */
+export function fetchPeople(query: PeopleQuery, signal?: AbortSignal): Promise<PeoplePage> {
+  console.log("fetchPeople", JSON.stringify(query));
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (Math.random() < 1 / 7) {
+        reject(new Error("Couldn't load people."));
+        return;
+      }
+      const sign = query.direction === "asc" ? 1 : -1;
+      const matches = PEOPLE.filter((person) => !query.team || person.team === query.team).sort(
+        (a, b) => sign * a[query.sort].localeCompare(b[query.sort]) || a.name.localeCompare(b.name),
+      );
+      const start = (query.page - 1) * query.pageSize;
+      resolve({ rows: matches.slice(start, start + query.pageSize), total: matches.length });
+    }, 200 + Math.random() * 800);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    });
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 720px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button:disabled { cursor: default; opacity: 0.4; }
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover:enabled { background: var(--subtle); color: var(--text); }
+```
+
+**The mockup**
+
+```text
+Team
+
+NAME                              TEAM               STARTED
+────────────────────────────────────────────────────────────
+Ada Lovelace                      ( Design )        Jan 2016
+ada.lovelace@example.com
+────────────────────────────────────────────────────────────
+Grace Hopper                      ( Support )       Jun 2017
+grace.hopper@example.com
+────────────────────────────────────────────────────────────
+```
+
+- **Table:** full width, with a 1px `--border` line under the heading row and under every row.
+- **Column headings:** 12px, weight 600, uppercase, letter spacing 0.04em, `--muted`. Padding `--space-2` (8px) above and below and `--space-3` (12px) at the sides.
+- **Cells:** padding `--space-3` (12px).
+- **Name:** weight 500, with the email under it at 12px/16px in `--muted`.
+- **Team:** a pill: 12px, `--subtle` background, `2px --space-2` padding, fully rounded.
+- **Started:** the month and year, such as "Mar 2021", in `--muted`, aligned right with its heading. Use tabular figures so the dates line up.
+
+### Level 1 · The table
+#### Prompt
+Render everyone in `PEOPLE` in a table that matches the mockup, in the order of the array.
+
+- Put the table in its own `PeopleTable` component that takes `people` as a prop.
+- Use a real `<table>` with `<thead>`, `<th>` and `<tbody>`.
+- Format `startDate` as "Mar 2021". The date must not move a day or a month for someone in a different time zone.
+- Put new styles in `styles.css` and use the existing variables.
+
+Examples:
+
+- The first row is Ada Lovelace, `ada.lovelace@example.com`, Design, Jan 2016.
+- Karen Spärck Jones's email is `karen.sparck.jones@example.com`.
+
+#### Hints
+1. A table is the right element for rows of the same fields: a screen reader can read each cell with its column heading.
+2. `new Date("2016-01-01")` is midnight UTC. Format it in your own time zone west of London and it's still 31 December 2015. Pass `timeZone: "UTC"` to `Intl.DateTimeFormat`.
+3. Make one `Intl.DateTimeFormat` outside the component and call `.format` for each row. Building a formatter is slower than using one.
+
+#### Model answer
+```tsx
+// src/PeopleTable.tsx
+import type { Person } from "./api";
+
+export function PeopleTable({ people }: { people: Person[] }) {
+  return (
+    <table className="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Team</th>
+          <th className="end">Started</th>
+        </tr>
+      </thead>
+      <tbody>
+        {people.map((person) => (
+          <tr key={person.id}>
+            <td>
+              <div className="name">{person.name}</div>
+              <div className="email">{person.email}</div>
+            </td>
+            <td>
+              <span className="pill">{person.team}</span>
+            </td>
+            <td className="end started">{formatMonth(person.startDate)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+/** "2021-03-05" → "Mar 2021". A date with no time parses as UTC, so format in UTC too. */
+function formatMonth(isoDate: string) {
+  return monthFormat.format(new Date(isoDate));
+}
+```
+
+```tsx
+// src/DirectoryPage.tsx
+import { PEOPLE } from "./api";
+import { PeopleTable } from "./PeopleTable";
+
+export function DirectoryPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Team</h1>
+      <PeopleTable people={PEOPLE} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.table { width: 100%; border-collapse: collapse; }
+.table th {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.table td { padding: var(--space-3); border-bottom: 1px solid var(--border); }
+.table .end { text-align: right; }
+.name { font-weight: 500; }
+.email { color: var(--muted); font-size: 12px; line-height: 16px; }
+.pill { padding: 2px var(--space-2); border-radius: 999px; background: var(--subtle); font-size: 12px; }
+.started { color: var(--muted); font-variant-numeric: tabular-nums; }
+```
+
+`PeopleTable` only renders what it's given, so later levels can sort, page and filter without touching it. The key is `person.id`, which stays with the person when the rows are reordered. An index would give React the wrong row to reuse.
+
+The date is the trap. `new Date("2016-01-01")` is midnight UTC, which is still 31 December in New York. Formatting with `timeZone: "UTC"` reads the date back in the zone it was written in. Two other ways work: split the string and look the month up yourself, or use `Date.UTC`. Formatting with no time zone shows "Dec 2015" for anyone west of UTC.
+
+The formatter is made once at module level. `border-collapse: collapse` makes the row borders one continuous line, and `.end` aligns the date column and its heading together.
+
+### Level 2 · Sort by column
+#### Prompt
+Sort the table by clicking a column heading.
+
+- Each heading is a `<button>` inside the `<th>`, styled the same as the heading text. Hover: `--text`. Show a 2px `--accent` focus ring for keyboard focus.
+- Clicking a heading sorts by that column, A to Z or oldest first. Clicking the sorted heading again reverses the order. Clicking another heading sorts by that one, A to Z again.
+- At the start the table is sorted by name, A to Z.
+- The sorted heading shows ▲ (ascending) or ▼ (descending) after its label, hidden from screen readers. Its `<th>` has `aria-sort="ascending"` or `aria-sort="descending"`. The other headings have no `aria-sort`.
+- People with the same team or start month stay sorted by name, A to Z.
+- `PeopleTable` takes the current sort and an `onSort(key)` callback. The page owns the state.
+
+Examples:
+
+- Load the page: Ada Lovelace first, Vint Cerf last, and NAME ▲.
+- Click NAME: Vint Cerf first, and NAME ▼.
+- Click TEAM: Ada Lovelace, Bjarne Stroustrup, Dennis Ritchie, Guido van Rossum, John McCarthy, Linus Torvalds (all Design), then Engineering.
+- Click STARTED twice: Radia Perlman (Dec 2023) first.
+
+#### Hints
+1. The state is two values that always change together: which column and which direction. Keep them in one object.
+2. `sort` changes the array it's called on, and `PEOPLE` is shared. Sort a copy: `[...PEOPLE].sort(...)`.
+3. Every sort key here is a string, so one comparator works: `sign * a[key].localeCompare(b[key]) || a.name.localeCompare(b.name)`. ISO dates sort correctly as strings.
+
+#### Model answer
+```tsx
+// src/PeopleTable.tsx
+import type { Direction, Person, SortKey } from "./api";
+
+export interface Sort {
+  key: SortKey;
+  direction: Direction;
+}
+
+const COLUMNS: { key: SortKey; label: string; end?: boolean }[] = [
+  { key: "name", label: "Name" },
+  { key: "team", label: "Team" },
+  { key: "startDate", label: "Started", end: true },
+];
+
+export function PeopleTable(props: { people: Person[]; sort: Sort; onSort: (key: SortKey) => void }) {
+  const { people, sort, onSort } = props;
+  return (
+    <table className="table">
+      <thead>
+        <tr>
+          {COLUMNS.map((column) => {
+            const sorted = sort.key === column.key;
+            return (
+              <th
+                key={column.key}
+                className={column.end ? "end" : undefined}
+                aria-sort={sorted ? (sort.direction === "asc" ? "ascending" : "descending") : undefined}
+              >
+                <button type="button" className="sort" onClick={() => onSort(column.key)}>
+                  {column.label}
+                  {sorted && <span aria-hidden="true">{sort.direction === "asc" ? " ▲" : " ▼"}</span>}
+                </button>
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {people.map((person) => (
+          <tr key={person.id}>
+            <td>
+              <div className="name">{person.name}</div>
+              <div className="email">{person.email}</div>
+            </td>
+            <td>
+              <span className="pill">{person.team}</span>
+            </td>
+            <td className="end started">{formatMonth(person.startDate)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+/** "2021-03-05" → "Mar 2021". A date with no time parses as UTC, so format in UTC too. */
+function formatMonth(isoDate: string) {
+  return monthFormat.format(new Date(isoDate));
+}
+```
+
+```tsx
+// src/DirectoryPage.tsx
+import { useState } from "react";
+import { PEOPLE, type Person, type SortKey } from "./api";
+import { PeopleTable, type Sort } from "./PeopleTable";
+
+export function DirectoryPage() {
+  const [sort, setSort] = useState<Sort>({ key: "name", direction: "asc" });
+  const people = [...PEOPLE].sort(compareBy(sort));
+
+  function changeSort(key: SortKey) {
+    setSort((prev) =>
+      prev.key === key ? { key, direction: prev.direction === "asc" ? "desc" : "asc" } : { key, direction: "asc" },
+    );
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Team</h1>
+      <PeopleTable people={people} sort={sort} onSort={changeSort} />
+    </main>
+  );
+}
+
+function compareBy({ key, direction }: Sort) {
+  const sign = direction === "asc" ? 1 : -1;
+  return (a: Person, b: Person) => sign * a[key].localeCompare(b[key]) || a.name.localeCompare(b.name);
+}
+```
+
+Add to `styles.css`:
+
+```css
+.sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.sort:hover { color: var(--text); }
+.sort:focus-visible { border-radius: 2px; outline: 2px solid var(--accent); outline-offset: 2px; }
+```
+
+The state is one `Sort` object, because the column and the direction always change together. The sorted list is derived on each render from `PEOPLE` and `sort`, so there's no second copy of the data to keep in step. Sorting 24 rows on each render costs nothing. With thousands you'd reach for `useMemo`, or for the server, as in the next level.
+
+`[...PEOPLE]` matters. `Array.prototype.sort` sorts in place, and sorting the shared array would change it for every other user of `PEOPLE`. `toSorted` does the same job, where it's available.
+
+The comparator breaks ties by name, so the order is stable and predictable. Without that, people in the same team could swap places between sorts. ISO dates (`YYYY-MM-DD`) sort correctly as strings, so the one comparator covers every column.
+
+The heading is a button inside the `<th>`, not a click handler on the `<th>`, so it's in the Tab order and works with Enter and Space. `aria-sort` tells a screen reader which column is sorted and which way. The arrows are `aria-hidden` because `aria-sort` already says it. `PeopleTable` takes the sort as props, so the page can move sorting to the server without changing the table.
+
+### Level 3 · Pages from the server
+#### Prompt
+The directory is too big to load at once. Load it a page at a time with `fetchPeople`, which sorts and pages on the server.
+
+- Ask for 10 people a page. Sorting is now done by the server: pass the sort in the query, and don't sort on the client. Changing the sort goes back to page 1.
+- Under the table, on the right: "1–10 of 24" in `--muted`, then ghost "Previous" and "Next" buttons, `--space-2` (8px) apart and `--space-3` (12px) below the table. Disable "Previous" on page 1 and "Next" on the last page.
+- **First load:** show "Loading people…" in `--muted`, with `role="status"`.
+- **Later loads:** keep the rows you have on screen at half opacity, with `aria-busy` on their container, until the new page arrives. The headings show the new sort straight away.
+- **Errors:** show the message and a primary "Try again" button on one line, with `role="alert"`. "Try again" repeats the same request.
+- Only the latest request may update the page. Requests can answer out of order.
+
+Examples:
+
+- Load the page: "Loading people…", then the first 10 by name and "1–10 of 24".
+- Click Next twice: "21–24 of 24", and Next is disabled.
+- Click STARTED on page 3: back to page 1, sorted oldest first.
+- Click Next and Previous quickly: the page ends on what you clicked last, never on an older answer.
+
+#### Hints
+1. Everything you send the server is one `PeopleQuery`. Keep that object in state, and run the request in an effect that depends on it.
+2. To know whether the data on screen answers the current query, store the query with the response: `{ query, page }`. Loading is then `data?.query !== query`: no extra flag to keep in step.
+3. "Try again" can set the query to a copy of itself: `setQuery((q) => ({ ...q }))`. It's a new object, so the effect runs again.
+
+#### Model answer
+```tsx
+// src/DirectoryPage.tsx
+import { useEffect, useState } from "react";
+import { fetchPeople, type PeoplePage, type PeopleQuery, type SortKey } from "./api";
+import { PeopleTable } from "./PeopleTable";
+import { Button } from "./ui";
+
+export function DirectoryPage() {
+  const [query, setQuery] = useState<PeopleQuery>({ page: 1, pageSize: 10, sort: "name", direction: "asc" });
+  const [data, setData] = useState<{ query: PeopleQuery; page: PeoplePage } | null>(null);
+  const [failure, setFailure] = useState<{ query: PeopleQuery; message: string } | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchPeople(query, controller.signal).then(
+      (page) => setData({ query, page }),
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        setFailure({ query, message: error instanceof Error ? error.message : "Something went wrong." });
+      },
+    );
+    return () => controller.abort();
+  }, [query]);
+
+  const error = failure?.query === query ? failure.message : null;
+  const loading = data?.query !== query && !error;
+  const total = data?.page.total ?? 0;
+
+  function changeSort(key: SortKey) {
+    setQuery((prev) => ({
+      ...prev,
+      page: 1,
+      sort: key,
+      direction: prev.sort === key && prev.direction === "asc" ? "desc" : "asc",
+    }));
+  }
+
+  function goTo(page: number) {
+    setQuery((prev) => ({ ...prev, page }));
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Team</h1>
+      {error && (
+        <div className="status" role="alert">
+          <p>{error}</p>
+          <Button onClick={() => setQuery((prev) => ({ ...prev }))}>Try again</Button>
+        </div>
+      )}
+      {!data && loading && (
+        <p className="status" role="status">
+          Loading people…
+        </p>
+      )}
+      {data && (
+        <>
+          <div className={loading ? "busy" : undefined} aria-busy={loading}>
+            <PeopleTable
+              people={data.page.rows}
+              sort={{ key: query.sort, direction: query.direction }}
+              onSort={changeSort}
+            />
+          </div>
+          <div className="pager">
+            <span>{range(data.query, data.page)}</span>
+            <Button variant="ghost" disabled={query.page === 1} onClick={() => goTo(query.page - 1)}>
+              Previous
+            </Button>
+            <Button
+              variant="ghost"
+              disabled={query.page * query.pageSize >= total}
+              onClick={() => goTo(query.page + 1)}
+            >
+              Next
+            </Button>
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
+
+/** "11–20 of 24": the rows on screen, from the query they answer. */
+function range(query: PeopleQuery, page: PeoplePage) {
+  const first = (query.page - 1) * query.pageSize + 1;
+  return `${first}–${first + page.rows.length - 1} of ${page.total}`;
+}
+```
+
+Add to `styles.css`:
+
+```css
+.status { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); color: var(--muted); }
+.status p { margin: 0; }
+.busy { opacity: 0.5; transition: opacity 150ms; }
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+```
+
+The page now has one piece of input state, the `PeopleQuery`. Sorting and paging are both changes to that object, and the effect sends it to the server whenever it changes. `PeopleTable` doesn't change at all.
+
+Each response is stored with the query it answers. That gives everything else for free. Loading is "the data on screen doesn't answer the current query". The range under the table comes from the query that produced the rows, so it can't say "11–20" over the first page's rows. An error belongs to a query too, so it disappears as soon as you ask for something else.
+
+Race conditions are handled by the cleanup. When the query changes, the old request's controller aborts, so an old response can't overwrite a newer one. Abort also covers `StrictMode`'s second mount, which is why the console shows the first query twice in development.
+
+Old rows stay on screen at half opacity while the next page loads. Swapping the table for a loading message on every click would make the page jump. The headings read the sort from `query`, not from the data, so a click shows its result at once. "Try again" sets a copy of the query, which is a new object, so the effect runs again with the same values.
+
+### Level 4 · Filters in the URL
+#### Prompt
+Design has extended the page with a toolbar, and support wants to share links to a filtered view.
+
+```text
+Team
+
+Team [ All teams ▾ ]                          Rows per page [ 10 ▾ ]
+NAME ▲                            TEAM               STARTED
+…
+```
+
+- **Toolbar:** above the table, `--space-3` (12px) above it. A "Team" select on the left: "All teams", then each of `TEAMS`. A "Rows per page" select on the right: 10 or 25. Each label is `--muted` text, `--space-2` (8px) before its select, and wraps the select.
+- **Selects:** 32px high, `--space-2` padding at the sides, 1px `--border`, `--radius` corners, white background.
+- Changing the team or the page size goes back to page 1.
+- **URL:** keep the whole query in the URL hash, such as `#page=2&size=10&sort=startDate&dir=desc&team=Design`. Reloading the preview shows the same view. Don't add history entries.
+- Ignore values in the hash that aren't valid, and use the default for each one. If the page in the hash is past the end of the results, show page 1.
+
+Examples:
+
+- Pick Design: "1–6 of 6", and Next is disabled.
+- Pick 25 rows on page 2: page 1, "1–24 of 24".
+- Load with `#sort=startDate&dir=desc&team=Sales`: the Sales team, newest first.
+- Load with `#page=9&size=7&team=Nobody`: page 1 of everyone, 10 rows.
+
+#### Hints
+1. Because one object holds the query, the URL is two small functions: one reads a `PeopleQuery` from the hash, and one writes it back. Pass the reader to `useState` to set the start value.
+2. Writing the URL is syncing with something outside React, so it belongs in an effect on `query`. `URLSearchParams` builds and reads the `a=1&b=2` string.
+3. Check the page once its response arrives. If there are no rows but `total` is more than 0, set the query to page 1.
+
+#### Model answer
+```tsx
+// src/DirectoryPage.tsx
+import { useEffect, useState } from "react";
+import { fetchPeople, type PeoplePage, type PeopleQuery, type SortKey, TEAMS } from "./api";
+import { PeopleTable } from "./PeopleTable";
+import { Button } from "./ui";
+
+const PAGE_SIZES = [10, 25];
+
+export function DirectoryPage() {
+  const [query, setQuery] = useState(readHash);
+  const [data, setData] = useState<{ query: PeopleQuery; page: PeoplePage } | null>(null);
+  const [failure, setFailure] = useState<{ query: PeopleQuery; message: string } | null>(null);
+
+  useEffect(() => {
+    writeHash(query);
+    const controller = new AbortController();
+    fetchPeople(query, controller.signal).then(
+      (page) => {
+        if (page.rows.length === 0 && query.page > 1) {
+          setQuery({ ...query, page: 1 });
+          return;
+        }
+        setData({ query, page });
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        setFailure({ query, message: error instanceof Error ? error.message : "Something went wrong." });
+      },
+    );
+    return () => controller.abort();
+  }, [query]);
+
+  const error = failure?.query === query ? failure.message : null;
+  const loading = data?.query !== query && !error;
+  const total = data?.page.total ?? 0;
+
+  function update(change: Partial<PeopleQuery>) {
+    setQuery((prev) => ({ ...prev, page: 1, ...change }));
+  }
+
+  function changeSort(key: SortKey) {
+    update({ sort: key, direction: query.sort === key && query.direction === "asc" ? "desc" : "asc" });
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Team</h1>
+      <div className="toolbar">
+        <label className="field">
+          Team
+          <select
+            className="select"
+            value={query.team ?? ""}
+            onChange={(event) => update({ team: event.target.value || undefined })}
+          >
+            <option value="">All teams</option>
+            {TEAMS.map((team) => (
+              <option key={team}>{team}</option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          Rows per page
+          <select
+            className="select"
+            value={query.pageSize}
+            onChange={(event) => update({ pageSize: Number(event.target.value) })}
+          >
+            {PAGE_SIZES.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {error && (
+        <div className="status" role="alert">
+          <p>{error}</p>
+          <Button onClick={() => setQuery((prev) => ({ ...prev }))}>Try again</Button>
+        </div>
+      )}
+      {!data && loading && (
+        <p className="status" role="status">
+          Loading people…
+        </p>
+      )}
+      {data && (
+        <>
+          <div className={loading ? "busy" : undefined} aria-busy={loading}>
+            <PeopleTable
+              people={data.page.rows}
+              sort={{ key: query.sort, direction: query.direction }}
+              onSort={changeSort}
+            />
+          </div>
+          <div className="pager">
+            <span>{range(data.query, data.page)}</span>
+            <Button
+              variant="ghost"
+              disabled={query.page === 1}
+              onClick={() => setQuery((prev) => ({ ...prev, page: prev.page - 1 }))}
+            >
+              Previous
+            </Button>
+            <Button
+              variant="ghost"
+              disabled={query.page * query.pageSize >= total}
+              onClick={() => setQuery((prev) => ({ ...prev, page: prev.page + 1 }))}
+            >
+              Next
+            </Button>
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
+
+/** "11–20 of 24": the rows on screen, from the query they answer. */
+function range(query: PeopleQuery, page: PeoplePage) {
+  const first = (query.page - 1) * query.pageSize + 1;
+  return `${first}–${first + page.rows.length - 1} of ${page.total}`;
+}
+
+/** The query in the URL hash. Each value that's missing or not valid gets its default. */
+function readHash(): PeopleQuery {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const sort = params.get("sort");
+  const size = Number(params.get("size"));
+  const team = params.get("team");
+  return {
+    page: Math.max(1, Math.floor(Number(params.get("page"))) || 1),
+    pageSize: PAGE_SIZES.includes(size) ? size : 10,
+    sort: sort === "team" || sort === "startDate" ? sort : "name",
+    direction: params.get("dir") === "desc" ? "desc" : "asc",
+    team: team && TEAMS.includes(team) ? team : undefined,
+  };
+}
+
+function writeHash(query: PeopleQuery) {
+  const params = new URLSearchParams({
+    page: String(query.page),
+    size: String(query.pageSize),
+    sort: query.sort,
+    dir: query.direction,
+  });
+  if (query.team) params.set("team", query.team);
+  history.replaceState(null, "", `#${params}`);
+}
+```
+
+Add to `styles.css`:
+
+```css
+.toolbar { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.field { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); }
+.select {
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+```
+
+This level is cheap because of the choice in level 3. The team and the page size are two more fields on the query, and `update` resets the page for any change to the filters or sort. The request, loading, errors and races need no changes.
+
+The URL is a view of the query. `readHash` runs once, as the initial state (`useState(readHash)` passes the function, so it doesn't run on every render). The effect writes the query back whenever it changes. `replaceState` doesn't add history entries, so the back button still leaves the page. Supporting back and forward would mean listening for `popstate` and setting the query from the hash.
+
+`readHash` treats the URL as user input, because anyone can edit it. Each field falls back to its default on its own, so one bad value doesn't reset the rest. A page past the end can't be checked until the server answers, so the response handler moves to page 1 in place of showing an empty table.
+
+`changeSort` reads `query` from the render, not the updater's `prev`. That's safe here: one click is one event, and the next render has the new query.
+
+---
+
+## TST · Toasts with undo
+**Topic:** React effects and shared state
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-effects, react-state, react-components
+
+An inbox lets you archive messages, but nothing tells you it worked. Design wants toasts: small notices in the corner that close themselves. You'll render a stack of toasts, give them timers that pause on hover, archive on a fake server with Undo and errors, then turn the toasts into a provider any component can use. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 90 minutes for every level.
+
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { InboxPage } from "./InboxPage";
+import "./styles.css";
+
+export default function App() {
+  return <InboxPage />;
+}
+```
+
+```tsx
+// src/InboxPage.tsx
+import { MESSAGES } from "./api";
+import { Button } from "./ui";
+
+export function InboxPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Inbox</h1>
+      <ul className="messages">
+        {MESSAGES.map((message) => (
+          <li key={message.id} className="message">
+            <div className="message-text">
+              <div className="from">{message.from}</div>
+              <div className="subject">{message.subject}</div>
+            </div>
+            <Button variant="ghost" onClick={() => {}}>
+              Archive
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export interface Message {
+  id: number;
+  from: string;
+  subject: string;
+}
+
+/** The inbox, in order. */
+export const MESSAGES: Message[] = [
+  { id: 1, from: "Priya Shah", subject: "Design review moved to Thursday" },
+  { id: 2, from: "GitHub", subject: "[web] Your pull request was merged" },
+  { id: 3, from: "Marco Rossi", subject: "Lunch on Friday?" },
+  { id: 4, from: "Billing", subject: "Your invoice for March is ready" },
+  { id: 5, from: "Lena Fischer", subject: "Notes from the planning meeting" },
+  { id: 6, from: "Calendar", subject: "Reminder: 1:1 with Sam at 3pm" },
+];
+
+/**
+ * Pretends to archive a message on the server. It answers after 300 to 800ms.
+ * About one call in four fails, so you can see your error state. Each call
+ * logs to the console.
+ */
+export function archiveMessage(id: number): Promise<void> {
+  console.log("archiveMessage", id);
+  return new Promise((resolve, reject) => {
+    setTimeout(
+      () => (Math.random() < 0.25 ? reject(new Error("Couldn't archive the message.")) : resolve()),
+      300 + Math.random() * 500,
+    );
+  });
+}
+
+/** Pretends to move a message back to the inbox. It never fails. */
+export function restoreMessage(id: number): Promise<void> {
+  console.log("restoreMessage", id);
+  return new Promise((resolve) => setTimeout(resolve, 300));
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 560px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button:disabled { cursor: default; opacity: 0.4; }
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover:enabled { background: var(--subtle); color: var(--text); }
+.messages { margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); list-style: none; }
+.message { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); }
+.message + .message { border-top: 1px solid var(--border); }
+.message-text { flex: 1; min-width: 0; }
+.from { font-weight: 500; }
+.subject { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+```
+
+**The mockup**
+
+```text
+Inbox
+┌──────────────────────────────────────────────┐
+│ Priya Shah                          Archive  │
+│ Design review moved to Thursday              │
+├──────────────────────────────────────────────┤
+│ …                                            │
+
+                         ┌──────────────────────────────────┐
+                         │ Archived "Lunch on Friday?"    × │
+                         └──────────────────────────────────┘
+                         ┌──────────────────────────────────┐
+                         │ Archived "Your invoice for…"   × │  ← newest
+                         └──────────────────────────────────┘
+```
+
+- **Stack:** fixed to the bottom right of the window, `--space-6` (24px) from both edges, 320px wide. Toasts are `--space-2` (8px) apart, newest at the bottom.
+- **Toast:** `--text` background, white text, `--radius` corners, padding `--space-3` (12px) above and below and `--space-4` (16px) at the sides. Shadow: `0 4px 12px rgb(0 0 0 / 0.15)`. The message fills the width, with the close button on the right, `--space-3` apart.
+- **Close button:** a × at 20px/20px, `#a1a1aa`, no background or border. White on hover. Its accessible name is "Dismiss".
+- **Empty inbox:** "You're all caught up." in `--muted`, in place of the list.
+
+### Level 1 · The toast stack
+#### Prompt
+Make Archive work, and show a toast for it.
+
+- Clicking Archive removes the message from the list and shows a toast that says `Archived "<subject>"`. There's no server yet.
+- Toasts stack as in the mockup. Clicking × closes that toast only.
+- Put the stack in a `Toaster` component in `src/Toaster.tsx` that takes `toasts` and `onDismiss(id)`. The page owns the state.
+- When every message is archived, show the empty state.
+- Match the mockup. Put new styles in `styles.css` and use the existing variables.
+
+Examples:
+
+- Archive "Lunch on Friday?": the row goes and a toast says `Archived "Lunch on Friday?"`.
+- Archive two more: three toasts, newest at the bottom.
+- Click × on the middle one: the other two stay.
+
+#### Hints
+1. The page needs two pieces of state: the messages left, and the toasts showing. Each toast needs an id of its own, because two toasts can say the same thing.
+2. Count ids up from a `useRef`. A ref keeps its value between renders and changing it doesn't render anything.
+3. `position: fixed` takes the stack out of the page flow, so it doesn't matter where in the tree you render it.
+
+#### Model answer
+```tsx
+// src/Toaster.tsx
+export interface Toast {
+  id: number;
+  message: string;
+}
+
+export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: number) => void }) {
+  return (
+    <div className="toaster">
+      {toasts.map((toast) => (
+        <div key={toast.id} className="toast">
+          <p className="toast-message">{toast.message}</p>
+          <button type="button" className="toast-close" aria-label="Dismiss" onClick={() => onDismiss(toast.id)}>
+            ×
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+```tsx
+// src/InboxPage.tsx
+import { useRef, useState } from "react";
+import { MESSAGES, type Message } from "./api";
+import { type Toast, Toaster } from "./Toaster";
+import { Button } from "./ui";
+
+export function InboxPage() {
+  const [messages, setMessages] = useState(MESSAGES);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(1);
+
+  function showToast(message: string) {
+    const id = nextId.current++;
+    setToasts((prev) => [...prev, { id, message }]);
+  }
+
+  function dismiss(id: number) {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }
+
+  function archive(message: Message) {
+    setMessages((prev) => prev.filter((m) => m.id !== message.id));
+    showToast(`Archived "${message.subject}"`);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Inbox</h1>
+      {messages.length === 0 ? (
+        <p className="empty">You're all caught up.</p>
+      ) : (
+        <ul className="messages">
+          {messages.map((message) => (
+            <li key={message.id} className="message">
+              <div className="message-text">
+                <div className="from">{message.from}</div>
+                <div className="subject">{message.subject}</div>
+              </div>
+              <Button variant="ghost" onClick={() => archive(message)}>
+                Archive
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Toaster toasts={toasts} onDismiss={dismiss} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.empty { margin: 0; color: var(--muted); }
+.toaster {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  display: flex;
+  width: 320px;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--text);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+  color: #fff;
+}
+.toast-message { flex: 1; margin: 0; }
+.toast-close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a1a1aa;
+  font-size: 20px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.toast-close:hover { color: #fff; }
+```
+
+The messages start as a copy of `MESSAGES` in state, because archiving changes them. Toasts are a second list, each with an id from a counter in a ref. The message text can't be the key, because archiving two messages with the same subject would give two toasts the same key. `Date.now()` can repeat within a millisecond.
+
+Both updates use the updater form (`prev => …`), so two clicks in one frame both count. `Toaster` only renders what it's given, so the page decides what a toast says. The × has `aria-label="Dismiss"`, because "×" read aloud is "times".
+
+`position: fixed` puts the stack in the corner wherever it sits in the tree. A flex column with `gap` puts the newest at the bottom, next to where it appears.
+
+### Level 2 · Timers
+#### Prompt
+Make toasts close themselves.
+
+- Each toast closes itself 5 seconds after it appears.
+- While the pointer is over a toast, or focus is inside it, its timer pauses. When both leave, it resumes with the time it had left, not a fresh 5 seconds.
+- Show at most 3 toasts. Showing a fourth removes the oldest.
+- Screen readers announce each new toast without moving focus: the stack is always in the page, even when empty, with `aria-live="polite"`.
+- Show a 2px white focus ring, 2px out, on buttons inside a toast.
+
+Examples:
+
+- Archive a message and wait: the toast goes after 5 seconds.
+- Archive one, wait 3 seconds, hover it for 10 seconds, then move away: it goes about 2 seconds later.
+- Archive four quickly: three toasts, and the first one has gone.
+
+#### Hints
+1. Give each toast its own component with its own timer in a `useEffect`. Clear the timeout in the cleanup, or a dismissed toast's timer still fires.
+2. Keep the time left in a ref. When the effect's cleanup runs because the toast paused, subtract the time that passed. The next run starts a timeout for what's left.
+3. If the effect depends on `onDismiss`, it restarts whenever the page re-renders with a new function. Make `dismiss` stable with `useCallback`.
+
+#### Model answer
+```tsx
+// src/Toaster.tsx
+import { useEffect, useRef, useState } from "react";
+
+export interface Toast {
+  id: number;
+  message: string;
+}
+
+const DURATION = 5000;
+
+export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: number) => void }) {
+  return (
+    <div className="toaster" aria-live="polite">
+      {toasts.map((toast) => (
+        <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
+      ))}
+    </div>
+  );
+}
+
+function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: number) => void }) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const left = useRef(DURATION);
+  const paused = hovered || focused;
+
+  useEffect(() => {
+    if (paused) return;
+    const started = Date.now();
+    const timer = setTimeout(() => onDismiss(toast.id), left.current);
+    return () => {
+      clearTimeout(timer);
+      left.current -= Date.now() - started;
+    };
+  }, [paused, toast.id, onDismiss]);
+
+  return (
+    <div
+      className="toast"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    >
+      <p className="toast-message">{toast.message}</p>
+      <button type="button" className="toast-close" aria-label="Dismiss" onClick={() => onDismiss(toast.id)}>
+        ×
+      </button>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/InboxPage.tsx
+import { useCallback, useRef, useState } from "react";
+import { MESSAGES, type Message } from "./api";
+import { type Toast, Toaster } from "./Toaster";
+import { Button } from "./ui";
+
+const MAX_TOASTS = 3;
+
+export function InboxPage() {
+  const [messages, setMessages] = useState(MESSAGES);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(1);
+
+  function showToast(message: string) {
+    const id = nextId.current++;
+    setToasts((prev) => [...prev, { id, message }].slice(-MAX_TOASTS));
+  }
+
+  const dismiss = useCallback((id: number) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }, []);
+
+  function archive(message: Message) {
+    setMessages((prev) => prev.filter((m) => m.id !== message.id));
+    showToast(`Archived "${message.subject}"`);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Inbox</h1>
+      {messages.length === 0 ? (
+        <p className="empty">You're all caught up.</p>
+      ) : (
+        <ul className="messages">
+          {messages.map((message) => (
+            <li key={message.id} className="message">
+              <div className="message-text">
+                <div className="from">{message.from}</div>
+                <div className="subject">{message.subject}</div>
+              </div>
+              <Button variant="ghost" onClick={() => archive(message)}>
+                Archive
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Toaster toasts={toasts} onDismiss={dismiss} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.toast button:focus-visible { border-radius: 2px; outline: 2px solid #fff; outline-offset: 2px; }
+```
+
+Each toast owns its timer, so toasts can pause on their own and the page doesn't track any time. The effect starts a timeout for the time left, and the cleanup clears it and subtracts the time that passed. The cleanup runs whenever the toast pauses, unmounts, or `StrictMode` remounts it in development, and the time left stays right in every case. It's a ref, not state, because changing it shouldn't render.
+
+`hovered` and `focused` are separate, so moving the pointer away doesn't resume a toast you're tabbing through. `onFocus` and `onBlur` bubble in React, so the toast hears about focus on its buttons.
+
+`dismiss` is wrapped in `useCallback` because it's a dependency of the timer effect. A new function on each page render would restart every timer. The time-left ref keeps that correct, but it would still clear and set timeouts for no reason. `.slice(-3)` keeps the newest three.
+
+`aria-live` only announces changes to a region that's already in the page. That's why the stack renders even when it's empty: a region added together with its first toast often isn't announced.
+
+### Level 3 · Archive on the server
+#### Prompt
+Archive on the server with `archiveMessage`, and add Undo.
+
+```text
+┌──────────────────────────────────────┐
+│ Archived "Lunch on Friday?" Undo   × │
+└──────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│ Couldn't archive "Lunch on…".      × │  ← error, #b91c1c
+└──────────────────────────────────────┘
+```
+
+- Clicking Archive removes the message straight away, then calls `archiveMessage`. Don't wait for the server.
+- The success toast has an "Undo" button before the ×: weight 600, `#a5b4fc`, no background or border. Undo puts the message back in its place in the list, closes the toast, and calls `restoreMessage`.
+- If `archiveMessage` fails, put the message back in its place, close its success toast, and show `Couldn't archive "<subject>".` in an error toast with a `#b91c1c` background.
+- A message must never show twice, even if you click Undo and then the archive fails.
+
+Examples:
+
+- Archive a message: it goes, and the toast says `Archived "…"` with Undo.
+- Click Undo: the message is back where it was, and the toast closes.
+- The server fails: the message comes back, the Undo toast goes, and a red toast explains.
+
+#### Hints
+1. Give `Toast` an optional `tone` and an optional `action` with a `label` and an `onClick`. `Toaster` stays generic: it doesn't know what Undo does.
+2. "Its place" is the inbox order, which is the order of `id`. Putting a message back is: add it if it's not already there, then sort by `id`.
+3. To close the success toast when the server fails, `showToast` has to return the new toast's id.
+
+#### Model answer
+```tsx
+// src/Toaster.tsx
+import { useEffect, useRef, useState } from "react";
+
+export interface Toast {
+  id: number;
+  message: string;
+  tone?: "error";
+  action?: { label: string; onClick: () => void };
+}
+
+const DURATION = 5000;
+
+export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: number) => void }) {
+  return (
+    <div className="toaster" aria-live="polite">
+      {toasts.map((toast) => (
+        <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
+      ))}
+    </div>
+  );
+}
+
+function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: number) => void }) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const left = useRef(DURATION);
+  const paused = hovered || focused;
+
+  useEffect(() => {
+    if (paused) return;
+    const started = Date.now();
+    const timer = setTimeout(() => onDismiss(toast.id), left.current);
+    return () => {
+      clearTimeout(timer);
+      left.current -= Date.now() - started;
+    };
+  }, [paused, toast.id, onDismiss]);
+
+  return (
+    <div
+      className={toast.tone === "error" ? "toast toast-error" : "toast"}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    >
+      <p className="toast-message">{toast.message}</p>
+      {toast.action && (
+        <button
+          type="button"
+          className="toast-action"
+          onClick={() => {
+            toast.action?.onClick();
+            onDismiss(toast.id);
+          }}
+        >
+          {toast.action.label}
+        </button>
+      )}
+      <button type="button" className="toast-close" aria-label="Dismiss" onClick={() => onDismiss(toast.id)}>
+        ×
+      </button>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/InboxPage.tsx
+import { useCallback, useRef, useState } from "react";
+import { archiveMessage, MESSAGES, type Message, restoreMessage } from "./api";
+import { type Toast, Toaster } from "./Toaster";
+import { Button } from "./ui";
+
+const MAX_TOASTS = 3;
+
+export function InboxPage() {
+  const [messages, setMessages] = useState(MESSAGES);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(1);
+
+  function showToast(toast: Omit<Toast, "id">) {
+    const id = nextId.current++;
+    setToasts((prev) => [...prev, { ...toast, id }].slice(-MAX_TOASTS));
+    return id;
+  }
+
+  const dismiss = useCallback((id: number) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }, []);
+
+  function putBack(message: Message) {
+    setMessages((prev) =>
+      prev.some((m) => m.id === message.id) ? prev : [...prev, message].sort((a, b) => a.id - b.id),
+    );
+  }
+
+  function archive(message: Message) {
+    setMessages((prev) => prev.filter((m) => m.id !== message.id));
+    const toastId = showToast({
+      message: `Archived "${message.subject}"`,
+      action: {
+        label: "Undo",
+        onClick: () => {
+          putBack(message);
+          void restoreMessage(message.id);
+        },
+      },
+    });
+    archiveMessage(message.id).catch(() => {
+      putBack(message);
+      dismiss(toastId);
+      showToast({ message: `Couldn't archive "${message.subject}".`, tone: "error" });
+    });
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Inbox</h1>
+      {messages.length === 0 ? (
+        <p className="empty">You're all caught up.</p>
+      ) : (
+        <ul className="messages">
+          {messages.map((message) => (
+            <li key={message.id} className="message">
+              <div className="message-text">
+                <div className="from">{message.from}</div>
+                <div className="subject">{message.subject}</div>
+              </div>
+              <Button variant="ghost" onClick={() => archive(message)}>
+                Archive
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Toaster toasts={toasts} onDismiss={dismiss} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.toast-error { background: #b91c1c; }
+.toast-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a5b4fc;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+```
+
+This is an optimistic update: the screen changes first and the server catches up. Archiving is quick and nearly always works, so making you wait for it would make the inbox feel slow. The cost is the failure path. The message has to come back, and the toast that said it worked has to go.
+
+`putBack` is the one place a message returns, and it does nothing if the message is already there. That makes Undo followed by a failed archive safe: both call it, and the message shows once. Sorting by `id` puts it back in its place without storing an index, which would be wrong once other messages had moved.
+
+`Toaster` stays generic. It knows a toast can have a tone and one action, but not what Undo does. Clicking the action also closes the toast, so every caller gets that for free. `showToast` returns the id, so the failure path can close the right toast even if others have appeared since.
+
+`void restoreMessage(...)` says the promise is ignored on purpose, since it never fails. A real server would also need the two requests in order: a restore that arrives before its archive would be lost. That's worth raising if the interviewer asks.
+
+### Level 4 · Toasts anywhere
+#### Prompt
+Other parts of the app need toasts too. Move the toasts into a provider, and add a header with a "Mark all read" button that uses them.
+
+```text
+Inbox                                    Mark all read
+┌──────────────────────────────────────────────┐
+│ …
+```
+
+```tsx
+// src/Toaster.tsx
+export function ToastProvider(props: { children: ReactNode }): JSX.Element;
+export function useToast(): { show(toast: Omit<Toast, "id">): number; dismiss(id: number): void };
+```
+
+- `ToastProvider` owns the toasts and renders the stack. `App` wraps the page in it. `InboxPage` no longer holds any toast state.
+- `useToast` throws a clear error if it's used outside a `ToastProvider`.
+- Add `src/InboxHeader.tsx`: the title, and a ghost "Mark all read" button on the right, on the same line. It takes the number of messages, and clicking it shows `Marked 6 messages as read` (or `1 message`). Disable it when the inbox is empty.
+- Error toasts no longer close themselves. They stay until you close them.
+
+Examples:
+
+- Click "Mark all read" with 6 messages: `Marked 6 messages as read`.
+- Archive five, then click it: `Marked 1 message as read`.
+- A failed archive's red toast stays until you click ×.
+
+#### Hints
+1. Put `show` and `dismiss` in context, not the toasts themselves. Components that show toasts then don't re-render when a toast appears.
+2. Make `show` and `dismiss` stable with `useCallback`, and the context value stable with `useMemo`. Otherwise every consumer re-renders whenever the provider does.
+3. Create the context with `null` as the default. `useToast` can then tell "no provider" apart from a real value, and throw.
+
+#### Model answer
+```tsx
+// src/Toaster.tsx
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+
+export interface Toast {
+  id: number;
+  message: string;
+  tone?: "error";
+  action?: { label: string; onClick: () => void };
+}
+
+interface ToastApi {
+  show: (toast: Omit<Toast, "id">) => number;
+  dismiss: (id: number) => void;
+}
+
+const DURATION = 5000;
+const MAX_TOASTS = 3;
+const ToastContext = createContext<ToastApi | null>(null);
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(1);
+
+  const show = useCallback((toast: Omit<Toast, "id">) => {
+    const id = nextId.current++;
+    setToasts((prev) => [...prev, { ...toast, id }].slice(-MAX_TOASTS));
+    return id;
+  }, []);
+
+  const dismiss = useCallback((id: number) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }, []);
+
+  const api = useMemo(() => ({ show, dismiss }), [show, dismiss]);
+
+  return (
+    <ToastContext.Provider value={api}>
+      {children}
+      <div className="toaster" aria-live="polite">
+        {toasts.map((toast) => (
+          <ToastItem key={toast.id} toast={toast} onDismiss={dismiss} />
+        ))}
+      </div>
+    </ToastContext.Provider>
+  );
+}
+
+export function useToast() {
+  const api = useContext(ToastContext);
+  if (!api) throw new Error("useToast must be used inside <ToastProvider>.");
+  return api;
+}
+
+function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: number) => void }) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const left = useRef(DURATION);
+  const paused = hovered || focused;
+  const sticky = toast.tone === "error";
+
+  useEffect(() => {
+    if (paused || sticky) return;
+    const started = Date.now();
+    const timer = setTimeout(() => onDismiss(toast.id), left.current);
+    return () => {
+      clearTimeout(timer);
+      left.current -= Date.now() - started;
+    };
+  }, [paused, sticky, toast.id, onDismiss]);
+
+  return (
+    <div
+      className={toast.tone === "error" ? "toast toast-error" : "toast"}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    >
+      <p className="toast-message">{toast.message}</p>
+      {toast.action && (
+        <button
+          type="button"
+          className="toast-action"
+          onClick={() => {
+            toast.action?.onClick();
+            onDismiss(toast.id);
+          }}
+        >
+          {toast.action.label}
+        </button>
+      )}
+      <button type="button" className="toast-close" aria-label="Dismiss" onClick={() => onDismiss(toast.id)}>
+        ×
+      </button>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/App.tsx
+import { InboxPage } from "./InboxPage";
+import { ToastProvider } from "./Toaster";
+import "./styles.css";
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <InboxPage />
+    </ToastProvider>
+  );
+}
+```
+
+```tsx
+// src/InboxHeader.tsx
+import { useToast } from "./Toaster";
+import { Button } from "./ui";
+
+export function InboxHeader({ count }: { count: number }) {
+  const toast = useToast();
+  return (
+    <div className="inbox-header">
+      <h1 className="title">Inbox</h1>
+      <Button
+        variant="ghost"
+        disabled={count === 0}
+        onClick={() => toast.show({ message: `Marked ${count} ${count === 1 ? "message" : "messages"} as read` })}
+      >
+        Mark all read
+      </Button>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/InboxPage.tsx
+import { useState } from "react";
+import { archiveMessage, MESSAGES, type Message, restoreMessage } from "./api";
+import { InboxHeader } from "./InboxHeader";
+import { useToast } from "./Toaster";
+import { Button } from "./ui";
+
+export function InboxPage() {
+  const [messages, setMessages] = useState(MESSAGES);
+  const toast = useToast();
+
+  function putBack(message: Message) {
+    setMessages((prev) =>
+      prev.some((m) => m.id === message.id) ? prev : [...prev, message].sort((a, b) => a.id - b.id),
+    );
+  }
+
+  function archive(message: Message) {
+    setMessages((prev) => prev.filter((m) => m.id !== message.id));
+    const toastId = toast.show({
+      message: `Archived "${message.subject}"`,
+      action: {
+        label: "Undo",
+        onClick: () => {
+          putBack(message);
+          void restoreMessage(message.id);
+        },
+      },
+    });
+    archiveMessage(message.id).catch(() => {
+      putBack(message);
+      toast.dismiss(toastId);
+      toast.show({ message: `Couldn't archive "${message.subject}".`, tone: "error" });
+    });
+  }
+
+  return (
+    <main className="page">
+      <InboxHeader count={messages.length} />
+      {messages.length === 0 ? (
+        <p className="empty">You're all caught up.</p>
+      ) : (
+        <ul className="messages">
+          {messages.map((message) => (
+            <li key={message.id} className="message">
+              <div className="message-text">
+                <div className="from">{message.from}</div>
+                <div className="subject">{message.subject}</div>
+              </div>
+              <Button variant="ghost" onClick={() => archive(message)}>
+                Archive
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.inbox-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+```
+
+Toasts were page state passed down as props. Now any component can show one, so the state moves up into a provider, and context hands out the functions to change it. The context holds `show` and `dismiss`, not the list. A component that only shows toasts doesn't re-render when one appears or closes. Only the provider does, and it renders the stack itself.
+
+`useCallback` and `useMemo` keep the context value the same object across renders. Without them, every toast change would give each `useToast` caller a new value and re-render it. Here that would be the whole page.
+
+The `null` default is deliberate. With a dummy default, a missing provider would fail quietly, with toasts that never show. Throwing names the mistake the first time it happens.
+
+Error toasts are `sticky`: the effect returns before it sets a timer. A message that something failed shouldn't disappear before someone reads it. `InboxPage` lost its toast code, and `Toaster` didn't change apart from moving the state in. That's a good sign the level 1 split was right.
+
+---
+
+## GAL · Photo gallery
+**Topic:** React components and effects
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-components, react-effects, react-state
+
+A photo gallery: a grid of thumbnails that opens a lightbox. You'll render the grid from the mockup, build an accessible lightbox with the keyboard, load photos a page at a time from a fake API, then add favorites that last between visits. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 90 minutes for every level.
+
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { GalleryPage } from "./GalleryPage";
+import "./styles.css";
+
+export default function App() {
+  return <GalleryPage />;
+}
+```
+
+```tsx
+// src/GalleryPage.tsx
+export function GalleryPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Photos</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export interface Photo {
+  id: number;
+  title: string;
+  /** A square image, 600 by 600. */
+  src: string;
+}
+
+const ADJECTIVES = ["Misty", "Golden", "Quiet", "Northern", "Blue", "Wild"];
+const PLACES = ["lake", "ridge", "harbor", "forest", "dunes"];
+
+/** A gradient, so the gallery works without a network. */
+function placeholder(hue: number) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 65%)"/><stop offset="1" stop-color="hsl(${(hue + 40) % 360} 60% 35%)"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+/** 30 photos. Use this directly until level 3. */
+export const PHOTOS: Photo[] = Array.from({ length: 30 }, (_, i) => ({
+  id: i + 1,
+  title: `${ADJECTIVES[i % 6]} ${PLACES[i % 5]}`,
+  src: placeholder((i * 47) % 360),
+}));
+
+const PAGE_SIZE = 9;
+
+/**
+ * Pretends to be a server. Pages start at 1 and hold 9 photos. It answers
+ * after 300 to 900ms. About one call in five fails. Each call logs to the
+ * console. Aborting the signal rejects with an AbortError.
+ */
+export function fetchPhotos(page: number, signal?: AbortSignal): Promise<{ photos: Photo[]; hasMore: boolean }> {
+  console.log("fetchPhotos", page);
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (Math.random() < 0.2) {
+        reject(new Error("Couldn't load photos."));
+        return;
+      }
+      const start = (page - 1) * PAGE_SIZE;
+      resolve({ photos: PHOTOS.slice(start, start + PAGE_SIZE), hasMore: start + PAGE_SIZE < PHOTOS.length });
+    }, 300 + Math.random() * 600);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    });
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 640px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button:disabled { cursor: default; opacity: 0.4; }
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover:enabled { background: var(--subtle); color: var(--text); }
+```
+
+**The mockup**
+
+```text
+Photos
+
+┌──────────┐  ┌──────────┐  ┌──────────┐
+│          │  │          │  │          │
+│          │  │          │  │          │
+└──────────┘  └──────────┘  └──────────┘
+Misty lake    Golden ridge  Quiet harbor
+
+┌──────────┐  ┌──────────┐  ┌──────────┐
+│ …
+```
+
+- **Grid:** as many columns as fit at 160px or wider, sharing the width equally (three on this page). `--space-3` (12px) between columns and `--space-4` (16px) between rows.
+- **Thumbnail:** square, filling its column, with `--radius` corners and a `--subtle` background while it loads.
+- **Caption:** the title, 12px/16px, `--muted`, `--space-2` (8px) below the thumbnail.
+
+### Level 1 · The grid
+#### Prompt
+Render every photo in `PHOTOS` as in the mockup.
+
+- Put the grid in a `PhotoGrid` component that takes `photos` as a prop.
+- Use a list, so a screen reader announces how many photos there are. Give each image a size, so the page doesn't jump as images load, and load images lazily.
+- The caption names the photo, so the image shouldn't make a screen reader read the title twice.
+- The column count changes with the width on its own, with no media queries.
+- Put new styles in `styles.css` and use the existing variables.
+
+Examples:
+
+- The first row is Misty lake, Golden ridge and Quiet harbor.
+- Make the preview narrow: the grid drops to two columns, then one.
+
+#### Hints
+1. `grid-template-columns: repeat(auto-fill, minmax(160px, 1fr))` fits as many 160px columns as it can, then shares out the rest.
+2. `width` and `height` attributes on an `<img>` give the browser its aspect ratio before it loads. With `width: 100%` and `height: auto` in CSS, it scales.
+3. A `<figure>` with a `<figcaption>` ties the caption to the image. With the caption there, `alt=""` stops the title being read twice. A real gallery would describe each photo in `alt` instead.
+
+#### Model answer
+```tsx
+// src/PhotoGrid.tsx
+import type { Photo } from "./api";
+
+export function PhotoGrid({ photos }: { photos: Photo[] }) {
+  return (
+    <ul className="grid">
+      {photos.map((photo) => (
+        <li key={photo.id}>
+          <figure className="photo">
+            <img src={photo.src} alt="" className="thumb" width={600} height={600} loading="lazy" />
+            <figcaption className="caption">{photo.title}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+```tsx
+// src/GalleryPage.tsx
+import { PHOTOS } from "./api";
+import { PhotoGrid } from "./PhotoGrid";
+
+export function GalleryPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Photos</h1>
+      <PhotoGrid photos={PHOTOS} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.photo { margin: 0; }
+.thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--subtle);
+  object-fit: cover;
+}
+.caption { display: block; margin-top: var(--space-2); color: var(--muted); font-size: 12px; line-height: 16px; }
+```
+
+`repeat(auto-fill, minmax(160px, 1fr))` does the responsive work. The browser fits as many 160px columns as it can, then shares the spare width between them, so there are no breakpoints to keep in step with the design. `gap` takes the row gap first, then the column gap.
+
+The `width` and `height` attributes reserve the image's space before it loads, so the grid doesn't jump. `height: auto` lets CSS scale it, and `aspect-ratio: 1` with `object-fit: cover` keeps the tile square even if a real photo isn't. `loading="lazy"` skips images far below the fold until you scroll near them. `display: block` removes the gap under an inline image.
+
+The list tells a screen reader "list, 30 items". The image has `alt=""` because the caption already names it. These gradients have nothing else to describe, but real photos would need an `alt` that says what's in them, and the caption could stay.
+
+### Level 2 · The lightbox
+#### Prompt
+Open a photo in a lightbox.
+
+```text
+┌──────────────────────────────────────────────┐
+│                                              │
+│                  (photo)                     │
+│                                              │
+├──────────────────────────────────────────────┤
+│ Golden ridge · 2 of 30              ‹  ›  × │
+└──────────────────────────────────────────────┘
+```
+
+- Each thumbnail and its caption form one `<button>`. Clicking it opens that photo in a `Lightbox` component, in `src/Lightbox.tsx`.
+- **Lightbox:** a modal `<dialog>`, 720px wide at most and 48px narrower than the window. No border or padding, `--radius` corners, `--text` background, white text. The backdrop is `rgb(0 0 0 / 0.75)`.
+- **Image:** full width, square, but no taller than 70% of the window.
+- **Bar:** below the image, padding `--space-3` (12px) above and below and `--space-4` (16px) at the sides. The title, " · ", and "2 of 30" on the left. On the right, three 32px square buttons with 20px symbols, named "Previous photo", "Next photo" and "Close". Hover: `rgb(255 255 255 / 0.1)` background.
+- ArrowLeft and ArrowRight go to the previous and next photo, and wrap at the ends. Escape, the Close button and a click on the backdrop all close it.
+- Focus moves into the lightbox when it opens, and back to the thumbnail when it closes. The page behind doesn't scroll while it's open.
+- Show a 2px `--accent` focus ring around a thumbnail with keyboard focus.
+
+Examples:
+
+- Click Golden ridge: the lightbox says "Golden ridge · 2 of 30".
+- Press ArrowLeft twice: "Wild dunes · 30 of 30".
+- Press Escape: the lightbox closes and Golden ridge's thumbnail has focus.
+
+#### Hints
+1. A `<dialog>` opened with `showModal()` traps focus, makes the page behind it inert and closes on Escape. Call `showModal()` from an effect after it mounts.
+2. Escape fires a `cancel` event, and then the dialog closes itself, behind React's back. Call `preventDefault()` in `onCancel` and close it through state instead.
+3. A click on the backdrop has the `<dialog>` itself as its target. Note which element had focus before `showModal()`, and focus it again in the effect's cleanup.
+
+#### Model answer
+```tsx
+// src/PhotoGrid.tsx
+import type { Photo } from "./api";
+
+export function PhotoGrid({ photos, onOpen }: { photos: Photo[]; onOpen: (index: number) => void }) {
+  return (
+    <ul className="grid">
+      {photos.map((photo, index) => (
+        <li key={photo.id}>
+          <button type="button" className="photo" onClick={() => onOpen(index)}>
+            <img src={photo.src} alt="" className="thumb" width={600} height={600} loading="lazy" />
+            <span className="caption">{photo.title}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+```tsx
+// src/Lightbox.tsx
+import { type KeyboardEvent, type MouseEvent, useEffect, useRef } from "react";
+import type { Photo } from "./api";
+
+export function Lightbox(props: {
+  photos: Photo[];
+  index: number;
+  onChange: (index: number) => void;
+  onClose: () => void;
+}) {
+  const { photos, index, onChange, onClose } = props;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const photo = photos[index];
+
+  useEffect(() => {
+    const element = dialog.current;
+    const opener = document.activeElement;
+    element?.showModal();
+    return () => {
+      element?.close();
+      if (opener instanceof HTMLElement) opener.focus();
+    };
+  }, []);
+
+  function step(delta: number) {
+    onChange((index + delta + photos.length) % photos.length);
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === "ArrowRight") step(1);
+    else if (event.key === "ArrowLeft") step(-1);
+  }
+
+  function onClick(event: MouseEvent) {
+    // A click on the backdrop targets the dialog itself.
+    if (event.target === event.currentTarget) onClose();
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className="lightbox"
+      aria-label={photo.title}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={onKeyDown}
+      onClick={onClick}
+    >
+      <img src={photo.src} alt="" className="lightbox-image" />
+      <div className="lightbox-bar">
+        <span>
+          {photo.title} · {index + 1} of {photos.length}
+        </span>
+        <span>
+          <button type="button" className="icon-button" aria-label="Previous photo" onClick={() => step(-1)}>
+            ‹
+          </button>
+          <button type="button" className="icon-button" aria-label="Next photo" onClick={() => step(1)}>
+            ›
+          </button>
+          <button type="button" className="icon-button" aria-label="Close" onClick={onClose}>
+            ×
+          </button>
+        </span>
+      </div>
+    </dialog>
+  );
+}
+```
+
+```tsx
+// src/GalleryPage.tsx
+import { useState } from "react";
+import { PHOTOS } from "./api";
+import { Lightbox } from "./Lightbox";
+import { PhotoGrid } from "./PhotoGrid";
+
+export function GalleryPage() {
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <main className="page">
+      <h1 className="title">Photos</h1>
+      <PhotoGrid photos={PHOTOS} onOpen={setOpen} />
+      {open !== null && (
+        <Lightbox photos={PHOTOS} index={open} onChange={setOpen} onClose={() => setOpen(null)} />
+      )}
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.photo:hover .thumb { opacity: 0.85; }
+.photo:focus-visible { border-radius: var(--radius); outline: 2px solid var(--accent); outline-offset: 2px; }
+body:has(.lightbox[open]) { overflow: hidden; }
+.lightbox {
+  width: calc(100% - 48px);
+  max-width: 720px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: #fff;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.75); }
+.lightbox-image { display: block; width: 100%; max-height: 70vh; aspect-ratio: 1; object-fit: contain; }
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+.icon-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+.icon-button:hover { background: rgb(255 255 255 / 0.1); }
+```
+
+The page stores one thing: the index of the open photo, or `null` when the lightbox is closed. Mounting the `Lightbox` opens it, and unmounting closes it. Arrows change the index, so the page never needs a separate "is open" flag that could disagree with it.
+
+`<dialog>` with `showModal()` does the hard parts. It puts the dialog on the top layer, makes the rest of the page inert, keeps Tab inside, and gives you `::backdrop`. A `div` with `role="dialog"` would need all of that by hand.
+
+The effect opens the dialog after it mounts, and the cleanup closes it and puts focus back on the thumbnail that opened it. It notes the opener before `showModal()` moves focus. The same cleanup makes `StrictMode`'s second mount safe: close, then open again. Escape fires `cancel`, and the dialog would close itself, leaving `open` set in React. `preventDefault()` stops that, and the close goes through state like the other two ways.
+
+The thumbnail is now a `<button>`, so it's reachable with Tab. A `<figure>` can't go inside a button, so the caption becomes a `span`, and the button's text names it. `body:has(.lightbox[open])` stops the page scrolling with no JavaScript.
+
+### Level 3 · Load from the API
+#### Prompt
+Load the photos a page at a time with `fetchPhotos`, in place of `PHOTOS`.
+
+- **First load:** show 9 skeleton tiles in the grid: squares with `--radius` corners and a `--subtle` background that pulse gently. Hide them from screen readers, and announce "Loading photos…" with a visually hidden `role="status"`. Don't pulse if the user prefers reduced motion.
+- Under the grid, centered and `--space-6` (24px) below it: a ghost "Load more" button while there are more pages. While a page loads, it's disabled and says "Loading…". New photos go on the end of the grid.
+- **Errors:** in place of the button, show "Couldn't load photos." in `--muted` and a primary "Try again", centered on one line, with `role="alert"`. "Try again" loads the same page again.
+- The lightbox works across every photo loaded so far.
+
+Examples:
+
+- Load the page: skeletons, then 9 photos and "Load more".
+- Click "Load more" three times: 30 photos, and the button has gone.
+- A page fails: the photos you have stay, and "Try again" loads the missing page.
+
+#### Hints
+1. Keep the page you want in state, and fetch it in an effect that depends on it. "Load more" adds one to the page. Append what arrives with `setPhotos((prev) => [...prev, ...result.photos])`.
+2. A retry asks for the same page again, which doesn't change `page`. Add an attempt counter to the effect's dependencies.
+3. Set the loading status in the click handlers, not at the top of the effect. Abort in the cleanup, so `StrictMode`'s second run doesn't append the first page twice.
+
+#### Model answer
+```tsx
+// src/GalleryPage.tsx
+import { useEffect, useState } from "react";
+import { fetchPhotos, type Photo } from "./api";
+import { Lightbox } from "./Lightbox";
+import { PhotoGrid } from "./PhotoGrid";
+import { Button } from "./ui";
+
+const SKELETONS = Array.from({ length: 9 }, (_, i) => i);
+
+export function GalleryPage() {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [page, setPage] = useState(1);
+  const [attempt, setAttempt] = useState(0);
+  const [status, setStatus] = useState<"loading" | "error" | "done">("loading");
+  const [hasMore, setHasMore] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchPhotos(page, controller.signal).then(
+      (result) => {
+        setPhotos((prev) => [...prev, ...result.photos]);
+        setHasMore(result.hasMore);
+        setStatus("done");
+      },
+      () => {
+        if (!controller.signal.aborted) setStatus("error");
+      },
+    );
+    return () => controller.abort();
+  }, [page, attempt]);
+
+  function loadMore() {
+    setStatus("loading");
+    setPage((n) => n + 1);
+  }
+
+  function retry() {
+    setStatus("loading");
+    setAttempt((n) => n + 1);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Photos</h1>
+      {photos.length === 0 && status === "loading" ? (
+        <>
+          <p className="sr-only" role="status">
+            Loading photos…
+          </p>
+          <ul className="grid" aria-hidden="true">
+            {SKELETONS.map((i) => (
+              <li key={i} className="skeleton" />
+            ))}
+          </ul>
+        </>
+      ) : (
+        <PhotoGrid photos={photos} onOpen={setOpen} />
+      )}
+      {status === "error" && (
+        <div className="status" role="alert">
+          <p>Couldn't load photos.</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      )}
+      {status !== "error" && hasMore && (
+        <div className="more">
+          <Button variant="ghost" disabled={status === "loading"} onClick={loadMore}>
+            {status === "loading" ? "Loading…" : "Load more"}
+          </Button>
+        </div>
+      )}
+      {open !== null && (
+        <Lightbox photos={photos} index={open} onChange={setOpen} onClose={() => setOpen(null)} />
+      )}
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skeleton { aspect-ratio: 1; border-radius: var(--radius); background: var(--subtle); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.more, .status { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+.status { color: var(--muted); }
+.status p { margin: 0; }
+```
+
+The page now owns the list it has loaded so far, plus the page it wants next. "Load more" adds one to `page`, and the effect fetches it and appends the result. The effect is the only place that talks to the server, and the handlers only say what they want.
+
+Appending inside an effect is where `StrictMode` catches people. In development the effect runs twice on mount, and without the abort both requests would append, giving 18 photos with duplicate keys. The cleanup aborts the first request, and its handler sees the aborted signal and does nothing. The same abort covers leaving the page mid-request.
+
+`attempt` exists so a retry can run the effect again with the same `page`. The status is set in the handlers, so the button changes the moment you click it. `hasMore` starts `false`, so there's no "Load more" before the first page arrives.
+
+The skeletons hold the grid's shape, so the page doesn't jump when photos arrive. They're `aria-hidden`, and a visually hidden status says what's happening. The lightbox needed no changes: it takes whatever `photos` it's given.
+
+### Level 4 · Favorites
+#### Prompt
+Design has added favorites.
+
+```text
+Photos                                     ♥ 3 favorites
+┌──────────┐
+│       (♡)│  ← top right of each thumbnail
+│          │
+└──────────┘
+```
+
+- A heart button on the top right of each thumbnail, `--space-2` (8px) in from the edges. It's a 32px circle, `rgb(255 255 255 / 0.9)` background, 16px symbol. ♡ when off, and ♥ in `#e11d48` when on.
+- It's named `Favorite "<title>"`, with `aria-pressed`. It's a separate button from the thumbnail: buttons can't go inside buttons.
+- The lightbox's bar has the same heart, before ‹. Pressing F in the lightbox toggles the photo's favorite too.
+- On the right of the title, on the same line: "♥ 3 favorites" in `--muted` ("1 favorite", "0 favorites").
+- Favorites last between visits: keep them in `localStorage` under `gallery:favorites`. If what's stored isn't valid, start with none.
+
+Examples:
+
+- Favorite Misty lake: its heart fills and the header says "♥ 1 favorite".
+- Open Golden ridge and press F: its heart fills in the lightbox and in the grid.
+- Reload the preview: both are still favorites.
+
+#### Hints
+1. The grid, the lightbox and the header all read the favorites, so they live in the page. A small `useFavorites` hook keeps the storage code out of the page.
+2. Read storage once, in the `useState` initializer, and write it in an effect when the set changes. Treat what you read as unknown: it might not be an array of numbers.
+3. Give each grid item `position: relative` and the heart `position: absolute`, as a sibling of the thumbnail button.
+
+#### Model answer
+```ts
+// src/useFavorites.ts
+import { useCallback, useEffect, useState } from "react";
+
+const KEY = "gallery:favorites";
+
+/** The ids of favorite photos, kept in localStorage. */
+export function useFavorites() {
+  const [ids, setIds] = useState<ReadonlySet<number>>(readFavorites);
+
+  useEffect(() => {
+    localStorage.setItem(KEY, JSON.stringify([...ids]));
+  }, [ids]);
+
+  const toggle = useCallback((id: number) => {
+    setIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  return { ids, toggle };
+}
+
+function readFavorites(): Set<number> {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    return new Set(Array.isArray(value) ? value.filter((id): id is number => typeof id === "number") : []);
+  } catch {
+    return new Set();
+  }
+}
+```
+
+```tsx
+// src/PhotoGrid.tsx
+import type { Photo } from "./api";
+
+export function PhotoGrid(props: {
+  photos: Photo[];
+  favorites: ReadonlySet<number>;
+  onOpen: (index: number) => void;
+  onToggleFavorite: (id: number) => void;
+}) {
+  const { photos, favorites, onOpen, onToggleFavorite } = props;
+  return (
+    <ul className="grid">
+      {photos.map((photo, index) => (
+        <li key={photo.id} className="tile">
+          <button type="button" className="photo" onClick={() => onOpen(index)}>
+            <img src={photo.src} alt="" className="thumb" width={600} height={600} loading="lazy" />
+            <span className="caption">{photo.title}</span>
+          </button>
+          <FavoriteButton
+            title={photo.title}
+            on={favorites.has(photo.id)}
+            onToggle={() => onToggleFavorite(photo.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function FavoriteButton({ title, on, onToggle }: { title: string; on: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      className={on ? "favorite on" : "favorite"}
+      aria-pressed={on}
+      aria-label={`Favorite "${title}"`}
+      onClick={onToggle}
+    >
+      {on ? "♥" : "♡"}
+    </button>
+  );
+}
+```
+
+```tsx
+// src/Lightbox.tsx
+import { type KeyboardEvent, type MouseEvent, useEffect, useRef } from "react";
+import type { Photo } from "./api";
+import { FavoriteButton } from "./PhotoGrid";
+
+export function Lightbox(props: {
+  photos: Photo[];
+  index: number;
+  favorite: boolean;
+  onChange: (index: number) => void;
+  onToggleFavorite: () => void;
+  onClose: () => void;
+}) {
+  const { photos, index, favorite, onChange, onToggleFavorite, onClose } = props;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const photo = photos[index];
+
+  useEffect(() => {
+    const element = dialog.current;
+    const opener = document.activeElement;
+    element?.showModal();
+    return () => {
+      element?.close();
+      if (opener instanceof HTMLElement) opener.focus();
+    };
+  }, []);
+
+  function step(delta: number) {
+    onChange((index + delta + photos.length) % photos.length);
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === "ArrowRight") step(1);
+    else if (event.key === "ArrowLeft") step(-1);
+    else if (event.key === "f" || event.key === "F") onToggleFavorite();
+  }
+
+  function onClick(event: MouseEvent) {
+    // A click on the backdrop targets the dialog itself.
+    if (event.target === event.currentTarget) onClose();
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className="lightbox"
+      aria-label={photo.title}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={onKeyDown}
+      onClick={onClick}
+    >
+      <img src={photo.src} alt="" className="lightbox-image" />
+      <div className="lightbox-bar">
+        <span>
+          {photo.title} · {index + 1} of {photos.length}
+        </span>
+        <span className="lightbox-buttons">
+          <FavoriteButton title={photo.title} on={favorite} onToggle={onToggleFavorite} />
+          <button type="button" className="icon-button" aria-label="Previous photo" onClick={() => step(-1)}>
+            ‹
+          </button>
+          <button type="button" className="icon-button" aria-label="Next photo" onClick={() => step(1)}>
+            ›
+          </button>
+          <button type="button" className="icon-button" aria-label="Close" onClick={onClose}>
+            ×
+          </button>
+        </span>
+      </div>
+    </dialog>
+  );
+}
+```
+
+```tsx
+// src/GalleryPage.tsx
+import { useEffect, useState } from "react";
+import { fetchPhotos, type Photo } from "./api";
+import { Lightbox } from "./Lightbox";
+import { PhotoGrid } from "./PhotoGrid";
+import { Button } from "./ui";
+import { useFavorites } from "./useFavorites";
+
+const SKELETONS = Array.from({ length: 9 }, (_, i) => i);
+
+export function GalleryPage() {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [page, setPage] = useState(1);
+  const [attempt, setAttempt] = useState(0);
+  const [status, setStatus] = useState<"loading" | "error" | "done">("loading");
+  const [hasMore, setHasMore] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+  const favorites = useFavorites();
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchPhotos(page, controller.signal).then(
+      (result) => {
+        setPhotos((prev) => [...prev, ...result.photos]);
+        setHasMore(result.hasMore);
+        setStatus("done");
+      },
+      () => {
+        if (!controller.signal.aborted) setStatus("error");
+      },
+    );
+    return () => controller.abort();
+  }, [page, attempt]);
+
+  function loadMore() {
+    setStatus("loading");
+    setPage((n) => n + 1);
+  }
+
+  function retry() {
+    setStatus("loading");
+    setAttempt((n) => n + 1);
+  }
+
+  const count = favorites.ids.size;
+
+  return (
+    <main className="page">
+      <div className="gallery-header">
+        <h1 className="title">Photos</h1>
+        <span className="favorites-count">
+          ♥ {count} {count === 1 ? "favorite" : "favorites"}
+        </span>
+      </div>
+      {photos.length === 0 && status === "loading" ? (
+        <>
+          <p className="sr-only" role="status">
+            Loading photos…
+          </p>
+          <ul className="grid" aria-hidden="true">
+            {SKELETONS.map((i) => (
+              <li key={i} className="skeleton" />
+            ))}
+          </ul>
+        </>
+      ) : (
+        <PhotoGrid
+          photos={photos}
+          favorites={favorites.ids}
+          onOpen={setOpen}
+          onToggleFavorite={favorites.toggle}
+        />
+      )}
+      {status === "error" && (
+        <div className="status" role="alert">
+          <p>Couldn't load photos.</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      )}
+      {status !== "error" && hasMore && (
+        <div className="more">
+          <Button variant="ghost" disabled={status === "loading"} onClick={loadMore}>
+            {status === "loading" ? "Loading…" : "Load more"}
+          </Button>
+        </div>
+      )}
+      {open !== null && (
+        <Lightbox
+          photos={photos}
+          index={open}
+          favorite={favorites.ids.has(photos[open].id)}
+          onChange={setOpen}
+          onToggleFavorite={() => favorites.toggle(photos[open].id)}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.gallery-header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.favorites-count { color: var(--muted); }
+.tile { position: relative; }
+.favorite {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+}
+.favorite.on { color: #e11d48; }
+.favorite:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lightbox-buttons { display: flex; align-items: center; gap: var(--space-1); }
+.lightbox .favorite { position: static; margin-right: var(--space-2); }
+```
+
+Favorites are read in three places, the grid, the lightbox and the header, so the set lives in the page and goes down as props. Context would work, but it's a lot of machinery for one level of nesting. `useFavorites` keeps storage out of the page: the page sees a set and a `toggle`.
+
+The set is the only state. "Is this a favorite" and the count are derived from it, so the heart in the grid and the heart in the lightbox can't disagree. Toggling in either place changes the same set.
+
+`useState(readFavorites)` reads storage once, on the first render. Passing `readFavorites()` would read it on every render and throw the result away. The effect writes the set back whenever it changes, which is syncing React with something outside it. `readFavorites` treats storage as untrusted: bad JSON, a non-array or non-numbers fall back to nothing, so an old or hand-edited value can't crash the page.
+
+The heart is a sibling of the thumbnail button, placed over it with `position: absolute`. A button inside a button isn't valid HTML, and a click would trigger both. F in the lightbox goes through the same `toggle`, so it behaves exactly like the button.
+
+---
+
+## NTF · Notification settings
+**Topic:** React forms and state
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-state, react-components, react-effects
+
+A settings page where you choose which notifications you get, by email and by push. You'll render a grid of switches, keep a draft with Save and Cancel, load and save through a fake API, then add quiet hours with validation and a warning before leaving with unsaved changes. The main questions are nested immutable updates and keeping "saved" apart from "what's on screen". The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 90 minutes for every level.
+
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { SettingsPage } from "./SettingsPage";
+import "./styles.css";
+
+export default function App() {
+  return <SettingsPage />;
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+export function SettingsPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Notifications</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export type Topic = "comments" | "mentions" | "digest" | "news";
+export type Channel = "email" | "push";
+
+export interface Settings {
+  notify: Record<Topic, Record<Channel, boolean>>;
+  /** Times are "HH:MM", as an <input type="time"> gives them. */
+  quietHours: { enabled: boolean; from: string; to: string };
+}
+
+export const TOPICS: { id: Topic; label: string; description: string }[] = [
+  { id: "comments", label: "Comments", description: "Replies to your posts and comments." },
+  { id: "mentions", label: "Mentions", description: "When someone @mentions you." },
+  { id: "digest", label: "Weekly digest", description: "A summary of your week, every Monday." },
+  { id: "news", label: "Product news", description: "New features and tips." },
+];
+
+export const CHANNELS: { id: Channel; label: string }[] = [
+  { id: "email", label: "Email" },
+  { id: "push", label: "Push" },
+];
+
+/** Use this directly until level 3. */
+export const DEFAULT_SETTINGS: Settings = {
+  notify: {
+    comments: { email: true, push: true },
+    mentions: { email: true, push: true },
+    digest: { email: true, push: false },
+    news: { email: false, push: false },
+  },
+  quietHours: { enabled: false, from: "22:00", to: "07:00" },
+};
+
+let stored = structuredClone(DEFAULT_SETTINGS);
+
+/**
+ * Pretends to load your settings. It answers after 400 to 900ms. About one
+ * call in five fails. Aborting the signal rejects with an AbortError.
+ */
+export function fetchSettings(signal?: AbortSignal): Promise<Settings> {
+  console.log("fetchSettings");
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (Math.random() < 0.2) reject(new Error("Couldn't load your settings."));
+      else resolve(structuredClone(stored));
+    }, 400 + Math.random() * 500);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    });
+  });
+}
+
+/**
+ * Pretends to save your settings, and answers with what it stored. It takes
+ * 500 to 1000ms. About one call in four fails. Reloading the preview resets
+ * the "server".
+ */
+export function saveSettings(settings: Settings): Promise<Settings> {
+  console.log("saveSettings", JSON.stringify(settings));
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (Math.random() < 0.25) {
+        reject(new Error("Couldn't save."));
+        return;
+      }
+      stored = structuredClone(settings);
+      resolve(structuredClone(stored));
+    }, 500 + Math.random() * 500);
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  --danger: #b91c1c;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 560px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button:disabled { cursor: default; opacity: 0.4; }
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover:enabled { background: var(--subtle); color: var(--text); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+```
+
+**The mockup**
+
+```text
+Notifications
+
+                                              EMAIL     PUSH
+──────────────────────────────────────────────────────────────
+Comments                                      (●  )    (●  )
+Replies to your posts and comments.
+──────────────────────────────────────────────────────────────
+Weekly digest                                 (●  )    (  ○)
+A summary of your week, every Monday.
+──────────────────────────────────────────────────────────────
+```
+
+- **Table:** one row per topic, one column per channel. A 1px `--border` line under the heading row and under every row. Cells have `--space-3` (12px) padding above and below.
+- **Column headings:** 12px, weight 600, uppercase, letter spacing 0.04em, `--muted`, centered over 80px-wide columns.
+- **Topic:** the label at weight 500, with the description under it in `--muted`.
+- **Switch:** a 36 by 20px track, fully rounded. Off: `--border` track. On: `--accent` track. A 16px white circle with a `0 1px 2px rgb(0 0 0 / 0.2)` shadow sits 2px in from the left when off and moves to the right when on, over 150ms. Centered in its cell.
+
+### Level 1 · The switches
+#### Prompt
+Render the settings from `DEFAULT_SETTINGS` as in the mockup, and make the switches work.
+
+- Build a `Switch` component in `src/Switch.tsx`: a `<button>` with `role="switch"` and `aria-checked`. It takes `checked`, `onChange(checked)` and an accessible `label`, such as "Comments by email".
+- Put the table in a `NotificationTable` component that takes `settings` and `onChange(settings)`. The page owns the state.
+- Clicking a switch flips that one setting and nothing else.
+- Use a `<table>`, with each topic in a row heading.
+- Show a 2px `--accent` focus ring, 2px out, on a switch with keyboard focus.
+
+Examples:
+
+- Load the page: Comments and Mentions are on for both, Weekly digest is on for email only, and Product news is off.
+- Click Weekly digest's Push switch: it turns on, and no other switch changes.
+
+#### Hints
+1. The setting is two levels deep: `notify[topic][channel]`. Copy each level on the way down: the settings, then `notify`, then the topic.
+2. `{ ...notify[topic], [channel]: on }` copies the topic and changes one channel. Computed keys keep it to one function for every switch.
+3. Draw the switch with CSS alone: the button is the track, and `::after` is the circle. Style it from `[aria-checked="true"]`, so the look follows the state a screen reader hears.
+
+#### Model answer
+```tsx
+// src/Switch.tsx
+export function Switch(props: {
+  checked: boolean;
+  label: string;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      className="switch"
+      aria-checked={props.checked}
+      aria-label={props.label}
+      disabled={props.disabled}
+      onClick={() => props.onChange(!props.checked)}
+    />
+  );
+}
+```
+
+```tsx
+// src/NotificationTable.tsx
+import { type Channel, CHANNELS, type Settings, type Topic, TOPICS } from "./api";
+import { Switch } from "./Switch";
+
+export function NotificationTable({ settings, onChange }: { settings: Settings; onChange: (settings: Settings) => void }) {
+  function set(topic: Topic, channel: Channel, on: boolean) {
+    onChange({
+      ...settings,
+      notify: { ...settings.notify, [topic]: { ...settings.notify[topic], [channel]: on } },
+    });
+  }
+
+  return (
+    <table className="settings-table">
+      <thead>
+        <tr>
+          <th scope="col">
+            <span className="sr-only">Topic</span>
+          </th>
+          {CHANNELS.map((channel) => (
+            <th key={channel.id} scope="col">
+              {channel.label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {TOPICS.map((topic) => (
+          <tr key={topic.id}>
+            <th scope="row">
+              <div className="topic">{topic.label}</div>
+              <div className="description">{topic.description}</div>
+            </th>
+            {CHANNELS.map((channel) => (
+              <td key={channel.id}>
+                <Switch
+                  label={`${topic.label} by ${channel.label.toLowerCase()}`}
+                  checked={settings.notify[topic.id][channel.id]}
+                  onChange={(on) => set(topic.id, channel.id, on)}
+                />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import { useState } from "react";
+import { DEFAULT_SETTINGS } from "./api";
+import { NotificationTable } from "./NotificationTable";
+
+export function SettingsPage() {
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+
+  return (
+    <main className="page">
+      <h1 className="title">Notifications</h1>
+      <NotificationTable settings={settings} onChange={setSettings} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.settings-table { width: 100%; border-collapse: collapse; }
+.settings-table th,
+.settings-table td { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); text-align: left; }
+.settings-table thead th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.settings-table thead th + th,
+.settings-table td { width: 80px; text-align: center; }
+.settings-table tbody th { font-weight: 400; }
+.topic { font-weight: 500; }
+.description { color: var(--muted); }
+.switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border);
+  cursor: pointer;
+  transition: background 150ms;
+  vertical-align: middle;
+}
+.switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  content: "";
+  transition: transform 150ms;
+}
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+```
+
+The whole form is one `Settings` object in the page. `NotificationTable` gets it and hands back a changed copy, so the table has no state of its own. The page can later keep a draft, save it, or reset it, and the table won't change.
+
+The update copies every level it passes through: `settings`, then `notify`, then the one topic. The other topics are the same objects as before, which is fine because nothing changes them. Changing `settings.notify[topic][channel]` in place would leave `settings` the same object, so React would skip the render. Worse, it would change `DEFAULT_SETTINGS`.
+
+`Switch` is a button with `role="switch"` and `aria-checked`, so a screen reader says "Comments by email, switch, on". A checkbox would also be right, and is an easy alternative to defend. The visible look comes from `[aria-checked="true"]`, so it can't disagree with what's announced. The table uses row headings, so each switch is read with its topic and its channel.
+
+### Level 2 · Save and Cancel
+#### Prompt
+Changes should only count once you save them.
+
+```text
+                                        EMAIL      PUSH
+                                         All      None
+…
+┌──────────────────────────────────────────────────────────┐
+│ You have unsaved changes.               Cancel   [Save] │
+└──────────────────────────────────────────────────────────┘
+```
+
+- Keep what's saved apart from what's on screen. Changing a switch changes only the draft.
+- When the draft differs from what's saved, show a bar under the table: "You have unsaved changes." on the left, then a ghost "Cancel" and a primary "Save". Save makes the draft the saved settings. Cancel puts the draft back to the saved settings. Changing a switch back by hand also hides the bar.
+- **Bar:** `--space-6` (24px) below the table, padding `--space-3` (12px) and `--space-4` (16px), 1px `--border`, `--radius` corners, white background, shadow `0 4px 12px rgb(0 0 0 / 0.08)`. When the page scrolls, it sticks `--space-4` (16px) above the bottom of the window.
+- Under each channel heading, a small text button turns the whole column on ("All"), or off ("None") when every topic in it is already on. 12px, weight 500, `--accent`, no uppercase. Name it "Turn on all email" or "Turn off all email".
+- There's no server yet.
+
+Examples:
+
+- Turn on Weekly digest by push: the bar shows. Turn it off again: the bar goes.
+- Click "All" under Push, then Cancel: Push is back as it was.
+- Click "None" under Email, then Save: the bar goes, and Email stays off.
+
+#### Hints
+1. Two pieces of state: `saved` and `draft`. "Unsaved changes" is derived by comparing them, so don't store it.
+2. These settings are plain data, so comparing `JSON.stringify` of each is enough. Every copy here keeps the keys in the same order.
+3. Make the table's update take a list of topics, so one switch and a whole column share it.
+
+#### Model answer
+```tsx
+// src/NotificationTable.tsx
+import { type Channel, CHANNELS, type Settings, type Topic, TOPICS } from "./api";
+import { Switch } from "./Switch";
+
+export function NotificationTable({ settings, onChange }: { settings: Settings; onChange: (settings: Settings) => void }) {
+  function set(topics: Topic[], channel: Channel, on: boolean) {
+    const notify = { ...settings.notify };
+    for (const topic of topics) notify[topic] = { ...notify[topic], [channel]: on };
+    onChange({ ...settings, notify });
+  }
+
+  return (
+    <table className="settings-table">
+      <thead>
+        <tr>
+          <th scope="col">
+            <span className="sr-only">Topic</span>
+          </th>
+          {CHANNELS.map((channel) => {
+            const all = TOPICS.every((topic) => settings.notify[topic.id][channel.id]);
+            const name = channel.label.toLowerCase();
+            return (
+              <th key={channel.id} scope="col">
+                <div className="column-head">
+                  {channel.label}
+                  <button
+                    type="button"
+                    className="link"
+                    aria-label={`${all ? "Turn off" : "Turn on"} all ${name}`}
+                    onClick={() =>
+                      set(
+                        TOPICS.map((topic) => topic.id),
+                        channel.id,
+                        !all,
+                      )
+                    }
+                  >
+                    {all ? "None" : "All"}
+                  </button>
+                </div>
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {TOPICS.map((topic) => (
+          <tr key={topic.id}>
+            <th scope="row">
+              <div className="topic">{topic.label}</div>
+              <div className="description">{topic.description}</div>
+            </th>
+            {CHANNELS.map((channel) => (
+              <td key={channel.id}>
+                <Switch
+                  label={`${topic.label} by ${channel.label.toLowerCase()}`}
+                  checked={settings.notify[topic.id][channel.id]}
+                  onChange={(on) => set([topic.id], channel.id, on)}
+                />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import { useState } from "react";
+import { DEFAULT_SETTINGS, type Settings } from "./api";
+import { NotificationTable } from "./NotificationTable";
+import { Button } from "./ui";
+
+export function SettingsPage() {
+  const [saved, setSaved] = useState(DEFAULT_SETTINGS);
+  const [draft, setDraft] = useState(DEFAULT_SETTINGS);
+  const dirty = !sameSettings(draft, saved);
+
+  return (
+    <main className="page">
+      <h1 className="title">Notifications</h1>
+      <NotificationTable settings={draft} onChange={setDraft} />
+      {dirty && (
+        <div className="save-bar">
+          <p>You have unsaved changes.</p>
+          <div className="save-actions">
+            <Button variant="ghost" onClick={() => setDraft(saved)}>
+              Cancel
+            </Button>
+            <Button onClick={() => setSaved(draft)}>Save</Button>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
+
+/** Settings are plain data, and every copy keeps its keys in the same order. */
+function sameSettings(a: Settings, b: Settings) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+```
+
+Add to `styles.css`:
+
+```css
+.column-head { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+.save-bar {
+  position: sticky;
+  bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+.save-bar p { margin: 0; }
+.save-actions { display: flex; gap: var(--space-2); }
+```
+
+The form now has two copies of the settings: `saved`, what the app treats as true, and `draft`, what's on screen. The table edits the draft and doesn't know the difference. Save copies the draft to saved, and Cancel copies saved to the draft. Neither needs to know what changed.
+
+"Unsaved changes" is derived by comparing the two. A `dirty` flag set on every change would stay true after you flipped a switch back by hand. Comparing gets that right for free. `JSON.stringify` is a fair comparison here: the settings are plain data, and every update copies with spreads, which keep keys in order. A deep-equal function would be the safer choice for data you don't control.
+
+Saving or cancelling never copies anything deeply. `saved` and `draft` can share objects, because every update makes new objects on the path it changes.
+
+The column buttons reuse the switch update, which now takes a list of topics. The label flips with the column's state: "None" when every topic is on, "All" otherwise. Its `aria-label` says the whole action, because "All" alone doesn't say what it does. `position: sticky` keeps the bar in view on a long page, and it only sticks while its section of the page is on screen.
+
+### Level 3 · Load and save on the server
+#### Prompt
+Load the settings with `fetchSettings`, and save with `saveSettings`.
+
+- **Loading:** show "Loading settings…" in `--muted`, with `role="status"`. **Load fails:** "Couldn't load your settings." and a primary "Try again", on one line, `--space-3` apart, with `role="alert"`.
+- **Save:** while it runs, the bar says "Saving…", the Save button says "Saving…", and every switch, column button and bar button is disabled. Disabled switches are at half opacity.
+- **Save works:** the saved settings become what the server answered, and the bar says "Saved." for 2 seconds, then hides.
+- **Save fails:** keep the draft. The bar says "Couldn't save. Your changes are still here." in `--danger`, with Cancel and Save, so you can try again. Changing a switch clears the message.
+- Announce the bar's messages to screen readers.
+
+Examples:
+
+- Load the page: "Loading settings…", then the table.
+- Turn on Product news by email and Save: "Saving…", then "Saved.", then the bar hides.
+- The save fails: the switch stays on, and the bar shows the error with Save.
+
+#### Hints
+1. Until the settings arrive there's nothing to edit. Start `saved` and `draft` as `null`, and render the loading or error state until they're set.
+2. The save has its own status: idle, saving, saved or error. Hiding "Saved." after 2 seconds is a timer, so it's an effect that depends on that status, with a cleanup.
+3. A live region only announces changes to an element that's already in the page. Keep the bar's message element rendered, and change its text.
+
+#### Model answer
+```tsx
+// src/NotificationTable.tsx
+import { type Channel, CHANNELS, type Settings, type Topic, TOPICS } from "./api";
+import { Switch } from "./Switch";
+
+export function NotificationTable(props: {
+  settings: Settings;
+  disabled?: boolean;
+  onChange: (settings: Settings) => void;
+}) {
+  const { settings, disabled, onChange } = props;
+
+  function set(topics: Topic[], channel: Channel, on: boolean) {
+    const notify = { ...settings.notify };
+    for (const topic of topics) notify[topic] = { ...notify[topic], [channel]: on };
+    onChange({ ...settings, notify });
+  }
+
+  return (
+    <table className="settings-table">
+      <thead>
+        <tr>
+          <th scope="col">
+            <span className="sr-only">Topic</span>
+          </th>
+          {CHANNELS.map((channel) => {
+            const all = TOPICS.every((topic) => settings.notify[topic.id][channel.id]);
+            const name = channel.label.toLowerCase();
+            return (
+              <th key={channel.id} scope="col">
+                <div className="column-head">
+                  {channel.label}
+                  <button
+                    type="button"
+                    className="link"
+                    disabled={disabled}
+                    aria-label={`${all ? "Turn off" : "Turn on"} all ${name}`}
+                    onClick={() =>
+                      set(
+                        TOPICS.map((topic) => topic.id),
+                        channel.id,
+                        !all,
+                      )
+                    }
+                  >
+                    {all ? "None" : "All"}
+                  </button>
+                </div>
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {TOPICS.map((topic) => (
+          <tr key={topic.id}>
+            <th scope="row">
+              <div className="topic">{topic.label}</div>
+              <div className="description">{topic.description}</div>
+            </th>
+            {CHANNELS.map((channel) => (
+              <td key={channel.id}>
+                <Switch
+                  label={`${topic.label} by ${channel.label.toLowerCase()}`}
+                  checked={settings.notify[topic.id][channel.id]}
+                  disabled={disabled}
+                  onChange={(on) => set([topic.id], channel.id, on)}
+                />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import { useEffect, useState } from "react";
+import { fetchSettings, type Settings, saveSettings } from "./api";
+import { NotificationTable } from "./NotificationTable";
+import { Button } from "./ui";
+
+type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+export function SettingsPage() {
+  const [saved, setSaved] = useState<Settings | null>(null);
+  const [draft, setDraft] = useState<Settings | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [status, setStatus] = useState<SaveStatus>("idle");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchSettings(controller.signal).then(
+      (settings) => {
+        setSaved(settings);
+        setDraft(settings);
+      },
+      () => {
+        if (!controller.signal.aborted) setLoadFailed(true);
+      },
+    );
+    return () => controller.abort();
+  }, [attempt]);
+
+  useEffect(() => {
+    if (status !== "saved") return;
+    const timer = setTimeout(() => setStatus("idle"), 2000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  if (!saved || !draft) {
+    return (
+      <main className="page">
+        <h1 className="title">Notifications</h1>
+        {loadFailed ? (
+          <div className="status" role="alert">
+            <p>Couldn't load your settings.</p>
+            <Button
+              onClick={() => {
+                setLoadFailed(false);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        ) : (
+          <p className="status" role="status">
+            Loading settings…
+          </p>
+        )}
+      </main>
+    );
+  }
+
+  const dirty = !sameSettings(draft, saved);
+  const saving = status === "saving";
+  const message = saving
+    ? "Saving…"
+    : status === "error"
+      ? "Couldn't save. Your changes are still here."
+      : dirty
+        ? "You have unsaved changes."
+        : status === "saved"
+          ? "Saved."
+          : "";
+
+  async function save(settings: Settings) {
+    setStatus("saving");
+    try {
+      const stored = await saveSettings(settings);
+      setSaved(stored);
+      setDraft(stored);
+      setStatus("saved");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  function edit(settings: Settings) {
+    setDraft(settings);
+    setStatus("idle");
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Notifications</h1>
+      <NotificationTable settings={draft} disabled={saving} onChange={edit} />
+      <div className={message ? "save-bar" : undefined}>
+        <p role="status" className={status === "error" ? "error" : undefined}>
+          {message}
+        </p>
+        {(dirty || saving) && (
+          <div className="save-actions">
+            <Button variant="ghost" disabled={saving} onClick={() => edit(saved)}>
+              Cancel
+            </Button>
+            <Button disabled={saving} onClick={() => save(draft)}>
+              {saving ? "Saving…" : "Save"}
+            </Button>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+
+/** Settings are plain data, and every copy keeps its keys in the same order. */
+function sameSettings(a: Settings, b: Settings) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+```
+
+Add to `styles.css`:
+
+```css
+.status { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--muted); }
+.status p { margin: 0; }
+.switch:disabled, .link:disabled { cursor: default; opacity: 0.5; }
+.save-bar .error { color: var(--danger); }
+```
+
+`saved` and `draft` start as `null`, because there's nothing true to show until the server answers. TypeScript then makes you handle that before using them, and the early return does. The hooks all come before it, so they run in the same order on every render.
+
+The save has its own status, separate from the data. A failed save changes only the status, so the draft, the thing the user worked on, is never lost. A successful save replaces both copies with what the server answered. That matters with a real server, which might change or reject part of what it was sent.
+
+Everything is disabled while saving. Otherwise a change made during the save would be overwritten when the answer arrives. Letting people keep editing is possible, but then you'd have to merge, which is a good follow-up to discuss. Editing again clears an error or "Saved." message, through the one `edit` function.
+
+"Saved." hides itself with a timer effect that depends on `status`. Its cleanup clears the timer if the status changes first, so a second save can't be cut short by the first one's timer. The message element is always rendered with `role="status"`, so changing its text is announced. The bar's styling comes and goes with the message, but the live region stays.
+
+### Level 4 · Quiet hours
+#### Prompt
+Design has added quiet hours, and product wants a warning before people leave with unsaved changes.
+
+```text
+Quiet hours
+──────────────────────────────────────────────────────────────
+Pause push notifications at night                       (●  )
+From [22:00]   To [07:00]
+```
+
+- Below the table, `--space-6` (24px) below it: a "Quiet hours" heading (16px/24px, weight 600). Then a row with "Pause push notifications at night" on the left and a `Switch` on the right. Under it, "From" and "To" time inputs with their labels, `--space-2` (8px) between each label and its input and `--space-4` (16px) between the two fields. They're disabled while quiet hours are off.
+- The settings already have a `quietHours` field. Edit it in the same draft, so Save, Cancel and "unsaved changes" cover it with no extra work.
+- When quiet hours are on, From and To must both be set and must differ. If they aren't, show "Choose two different times." in `--danger` under the inputs, and disable Save.
+- While there are unsaved changes, warn before the page unloads.
+
+Examples:
+
+- Turn on quiet hours: the bar shows "You have unsaved changes.", and the times are enabled.
+- Set To to 22:00: "Choose two different times.", and Save is disabled.
+- Cancel: quiet hours are off again.
+
+#### Hints
+1. Put quiet hours in their own component that edits `settings.quietHours` and hands back the whole settings object, like the table does.
+2. The validation is derived from the draft. Export one function that returns the error or `null`, and use it in both the component and the page.
+3. The warning is the `beforeunload` event. Add the listener in an effect only while there are unsaved changes, and call `preventDefault()` in it. The effect has to run before the loading state's early return.
+
+#### Model answer
+```tsx
+// src/QuietHours.tsx
+import type { Settings } from "./api";
+import { Switch } from "./Switch";
+
+/** Why the quiet hours can't be saved, or null if they can. */
+export function quietHoursError({ quietHours }: Settings) {
+  if (!quietHours.enabled) return null;
+  if (!quietHours.from || !quietHours.to || quietHours.from === quietHours.to) return "Choose two different times.";
+  return null;
+}
+
+export function QuietHours(props: { settings: Settings; disabled?: boolean; onChange: (settings: Settings) => void }) {
+  const { settings, disabled, onChange } = props;
+  const quiet = settings.quietHours;
+  const error = quietHoursError(settings);
+
+  function set(change: Partial<Settings["quietHours"]>) {
+    onChange({ ...settings, quietHours: { ...quiet, ...change } });
+  }
+
+  return (
+    <section className="quiet-hours">
+      <h2 className="section-title">Quiet hours</h2>
+      <div className="quiet-row">
+        <span>Pause push notifications at night</span>
+        <Switch
+          label="Pause push notifications at night"
+          checked={quiet.enabled}
+          disabled={disabled}
+          onChange={(enabled) => set({ enabled })}
+        />
+      </div>
+      <div className="times">
+        <label className="field">
+          From
+          <input
+            type="time"
+            className="time"
+            value={quiet.from}
+            disabled={disabled || !quiet.enabled}
+            onChange={(event) => set({ from: event.target.value })}
+          />
+        </label>
+        <label className="field">
+          To
+          <input
+            type="time"
+            className="time"
+            value={quiet.to}
+            disabled={disabled || !quiet.enabled}
+            onChange={(event) => set({ to: event.target.value })}
+          />
+        </label>
+      </div>
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import { useEffect, useState } from "react";
+import { fetchSettings, type Settings, saveSettings } from "./api";
+import { NotificationTable } from "./NotificationTable";
+import { QuietHours, quietHoursError } from "./QuietHours";
+import { Button } from "./ui";
+
+type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+export function SettingsPage() {
+  const [saved, setSaved] = useState<Settings | null>(null);
+  const [draft, setDraft] = useState<Settings | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [status, setStatus] = useState<SaveStatus>("idle");
+  const dirty = saved !== null && draft !== null && !sameSettings(draft, saved);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchSettings(controller.signal).then(
+      (settings) => {
+        setSaved(settings);
+        setDraft(settings);
+      },
+      () => {
+        if (!controller.signal.aborted) setLoadFailed(true);
+      },
+    );
+    return () => controller.abort();
+  }, [attempt]);
+
+  useEffect(() => {
+    if (status !== "saved") return;
+    const timer = setTimeout(() => setStatus("idle"), 2000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  if (!saved || !draft) {
+    return (
+      <main className="page">
+        <h1 className="title">Notifications</h1>
+        {loadFailed ? (
+          <div className="status" role="alert">
+            <p>Couldn't load your settings.</p>
+            <Button
+              onClick={() => {
+                setLoadFailed(false);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        ) : (
+          <p className="status" role="status">
+            Loading settings…
+          </p>
+        )}
+      </main>
+    );
+  }
+
+  const saving = status === "saving";
+  const invalid = quietHoursError(draft) !== null;
+  const message = saving
+    ? "Saving…"
+    : status === "error"
+      ? "Couldn't save. Your changes are still here."
+      : dirty
+        ? "You have unsaved changes."
+        : status === "saved"
+          ? "Saved."
+          : "";
+
+  async function save(settings: Settings) {
+    setStatus("saving");
+    try {
+      const stored = await saveSettings(settings);
+      setSaved(stored);
+      setDraft(stored);
+      setStatus("saved");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  function edit(settings: Settings) {
+    setDraft(settings);
+    setStatus("idle");
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Notifications</h1>
+      <NotificationTable settings={draft} disabled={saving} onChange={edit} />
+      <QuietHours settings={draft} disabled={saving} onChange={edit} />
+      <div className={message ? "save-bar" : undefined}>
+        <p role="status" className={status === "error" ? "error" : undefined}>
+          {message}
+        </p>
+        {(dirty || saving) && (
+          <div className="save-actions">
+            <Button variant="ghost" disabled={saving} onClick={() => edit(saved)}>
+              Cancel
+            </Button>
+            <Button disabled={saving || invalid} onClick={() => save(draft)}>
+              {saving ? "Saving…" : "Save"}
+            </Button>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+
+/** Settings are plain data, and every copy keeps its keys in the same order. */
+function sameSettings(a: Settings, b: Settings) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+```
+
+Add to `styles.css`:
+
+```css
+.quiet-hours { margin-top: var(--space-6); }
+.section-title { margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); font-size: 16px; line-height: 24px; }
+.quiet-row { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) 0; }
+.times { display: flex; gap: var(--space-4); }
+.field { display: flex; align-items: center; gap: var(--space-2); }
+.time { height: 32px; padding: 0 var(--space-2); border: 1px solid var(--border); border-radius: var(--radius); font: inherit; }
+.time:disabled { opacity: 0.5; }
+.field-error { margin: var(--space-2) 0 0; color: var(--danger); }
+```
+
+The new section costs little because of the earlier choices. Quiet hours are part of the same draft, so the comparison, Save, Cancel and the "Saved." message cover them with no new code. `QuietHours` follows the table's pattern: it gets the settings and hands back a changed copy.
+
+The validation is a function of the draft, not state. `quietHoursError` is used by the section to show the message and by the page to disable Save, so they can't disagree. An empty time input gives `""`, which the function catches too. Validating only when quiet hours are on means an old bad value doesn't block saving once the feature is off.
+
+The `beforeunload` listener exists only while `dirty` is true, so a saved page doesn't warn for nothing. Browsers show their own generic message, and `preventDefault()` is how you ask for it. The effect needs `dirty` before the early return, so `dirty` is now worked out at the top, with `null` checks. Hooks can't go after a conditional return.
+
+---
+
+## KAN · Kanban board
+**Topic:** React state, effects and interaction
+**Difficulty:** Hard
+**Kind:** UI
+**Skills:** react-state, react-effects, react-components
+
+A small task board with three columns. You'll render the board from the mockup, move cards with buttons and with drag and drop, save moves to a fake server that answers out of order and sometimes fails, then add a work-in-progress limit and a filter. The hard parts are focus after a move, and rolling back a failed move without undoing a newer one. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 90 minutes for every level.
+
+**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { BoardPage } from "./BoardPage";
+import "./styles.css";
+
+export default function App() {
+  return <BoardPage />;
+}
+```
+
+```tsx
+// src/BoardPage.tsx
+export function BoardPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Board</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export type ColumnId = "todo" | "doing" | "done";
+
+export interface Column {
+  id: ColumnId;
+  title: string;
+  /** The most cards the column may hold. No limit if it's missing. */
+  limit?: number;
+}
+
+export interface Card {
+  id: number;
+  title: string;
+  tag: string;
+  assignee: string;
+  column: ColumnId;
+}
+
+/** Use these directly until level 3. Cards are in board order. */
+export const COLUMNS: Column[] = [
+  { id: "todo", title: "To do" },
+  { id: "doing", title: "In progress", limit: 3 },
+  { id: "done", title: "Done" },
+];
+
+export const CARDS: Card[] = [
+  { id: 1, title: "Write the onboarding email", tag: "Content", assignee: "Priya Shah", column: "todo" },
+  { id: 2, title: "Fix the date picker in Safari", tag: "Bug", assignee: "Marco Rossi", column: "todo" },
+  { id: 3, title: "Add dark mode tokens", tag: "Design", assignee: "Lena Fischer", column: "todo" },
+  { id: 4, title: "Migrate billing to the new API", tag: "Backend", assignee: "Sam Lee", column: "doing" },
+  { id: 5, title: "Usability test the checkout", tag: "Research", assignee: "Priya Shah", column: "doing" },
+  { id: 6, title: "Draft the Q3 roadmap", tag: "Planning", assignee: "Sam Lee", column: "done" },
+  { id: 7, title: "Remove the old feature flags", tag: "Backend", assignee: "Marco Rossi", column: "done" },
+  { id: 8, title: "Audit color contrast", tag: "Design", assignee: "Lena Fischer", column: "todo" },
+];
+
+/**
+ * Pretends to load the board. It answers after 300 to 800ms. About one call in
+ * five fails. Aborting the signal rejects with an AbortError.
+ */
+export function fetchBoard(signal?: AbortSignal): Promise<{ columns: Column[]; cards: Card[] }> {
+  console.log("fetchBoard");
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (Math.random() < 0.2) reject(new Error("Couldn't load the board."));
+      else resolve({ columns: structuredClone(COLUMNS), cards: structuredClone(CARDS) });
+    }, 300 + Math.random() * 500);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    });
+  });
+}
+
+/**
+ * Pretends to move a card on the server. It answers after 300 to 1500ms, so
+ * two quick moves can finish in either order. About one call in four fails.
+ * Each call logs to the console.
+ */
+export function moveCard(id: number, to: ColumnId): Promise<void> {
+  console.log("moveCard", id, to);
+  return new Promise((resolve, reject) => {
+    setTimeout(
+      () => (Math.random() < 0.25 ? reject(new Error("Couldn't move the card.")) : resolve()),
+      300 + Math.random() * 1200,
+    );
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  --danger: #b91c1c;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 880px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button:disabled { cursor: default; opacity: 0.4; }
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover:enabled { background: var(--subtle); color: var(--text); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+```
+
+**The mockup**
+
+```text
+Board
+
+┌ TO DO  4 ───────────────┐ ┌ IN PROGRESS  2 ─────────┐ ┌ DONE  2 ────────────────┐
+│ ┌─────────────────────┐ │ │ ┌─────────────────────┐ │ │ ┌─────────────────────┐ │
+│ │ Write the onboarding│ │ │ │ Migrate billing to  │ │ │ │ Draft the Q3 roadmap│ │
+│ │ email               │ │ │ │ the new API         │ │ │ │                     │ │
+│ │ (Content)       (PS)│ │ │ │ (Backend)       (SL)│ │ │ │ (Planning)      (SL)│ │
+│ └─────────────────────┘ │ │ └─────────────────────┘ │ │ └─────────────────────┘ │
+│ ┌─────────────────────┐ │ │ …                       │ │ …                       │
+```
+
+- **Board:** three equal columns, `--space-4` (16px) apart, each only as tall as its cards.
+- **Column:** `--subtle` background, `--radius` corners, `--space-3` (12px) padding. The heading is 12px, weight 600, uppercase, letter spacing 0.04em, `--muted`, with the card count after it at weight 400, `--space-1` (4px) away. `--space-3` below the heading.
+- **Card:** white, 1px `--border`, `--radius` corners, `--space-3` padding. Cards are `--space-2` (8px) apart. The title is weight 500, `--space-2` above the footer.
+- **Footer:** the tag as a pill (12px, `--subtle` background, `2px --space-2` padding, fully rounded) on the left. The assignee's initials on the right, in a 24px `--accent` circle with white 11px text, weight 600.
+
+### Level 1 · The board
+#### Prompt
+Render `COLUMNS` and `CARDS` as in the mockup.
+
+- Each card goes in the column its `column` field names, in the order of `CARDS`.
+- Put a card in its own `CardView` component.
+- The avatar shows initials, such as "PS" for Priya Shah. A screen reader hears the full name, not the initials.
+- Use a list for each column's cards, and a heading for each column.
+- Put new styles in `styles.css` and use the existing variables.
+
+Examples:
+
+- To do has 4 cards: "Write the onboarding email", "Fix the date picker in Safari", "Add dark mode tokens" and "Audit color contrast".
+- In progress shows "IN PROGRESS 2".
+
+#### Hints
+1. Keep the cards as one flat list, and filter it for each column while rendering. Moving a card later is then a change to one field.
+2. `name.split(" ").map((word) => word[0]).join("")` gives the initials.
+3. Hide the initials with `aria-hidden` and put the name next to them in a visually hidden span.
+
+#### Model answer
+```tsx
+// src/CardView.tsx
+import type { Card } from "./api";
+
+export function CardView({ card }: { card: Card }) {
+  return (
+    <article className="card">
+      <h3 className="card-title">{card.title}</h3>
+      <div className="card-footer">
+        <span className="pill">{card.tag}</span>
+        <Avatar name={card.assignee} />
+      </div>
+    </article>
+  );
+}
+
+function Avatar({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((word) => word[0])
+    .join("");
+  return (
+    <span className="avatar" title={name}>
+      <span aria-hidden="true">{initials}</span>
+      <span className="sr-only">{name}</span>
+    </span>
+  );
+}
+```
+
+```tsx
+// src/BoardPage.tsx
+import { CARDS, COLUMNS } from "./api";
+import { CardView } from "./CardView";
+
+export function BoardPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Board</h1>
+      <div className="board">
+        {COLUMNS.map((column) => {
+          const cards = CARDS.filter((card) => card.column === column.id);
+          return (
+            <section key={column.id} className="column" aria-labelledby={`column-${column.id}`}>
+              <h2 id={`column-${column.id}`} className="column-title">
+                {column.title}
+                <span className="count">{cards.length}</span>
+              </h2>
+              <ul className="cards">
+                {cards.map((card) => (
+                  <li key={card.id}>
+                    <CardView card={card} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.board { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: var(--space-4); }
+.column { padding: var(--space-3); border-radius: var(--radius); background: var(--subtle); }
+.column-title {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.count { margin-left: var(--space-1); font-weight: 400; }
+.cards { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.card { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.card-title { margin: 0 0 var(--space-2); font-size: 14px; font-weight: 500; }
+.card-footer { display: flex; align-items: center; gap: var(--space-2); }
+.pill { padding: 2px var(--space-2); border-radius: 999px; background: var(--subtle); font-size: 12px; }
+.avatar {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+```
+
+The board is one flat list of cards, each naming its column. The columns' contents are derived by filtering. Nested arrays per column would work too, but moving a card would mean removing it from one array and adding it to another, and keeping the two in step. Here a move will be one changed field.
+
+`align-items: start` keeps each column as tall as its own cards, as in the mockup, not stretched to the tallest. `.avatar` uses `margin-left: auto` to push itself to the right of the footer.
+
+Each column is a `section` named by its heading, so a screen reader can jump between columns and hear "To do, region". The list gives a card count. The initials are `aria-hidden` because "P S" means nothing read aloud, and the hidden span gives the full name. `title` shows the name on hover for sighted users.
+
+### Level 2 · Move cards
+#### Prompt
+Move cards between columns, with buttons and by dragging.
+
+```text
+│ (Content)      ‹ ›  (PS)│
+```
+
+- **Buttons:** each card has "‹" and "›" in its footer, before the avatar, to move it to the previous or next column. A card in the first column has no "‹", and a card in the last has no "›". Name them like `Move "Add dark mode tokens" to In progress`. 24px square, no border, `--radius` corners, `--muted`, 16px. Hover: `--subtle` background and `--text`.
+- **Dragging:** drag a card onto another column to move it there. While a card is over a column, that column has a 2px dashed `--accent` outline inside its edge. Use the browser's drag and drop events.
+- A moved card goes to the bottom of its new column.
+- After a move with a button, focus goes to the moved card, so a keyboard user can keep moving it. Show a 2px `--accent` focus ring on cards and buttons.
+- Announce each move to screen readers, such as `Moved "Add dark mode tokens" to In progress.`
+
+Examples:
+
+- Click › on "Add dark mode tokens": it's last in In progress, the counts say 3 and 3, and the card has focus.
+- Press Tab twice, then Enter: focus passes ‹ and lands on ›, and the card moves on to Done.
+- Drag "Draft the Q3 roadmap" onto To do: it's last in To do.
+
+#### Hints
+1. A move is a change to one card's `column`. To put it at the bottom of its new column, remove it from the list and add the changed copy at the end.
+2. The card mounts again under a new parent, so the focused button is gone. Note which card to focus in a ref, and focus it in an effect after the cards change. The card needs `tabIndex={-1}` to take focus.
+3. `onDragStart` puts the card's id in `dataTransfer`. A column has to call `preventDefault()` in `onDragOver` to accept a drop. `dragleave` also fires when the pointer moves onto a child, so check `relatedTarget` before clearing the outline.
+
+#### Model answer
+```tsx
+// src/CardView.tsx
+import type { Card, Column } from "./api";
+
+export function CardView(props: {
+  card: Card;
+  prev?: Column;
+  next?: Column;
+  onMove: (to: Column) => void;
+  cardRef: (element: HTMLElement | null) => void;
+}) {
+  const { card, prev, next, onMove, cardRef } = props;
+  return (
+    <article
+      ref={cardRef}
+      className="card"
+      tabIndex={-1}
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.setData("text/plain", String(card.id));
+        event.dataTransfer.effectAllowed = "move";
+      }}
+    >
+      <h3 className="card-title">{card.title}</h3>
+      <div className="card-footer">
+        <span className="pill">{card.tag}</span>
+        <span className="moves">
+          {prev && (
+            <button
+              type="button"
+              className="move-button"
+              aria-label={`Move "${card.title}" to ${prev.title}`}
+              onClick={() => onMove(prev)}
+            >
+              ‹
+            </button>
+          )}
+          {next && (
+            <button
+              type="button"
+              className="move-button"
+              aria-label={`Move "${card.title}" to ${next.title}`}
+              onClick={() => onMove(next)}
+            >
+              ›
+            </button>
+          )}
+        </span>
+        <Avatar name={card.assignee} />
+      </div>
+    </article>
+  );
+}
+
+function Avatar({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((word) => word[0])
+    .join("");
+  return (
+    <span className="avatar" title={name}>
+      <span aria-hidden="true">{initials}</span>
+      <span className="sr-only">{name}</span>
+    </span>
+  );
+}
+```
+
+```tsx
+// src/BoardPage.tsx
+import { type DragEvent, useEffect, useRef, useState } from "react";
+import { CARDS, type Column, type ColumnId, COLUMNS } from "./api";
+import { CardView } from "./CardView";
+
+export function BoardPage() {
+  const [cards, setCards] = useState(CARDS);
+  const [dropTarget, setDropTarget] = useState<ColumnId | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const cardElements = useRef(new Map<number, HTMLElement>());
+  const focusAfterMove = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (focusAfterMove.current === null) return;
+    cardElements.current.get(focusAfterMove.current)?.focus();
+    focusAfterMove.current = null;
+  }, [cards]);
+
+  function move(id: number, to: Column) {
+    const card = cards.find((c) => c.id === id);
+    if (!card || card.column === to.id) return;
+    setCards((prev) => [...prev.filter((c) => c.id !== id), { ...card, column: to.id }]);
+    setAnnouncement(`Moved "${card.title}" to ${to.title}.`);
+  }
+
+  function onDragLeave(event: DragEvent) {
+    // dragleave also fires when the pointer moves onto a child of the column.
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+    setDropTarget(null);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Board</h1>
+      <div className="board">
+        {COLUMNS.map((column, index) => {
+          const columnCards = cards.filter((card) => card.column === column.id);
+          return (
+            <section
+              key={column.id}
+              className={dropTarget === column.id ? "column drop" : "column"}
+              aria-labelledby={`column-${column.id}`}
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDropTarget(column.id);
+              }}
+              onDragLeave={onDragLeave}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDropTarget(null);
+                move(Number(event.dataTransfer.getData("text/plain")), column);
+              }}
+            >
+              <h2 id={`column-${column.id}`} className="column-title">
+                {column.title}
+                <span className="count">{columnCards.length}</span>
+              </h2>
+              <ul className="cards">
+                {columnCards.map((card) => (
+                  <li key={card.id}>
+                    <CardView
+                      card={card}
+                      prev={COLUMNS[index - 1]}
+                      next={COLUMNS[index + 1]}
+                      cardRef={(element) => {
+                        if (element) cardElements.current.set(card.id, element);
+                        else cardElements.current.delete(card.id);
+                      }}
+                      onMove={(to) => {
+                        focusAfterMove.current = card.id;
+                        move(card.id, to);
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.card[draggable="true"] { cursor: grab; }
+.card:focus-visible,
+.move-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.column.drop { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.moves { display: flex; margin-left: auto; }
+.moves + .avatar { margin-left: 0; }
+.move-button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.move-button:hover { background: var(--subtle); color: var(--text); }
+```
+
+Buttons and dragging both call one `move`, which changes one card's `column` and puts it at the end of the list. Filtering for each column then shows it at the bottom of the new one. There's no "remove from here, add there" to get wrong.
+
+Focus is the hard part. The card renders under a different column, so React mounts it again, and the button that had focus is gone. Focus would drop to the page. The button notes the card's id in a ref, and an effect that runs after the cards change focuses the new element. A map of elements, filled by callback refs, finds it. `tabIndex={-1}` lets the card take focus from code without adding it to the Tab order. Drag and drop doesn't set the ref, because a mouse user's focus didn't move.
+
+Drag and drop needs three things: data set on `dragstart`, `preventDefault()` on `dragover` so the column accepts the drop, and the drop itself. `dragleave` fires when the pointer moves from the column onto one of its cards, so the outline would flicker. Checking `relatedTarget` against the column fixes that. Dragging only works with a pointer. The buttons are what make the board usable from a keyboard, which is why both exist.
+
+A visually hidden live region announces each move, because a sighted user sees the card move but a screen reader user wouldn't hear anything.
+
+### Level 3 · Save moves
+#### Prompt
+Load the board with `fetchBoard`, and save each move with `moveCard`.
+
+```text
+┌──────────────────────────────────────────────────────────────────────┐
+│ Couldn't move "Add dark mode tokens". It's back in To do.          × │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+- **Loading:** "Loading the board…" in `--muted`, with `role="status"`. **Load fails:** "Couldn't load the board." and a primary "Try again" on one line, with `role="alert"`. Use the columns the server sends.
+- Moves show at once, before the server answers.
+- If a move fails, put the card back in the column it came from, and show the message above the board in a banner: `#fef2f2` background, `--danger` text, `--radius` corners, padding `--space-3` and `--space-4`, `--space-4` below it. It has `role="alert"` and a × button named "Dismiss". A newer error replaces it.
+- Moves can finish in any order. A failed move must not undo a newer move of the same card. If the card has moved again since, leave it where it is and show no error: the newer move replaced this one.
+
+Examples:
+
+- Move a card and the server agrees: nothing else happens.
+- The server fails: the card goes back, and the banner says where.
+- Move a card To do → In progress → Done quickly, and the first move fails after the second worked: the card stays in Done, with no banner.
+
+#### Hints
+1. Note the card's column before you move it. That's where a failure sends it back.
+2. Roll back with an updater function, so you see the cards as they are when the failure arrives, not as they were when you clicked.
+3. Note each card's latest move in a ref: a `Map` from card id to a token, such as a new `Symbol()` for each move. When a failure arrives, only roll back if its token is still the card's latest.
+
+#### Model answer
+```tsx
+// src/BoardPage.tsx
+import { type DragEvent, useEffect, useRef, useState } from "react";
+import { type Card, type Column, type ColumnId, fetchBoard, moveCard } from "./api";
+import { CardView } from "./CardView";
+import { Button } from "./ui";
+
+export function BoardPage() {
+  const [board, setBoard] = useState<{ columns: Column[]; cards: Card[] } | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<ColumnId | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const cardElements = useRef(new Map<number, HTMLElement>());
+  const focusAfterMove = useRef<number | null>(null);
+  // Each card's latest move, so a late failure can tell whether a newer move replaced it.
+  const latestMove = useRef(new Map<number, symbol>());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchBoard(controller.signal).then(setBoard, () => {
+      if (!controller.signal.aborted) setLoadFailed(true);
+    });
+    return () => controller.abort();
+  }, [attempt]);
+
+  useEffect(() => {
+    if (focusAfterMove.current === null) return;
+    cardElements.current.get(focusAfterMove.current)?.focus();
+    focusAfterMove.current = null;
+  }, [board]);
+
+  if (!board) {
+    return (
+      <main className="page">
+        <h1 className="title">Board</h1>
+        {loadFailed ? (
+          <div className="status" role="alert">
+            <p>Couldn't load the board.</p>
+            <Button
+              onClick={() => {
+                setLoadFailed(false);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        ) : (
+          <p className="status" role="status">
+            Loading the board…
+          </p>
+        )}
+      </main>
+    );
+  }
+
+  const { columns, cards } = board;
+
+  /** Moves a card to the bottom of a column, if it isn't there already. */
+  function place(id: number, to: ColumnId) {
+    setBoard((prev) => {
+      const card = prev?.cards.find((c) => c.id === id);
+      if (!prev || !card || card.column === to) return prev;
+      return { ...prev, cards: [...prev.cards.filter((c) => c.id !== id), { ...card, column: to }] };
+    });
+  }
+
+  function move(id: number, to: Column) {
+    const card = cards.find((c) => c.id === id);
+    if (!card || card.column === to.id) return;
+    const from = columns.find((column) => column.id === card.column);
+    const thisMove = Symbol();
+    latestMove.current.set(id, thisMove);
+    place(id, to.id);
+    setAnnouncement(`Moved "${card.title}" to ${to.title}.`);
+    moveCard(id, to.id).catch(() => {
+      // A newer move of this card replaced this one, so there's nothing to undo.
+      if (!from || latestMove.current.get(id) !== thisMove) return;
+      place(id, from.id);
+      setError(`Couldn't move "${card.title}". It's back in ${from.title}.`);
+    });
+  }
+
+  function onDragLeave(event: DragEvent) {
+    // dragleave also fires when the pointer moves onto a child of the column.
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+    setDropTarget(null);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Board</h1>
+      {error && (
+        <div className="banner" role="alert">
+          <p>{error}</p>
+          <button type="button" className="move-button" aria-label="Dismiss" onClick={() => setError(null)}>
+            ×
+          </button>
+        </div>
+      )}
+      <div className="board">
+        {columns.map((column, index) => {
+          const columnCards = cards.filter((card) => card.column === column.id);
+          return (
+            <section
+              key={column.id}
+              className={dropTarget === column.id ? "column drop" : "column"}
+              aria-labelledby={`column-${column.id}`}
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDropTarget(column.id);
+              }}
+              onDragLeave={onDragLeave}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDropTarget(null);
+                move(Number(event.dataTransfer.getData("text/plain")), column);
+              }}
+            >
+              <h2 id={`column-${column.id}`} className="column-title">
+                {column.title}
+                <span className="count">{columnCards.length}</span>
+              </h2>
+              <ul className="cards">
+                {columnCards.map((card) => (
+                  <li key={card.id}>
+                    <CardView
+                      card={card}
+                      prev={columns[index - 1]}
+                      next={columns[index + 1]}
+                      cardRef={(element) => {
+                        if (element) cardElements.current.set(card.id, element);
+                        else cardElements.current.delete(card.id);
+                      }}
+                      onMove={(to) => {
+                        focusAfterMove.current = card.id;
+                        move(card.id, to);
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.status { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--muted); }
+.status p { margin: 0; }
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: #fef2f2;
+  color: var(--danger);
+}
+.banner p { margin: 0; }
+```
+
+Moves are optimistic: the card moves first, and the server catches up. Waiting up to a second and a half for each move would make the board feel broken. The cost is the failure path, and the trap in it.
+
+The trap is a stale rollback. Move a card from To do to In progress, then quickly on to Done. If the first request fails after the second has worked, a naive rollback puts the card back in To do, undoing a move the server accepted, and the banner tells you something false. Each move gets a token, and `latestMove` maps each card to the token of its latest move. A failure only rolls back if its move is still the latest. Otherwise a newer move has replaced it, and there's nothing to undo or report. It's a ref, not state, because the check happens in a callback and nothing renders from it.
+
+Checking the card's column in the updater (roll back only if it's still where this move put it) looks like it works, but it fails a case: To do → In progress → To do → In progress, where the first move fails last. The column matches, but the move is stale.
+
+`place` is the one function that moves a card, for moves and rollbacks alike, and it does nothing if the card is already there. It uses an updater, so a rollback sees the board as it is when the failure arrives. The rolled-back card goes to the bottom of its old column, not its old position, which is fine for a board this size. To restore the exact position you'd store the index or keep an explicit order.
+
+One gap is worth raising in an interview. The fake server applies moves in whatever order they arrive. A real one would need the client to send moves for a card in order, or send a version number, so the last click is also the last write.
+
+The columns now come from the server, so the board stores them with the cards. The early return comes after every hook, and `place` and `move` are plain functions, not hooks, so they can sit after it.
+
+### Level 4 · Limits and a filter
+#### Prompt
+Design has extended the board with a work-in-progress limit and a filter.
+
+```text
+Board                                          Show [ Everyone ▾ ]
+
+┌ TO DO  4 ───────┐ ┌ IN PROGRESS  3/3 ───┐ ┌ DONE  2 ───────┐
+```
+
+- **Limits:** a column with a `limit` shows its count as "2/3". When it's full, the count is `--danger` and weight 600. A card can't move into a full column: its button for that column is disabled at 30% opacity, and dropping a card on it does nothing, with no outline. Name the disabled button like `Move "Add dark mode tokens" to In progress (full)`.
+- **Filter:** a "Show" select on the right of the title, on the same line: "Everyone", then each assignee in A to Z order. Pick one to show only their cards. Counts and limits still count every card.
+- A column with no cards to show says "No cards" (12px, `--muted`, centered, `--space-3` padding).
+- Assignees come from the cards, so a new assignee shows in the select with no code change.
+
+Examples:
+
+- Move one card into In progress: "IN PROGRESS 3/3" in red, and every button into it is disabled.
+- Pick Sam Lee: To do says "No cards", and In progress still says 3/3.
+- Move a card out of In progress: the buttons into it work again.
+
+#### Hints
+1. A full column is derived from the cards and the column's `limit`. Work out the set of full columns once for each render, and pass it down.
+2. To refuse a drop, don't call `preventDefault()` in `onDragOver` for a full column. The browser then won't fire `drop`.
+3. Filter only what you render. The counts, the limits and every move use the full list.
+
+#### Model answer
+```tsx
+// src/CardView.tsx
+import type { Card, Column, ColumnId } from "./api";
+
+export function CardView(props: {
+  card: Card;
+  prev?: Column;
+  next?: Column;
+  full: ReadonlySet<ColumnId>;
+  onMove: (to: Column) => void;
+  cardRef: (element: HTMLElement | null) => void;
+}) {
+  const { card, prev, next, onMove, cardRef } = props;
+  return (
+    <article
+      ref={cardRef}
+      className="card"
+      tabIndex={-1}
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.setData("text/plain", String(card.id));
+        event.dataTransfer.effectAllowed = "move";
+      }}
+    >
+      <h3 className="card-title">{card.title}</h3>
+      <div className="card-footer">
+        <span className="pill">{card.tag}</span>
+        <span className="moves">
+          {prev && <MoveButton card={card} to={prev} full={props.full.has(prev.id)} symbol="‹" onMove={onMove} />}
+          {next && <MoveButton card={card} to={next} full={props.full.has(next.id)} symbol="›" onMove={onMove} />}
+        </span>
+        <Avatar name={card.assignee} />
+      </div>
+    </article>
+  );
+}
+
+function MoveButton(props: { card: Card; to: Column; full: boolean; symbol: string; onMove: (to: Column) => void }) {
+  const { card, to, full } = props;
+  return (
+    <button
+      type="button"
+      className="move-button"
+      disabled={full}
+      aria-label={`Move "${card.title}" to ${to.title}${full ? " (full)" : ""}`}
+      onClick={() => props.onMove(to)}
+    >
+      {props.symbol}
+    </button>
+  );
+}
+
+function Avatar({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((word) => word[0])
+    .join("");
+  return (
+    <span className="avatar" title={name}>
+      <span aria-hidden="true">{initials}</span>
+      <span className="sr-only">{name}</span>
+    </span>
+  );
+}
+```
+
+```tsx
+// src/BoardPage.tsx
+import { type DragEvent, useEffect, useRef, useState } from "react";
+import { type Card, type Column, type ColumnId, fetchBoard, moveCard } from "./api";
+import { CardView } from "./CardView";
+import { Button } from "./ui";
+
+export function BoardPage() {
+  const [board, setBoard] = useState<{ columns: Column[]; cards: Card[] } | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<ColumnId | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const [assignee, setAssignee] = useState("");
+  const cardElements = useRef(new Map<number, HTMLElement>());
+  const focusAfterMove = useRef<number | null>(null);
+  // Each card's latest move, so a late failure can tell whether a newer move replaced it.
+  const latestMove = useRef(new Map<number, symbol>());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchBoard(controller.signal).then(setBoard, () => {
+      if (!controller.signal.aborted) setLoadFailed(true);
+    });
+    return () => controller.abort();
+  }, [attempt]);
+
+  useEffect(() => {
+    if (focusAfterMove.current === null) return;
+    cardElements.current.get(focusAfterMove.current)?.focus();
+    focusAfterMove.current = null;
+  }, [board]);
+
+  if (!board) {
+    return (
+      <main className="page">
+        <h1 className="title">Board</h1>
+        {loadFailed ? (
+          <div className="status" role="alert">
+            <p>Couldn't load the board.</p>
+            <Button
+              onClick={() => {
+                setLoadFailed(false);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        ) : (
+          <p className="status" role="status">
+            Loading the board…
+          </p>
+        )}
+      </main>
+    );
+  }
+
+  const { columns, cards } = board;
+  const countIn = (id: ColumnId) => cards.filter((card) => card.column === id).length;
+  const full = new Set(
+    columns
+      .filter((column) => column.limit !== undefined && countIn(column.id) >= column.limit)
+      .map((column) => column.id),
+  );
+  const assignees = [...new Set(cards.map((card) => card.assignee))].sort((a, b) => a.localeCompare(b));
+
+  /** Moves a card to the bottom of a column, if it isn't there already. */
+  function place(id: number, to: ColumnId) {
+    setBoard((prev) => {
+      const card = prev?.cards.find((c) => c.id === id);
+      if (!prev || !card || card.column === to) return prev;
+      return { ...prev, cards: [...prev.cards.filter((c) => c.id !== id), { ...card, column: to }] };
+    });
+  }
+
+  function move(id: number, to: Column) {
+    const card = cards.find((c) => c.id === id);
+    if (!card || card.column === to.id || full.has(to.id)) return;
+    const from = columns.find((column) => column.id === card.column);
+    const thisMove = Symbol();
+    latestMove.current.set(id, thisMove);
+    place(id, to.id);
+    setAnnouncement(`Moved "${card.title}" to ${to.title}.`);
+    moveCard(id, to.id).catch(() => {
+      // A newer move of this card replaced this one, so there's nothing to undo.
+      if (!from || latestMove.current.get(id) !== thisMove) return;
+      place(id, from.id);
+      setError(`Couldn't move "${card.title}". It's back in ${from.title}.`);
+    });
+  }
+
+  function onDragLeave(event: DragEvent) {
+    // dragleave also fires when the pointer moves onto a child of the column.
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+    setDropTarget(null);
+  }
+
+  return (
+    <main className="page">
+      <div className="board-header">
+        <h1 className="title">Board</h1>
+        <label className="field">
+          Show
+          <select className="select" value={assignee} onChange={(event) => setAssignee(event.target.value)}>
+            <option value="">Everyone</option>
+            {assignees.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {error && (
+        <div className="banner" role="alert">
+          <p>{error}</p>
+          <button type="button" className="move-button" aria-label="Dismiss" onClick={() => setError(null)}>
+            ×
+          </button>
+        </div>
+      )}
+      <div className="board">
+        {columns.map((column, index) => {
+          const count = countIn(column.id);
+          const isFull = full.has(column.id);
+          const shown = cards.filter((card) => card.column === column.id && (!assignee || card.assignee === assignee));
+          return (
+            <section
+              key={column.id}
+              className={dropTarget === column.id ? "column drop" : "column"}
+              aria-labelledby={`column-${column.id}`}
+              onDragOver={(event) => {
+                if (isFull) return;
+                event.preventDefault();
+                setDropTarget(column.id);
+              }}
+              onDragLeave={onDragLeave}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDropTarget(null);
+                move(Number(event.dataTransfer.getData("text/plain")), column);
+              }}
+            >
+              <h2 id={`column-${column.id}`} className="column-title">
+                {column.title}
+                <span className={isFull ? "count full" : "count"}>
+                  {column.limit === undefined ? count : `${count}/${column.limit}`}
+                </span>
+              </h2>
+              {shown.length === 0 ? (
+                <p className="empty-column">No cards</p>
+              ) : (
+                <ul className="cards">
+                  {shown.map((card) => (
+                    <li key={card.id}>
+                      <CardView
+                        card={card}
+                        prev={columns[index - 1]}
+                        next={columns[index + 1]}
+                        full={full}
+                        cardRef={(element) => {
+                          if (element) cardElements.current.set(card.id, element);
+                          else cardElements.current.delete(card.id);
+                        }}
+                        onMove={(to) => {
+                          focusAfterMove.current = card.id;
+                          move(card.id, to);
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.board-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.field { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); }
+.select {
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+.count.full { color: var(--danger); font-weight: 600; }
+.move-button:disabled { cursor: default; opacity: 0.3; }
+.move-button:disabled:hover { background: none; color: var(--muted); }
+.empty-column { margin: 0; padding: var(--space-3); color: var(--muted); font-size: 12px; text-align: center; }
+```
+
+Both features are derived. Which columns are full comes from the cards and each column's `limit`, worked out once for each render into a set. The card buttons, the drop targets and `move` all read that one set, so they can't disagree. `move` checks it too, so the rule holds however a move starts. The assignee list comes from the cards, sorted, so the select keeps up with the data.
+
+The filter is one piece of state, and it only changes what's rendered. Counts, limits and moves all use every card. Filtering the stored list would make "3/3" read "1/3" while Sam Lee is picked, and let you overfill the column. A disabled button with "(full)" in its name tells a screen reader user why it doesn't work.
+
+Refusing a drop is done by not calling `preventDefault()` in `onDragOver`. The browser then shows the "not allowed" cursor and never fires `drop`. Skipping `setDropTarget` means a full column gets no outline.
+
+A rollback can still overfill a column. If a card leaves In progress, another takes its place, and then the first move fails, the card comes back to a full column. That's the right call: the server never accepted the move, so the card is still there. A board that enforced limits on the server would answer that case itself.
 
 ---
