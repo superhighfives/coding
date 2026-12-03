@@ -35,6 +35,7 @@
 		"@tanstack/react-start": "^1.170.0",
 		"codemirror": "^6.0.2",
 		"drizzle-orm": "^0.45.4",
+		"lucide-react": "^1.84.0",
 		"marked": "^18.3.0",
 		"postal-mime": "^4.2.1",
 		"react": "^19.3.1",

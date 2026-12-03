@@ -4,6 +4,7 @@ import {
 	notFound,
 	useRouter,
 } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { clearDraft, Editor } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
@@ -14,7 +15,14 @@ import {
 	saveFiles,
 	TicketEditor,
 } from "#/components/ticket";
-import { Button, InlineText, Label, Pill, Score } from "#/components/ui";
+import {
+	Button,
+	InlineText,
+	Label,
+	Pill,
+	Score,
+	Shortcut,
+} from "#/components/ui";
 import {
 	type AttemptRow,
 	getQuestion,
@@ -370,6 +378,80 @@ function Workspace({
 		setEditorVersion((v) => v + 1);
 	}
 
+	const actions = (
+		<div className="flex flex-wrap items-center gap-2">
+			<Button
+				variant="primary"
+				onClick={submit}
+				disabled={!text.trim() || !!busy}
+				className="inline-flex items-center gap-2"
+			>
+				{busy === "grading" ? (
+					"Reviewing…"
+				) : (
+					<>
+						Submit
+						<span className="opacity-60">
+							<Shortcut keyName="Enter" />
+						</span>
+					</>
+				)}
+			</Button>
+			{!interview && (
+				<>
+					<Button
+						onClick={() => act("other", () => showHint({ data: { runId } }))}
+						disabled={!!busy || hintsLeft <= 0}
+					>
+						Hint{hintsLeft > 0 ? ` (${hintsLeft} left)` : "s used"}
+					</Button>
+					<Button
+						onClick={() => act("other", () => showAnswer({ data: { runId } }))}
+						disabled={!!busy || !!level.answer}
+					>
+						Show answer
+					</Button>
+					<Button
+						onClick={() => act("other", () => skipLevel({ data: { runId } }))}
+						disabled={!!busy}
+					>
+						Skip level
+					</Button>
+				</>
+			)}
+			{error && <span className="font-mono text-xs text-red-600">{error}</span>}
+			{ticket && (
+				<span className="relative inline-flex">
+					<select
+						value=""
+						onChange={(e) => resetTo(Number(e.target.value))}
+						disabled={!!busy}
+						aria-label="Reset files"
+						className="appearance-none rounded-md border border-zinc-300 bg-transparent py-1.5 pr-8 pl-3 font-mono text-xs text-zinc-500 hover:border-zinc-500 disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
+					>
+						<option value="" disabled>
+							Reset files to…
+						</option>
+						<option value="0">The codebase</option>
+						{resets.map((n) => (
+							<option key={n} value={n}>
+								Level {n} model answer
+							</option>
+						))}
+					</select>
+					<ChevronDown
+						className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-zinc-500"
+						aria-hidden
+					/>
+				</span>
+			)}
+			<span className="ml-auto inline-flex items-center gap-1 font-mono text-xs text-zinc-400">
+				{ticket && !text && "Change a file to submit · "}
+				<Shortcut keyName="S" /> to fix indenting
+			</span>
+		</div>
+	);
+
 	return (
 		<div className="mt-6 space-y-3">
 			{q.learning && !interview && (
@@ -391,74 +473,21 @@ function Workspace({
 					onAnswer={setText}
 					onSubmit={submit}
 					disabled={!!busy}
-				/>
-			) : (
-				<Editor
-					key={editorVersion}
-					storageKey={key}
-					onChange={setText}
-					onSubmit={submit}
-					disabled={!!busy}
-				/>
-			)}
-			<div className="flex flex-wrap items-center gap-2">
-				<Button
-					variant="primary"
-					onClick={submit}
-					disabled={!text.trim() || !!busy}
 				>
-					{busy === "grading" ? "Reviewing…" : "Submit ⌘↵"}
-				</Button>
-				{!interview && (
-					<>
-						<Button
-							onClick={() => act("other", () => showHint({ data: { runId } }))}
-							disabled={!!busy || hintsLeft <= 0}
-						>
-							Hint{hintsLeft > 0 ? ` (${hintsLeft} left)` : "s used"}
-						</Button>
-						<Button
-							onClick={() =>
-								act("other", () => showAnswer({ data: { runId } }))
-							}
-							disabled={!!busy || !!level.answer}
-						>
-							Show answer
-						</Button>
-						<Button
-							onClick={() => act("other", () => skipLevel({ data: { runId } }))}
-							disabled={!!busy}
-						>
-							Skip level
-						</Button>
-					</>
-				)}
-				{error && (
-					<span className="font-mono text-xs text-red-600">{error}</span>
-				)}
-				{ticket && (
-					<select
-						value=""
-						onChange={(e) => resetTo(Number(e.target.value))}
+					{actions}
+				</TicketEditor>
+			) : (
+				<>
+					<Editor
+						key={editorVersion}
+						storageKey={key}
+						onChange={setText}
+						onSubmit={submit}
 						disabled={!!busy}
-						aria-label="Reset files"
-						className="rounded-md border border-zinc-300 bg-transparent px-2 py-1.5 font-mono text-xs text-zinc-500 dark:border-zinc-700"
-					>
-						<option value="" disabled>
-							Reset files to…
-						</option>
-						<option value="0">The codebase</option>
-						{resets.map((n) => (
-							<option key={n} value={n}>
-								Level {n} model answer
-							</option>
-						))}
-					</select>
-				)}
-				<span className="ml-auto font-mono text-xs text-zinc-400">
-					{ticket && !text && "Change a file to submit · "}⌘S to fix indenting
-				</span>
-			</div>
+					/>
+					{actions}
+				</>
+			)}
 		</div>
 	);
 }

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Plus, RotateCw, Trash2 } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { PreviewMessage } from "#/lib/preview";
 import { changedFiles, type Files, serializeFiles } from "#/lib/ticket-files";
 import { Editor } from "./editor";
@@ -68,6 +69,8 @@ export function TicketEditor(props: {
 	onAnswer: (answer: string) => void;
 	onSubmit: () => void;
 	disabled: boolean;
+	/** The level's actions, shown under the editor and preview. */
+	children: ReactNode;
 }) {
 	const { runId, level } = props;
 	const [files, setFiles] = useState<Files | null>(null);
@@ -125,61 +128,80 @@ export function TicketEditor(props: {
 	}
 
 	return (
-		<div className="grid gap-3 lg:relative lg:left-1/2 lg:w-[min(88rem,calc(100vw-2.5rem))] lg:-translate-x-1/2 lg:grid-cols-2">
-			<div className="min-w-0 space-y-2">
-				<div className="flex flex-wrap items-center gap-1 font-mono text-xs">
-					{paths.map((path) => (
+		// On a wide screen the workspace breaks out of the page column to the
+		// width and height of the window, like an IDE.
+		<section
+			aria-label="Workspace"
+			className="mt-10 border-t-2 border-zinc-300 pt-5 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col lg:pb-5 dark:border-zinc-700"
+		>
+			<div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
+				<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
+					<div className="flex flex-wrap items-center gap-1 font-mono text-xs">
+						{paths.map((path) => (
+							<button
+								key={path}
+								type="button"
+								onClick={() => setActive(path)}
+								className={`rounded px-2 py-1 ${
+									path === active
+										? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+										: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+								}`}
+								title={
+									changed.has(path) ? `${path} (changed this level)` : path
+								}
+							>
+								{path.replace(/^src\//, "")}
+								{changed.has(path) && (
+									<>
+										<span
+											className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle"
+											aria-hidden
+										/>
+										<span className="sr-only"> (changed)</span>
+									</>
+								)}
+							</button>
+						))}
+						<NewFile onAdd={addFile} />
+					</div>
+					{/* Fills the column, so the editor matches the preview's height. */}
+					<div className="relative min-h-[36rem] flex-1 lg:min-h-0">
+						<Editor
+							className="cm-fill absolute inset-0"
+							key={active}
+							storageKey={fileKey(runId, active)}
+							language={
+								active.endsWith(".css")
+									? "css"
+									: active.endsWith(".tsx")
+										? "tsx"
+										: "ts"
+							}
+							onChange={(text) =>
+								setFiles((f) =>
+									f && f[active] !== text ? { ...f, [active]: text } : f,
+								)
+							}
+							onSubmit={() => latest.current.onSubmit()}
+							disabled={props.disabled}
+						/>
+					</div>
+					{!(active in props.codebase) && (
 						<button
-							key={path}
 							type="button"
-							onClick={() => setActive(path)}
-							className={`rounded px-2 py-1 ${
-								path === active
-									? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-									: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
-							}`}
-							title={changed.has(path) ? `${path} (changed this level)` : path}
+							onClick={() => deleteFile(active)}
+							className="inline-flex items-center gap-1.5 self-start font-mono text-xs text-zinc-400 hover:text-red-600"
 						>
-							{path.replace(/^src\//, "")}
-							{changed.has(path) && (
-								<span className="ml-1 text-amber-600">●</span>
-							)}
+							<Trash2 className="size-3.5" aria-hidden />
+							Delete {active}
 						</button>
-					))}
-					<NewFile onAdd={addFile} />
+					)}
 				</div>
-				<div className="[&_.cm-scroller]:h-[36rem]">
-					<Editor
-						key={active}
-						storageKey={fileKey(runId, active)}
-						language={
-							active.endsWith(".css")
-								? "css"
-								: active.endsWith(".tsx")
-									? "tsx"
-									: "ts"
-						}
-						onChange={(text) =>
-							setFiles((f) =>
-								f && f[active] !== text ? { ...f, [active]: text } : f,
-							)
-						}
-						onSubmit={() => latest.current.onSubmit()}
-						disabled={props.disabled}
-					/>
-				</div>
-				{!(active in props.codebase) && (
-					<button
-						type="button"
-						onClick={() => deleteFile(active)}
-						className="font-mono text-xs text-zinc-400 hover:text-red-600"
-					>
-						Delete {active}
-					</button>
-				)}
+				<Preview files={files} />
 			</div>
-			<Preview files={files} />
-		</div>
+			<div className="mt-3">{props.children}</div>
+		</section>
 	);
 }
 
@@ -190,9 +212,10 @@ function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
 			<button
 				type="button"
 				onClick={() => setName("")}
-				className="rounded px-2 py-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+				className="inline-flex items-center gap-1 rounded px-2 py-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
 			>
-				+ File
+				<Plus className="size-3.5" aria-hidden />
+				File
 			</button>
 		);
 	}
@@ -273,7 +296,7 @@ function Preview({ files }: { files: Files }) {
 	).length;
 
 	return (
-		<div className="flex min-w-0 flex-col gap-2">
+		<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
 			<div className="flex items-center justify-between font-mono text-xs text-zinc-500">
 				<span>Preview · React dev build, StrictMode</span>
 				<button
@@ -282,8 +305,9 @@ function Preview({ files }: { files: Files }) {
 						setLogs([]);
 						setReloads((r) => r + 1);
 					}}
-					className="rounded px-2 py-1 hover:text-zinc-900 dark:hover:text-zinc-100"
+					className="inline-flex items-center gap-1.5 rounded px-2 py-1 hover:text-zinc-900 dark:hover:text-zinc-100"
 				>
+					<RotateCw className="size-3.5" aria-hidden />
 					Reload
 				</button>
 			</div>
@@ -292,7 +316,7 @@ function Preview({ files }: { files: Files }) {
 					{buildError}
 				</pre>
 			)}
-			<div className="h-[24rem] overflow-hidden rounded-md border border-zinc-200 bg-white dark:border-zinc-800">
+			<div className="h-[24rem] overflow-hidden rounded-md border border-zinc-200 bg-white lg:h-auto lg:min-h-0 lg:flex-1 dark:border-zinc-800">
 				{html ? (
 					<iframe
 						key={reloads}

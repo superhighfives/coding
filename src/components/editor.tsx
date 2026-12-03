@@ -20,6 +20,7 @@ export function Editor(props: {
 	onSubmit: () => void;
 	disabled?: boolean;
 	language?: "ts" | "tsx" | "css";
+	className?: string;
 }) {
 	const host = useRef<HTMLDivElement>(null);
 	const view = useRef<EditorView | null>(null);
@@ -78,7 +79,7 @@ export function Editor(props: {
 		view.current?.dom.toggleAttribute("inert", !!props.disabled);
 	}, [props.disabled]);
 
-	return <div ref={host} />;
+	return <div ref={host} className={props.className} />;
 }
 
 export function clearDraft(key: string) {

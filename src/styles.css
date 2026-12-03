@@ -41,6 +41,14 @@ html {
 	min-height: 16rem;
 	max-height: 70vh;
 }
+/* An editor that fills its box instead of growing with its text. */
+.cm-fill .cm-editor {
+	height: 100%;
+}
+.cm-fill .cm-scroller {
+	min-height: 0;
+	max-height: none;
+}
 .cm-gutters {
 	@apply rounded-l-md border-r-0! bg-transparent! text-zinc-400 dark:text-zinc-600;
 }

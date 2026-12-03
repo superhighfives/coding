@@ -1,3 +1,4 @@
+import { Command, CornerDownLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** Model-written text: escaped, with `code` spans kept. */
@@ -82,6 +83,23 @@ export function Button(
 			{...rest}
 			className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${styles} ${className}`}
 		/>
+	);
+}
+
+/** A ⌘ keyboard shortcut, drawn with icons. */
+export function Shortcut({ keyName }: { keyName: string }) {
+	return (
+		<kbd
+			className="inline-flex items-center gap-0.5 font-mono"
+			aria-label={`Command ${keyName}`}
+		>
+			<Command className="size-3" aria-hidden />
+			{keyName === "Enter" ? (
+				<CornerDownLeft className="size-3" aria-hidden />
+			) : (
+				keyName
+			)}
+		</kbd>
 	);
 }
 
