@@ -1,4 +1,5 @@
 # Effects, and when you don't need one
+**Skills:** react-effects
 **In short:** `useEffect` is for keeping a component in step with something outside React. For most other things, you don't need it.
 
 Effects are the most overused part of React. The rule of thumb: an effect is for **synchronizing with an external system**, like a non-React widget, a subscription, a timer or the browser. If there's no external system, there's probably a simpler way.

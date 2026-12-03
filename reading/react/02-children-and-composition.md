@@ -1,4 +1,5 @@
 # Children and composition
+**Skills:** react-components
 **In short:** Instead of configuring a component with more and more props, let callers pass the content in. `children` is the simplest and most useful way.
 
 When a component needs to show something different in different places, the first instinct is a new prop: `title`, then `icon`, then `showFooter`, then `footerText`. Composition flips it around: the component provides the frame, and the caller fills it.

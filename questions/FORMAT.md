@@ -61,6 +61,10 @@ Why it works, edge cases, time and space complexity.
   - `time`: timestamps, expiry, windows of time
   - `async`: promises, timers, concurrency
   - `js`: JavaScript and TypeScript semantics, generics, types
-- **Kind:** `Build` (3 or 4 levels, each extending the last) or `Classic` (usually one level).
+  - `react-components`: building UI from a mockup, composition, reusing what the codebase has
+  - `react-state`: `useState` and `useReducer`, lifting state, derived values, forms
+  - `react-effects`: effects, fetching, timers, cleanup, custom hooks
+- **Kind:** `Build` (3 or 4 levels, each extending the last), `Classic` (usually one level) or `UI` (a front-end ticket, below).
+- **UI tickets** practise a front-end screen: extend a small React codebase to match a mockup. The intro holds a set-up line, **The codebase** (one fenced block per file, each starting with a `// src/…` comment) and **The mockup** (a text wireframe and the spec values you'd read in Figma's inspect panel). Model answers give every changed file in full, plus any new CSS. The grader uses a UI rubric for this kind, and feedback says "State and rendering" where other kinds say "Complexity".
 - Levels are revealed one at a time. A level unlocks once the previous one scores 3 or more, or you reply `next level`.
 - Every question ends with a line containing only `---`. Don't use `---` anywhere else.

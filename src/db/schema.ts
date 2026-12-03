@@ -19,7 +19,7 @@ export interface Level {
 }
 
 export type Difficulty = "Intro" | "Easy" | "Medium" | "Hard";
-export type Kind = "Build" | "Classic";
+export type Kind = "Build" | "Classic" | "UI";
 
 /** The bank. Seeded from questions/questions.md, upserted by id. */
 export const questions = sqliteTable("questions", {

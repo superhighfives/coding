@@ -18,6 +18,7 @@ export interface QuestionInfo {
 	title: string;
 	topic: string;
 	difficulty: string;
+	kind: string;
 	intro: string;
 	levels: Level[];
 }
@@ -112,7 +113,9 @@ export function feedbackEmail(opts: {
 	if (f.works.length) parts.push(`**What works**\n\n${list(f.works)}`);
 	if (f.issues.length)
 		parts.push(`**Bugs, edge cases, design**\n\n${list(f.issues)}`);
-	parts.push(`**Complexity**\n\n${f.complexity}`);
+	// UI tickets have no Big O; the grader writes about state there instead.
+	const costTitle = q.kind === "UI" ? "State and rendering" : "Complexity";
+	parts.push(`**${costTitle}**\n\n${f.complexity}`);
 	parts.push(`**Going further**\n\n${f.goingFurther}`);
 	// Your submission, so you can copy it into the next reply without digging through sent mail.
 	parts.push(`**Your answer**\n\n${fence(opts.answer)}`);

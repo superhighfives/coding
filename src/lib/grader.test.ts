@@ -6,6 +6,7 @@ import { parseQuestions } from "./questions-md";
 const [q] = parseQuestions(SAMPLE_BANK);
 const input = {
 	title: q.title,
+	kind: q.kind,
 	intro: q.intro,
 	levels: q.levels,
 	level: 1,

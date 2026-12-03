@@ -42,9 +42,12 @@ export const SKILLS = [
 	"time",
 	"async",
 	"js",
+	"react-components",
+	"react-state",
+	"react-effects",
 ] as const;
 export type Skill = (typeof SKILLS)[number];
-const KINDS: Kind[] = ["Build", "Classic"];
+const KINDS: Kind[] = ["Build", "Classic", "UI"];
 
 export function difficultyRank(d: Difficulty): number {
 	return DIFFICULTIES.indexOf(d);

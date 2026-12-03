@@ -26,6 +26,20 @@ describe("emails", () => {
 		expect(e.text).toContain("https://example.com/coding/q/Q02");
 	});
 
+	it("labels the cost section by kind", () => {
+		const opts = {
+			...base,
+			level: 1,
+			answer,
+			feedback,
+			outcome: { kind: "retry" as const },
+		};
+		expect(feedbackEmail(opts).text).toContain("**Complexity**");
+		const ui = feedbackEmail({ ...opts, q: { ...q, kind: "UI" } }).text;
+		expect(ui).toContain("**State and rendering**");
+		expect(ui).not.toContain("**Complexity**");
+	});
+
 	it("on a pass, shows the model answer and the next level", () => {
 		const e = feedbackEmail({
 			...base,

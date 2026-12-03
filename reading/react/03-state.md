@@ -1,4 +1,5 @@
 # State
+**Skills:** react-state
 **In short:** State is what a component remembers between renders. Keep as little as you can, put it in the lowest component that needs it, and work everything else out while rendering.
 
 Props come from outside. State is a component's own memory: what's typed in a box, whether a menu is open, which tab is picked. When state changes, React renders the component again with the new value.

@@ -1,4 +1,5 @@
 # Components and props
+**Skills:** react-components
 **In short:** A component is a function from props to UI. Keep components small, keep props few and clear, and let the parent decide.
 
 React has very few ideas, and this is the first one. A component is a plain function. It takes one object, its props, and returns what should be on screen. React calls it whenever it needs to know what the screen should look like.

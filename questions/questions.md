@@ -30417,3 +30417,4057 @@ The early exit when no cost changed is a cheap optimisation that also makes larg
 Edge cases: `maxStops` of 0 (direct fares only), `from === to` (0), unreachable destinations. Time O(k · E) for k = `maxStops + 1`; space O(V).
 
 ---
+
+## Q83 · Settings tabs
+**Topic:** React components and state
+**Difficulty:** Easy
+**Kind:** UI
+**Skills:** react-components, react-state
+
+A settings page shows three sections stacked one above the other. Design wants them as tabs. You'll build a `Tabs` component that matches the mockup, then make it work with a keyboard and a screen reader, then link each tab to the URL. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+
+**Set up:** run `bun create vite settings --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { SettingsPage } from "./SettingsPage";
+import "./styles.css";
+
+export default function App() {
+  return <SettingsPage />;
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import type { ReactNode } from "react";
+
+export interface Section {
+  id: string;
+  label: string;
+  content: ReactNode;
+}
+
+export const SECTIONS: Section[] = [
+  { id: "profile", label: "Profile", content: <p>Your name, photo and bio.</p> },
+  { id: "notifications", label: "Notifications", content: <p>Email and push preferences.</p> },
+  { id: "billing", label: "Billing", content: <p>Plan, invoices and payment method.</p> },
+];
+
+export function SettingsPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Settings</h1>
+      {SECTIONS.map((section) => (
+        <section key={section.id} className="card">
+          <h2>{section.label}</h2>
+          {section.content}
+        </section>
+      ))}
+    </main>
+  );
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 640px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); }
+.card + .card { margin-top: var(--space-4); }
+.card p { margin: 0; }
+```
+
+**The mockup**
+
+```text
+Settings
+
+ Profile    Notifications    Billing
+ ═══════
+──────────────────────────────────────────────
+┌────────────────────────────────────────────┐
+│ Your name, photo and bio.                  │
+└────────────────────────────────────────────┘
+```
+
+- **Tab bar:** a row of tabs, `--space-6` (24px) apart, with a 1px `--border` line under the whole row.
+- **Tab:** 14px, weight 500, `--muted`. Padding is `--space-3` (12px) above and below and none at the sides. No background or border of its own.
+- **Selected tab:** `--text` colour, with a 2px `--accent` bar on its bottom edge. The bar sits on top of the row's line.
+- **Hover on an unselected tab:** `--text` colour.
+- **Panel:** the existing `.card`, `--space-4` (16px) below the tab bar. The panel has no heading, because the tab names the section.
+
+### Level 1 · The tab bar
+#### Prompt
+Replace the stacked sections with tabs.
+
+```tsx
+// src/Tabs.tsx
+export function Tabs(props: { tabs: Section[] }): JSX.Element | null;
+```
+
+- `SettingsPage` renders `<Tabs tabs={SECTIONS} />` in place of the list of sections.
+- The first tab is selected at the start. Clicking a tab selects it and shows its content in the panel.
+- Match the mockup, including the hover and selected states. Put new styles in `styles.css` and use the existing variables.
+- Each tab is a real `<button>`.
+- An empty `tabs` array renders nothing.
+
+Examples:
+
+- Load the page: Profile is underlined and the panel says "Your name, photo and bio."
+- Click Billing: Billing is underlined and the panel says "Plan, invoices and payment method."
+- Click Billing again: nothing changes.
+
+#### Hints
+1. Only one thing changes when you click: which tab is selected. What is the smallest value that records that, and which component needs it?
+2. Keep the selected tab's `id` in `useState`, not the whole tab object and not its index. Find the selected tab while rendering: `tabs.find((t) => t.id === selectedId)`.
+3. Give every tab a 2px `transparent` bottom border and `margin-bottom: -1px`, then colour the border on the selected tab. The text doesn't move when the selection changes, and the bar covers the row's line.
+
+#### Model answer
+```tsx
+// src/Tabs.tsx
+import { useState } from "react";
+import type { Section } from "./SettingsPage";
+
+export function Tabs({ tabs }: { tabs: Section[] }) {
+  const [selectedId, setSelectedId] = useState(tabs[0]?.id);
+  const selected = tabs.find((tab) => tab.id === selectedId) ?? tabs[0];
+  if (!selected) return null;
+
+  return (
+    <div>
+      <div className="tab-list">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={tab.id === selected.id ? "tab selected" : "tab"}
+            onClick={() => setSelectedId(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <div className="card tab-panel">{selected.content}</div>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import type { ReactNode } from "react";
+import { Tabs } from "./Tabs";
+
+export interface Section {
+  id: string;
+  label: string;
+  content: ReactNode;
+}
+
+export const SECTIONS: Section[] = [
+  { id: "profile", label: "Profile", content: <p>Your name, photo and bio.</p> },
+  { id: "notifications", label: "Notifications", content: <p>Email and push preferences.</p> },
+  { id: "billing", label: "Billing", content: <p>Plan, invoices and payment method.</p> },
+];
+
+export function SettingsPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Settings</h1>
+      <Tabs tabs={SECTIONS} />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.tab-list { display: flex; gap: var(--space-6); border-bottom: 1px solid var(--border); }
+.tab {
+  margin-bottom: -1px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tab:hover, .tab.selected { color: var(--text); }
+.tab.selected { border-bottom-color: var(--accent); }
+.tab-panel { margin-top: var(--space-4); }
+```
+
+The only state is the selected tab's `id`. Everything else is worked out while rendering: which tab is selected, which content to show, and which button gets the `selected` class. An id is better than an index, because an index points at the wrong tab if the list is reordered. It's also better than a copy of the tab object, because a copy goes stale if the tab's content changes.
+
+`?? tabs[0]` covers the case where the selected id stops existing, for example when the parent removes that tab. Without it the panel would be empty. `useState` is called before the early `return null`, because hooks must run in the same order on every render.
+
+The transparent border keeps every tab the same height, so the text doesn't jump when the selection moves. `margin-bottom: -1px` pulls each tab down over the row's 1px line, so the selected tab's bar covers it, as in the mockup. `font: inherit` matters too, because buttons don't inherit the page font by default.
+
+### Level 2 · Keyboard and screen readers
+#### Prompt
+Make the tabs follow the WAI-ARIA tabs pattern.
+
+```tsx
+export function Tabs(props: { tabs: Section[]; label: string }): JSX.Element | null;
+```
+
+- The row has `role="tablist"` and `aria-label={label}`. `SettingsPage` passes `label="Settings sections"`.
+- Each tab has `role="tab"`, `aria-selected`, an `id`, and `aria-controls` that points at the panel. The panel has `role="tabpanel"`, an `id`, and `aria-labelledby` that points at the selected tab.
+- Only the selected tab is in the Tab order (`tabIndex={0}`). The other tabs get `tabIndex={-1}`. Pressing Tab on the selected tab moves focus to the panel, so the panel gets `tabIndex={0}`.
+- ArrowRight and ArrowLeft go to the next and previous tab, and wrap at the ends. Home and End go to the first and last tab. Moving selects the tab and puts focus on it.
+- Ids must be unique, even with two `Tabs` on one page. Use `useId`.
+- Show a visible focus ring on tabs and the panel: a 2px `--accent` outline, 2px out from the element.
+
+Examples:
+
+- Focus Profile and press ArrowLeft: Billing is selected and focused.
+- Focus Notifications and press Home: Profile is selected and focused.
+- Focus Notifications and press Tab: focus moves to the panel, not to Billing.
+
+#### Hints
+1. Handle `onKeyDown` once on the tab list instead of on each tab. Work out the index of the tab to go to, then select it and focus it.
+2. To focus a button, you need its DOM node. Keep a `useRef` that holds a `Map` from tab id to button, and fill it with a callback ref on each button.
+3. Wrap with `index === last ? 0 : index + 1`. Call `event.preventDefault()` for the keys you handle, so Home and End don't also scroll the page.
+
+#### Model answer
+```tsx
+// src/Tabs.tsx
+import { type KeyboardEvent, useId, useRef, useState } from "react";
+import type { Section } from "./SettingsPage";
+
+export function Tabs({ tabs, label }: { tabs: Section[]; label: string }) {
+  const [selectedId, setSelectedId] = useState(tabs[0]?.id);
+  const buttons = useRef(new Map<string, HTMLButtonElement>());
+  const baseId = useId();
+  const selectedIndex = Math.max(0, tabs.findIndex((tab) => tab.id === selectedId));
+  const selected = tabs[selectedIndex];
+  if (!selected) return null;
+
+  const tabId = (id: string) => `${baseId}-tab-${id}`;
+  const panelId = `${baseId}-panel`;
+
+  function onKeyDown(event: KeyboardEvent) {
+    const last = tabs.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: selectedIndex === last ? 0 : selectedIndex + 1,
+      ArrowLeft: selectedIndex === 0 ? last : selectedIndex - 1,
+      Home: 0,
+      End: last,
+    };
+    const target = targets[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const id = tabs[target].id;
+    setSelectedId(id);
+    buttons.current.get(id)?.focus();
+  }
+
+  return (
+    <div>
+      <div role="tablist" aria-label={label} className="tab-list" onKeyDown={onKeyDown}>
+        {tabs.map((tab) => {
+          const isSelected = tab.id === selected.id;
+          return (
+            <button
+              key={tab.id}
+              ref={(element) => {
+                if (element) buttons.current.set(tab.id, element);
+                else buttons.current.delete(tab.id);
+              }}
+              type="button"
+              role="tab"
+              id={tabId(tab.id)}
+              aria-selected={isSelected}
+              aria-controls={panelId}
+              tabIndex={isSelected ? 0 : -1}
+              className={isSelected ? "tab selected" : "tab"}
+              onClick={() => setSelectedId(tab.id)}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+      <div
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={tabId(selected.id)}
+        tabIndex={0}
+        className="card tab-panel"
+      >
+        {selected.content}
+      </div>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import type { ReactNode } from "react";
+import { Tabs } from "./Tabs";
+
+export interface Section {
+  id: string;
+  label: string;
+  content: ReactNode;
+}
+
+export const SECTIONS: Section[] = [
+  { id: "profile", label: "Profile", content: <p>Your name, photo and bio.</p> },
+  { id: "notifications", label: "Notifications", content: <p>Email and push preferences.</p> },
+  { id: "billing", label: "Billing", content: <p>Plan, invoices and payment method.</p> },
+];
+
+export function SettingsPage() {
+  return (
+    <main className="page">
+      <h1 className="title">Settings</h1>
+      <Tabs tabs={SECTIONS} label="Settings sections" />
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.tab:focus-visible, .tab-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+```
+
+This is called a "roving tabindex". Only one tab is in the Tab order, so a keyboard user presses Tab once to get past the whole bar, and uses the arrow keys inside it. Focus must follow the selection, so the arrow keys call `focus()` on the new tab's DOM node. The callback ref keeps the map of buttons current as tabs mount and unmount.
+
+One `onKeyDown` on the tablist catches key presses from every tab, because keyboard events bubble. The lookup object makes the four keys easy to read and to extend, and any other key falls through without `preventDefault`, so Tab still works.
+
+`useId` gives each `Tabs` its own prefix, so two tab sets on one page don't share ids. There's a single panel, and its `aria-labelledby` follows the selected tab. Screen readers announce it as, for example, "Billing, tab panel".
+
+`:focus-visible` shows the ring for keyboard focus but not for mouse clicks.
+
+### Level 3 · Link to a tab
+#### Prompt
+Make tabs linkable: `/#billing` opens the page on Billing.
+
+```tsx
+export function Tabs(props: {
+  tabs: Section[];
+  label: string;
+  value?: string;
+  onChange?: (id: string) => void;
+}): JSX.Element | null;
+```
+
+- `Tabs` becomes controllable. When the parent passes `value`, `Tabs` shows that tab and calls `onChange` when the user picks another one. Without `value`, it works as before and keeps its own state.
+- `SettingsPage` keeps the selected tab in the URL hash:
+  - On load, the hash picks the tab. An empty or unknown hash means the first tab.
+  - Selecting a tab sets the hash.
+  - Back and Forward switch tabs.
+
+Examples:
+
+- Load `/#billing`: Billing is selected.
+- Click Notifications: the URL becomes `/#notifications`. Press Back: Billing is selected again.
+- Load `/#nope`: Profile is selected.
+
+#### Hints
+1. Inside `Tabs`, keep the internal state but read `value ?? internalId`. When the user selects a tab, update the internal state and call `onChange?.(id)`.
+2. The URL is outside React, so keeping state in step with it is a job for an effect. Listen for `hashchange` in `useEffect`, and remove the listener in the cleanup function.
+3. Read the hash once at the start with a lazy initializer: `useState(() => window.location.hash.slice(1))`. Setting `window.location.hash = id` adds a history entry and fires `hashchange`, and that is what makes Back work.
+
+#### Model answer
+```tsx
+// src/Tabs.tsx
+import { type KeyboardEvent, useId, useRef, useState } from "react";
+import type { Section } from "./SettingsPage";
+
+interface TabsProps {
+  tabs: Section[];
+  label: string;
+  value?: string;
+  onChange?: (id: string) => void;
+}
+
+export function Tabs({ tabs, label, value, onChange }: TabsProps) {
+  const [internalId, setInternalId] = useState(tabs[0]?.id);
+  const buttons = useRef(new Map<string, HTMLButtonElement>());
+  const baseId = useId();
+  const selectedId = value ?? internalId;
+  const selectedIndex = Math.max(0, tabs.findIndex((tab) => tab.id === selectedId));
+  const selected = tabs[selectedIndex];
+  if (!selected) return null;
+
+  const tabId = (id: string) => `${baseId}-tab-${id}`;
+  const panelId = `${baseId}-panel`;
+
+  function select(id: string) {
+    setInternalId(id);
+    onChange?.(id);
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    const last = tabs.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: selectedIndex === last ? 0 : selectedIndex + 1,
+      ArrowLeft: selectedIndex === 0 ? last : selectedIndex - 1,
+      Home: 0,
+      End: last,
+    };
+    const target = targets[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const id = tabs[target].id;
+    select(id);
+    buttons.current.get(id)?.focus();
+  }
+
+  return (
+    <div>
+      <div role="tablist" aria-label={label} className="tab-list" onKeyDown={onKeyDown}>
+        {tabs.map((tab) => {
+          const isSelected = tab.id === selected.id;
+          return (
+            <button
+              key={tab.id}
+              ref={(element) => {
+                if (element) buttons.current.set(tab.id, element);
+                else buttons.current.delete(tab.id);
+              }}
+              type="button"
+              role="tab"
+              id={tabId(tab.id)}
+              aria-selected={isSelected}
+              aria-controls={panelId}
+              tabIndex={isSelected ? 0 : -1}
+              className={isSelected ? "tab selected" : "tab"}
+              onClick={() => select(tab.id)}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+      <div
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={tabId(selected.id)}
+        tabIndex={0}
+        className="card tab-panel"
+      >
+        {selected.content}
+      </div>
+    </div>
+  );
+}
+```
+
+```tsx
+// src/SettingsPage.tsx
+import { type ReactNode, useEffect, useState } from "react";
+import { Tabs } from "./Tabs";
+
+export interface Section {
+  id: string;
+  label: string;
+  content: ReactNode;
+}
+
+export const SECTIONS: Section[] = [
+  { id: "profile", label: "Profile", content: <p>Your name, photo and bio.</p> },
+  { id: "notifications", label: "Notifications", content: <p>Email and push preferences.</p> },
+  { id: "billing", label: "Billing", content: <p>Plan, invoices and payment method.</p> },
+];
+
+function readHash() {
+  return window.location.hash.slice(1);
+}
+
+export function SettingsPage() {
+  const [hash, setHash] = useState(readHash);
+
+  useEffect(() => {
+    const onHashChange = () => setHash(readHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const current = SECTIONS.some((section) => section.id === hash) ? hash : SECTIONS[0].id;
+
+  return (
+    <main className="page">
+      <h1 className="title">Settings</h1>
+      <Tabs
+        tabs={SECTIONS}
+        label="Settings sections"
+        value={current}
+        onChange={(id) => {
+          window.location.hash = id;
+        }}
+      />
+    </main>
+  );
+}
+```
+
+This is the controlled and uncontrolled pattern that native inputs use: `<input value>` versus `<input defaultValue>`. `value ?? internalId` lets the parent take over when it wants to, and `Tabs` keeps working on its own when it doesn't.
+
+The URL is the single source of truth. Clicking a tab doesn't set React state directly. It sets the hash, the browser fires `hashchange`, and the listener copies the new hash into state. Back and Forward fire the same event, so they work with no extra code. The effect's cleanup removes the listener when the page unmounts. Without it, React's Strict Mode would add two listeners in development.
+
+An unknown hash isn't an error. `current` falls back to the first tab while rendering, and the URL keeps what the user typed. The `useId` ids don't match the hash, so the browser doesn't also try to scroll to an element.
+
+For this shape of problem, `useSyncExternalStore` is the more exact tool. It reads an outside value and subscribes to its changes, so you don't copy the value into state. The `useEffect` version is the one most people write first, and it's fine here.
+
+---
+
+## Q84 · Shopping list
+**Topic:** React state and forms
+**Difficulty:** Easy
+**Kind:** UI
+**Skills:** react-state
+
+A shopping list: add items, tick them off as you buy them, filter, and keep the list when the page reloads. It looks small, but it covers most of what an interviewer checks in a state question: controlled inputs, immutable updates, derived values and lists with keys. To practise for a timed screen, give yourself 45 minutes for levels 1 to 3.
+
+**Set up:** run `bun create vite shopping --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { ShoppingList } from "./ShoppingList";
+import "./styles.css";
+
+export default function App() {
+  return <ShoppingList />;
+}
+```
+
+```tsx
+// src/ShoppingList.tsx
+export function ShoppingList() {
+  return (
+    <main className="page">
+      <h1 className="title">Shopping list</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/types.ts
+export interface Item {
+  id: string;
+  name: string;
+  bought: boolean;
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+
+export function TextInput({ className = "", ...props }: ComponentProps<"input">) {
+  return <input className={`input ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 640px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover { background: var(--subtle); color: var(--text); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.input {
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+```
+
+**The mockup**
+
+```text
+Shopping list
+
+┌─────────────────────────────────┐ ┌─────┐
+│ Add an item…                    │ │ Add │
+└─────────────────────────────────┘ └─────┘
+
+[ All ]  To buy   Bought                 2 left
+ ☑ Oat milk        ← muted, struck through
+────────────────────────────────────────────
+ ☐ Bread
+────────────────────────────────────────────
+ ☐ Coffee
+────────────────────────────────────────────
+                                Clear bought
+```
+
+- **Add form:** one row. The input fills the width, then `--space-2` (8px), then a primary `Button` that says "Add".
+- **Toolbar:** `--space-4` (16px) below the form. Filters on the left, the count on the right in `--muted`.
+- **Filters:** ghost buttons, 28px tall, with `--space-2` (8px) padding at the sides. The selected filter has a `--subtle` background and `--text` colour.
+- **Rows:** at least 40px tall, with a 1px `--border` line under each. The checkbox and the name are `--space-3` (12px) apart. The whole row is clickable.
+- **Bought item:** the name is `--muted` with a line through it.
+- **Footer:** a ghost "Clear bought" button, aligned right, `--space-2` (8px) below the list.
+- **Empty states:** `--muted` text, centred, with `--space-6` (24px) padding.
+
+### Level 1 · Add items
+#### Prompt
+Let people add items.
+
+- Use the codebase's `TextInput` and `Button`. Type a name, then press Enter or click Add. The item goes to the end of the list and the input clears.
+- Trim the name. Ignore names that are empty after trimming. The Add button is disabled while the trimmed name is empty.
+- Give each item an id from `crypto.randomUUID()`, and render it as a row that shows its name. Checkboxes come in level 2.
+- The input needs an accessible name ("Item"), even though the mockup shows only a placeholder.
+- Match the add form and the row spacing in the mockup.
+
+Examples:
+
+- Type "  Bread " and press Enter: a row says "Bread" and the input is empty.
+- Press Enter in an empty input: nothing happens.
+- Add "Bread" twice: two rows. Duplicates are allowed.
+
+#### Hints
+1. You need two pieces of state: the text in the input, and the items. Is "Add is disabled" a third piece of state, or can you work it out from the first two?
+2. Put the input and the button in a `<form>`, make the button `type="submit"`, and handle `onSubmit`. Enter and clicking then go through the same code. Call `event.preventDefault()` so the page doesn't reload.
+3. Add without changing the old array: `setItems((items) => [...items, { id: crypto.randomUUID(), name, bought: false }])`, then `setDraft("")`.
+
+#### Model answer
+```tsx
+// src/ShoppingList.tsx
+import { useState } from "react";
+import type { Item } from "./types";
+import { Button, TextInput } from "./ui";
+
+export function ShoppingList() {
+  const [items, setItems] = useState<Item[]>([]);
+  const [draft, setDraft] = useState("");
+  const name = draft.trim();
+
+  function add() {
+    if (!name) return;
+    setItems((items) => [...items, { id: crypto.randomUUID(), name, bought: false }]);
+    setDraft("");
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Shopping list</h1>
+      <form
+        className="add-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          add();
+        }}
+      >
+        <TextInput
+          aria-label="Item"
+          placeholder="Add an item…"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <Button type="submit" disabled={!name}>
+          Add
+        </Button>
+      </form>
+      <ul className="list">
+        {items.map((item) => (
+          <li key={item.id} className="row">
+            {item.name}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.add-form { display: flex; gap: var(--space-2); }
+.add-form .input { flex: 1; }
+.list { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.row { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; border-bottom: 1px solid var(--border); }
+```
+
+The input is "controlled": its value comes from `draft`, and every keystroke goes through `setDraft`. React is then the one place that knows what's typed, so clearing it after adding is one call.
+
+`name` and "is Add disabled" are derived. Both come from `draft`, so they're computed on each render instead of stored. If you stored them, you'd have to keep three values in step on every keystroke.
+
+A `<form>` with `onSubmit` gives you Enter for free, and the button doesn't need its own `onClick`. The `add` function checks `name` again even though the button is disabled, because Enter still submits the form when the button is disabled.
+
+The items array is never changed in place. `[...items, newItem]` makes a new array, so React sees a new value and renders again. `items.push` would change the old array, React would see the same array, and nothing would update. The ids come from `crypto.randomUUID()`, not the index, so each row keeps its key when items are removed later.
+
+### Level 2 · Tick items off
+#### Prompt
+Let people tick items off as they buy them.
+
+- Each row gets a checkbox. Checking it marks the item bought. A bought item's name is `--muted` with a line through it. Clicking the name toggles the checkbox too.
+- Add the count above the list, on the right of the toolbar row: "2 left" counts items not yet bought. Show "Nothing left" when that number is 0, including when the list is empty.
+
+Examples:
+
+- Add Bread and Coffee: "2 left".
+- Tick Bread: Bread is struck through, and the count says "1 left".
+- Untick Bread: "2 left" again.
+
+#### Hints
+1. Is the count state? It's the number of items where `bought` is false, so you can compute it from `items` on each render.
+2. Toggle by id. Use `map`, return a new object for the item that changes, and return the same object for the rest: `items.map((i) => (i.id === id ? { ...i, bought: !i.bought } : i))`.
+3. Put the checkbox and the name inside one `<label>`. That makes the name clickable and gives the checkbox its accessible name, with no ids.
+
+#### Model answer
+```tsx
+// src/ShoppingList.tsx
+import { useState } from "react";
+import type { Item } from "./types";
+import { Button, TextInput } from "./ui";
+
+export function ShoppingList() {
+  const [items, setItems] = useState<Item[]>([]);
+  const [draft, setDraft] = useState("");
+  const name = draft.trim();
+  const left = items.filter((item) => !item.bought).length;
+
+  function add() {
+    if (!name) return;
+    setItems((items) => [...items, { id: crypto.randomUUID(), name, bought: false }]);
+    setDraft("");
+  }
+
+  function toggle(id: string) {
+    setItems((items) =>
+      items.map((item) => (item.id === id ? { ...item, bought: !item.bought } : item)),
+    );
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Shopping list</h1>
+      <form
+        className="add-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          add();
+        }}
+      >
+        <TextInput
+          aria-label="Item"
+          placeholder="Add an item…"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <Button type="submit" disabled={!name}>
+          Add
+        </Button>
+      </form>
+      <div className="toolbar">
+        <span className="count">{left === 0 ? "Nothing left" : `${left} left`}</span>
+      </div>
+      <ul className="list">
+        {items.map((item) => (
+          <li key={item.id} className="row">
+            <label className={item.bought ? "item bought" : "item"}>
+              <input type="checkbox" checked={item.bought} onChange={() => toggle(item.id)} />
+              {item.name}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`, and remove the `margin-top` from `.list`, because the toolbar now gives the space:
+
+```css
+.toolbar { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
+.count { margin-left: auto; color: var(--muted); }
+.item { display: flex; flex: 1; align-items: center; gap: var(--space-3); min-height: 40px; cursor: pointer; }
+.bought { color: var(--muted); text-decoration: line-through; }
+```
+
+`left` is derived state. It's always exactly the number of unbought items, so computing it means it can't drift. If you stored it, every add, toggle and remove would need a matching update to the count, and missing one is a bug.
+
+`toggle` uses the updater form, `setItems((items) => ...)`, so it always starts from the latest list. Only the changed item gets a new object. The others keep their identity, which matters later if rows are memoized.
+
+The `<label>` around the checkbox and the name makes the whole row a click target. It also tells screen readers the checkbox's name ("Bread, checkbox, checked"). Moving the 40px height to the label, not only the row, makes all of that height clickable.
+
+### Level 3 · Filters and clearing
+#### Prompt
+Add filters and a way to clear bought items.
+
+- Three filters on the left of the toolbar: All, To buy and Bought. All is selected at the start. The selected filter is styled as in the mockup and has `aria-pressed="true"`.
+- A ghost "Clear bought" button below the list removes every bought item. It's disabled when nothing is bought.
+- Empty states, in the list's place:
+  - The list has no items at all: "Your list is empty."
+  - To buy, with nothing left to buy: "Nothing left to buy."
+  - Bought, with nothing bought: "Nothing bought yet."
+- The filter stays selected when items change. If you're on To buy and tick an item, it leaves the view.
+
+Examples:
+
+- Add Bread and Coffee, tick Bread, pick To buy: only Coffee shows.
+- Pick Bought, then click Clear bought: "Nothing bought yet." The count still says "1 left".
+
+#### Hints
+1. There's one new piece of state: the filter. The visible items, whether anything is bought, and which empty message to show are all derived.
+2. Keep the filters in a constant array of `{ id, label }` with `as const`, and render the buttons from it with `map`. You can get the type from the array: `type Filter = (typeof FILTERS)[number]["id"]`.
+3. Clearing is a filter on the items: `setItems((items) => items.filter((i) => !i.bought))`. Nothing is bought exactly when `left === items.length`.
+
+#### Model answer
+```tsx
+// src/ShoppingList.tsx
+import { useState } from "react";
+import type { Item } from "./types";
+import { Button, TextInput } from "./ui";
+
+const FILTERS = [
+  { id: "all", label: "All", empty: "Your list is empty." },
+  { id: "active", label: "To buy", empty: "Nothing left to buy." },
+  { id: "bought", label: "Bought", empty: "Nothing bought yet." },
+] as const;
+type Filter = (typeof FILTERS)[number]["id"];
+
+function matches(item: Item, filter: Filter) {
+  if (filter === "active") return !item.bought;
+  if (filter === "bought") return item.bought;
+  return true;
+}
+
+export function ShoppingList() {
+  const [items, setItems] = useState<Item[]>([]);
+  const [draft, setDraft] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+  const name = draft.trim();
+  const left = items.filter((item) => !item.bought).length;
+  const visible = items.filter((item) => matches(item, filter));
+  const empty = items.length === 0 ? FILTERS[0].empty : FILTERS.find((f) => f.id === filter)?.empty;
+
+  function add() {
+    if (!name) return;
+    setItems((items) => [...items, { id: crypto.randomUUID(), name, bought: false }]);
+    setDraft("");
+  }
+
+  function toggle(id: string) {
+    setItems((items) =>
+      items.map((item) => (item.id === id ? { ...item, bought: !item.bought } : item)),
+    );
+  }
+
+  function clearBought() {
+    setItems((items) => items.filter((item) => !item.bought));
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Shopping list</h1>
+      <form
+        className="add-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          add();
+        }}
+      >
+        <TextInput
+          aria-label="Item"
+          placeholder="Add an item…"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <Button type="submit" disabled={!name}>
+          Add
+        </Button>
+      </form>
+      <div className="toolbar">
+        {FILTERS.map((f) => (
+          <Button
+            key={f.id}
+            variant="ghost"
+            className={f.id === filter ? "filter selected" : "filter"}
+            aria-pressed={f.id === filter}
+            onClick={() => setFilter(f.id)}
+          >
+            {f.label}
+          </Button>
+        ))}
+        <span className="count">{left === 0 ? "Nothing left" : `${left} left`}</span>
+      </div>
+      {visible.length === 0 ? (
+        <p className="empty">{empty}</p>
+      ) : (
+        <ul className="list">
+          {visible.map((item) => (
+            <li key={item.id} className="row">
+              <label className={item.bought ? "item bought" : "item"}>
+                <input type="checkbox" checked={item.bought} onChange={() => toggle(item.id)} />
+                {item.name}
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="footer">
+        <Button variant="ghost" disabled={left === items.length} onClick={clearBought}>
+          Clear bought
+        </Button>
+      </div>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.filter { height: 28px; padding: 0 var(--space-2); }
+.filter.selected { background: var(--subtle); color: var(--text); }
+.empty { margin: 0; padding: var(--space-6); color: var(--muted); text-align: center; }
+.footer { display: flex; justify-content: flex-end; margin-top: var(--space-2); }
+```
+
+All this level adds to state is `filter`. `visible`, the empty message and the disabled state of Clear bought are all computed from `items` and `filter`. That's why ticking an item on To buy removes it from view with no extra code: the next render filters again.
+
+The filters live in one constant array, and each entry carries its own empty message. Adding a fourth filter is then one line plus a case in `matches`. The `Filter` type comes from the array, so a typo like `setFilter("bougth")` is a type error.
+
+`aria-pressed` tells screen readers that these buttons are toggles and which one is on. `className` on `Button` works because the codebase's `Button` merges it with its own classes. That's a good reason to read a shared component before you style around it.
+
+`left === items.length` means "nothing is bought". It's also true for an empty list, so Clear bought is disabled then too.
+
+### Level 4 · Keep the list
+#### Prompt
+Keep the list when the page reloads.
+
+- Save the items to `localStorage` under the key `"shopping-list"` whenever they change, and load them on the first render.
+- Bad saved data doesn't crash the page. If the value is missing, isn't JSON or isn't an array of items, start with an empty list. Ignore entries that aren't valid items.
+- Don't save the filter or the draft.
+
+Examples:
+
+- Add Bread, tick it, reload: Bread is still there and still ticked.
+- Run `localStorage.setItem("shopping-list", "{oops")` in the console and reload: an empty list, and no error.
+
+#### Hints
+1. Read once, at the start. A lazy initializer, `useState(() => load())`, runs only on the first render. An effect that loads after the first render shows an empty list for one frame, and the save effect can write `[]` over your data first.
+2. Writing to `localStorage` keeps something outside React in step with state, so it's an effect: `useEffect(() => { localStorage.setItem(KEY, JSON.stringify(items)); }, [items])`.
+3. Put `JSON.parse` in a `try`/`catch`, check `Array.isArray`, then filter with a type guard that checks each field's type.
+
+#### Model answer
+The new pieces are `STORAGE_KEY`, `isItem` and `loadItems` above the component, the lazy `useState(loadItems)`, and the save effect.
+
+```tsx
+// src/ShoppingList.tsx
+import { useEffect, useState } from "react";
+import type { Item } from "./types";
+import { Button, TextInput } from "./ui";
+
+const STORAGE_KEY = "shopping-list";
+
+function isItem(value: unknown): value is Item {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "string" &&
+    "name" in value &&
+    typeof value.name === "string" &&
+    "bought" in value &&
+    typeof value.bought === "boolean"
+  );
+}
+
+function loadItems(): Item[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter(isItem) : [];
+  } catch {
+    return [];
+  }
+}
+
+const FILTERS = [
+  { id: "all", label: "All", empty: "Your list is empty." },
+  { id: "active", label: "To buy", empty: "Nothing left to buy." },
+  { id: "bought", label: "Bought", empty: "Nothing bought yet." },
+] as const;
+type Filter = (typeof FILTERS)[number]["id"];
+
+function matches(item: Item, filter: Filter) {
+  if (filter === "active") return !item.bought;
+  if (filter === "bought") return item.bought;
+  return true;
+}
+
+export function ShoppingList() {
+  const [items, setItems] = useState(loadItems);
+  const [draft, setDraft] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+  const name = draft.trim();
+  const left = items.filter((item) => !item.bought).length;
+  const visible = items.filter((item) => matches(item, filter));
+  const empty = items.length === 0 ? FILTERS[0].empty : FILTERS.find((f) => f.id === filter)?.empty;
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }, [items]);
+
+  function add() {
+    if (!name) return;
+    setItems((items) => [...items, { id: crypto.randomUUID(), name, bought: false }]);
+    setDraft("");
+  }
+
+  function toggle(id: string) {
+    setItems((items) =>
+      items.map((item) => (item.id === id ? { ...item, bought: !item.bought } : item)),
+    );
+  }
+
+  function clearBought() {
+    setItems((items) => items.filter((item) => !item.bought));
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Shopping list</h1>
+      <form
+        className="add-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          add();
+        }}
+      >
+        <TextInput
+          aria-label="Item"
+          placeholder="Add an item…"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <Button type="submit" disabled={!name}>
+          Add
+        </Button>
+      </form>
+      <div className="toolbar">
+        {FILTERS.map((f) => (
+          <Button
+            key={f.id}
+            variant="ghost"
+            className={f.id === filter ? "filter selected" : "filter"}
+            aria-pressed={f.id === filter}
+            onClick={() => setFilter(f.id)}
+          >
+            {f.label}
+          </Button>
+        ))}
+        <span className="count">{left === 0 ? "Nothing left" : `${left} left`}</span>
+      </div>
+      {visible.length === 0 ? (
+        <p className="empty">{empty}</p>
+      ) : (
+        <ul className="list">
+          {visible.map((item) => (
+            <li key={item.id} className="row">
+              <label className={item.bought ? "item bought" : "item"}>
+                <input type="checkbox" checked={item.bought} onChange={() => toggle(item.id)} />
+                {item.name}
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="footer">
+        <Button variant="ghost" disabled={left === items.length} onClick={clearBought}>
+          Clear bought
+        </Button>
+      </div>
+    </main>
+  );
+}
+```
+
+`useState(loadItems)` passes the function, not `loadItems()`, so React calls it only on the first render. With `useState(loadItems())`, the parse would run on every keystroke and the result would be thrown away.
+
+Loading in an effect is the common mistake. The first render would show an empty list. The save effect also runs after that first render, and it would write `[]` over the saved list before the load effect's update arrives. A lazy initializer avoids both problems, because the list is correct from the first render.
+
+Saving is an effect because `localStorage` is outside React. The `[items]` dependency means typing in the input or changing the filter doesn't write anything.
+
+`JSON.parse` returns `any`, so the result is typed `unknown` and checked. `isItem` is a type guard: after `parsed.filter(isItem)`, TypeScript knows the result is `Item[]` with no cast. Saved data can come from an older version of your app, so treat it like any other input.
+
+---
+
+## Q85 · Shop and cart
+**Topic:** React state and composition
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-state, react-components
+
+A small shop: a grid of products and a cart button in the header. You'll add products to a cart, build the cart panel from the mockup, then respect stock limits and move the cart logic into a reducer. The main questions are where the cart state lives and what is derived from it. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+
+**Set up:** run `bun create vite shop --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { ProductCard } from "./ProductCard";
+import { PRODUCTS } from "./products";
+import { Button } from "./ui";
+import "./styles.css";
+
+export default function App() {
+  return (
+    <>
+      <header className="header">
+        <span className="logo">Shop</span>
+        <Button variant="ghost">Cart</Button>
+      </header>
+      <main className="page">
+        <div className="grid">
+          {PRODUCTS.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}
+```
+
+```ts
+// src/products.ts
+export interface Product {
+  id: string;
+  name: string;
+  priceCents: number;
+  stock: number;
+}
+
+export const PRODUCTS: Product[] = [
+  { id: "mug", name: "Stoneware mug", priceCents: 1800, stock: 12 },
+  { id: "tote", name: "Canvas tote", priceCents: 2400, stock: 3 },
+  { id: "print", name: "Risograph print", priceCents: 3500, stock: 1 },
+  { id: "pin", name: "Enamel pin", priceCents: 900, stock: 40 },
+];
+
+export function formatPrice(cents: number): string {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+}
+```
+
+```tsx
+// src/ProductCard.tsx
+import type { ReactNode } from "react";
+import { formatPrice, type Product } from "./products";
+
+/** A product tile. Anything passed as children goes at the bottom, such as actions. */
+export function ProductCard({ product, children }: { product: Product; children?: ReactNode }) {
+  return (
+    <article className="card product">
+      <div className="product-image" aria-hidden="true" />
+      <h2 className="product-name">{product.name}</h2>
+      <p className="product-price">{formatPrice(product.priceCents)}</p>
+      {children}
+    </article>
+  );
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--border); }
+.logo { font-weight: 700; }
+.page { max-width: 960px; margin: 0 auto; padding: var(--space-6); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); }
+.card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); }
+.product { display: flex; flex-direction: column; gap: var(--space-2); }
+.product-image { aspect-ratio: 1; border-radius: calc(var(--radius) / 2); background: var(--subtle); }
+.product-name { margin: 0; font-size: 14px; font-weight: 500; }
+.product-price { margin: 0; color: var(--muted); }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover { background: var(--subtle); color: var(--text); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+```
+
+**The mockup**
+
+```text
+Shop                                       Cart (3)
+───────────────────────────────────────────────────
+┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐
+│  [image]  │ │  [image]  │ │  [image]  │ │  [image]  │
+│ Stoneware │ │ Canvas    │ │ Risograph │ │ Enamel    │
+│ $18.00    │ │ $24.00    │ │ $35.00    │ │ $9.00     │
+│           │ │ Only 3    │ │ Only 1    │ │           │
+│[Add to cart]│ ...
+
+Cart panel, open, on the right edge:
+                         ┌───────────────────────────┐
+                         │ Your cart              ✕  │
+                         │                           │
+                         │ Stoneware mug             │
+                         │ $36.00        [−]  2  [+] │
+                         │ ───────────────────────── │
+                         │ Enamel pin                │
+                         │ $9.00         [−]  1  [+] │
+                         │ ───────────────────────── │
+                         │ Subtotal          $45.00  │
+                         └───────────────────────────┘
+```
+
+- **Badge:** after the word Cart, `--space-2` (8px) gap. A pill 20px tall and at least 20px wide, with `--accent` background, white 12px bold text and 6px padding at the sides. Hidden when the cart is empty.
+- **Add to cart:** a primary `Button` that fills the card's width, at the bottom of the card.
+- **Panel:** fixed to the right edge, full height, 360px wide, white, with a 1px `--border` line on its left edge. `--space-6` (24px) padding, and a shadow of `0 8px 24px rgb(0 0 0 / 0.12)`.
+- **Panel header:** "Your cart", 18px, weight 600. The close button is a ghost `Button` with only ✕ in it, 32px square, with no padding.
+- **Line:** name on the first row. The line price (unit price × quantity) is on the second row, on the left, and the quantity stepper is on the right. A 1px `--border` line goes between lines, with `--space-3` (12px) padding above and below each line.
+- **Stepper:** − and + are ghost `Button`s, 28px square, with no padding. The quantity between them is 24px wide and centred.
+- **Subtotal:** a row with "Subtotal" on the left and the price on the right, weight 600, `--space-4` (16px) above it.
+- **Empty cart:** "Your cart is empty." in `--muted`.
+- **Low stock (level 3):** "Only N left" in `--muted`, 13px, under the price, when the stock is 3 or less.
+
+### Level 1 · Add to cart
+#### Prompt
+Let people add products to a cart.
+
+- Each `ProductCard` gets an "Add to cart" button. Use the codebase's `Button`, and pass it to the card as children.
+- Clicking it adds one of that product to the cart. Clicking again adds another.
+- The header's Cart button shows the badge with the total number of items, not the number of different products. Hide the badge when the cart is empty.
+- Keep cart lines in the order products were first added. The panel in level 2 lists them in that order.
+
+Examples:
+
+- Click Add to cart on the mug twice and on the pin once: the badge says 3.
+- Reload: the cart is empty and there's no badge. Saving the cart isn't part of this ticket.
+
+#### Hints
+1. The cards and the header both need the cart, so it can't live in a card. Find the lowest component that is above both of them.
+2. Store the cart as an array of `{ productId, quantity }` lines. Look up names and prices from `PRODUCTS` by id when you need them. Don't copy them into the cart.
+3. The badge number is `lines.reduce((sum, line) => sum + line.quantity, 0)`. To add, `map` to increase the quantity if the line exists, and otherwise append a new line with quantity 1.
+
+#### Model answer
+```tsx
+// src/App.tsx
+import { useState } from "react";
+import { ProductCard } from "./ProductCard";
+import { PRODUCTS } from "./products";
+import { Button } from "./ui";
+import "./styles.css";
+
+interface CartLine {
+  productId: string;
+  quantity: number;
+}
+
+export default function App() {
+  const [lines, setLines] = useState<CartLine[]>([]);
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+
+  function add(productId: string) {
+    setLines((lines) =>
+      lines.some((line) => line.productId === productId)
+        ? lines.map((line) =>
+            line.productId === productId ? { ...line, quantity: line.quantity + 1 } : line,
+          )
+        : [...lines, { productId, quantity: 1 }],
+    );
+  }
+
+  return (
+    <>
+      <header className="header">
+        <span className="logo">Shop</span>
+        <Button variant="ghost">
+          Cart
+          {count > 0 && <span className="badge">{count}</span>}
+        </Button>
+      </header>
+      <main className="page">
+        <div className="grid">
+          {PRODUCTS.map((product) => (
+            <ProductCard key={product.id} product={product}>
+              <Button className="full" onClick={() => add(product.id)}>
+                Add to cart
+              </Button>
+            </ProductCard>
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: var(--space-2);
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.full { width: 100%; margin-top: auto; }
+```
+
+The cart lives in `App`, the lowest component above both the product cards and the header. That's "lifting state up": the state moves to the closest shared parent, and the parent passes data and callbacks down.
+
+A line stores only `productId` and `quantity`. Names and prices stay in `PRODUCTS`, which is the one source of truth for them. If a price changed, a copied price in the cart would be wrong. The badge count is derived with `reduce` on each render.
+
+`ProductCard` already takes `children` for its actions, so the button goes in as children and the card doesn't change. Reading what a shared component accepts before you edit it is the habit interviewers watch for. `margin-top: auto` pushes the button to the bottom of the card, so buttons line up across a row when product names wrap differently.
+
+An array of lines keeps the order in which products were first added, and the next levels need that. A `Record<string, number>` would also work for counts, but you then depend on object key order.
+
+### Level 2 · The cart panel
+#### Prompt
+Build the cart panel.
+
+- Clicking Cart opens the panel. The ✕ button and the Escape key close it. The Cart button has `aria-expanded` set to whether the panel is open.
+- When the panel opens, focus moves to the ✕ button.
+- The panel is an `<aside aria-label="Cart">` and lists the lines in the order they were added. Each line shows the name, the line price, and a − / + stepper. Pressing − at a quantity of 1 removes the line.
+- Show the subtotal. Show "Your cart is empty." when there are no lines.
+- The stepper buttons need accessible names, such as "Remove one Stoneware mug" and "Add one Stoneware mug".
+- Match the mockup. Put the panel in its own `CartPanel` component.
+
+Examples:
+
+- Add 2 mugs and 1 pin, then open the cart: the mug line says $36.00, the pin line says $9.00, and the subtotal is $45.00.
+- Press − on the pin: the pin line goes away, the subtotal is $36.00, and the badge says 2.
+- Press Escape: the panel closes.
+
+#### Hints
+1. Whether the panel is open is one boolean in `App`. Render `{open && <CartPanel … />}`, so the panel mounts when it opens and unmounts when it closes.
+2. `CartPanel` doesn't own the cart. It gets `lines` and callbacks such as `onAdd`, `onRemoveOne` and `onClose`. Listening for Escape on `document` is an effect in `CartPanel`, with a cleanup that removes the listener.
+3. Because the panel mounts on open, `autoFocus` on the ✕ button moves focus there with no ref. Work out the money in cents and format only for display: `formatPrice(priceCents * quantity)`.
+
+#### Model answer
+```ts
+// src/cart.ts
+export interface CartLine {
+  productId: string;
+  quantity: number;
+}
+```
+
+```tsx
+// src/CartPanel.tsx
+import { useEffect } from "react";
+import type { CartLine } from "./cart";
+import { formatPrice, PRODUCTS } from "./products";
+import { Button } from "./ui";
+
+export function CartPanel(props: {
+  lines: CartLine[];
+  onAdd: (productId: string) => void;
+  onRemoveOne: (productId: string) => void;
+  onClose: () => void;
+}) {
+  const { lines, onAdd, onRemoveOne, onClose } = props;
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  const rows = lines.flatMap((line) => {
+    const product = PRODUCTS.find((p) => p.id === line.productId);
+    return product ? [{ product, quantity: line.quantity }] : [];
+  });
+  const subtotal = rows.reduce((sum, row) => sum + row.product.priceCents * row.quantity, 0);
+
+  return (
+    <aside className="cart" aria-label="Cart">
+      <div className="cart-header">
+        <h2 className="cart-title">Your cart</h2>
+        <Button variant="ghost" className="icon" aria-label="Close cart" autoFocus onClick={onClose}>
+          ✕
+        </Button>
+      </div>
+      {rows.length === 0 ? (
+        <p className="muted">Your cart is empty.</p>
+      ) : (
+        <>
+          <ul className="cart-lines">
+            {rows.map(({ product, quantity }) => (
+              <li key={product.id} className="cart-line">
+                <span>{product.name}</span>
+                <div className="cart-line-row">
+                  <span>{formatPrice(product.priceCents * quantity)}</span>
+                  <div className="stepper">
+                    <Button
+                      variant="ghost"
+                      className="step"
+                      aria-label={`Remove one ${product.name}`}
+                      onClick={() => onRemoveOne(product.id)}
+                    >
+                      −
+                    </Button>
+                    <span className="quantity">{quantity}</span>
+                    <Button
+                      variant="ghost"
+                      className="step"
+                      aria-label={`Add one ${product.name}`}
+                      onClick={() => onAdd(product.id)}
+                    >
+                      +
+                    </Button>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="subtotal">
+            <span>Subtotal</span>
+            <span>{formatPrice(subtotal)}</span>
+          </p>
+        </>
+      )}
+    </aside>
+  );
+}
+```
+
+```tsx
+// src/App.tsx
+import { useState } from "react";
+import type { CartLine } from "./cart";
+import { CartPanel } from "./CartPanel";
+import { ProductCard } from "./ProductCard";
+import { PRODUCTS } from "./products";
+import { Button } from "./ui";
+import "./styles.css";
+
+export default function App() {
+  const [lines, setLines] = useState<CartLine[]>([]);
+  const [open, setOpen] = useState(false);
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+
+  function add(productId: string) {
+    setLines((lines) =>
+      lines.some((line) => line.productId === productId)
+        ? lines.map((line) =>
+            line.productId === productId ? { ...line, quantity: line.quantity + 1 } : line,
+          )
+        : [...lines, { productId, quantity: 1 }],
+    );
+  }
+
+  function removeOne(productId: string) {
+    setLines((lines) =>
+      lines
+        .map((line) =>
+          line.productId === productId ? { ...line, quantity: line.quantity - 1 } : line,
+        )
+        .filter((line) => line.quantity > 0),
+    );
+  }
+
+  return (
+    <>
+      <header className="header">
+        <span className="logo">Shop</span>
+        <Button variant="ghost" aria-expanded={open} onClick={() => setOpen(true)}>
+          Cart
+          {count > 0 && <span className="badge">{count}</span>}
+        </Button>
+      </header>
+      <main className="page">
+        <div className="grid">
+          {PRODUCTS.map((product) => (
+            <ProductCard key={product.id} product={product}>
+              <Button className="full" onClick={() => add(product.id)}>
+                Add to cart
+              </Button>
+            </ProductCard>
+          ))}
+        </div>
+      </main>
+      {open && (
+        <CartPanel
+          lines={lines}
+          onAdd={add}
+          onRemoveOne={removeOne}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.cart {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 360px;
+  box-sizing: border-box;
+  padding: var(--space-6);
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+.cart-header { display: flex; align-items: center; justify-content: space-between; }
+.cart-title { margin: 0; font-size: 18px; font-weight: 600; }
+.icon { width: 32px; height: 32px; padding: 0; }
+.muted { color: var(--muted); }
+.cart-lines { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.cart-line { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.cart-line-row { display: flex; align-items: center; justify-content: space-between; }
+.stepper { display: flex; align-items: center; }
+.step { width: 28px; height: 28px; padding: 0; }
+.quantity { width: 24px; text-align: center; }
+.subtotal { display: flex; justify-content: space-between; margin: var(--space-4) 0 0; font-weight: 600; }
+```
+
+`CartPanel` only presents the cart. It gets the lines and reports actions through callbacks, and `App` still owns the state. The header badge, the cards and the panel then all read the same `lines`, and nothing has to be synced.
+
+Rendering the panel with `{open && …}` means it mounts each time it opens. So `autoFocus` puts focus on ✕ every time, and the Escape listener exists only while the panel is open. The effect's cleanup removes the listener on close. Without the cleanup, listeners would pile up.
+
+`onClose` is a new function on every render of `App`, so the effect re-subscribes after each change to the cart. That's cheap and correct. If it mattered, you could keep the latest `onClose` in a ref, or use React's `useEffectEvent`.
+
+`flatMap` joins each line to its product and drops lines whose product no longer exists. Money stays in integer cents until `formatPrice`, so `0.1 + 0.2` rounding never shows up in a subtotal.
+
+A full modal would also trap focus inside the panel, and return focus to the Cart button on close. A native `<dialog>` with `showModal()` does both. That's a fair follow-up question, but this ticket doesn't ask for it.
+
+### Level 3 · Stock and a reducer
+#### Prompt
+Respect stock, and move the cart logic into a reducer.
+
+- You can't have more of a product in the cart than its `stock`. When the cart holds all of the stock:
+  - The card's button is disabled and says "All in your cart".
+  - The + in the panel is disabled.
+- Cards show "Only N left" (N is the `stock`) under the price when the stock is 3 or less.
+- Each panel line gets a ghost "Remove" button that removes the whole line.
+- Move the cart rules into a pure `cartReducer(lines, action)` in `src/cart.ts`, and use `useReducer` in `App`. The actions are `add` (with the product), `removeOne` and `remove` (with the product id).
+
+Examples:
+
+- The print has a stock of 1. Add it once: its button says "All in your cart" and is disabled. In the panel, its + is disabled.
+- The tote has a stock of 3. Its card says "Only 3 left". Add 3, then press − once: its button is enabled again.
+
+#### Hints
+1. The stock check belongs in the reducer, so no caller can get past it. The UI also disables buttons, so people can see the limit.
+2. Give `add` the whole product, `{ type: "add", product }`, so the reducer can read `stock` without importing `PRODUCTS`.
+3. A small `quantityOf(lines, productId)` helper in `cart.ts` serves the reducer, the cards and the panel. A `switch` on `action.type`, with a case for each action, lets TypeScript check that you handled them all.
+
+#### Model answer
+```ts
+// src/cart.ts
+import type { Product } from "./products";
+
+export interface CartLine {
+  productId: string;
+  quantity: number;
+}
+
+export type CartAction =
+  | { type: "add"; product: Product }
+  | { type: "removeOne"; productId: string }
+  | { type: "remove"; productId: string };
+
+export function quantityOf(lines: CartLine[], productId: string): number {
+  return lines.find((line) => line.productId === productId)?.quantity ?? 0;
+}
+
+export function cartReducer(lines: CartLine[], action: CartAction): CartLine[] {
+  switch (action.type) {
+    case "add": {
+      const { id, stock } = action.product;
+      const quantity = quantityOf(lines, id);
+      if (quantity >= stock) return lines;
+      return quantity === 0
+        ? [...lines, { productId: id, quantity: 1 }]
+        : lines.map((line) => (line.productId === id ? { ...line, quantity: quantity + 1 } : line));
+    }
+    case "removeOne":
+      return lines
+        .map((line) =>
+          line.productId === action.productId ? { ...line, quantity: line.quantity - 1 } : line,
+        )
+        .filter((line) => line.quantity > 0);
+    case "remove":
+      return lines.filter((line) => line.productId !== action.productId);
+  }
+}
+```
+
+```tsx
+// src/App.tsx
+import { useReducer, useState } from "react";
+import { cartReducer, quantityOf } from "./cart";
+import { CartPanel } from "./CartPanel";
+import { ProductCard } from "./ProductCard";
+import { PRODUCTS } from "./products";
+import { Button } from "./ui";
+import "./styles.css";
+
+export default function App() {
+  const [lines, dispatch] = useReducer(cartReducer, []);
+  const [open, setOpen] = useState(false);
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+
+  return (
+    <>
+      <header className="header">
+        <span className="logo">Shop</span>
+        <Button variant="ghost" aria-expanded={open} onClick={() => setOpen(true)}>
+          Cart
+          {count > 0 && <span className="badge">{count}</span>}
+        </Button>
+      </header>
+      <main className="page">
+        <div className="grid">
+          {PRODUCTS.map((product) => {
+            const full = quantityOf(lines, product.id) >= product.stock;
+            return (
+              <ProductCard key={product.id} product={product}>
+                {product.stock <= 3 && <p className="stock">Only {product.stock} left</p>}
+                <Button
+                  className="full"
+                  disabled={full}
+                  onClick={() => dispatch({ type: "add", product })}
+                >
+                  {full ? "All in your cart" : "Add to cart"}
+                </Button>
+              </ProductCard>
+            );
+          })}
+        </div>
+      </main>
+      {open && <CartPanel lines={lines} dispatch={dispatch} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+```
+
+```tsx
+// src/CartPanel.tsx
+import { useEffect } from "react";
+import type { CartAction, CartLine } from "./cart";
+import { formatPrice, PRODUCTS } from "./products";
+import { Button } from "./ui";
+
+export function CartPanel(props: {
+  lines: CartLine[];
+  dispatch: (action: CartAction) => void;
+  onClose: () => void;
+}) {
+  const { lines, dispatch, onClose } = props;
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  const rows = lines.flatMap((line) => {
+    const product = PRODUCTS.find((p) => p.id === line.productId);
+    return product ? [{ product, quantity: line.quantity }] : [];
+  });
+  const subtotal = rows.reduce((sum, row) => sum + row.product.priceCents * row.quantity, 0);
+
+  return (
+    <aside className="cart" aria-label="Cart">
+      <div className="cart-header">
+        <h2 className="cart-title">Your cart</h2>
+        <Button variant="ghost" className="icon" aria-label="Close cart" autoFocus onClick={onClose}>
+          ✕
+        </Button>
+      </div>
+      {rows.length === 0 ? (
+        <p className="muted">Your cart is empty.</p>
+      ) : (
+        <>
+          <ul className="cart-lines">
+            {rows.map(({ product, quantity }) => (
+              <li key={product.id} className="cart-line">
+                <div className="cart-line-row">
+                  <span>{product.name}</span>
+                  <Button
+                    variant="ghost"
+                    className="remove"
+                    onClick={() => dispatch({ type: "remove", productId: product.id })}
+                  >
+                    Remove
+                  </Button>
+                </div>
+                <div className="cart-line-row">
+                  <span>{formatPrice(product.priceCents * quantity)}</span>
+                  <div className="stepper">
+                    <Button
+                      variant="ghost"
+                      className="step"
+                      aria-label={`Remove one ${product.name}`}
+                      onClick={() => dispatch({ type: "removeOne", productId: product.id })}
+                    >
+                      −
+                    </Button>
+                    <span className="quantity">{quantity}</span>
+                    <Button
+                      variant="ghost"
+                      className="step"
+                      aria-label={`Add one ${product.name}`}
+                      disabled={quantity >= product.stock}
+                      onClick={() => dispatch({ type: "add", product })}
+                    >
+                      +
+                    </Button>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="subtotal">
+            <span>Subtotal</span>
+            <span>{formatPrice(subtotal)}</span>
+          </p>
+        </>
+      )}
+    </aside>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.stock { margin: 0; color: var(--muted); font-size: 13px; }
+.remove { height: 28px; padding: 0 var(--space-2); font-size: 13px; }
+```
+
+The reducer is now the one place that knows the cart's rules. It's a pure function of `(lines, action)`, so you can unit test it without rendering anything. For example, check that adding the print twice leaves one in the cart. The components describe what happened (`add`, `remove`), not how the array changes.
+
+The stock limit is enforced twice, on purpose. The reducer makes it impossible to go over, and the disabled buttons show people the limit. Returning the same `lines` when nothing changes tells React it can skip the render.
+
+`quantityOf` is shared by the reducer, the cards and the panel, so "how many are in the cart" has one definition. The `switch` covers every member of the `CartAction` union, so TypeScript accepts the function with no default return. If you add a new action and forget its case, the return type check fails.
+
+`dispatch` keeps the same identity on every render. That makes it a good thing to pass down, and a good candidate for context if the tree gets deeper.
+
+---
+
+## Q86 · City search
+**Topic:** React effects and data fetching
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-effects, react-state
+
+A search box that suggests cities as you type. The fake API answers after a random delay, so responses can come back out of order, the same way a real network does. You'll fetch results, handle loading, errors and empty results, fix race conditions, debounce the requests, and make the list work from the keyboard. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+
+**Set up:** run `bun create vite cities --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { CitySearch } from "./CitySearch";
+import "./styles.css";
+
+export default function App() {
+  return <CitySearch />;
+}
+```
+
+```tsx
+// src/CitySearch.tsx
+export function CitySearch() {
+  return (
+    <main className="page">
+      <h1 className="title">Where to?</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export interface City {
+  id: number;
+  name: string;
+  country: string;
+}
+
+const CITIES: City[] = [
+  { id: 1, name: "Paris", country: "France" },
+  { id: 2, name: "Patna", country: "India" },
+  { id: 3, name: "Palermo", country: "Italy" },
+  { id: 4, name: "Panama City", country: "Panama" },
+  { id: 5, name: "Perth", country: "Australia" },
+  { id: 6, name: "Porto", country: "Portugal" },
+  { id: 7, name: "Prague", country: "Czechia" },
+  { id: 8, name: "Pune", country: "India" },
+  { id: 9, name: "Berlin", country: "Germany" },
+  { id: 10, name: "Bern", country: "Switzerland" },
+  { id: 11, name: "Bergen", country: "Norway" },
+  { id: 12, name: "Bordeaux", country: "France" },
+  { id: 13, name: "Boston", country: "United States" },
+  { id: 14, name: "Lisbon", country: "Portugal" },
+  { id: 15, name: "Lima", country: "Peru" },
+  { id: 16, name: "Lyon", country: "France" },
+  { id: 17, name: "London", country: "United Kingdom" },
+  { id: 18, name: "Los Angeles", country: "United States" },
+  { id: 19, name: "Toronto", country: "Canada" },
+  { id: 20, name: "Tokyo", country: "Japan" },
+  { id: 21, name: "Turin", country: "Italy" },
+];
+
+/**
+ * Pretends to be a server. It answers after 100 to 800ms, so responses can
+ * arrive out of order. Each call logs to the console, so you can count
+ * requests. A query that starts with "!" fails, so you can test errors.
+ * Aborting the signal rejects with an AbortError.
+ */
+export function searchCities(query: string, signal?: AbortSignal): Promise<City[]> {
+  console.log("searchCities", JSON.stringify(query));
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (query.startsWith("!")) {
+        reject(new Error("Search is unavailable right now."));
+        return;
+      }
+      const q = query.trim().toLowerCase();
+      resolve(CITIES.filter((city) => city.name.toLowerCase().startsWith(q)).slice(0, 8));
+    }, 100 + Math.random() * 700);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    });
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 480px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover { background: var(--subtle); color: var(--text); }
+.input {
+  width: 100%;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+```
+
+**The mockup**
+
+```text
+Where to?
+┌──────────────────────────────────────┐
+│ pa                                   │
+└──────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│ **Pa**ris                     France │  ← active row, --subtle
+│ **Pa**tna                      India │
+│ **Pa**lermo                    Italy │
+│ **Pa**nama City               Panama │
+└──────────────────────────────────────┘
+
+Other states, in the same box:
+│ Searching…                           │
+│ No cities match "xq"                 │
+│ Search is unavailable right now. Retry │
+```
+
+- **Input:** the existing `.input`, full width, placeholder "Search cities".
+- **Results box:** directly under the input, `--space-1` (4px) gap, floating over the page content. White, 1px `--border`, `--radius` corners, shadow `0 4px 12px rgb(0 0 0 / 0.08)`, `--space-1` (4px) padding above and below.
+- **Row:** 36px tall, `--space-3` (12px) padding at the sides. The city name is on the left, with the part that matches the query in weight 600. The country is on the right in `--muted`.
+- **Active row (level 4):** `--subtle` background.
+- **Status rows:** `--muted`, `--space-2` (8px) padding above and below and `--space-3` (12px) at the sides. The error row ends with a ghost "Retry" button.
+- **Selected (level 4):** "Selected: Paris, France" under the search box, `--space-4` (16px) below it.
+
+### Level 1 · Search as you type
+#### Prompt
+Show matching cities as the user types.
+
+- A controlled input. While the trimmed query isn't empty, call `searchCities(query)` and show the results in the box under the input.
+- Show "Searching…" until results arrive for the current query.
+- When the query is empty, hide the box and don't make a request.
+- Make the matching part of each name bold, as in the mockup.
+
+Examples:
+
+- Type "pa": "Searching…", then Paris, Patna, Palermo and Panama City.
+- Type "ber": Berlin, Bern and Bergen, with "Ber" in bold.
+- Clear the input: the box goes away.
+
+#### Hints
+1. Fetching is syncing with something outside React, so it goes in a `useEffect` that depends on the query. When the promise resolves, put the results in state.
+2. Store the results together with the query they belong to: `{ query, results }`. Then "loading" doesn't need its own state. You're loading when the stored query isn't the current one.
+3. `searchCities` matches from the start of the name, so the bold part is `name.slice(0, query.length)` and the rest is `name.slice(query.length)`.
+
+#### Model answer
+```tsx
+// src/CitySearch.tsx
+import { useEffect, useState } from "react";
+import { type City, searchCities } from "./api";
+
+export function CitySearch() {
+  const [query, setQuery] = useState("");
+  const [response, setResponse] = useState<{ query: string; results: City[] } | null>(null);
+  const q = query.trim();
+
+  useEffect(() => {
+    if (!q) return;
+    searchCities(q).then((results) => setResponse({ query: q, results }));
+  }, [q]);
+
+  const results = response?.query === q ? response.results : null;
+
+  return (
+    <main className="page">
+      <h1 className="title">Where to?</h1>
+      <div className="search">
+        <input
+          className="input"
+          type="search"
+          aria-label="Search cities"
+          placeholder="Search cities"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {q && (
+          <div className="results">
+            {results === null ? (
+              <p className="status">Searching…</p>
+            ) : (
+              <ul className="options">
+                {results.map((city) => (
+                  <li key={city.id} className="option">
+                    <span>
+                      <strong>{city.name.slice(0, q.length)}</strong>
+                      {city.name.slice(q.length)}
+                    </span>
+                    <span className="country">{city.country}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.search { position: relative; }
+.results {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  left: 0;
+  padding: var(--space-1) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+.options { margin: 0; padding: 0; list-style: none; }
+.option { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 var(--space-3); }
+.option strong { font-weight: 600; }
+.country { color: var(--muted); }
+.status { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: var(--space-2) var(--space-3); color: var(--muted); }
+```
+
+Storing the query next to its results means "Searching…" is derived: you're loading whenever the stored response isn't for the current query. There's no `isLoading` flag to set and clear, and no "results from the last query" flash on screen while the next request runs.
+
+The effect depends on the trimmed `q`, so typing a trailing space doesn't start a new request.
+
+This version has a bug that level 2 fixes. Type "p" and then "pa" quickly. If the "p" response arrives last, it overwrites the "pa" response. The screen shows "Searching…" forever, because the stored query is now "p" and the "pa" response is gone. Delete the input while a request is running, and the late response still sets state for a box that's no longer on screen.
+
+### Level 2 · Errors, empty results and races
+#### Prompt
+Make the search hold up against a real network.
+
+- **Errors:** when the request fails, show its message and a ghost "Retry" button in the box. Retry runs the same search again and shows "Searching…" while it waits.
+- **No results:** show `No cities match "xq"`, with the trimmed query in the quotes.
+- **Races:** the box always shows the response for the current query, whatever order the responses arrive in. Abort the request for a query once the query has changed.
+- An aborted request isn't an error. Never show "Aborted".
+
+Examples:
+
+- Type "!x": "Searching…", then "Search is unavailable right now." and Retry.
+- Type "xq": `No cities match "xq"`.
+- Type "p", "pa", "par" quickly: you end on Paris and nothing else, and no response ever replaces it.
+
+#### Hints
+1. Create an `AbortController` in the effect, pass its `signal` to `searchCities`, and call `controller.abort()` in the cleanup. React runs the cleanup before the effect runs for the next query, and when the component unmounts.
+2. The failure handler runs for aborts too. Return early when `controller.signal.aborted` is true. Otherwise, store `{ query, status: "error", message }`.
+3. For Retry, clear the response in the click handler and add a counter to the effect's dependencies. Bumping the counter makes the effect run again for the same query.
+
+#### Model answer
+```tsx
+// src/CitySearch.tsx
+import { useEffect, useState } from "react";
+import { type City, searchCities } from "./api";
+import { Button } from "./ui";
+
+type Response =
+  | { query: string; status: "done"; results: City[] }
+  | { query: string; status: "error"; message: string };
+
+export function CitySearch() {
+  const [query, setQuery] = useState("");
+  const [response, setResponse] = useState<Response | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const q = query.trim();
+
+  useEffect(() => {
+    if (!q) return;
+    const controller = new AbortController();
+    searchCities(q, controller.signal).then(
+      (results) => setResponse({ query: q, status: "done", results }),
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        const message = error instanceof Error ? error.message : "Something went wrong.";
+        setResponse({ query: q, status: "error", message });
+      },
+    );
+    return () => controller.abort();
+  }, [q, attempt]);
+
+  const current = response?.query === q ? response : null;
+
+  function retry() {
+    setResponse(null);
+    setAttempt((n) => n + 1);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Where to?</h1>
+      <div className="search">
+        <input
+          className="input"
+          type="search"
+          aria-label="Search cities"
+          placeholder="Search cities"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {q && (
+          <div className="results">
+            {current === null ? (
+              <p className="status">Searching…</p>
+            ) : current.status === "error" ? (
+              <p className="status">
+                {current.message}
+                <Button variant="ghost" onClick={retry}>
+                  Retry
+                </Button>
+              </p>
+            ) : current.results.length === 0 ? (
+              <p className="status">No cities match "{q}"</p>
+            ) : (
+              <ul className="options">
+                {current.results.map((city) => (
+                  <li key={city.id} className="option">
+                    <span>
+                      <strong>{city.name.slice(0, q.length)}</strong>
+                      {city.name.slice(q.length)}
+                    </span>
+                    <span className="country">{city.country}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+```
+
+The cleanup function fixes the race. Each run of the effect owns one request. When the query changes, React calls the previous run's cleanup first, and that aborts the request. An aborted request can never call `setResponse`, so only the latest query's response can land. Unmounting aborts too, so nothing sets state after the component is gone.
+
+The old response for "p" doesn't need clearing when you type "pa". `current` is `null` because the queries differ, and that shows "Searching…". Errors and results share one union type, so the render can't end up with both, and TypeScript narrows on `status`.
+
+`if (controller.signal.aborted) return` is how you tell "we cancelled this" apart from "this failed". Without it, every keystroke would flash "Aborted".
+
+Retry uses a counter, because setting the same query again wouldn't change the effect's dependencies. The click handler clears the response first, so "Searching…" shows straight away. Clearing it inside the effect would also work, but you'd get an extra render with the old error.
+
+Without the `AbortController`, an "ignore" flag works too: set `let ignore = false`, set `ignore = true` in the cleanup, and check it before `setResponse`. The flag ignores late responses, and abort also stops the request itself.
+
+### Level 3 · Debounce
+#### Prompt
+Stop sending a request on every keystroke.
+
+- Wait until the user has stopped typing for 250ms before searching. Typing "paris" quickly makes one request, not five.
+- Show "Searching…" as soon as the query changes, including during the wait.
+- Clearing the input hides the box straight away.
+- Put the debounce in a reusable hook: `useDebouncedValue<T>(value: T, delay: number): T`, in `src/useDebouncedValue.ts`.
+
+Examples:
+
+- Type "paris" quickly: the console shows one `searchCities "paris"` and no requests for the partial queries.
+- Type "pa", wait, then type "r": two requests, "pa" and "par".
+
+#### Hints
+1. A debounced value is state that catches up with another value after a delay. The hook holds its own `useState`, and starts a `setTimeout` in an effect whenever the value changes.
+2. The effect's cleanup clears the timer. Every keystroke cancels the last timer and starts a new one, so the value only lands after a pause.
+3. Fetch with the debounced query. Keep using the live query to decide whether the box shows, and treat "typed isn't the debounced value yet" as loading.
+
+#### Model answer
+```ts
+// src/useDebouncedValue.ts
+import { useEffect, useState } from "react";
+
+/** Returns `value`, but only once it has stopped changing for `delay` ms. */
+export function useDebouncedValue<T>(value: T, delay: number): T {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return debounced;
+}
+```
+
+```tsx
+// src/CitySearch.tsx
+import { useEffect, useState } from "react";
+import { type City, searchCities } from "./api";
+import { Button } from "./ui";
+import { useDebouncedValue } from "./useDebouncedValue";
+
+type Response =
+  | { query: string; status: "done"; results: City[] }
+  | { query: string; status: "error"; message: string };
+
+export function CitySearch() {
+  const [query, setQuery] = useState("");
+  const [response, setResponse] = useState<Response | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const typed = query.trim();
+  const q = useDebouncedValue(typed, 250);
+
+  useEffect(() => {
+    if (!q) return;
+    const controller = new AbortController();
+    searchCities(q, controller.signal).then(
+      (results) => setResponse({ query: q, status: "done", results }),
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        const message = error instanceof Error ? error.message : "Something went wrong.";
+        setResponse({ query: q, status: "error", message });
+      },
+    );
+    return () => controller.abort();
+  }, [q, attempt]);
+
+  const current = typed === q && response?.query === q ? response : null;
+
+  function retry() {
+    setResponse(null);
+    setAttempt((n) => n + 1);
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Where to?</h1>
+      <div className="search">
+        <input
+          className="input"
+          type="search"
+          aria-label="Search cities"
+          placeholder="Search cities"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {typed && (
+          <div className="results">
+            {current === null ? (
+              <p className="status">Searching…</p>
+            ) : current.status === "error" ? (
+              <p className="status">
+                {current.message}
+                <Button variant="ghost" onClick={retry}>
+                  Retry
+                </Button>
+              </p>
+            ) : current.results.length === 0 ? (
+              <p className="status">No cities match "{q}"</p>
+            ) : (
+              <ul className="options">
+                {current.results.map((city) => (
+                  <li key={city.id} className="option">
+                    <span>
+                      <strong>{city.name.slice(0, q.length)}</strong>
+                      {city.name.slice(q.length)}
+                    </span>
+                    <span className="country">{city.country}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+```
+
+The hook debounces a value, not a function. Each change to `value` starts a timer, and the cleanup cancels the timer from the previous change. Only a value that stays the same for 250ms reaches `setDebounced`. The fetch effect then depends on the debounced `q`, so it runs once per pause instead of once per key.
+
+There are two queries now: `typed` drives what the user sees right away (the box, "Searching…"), and `q` drives the network. `typed === q` keeps the old results hidden while the user is still typing, so they never see results for a query they've moved past.
+
+A debounce makes each request wait. It doesn't make the race in level 2 go away: a slow response can still arrive after the user pauses again. That's why the `AbortController` stays.
+
+A custom hook is the right size here. It's a few lines, has no UI, and you can test it with fake timers. It also hides the effect from the component that uses it.
+
+### Level 4 · Keyboard and selection
+#### Prompt
+Let people pick a city, with the mouse or the keyboard.
+
+- Follow the combobox pattern:
+  - The input has `role="combobox"`, `aria-expanded`, `aria-controls` that points at the list, and `aria-autocomplete="list"`.
+  - The list is `role="listbox"`, and each row is `role="option"` with `aria-selected` and an `id`.
+- ArrowDown and ArrowUp move the active row, and wrap at the ends. The active row gets the `--subtle` background, and `aria-activedescendant` on the input points at it.
+- Enter on the active row, or a click on any row, selects that city. The input then shows the city's name, the box closes, and "Selected: Paris, France" shows under the search.
+- Escape closes the box. Typing opens it again and clears the active row.
+- Selecting a city must not start a new search.
+
+Examples:
+
+- Type "pa", then ArrowDown twice and Enter: "Selected: Patna, India", the input says "Patna", and the box is closed.
+- Type "pa", then ArrowUp: the last row, Panama City, is active.
+- Type "be", then Escape: the box closes and the input keeps "be".
+
+#### Hints
+1. You need three new pieces of state: `open`, `activeIndex` (-1 means no row is active) and `selected`. Typing sets `open` to true and `activeIndex` to -1.
+2. Focus stays in the input the whole time. `aria-activedescendant` tells screen readers which option is active, so you never focus the rows. Use `useId` for the list's id, and build each option's id from it.
+3. Selecting sets the query to the city's name. That changes the debounced value, so add `open` to the fetch effect: don't fetch while the box is closed.
+
+#### Model answer
+```tsx
+// src/CitySearch.tsx
+import { type KeyboardEvent, useEffect, useId, useState } from "react";
+import { type City, searchCities } from "./api";
+import { Button } from "./ui";
+import { useDebouncedValue } from "./useDebouncedValue";
+
+type Response =
+  | { query: string; status: "done"; results: City[] }
+  | { query: string; status: "error"; message: string };
+
+export function CitySearch() {
+  const [query, setQuery] = useState("");
+  const [response, setResponse] = useState<Response | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [selected, setSelected] = useState<City | null>(null);
+  const listId = useId();
+  const typed = query.trim();
+  const q = useDebouncedValue(typed, 250);
+
+  useEffect(() => {
+    if (!q || !open) return;
+    const controller = new AbortController();
+    searchCities(q, controller.signal).then(
+      (results) => setResponse({ query: q, status: "done", results }),
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        const message = error instanceof Error ? error.message : "Something went wrong.";
+        setResponse({ query: q, status: "error", message });
+      },
+    );
+    return () => controller.abort();
+  }, [q, open, attempt]);
+
+  const current = typed === q && response?.query === q ? response : null;
+  const results = current?.status === "done" ? current.results : [];
+  const active = activeIndex < results.length ? activeIndex : -1;
+  const showBox = open && typed !== "";
+  const optionId = (index: number) => `${listId}-option-${index}`;
+
+  function retry() {
+    setResponse(null);
+    setAttempt((n) => n + 1);
+  }
+
+  function choose(city: City) {
+    setSelected(city);
+    setQuery(city.name);
+    setOpen(false);
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape") {
+      setOpen(false);
+      return;
+    }
+    if (!showBox || results.length === 0) return;
+    const last = results.length - 1;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex(active >= last ? 0 : active + 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex(active <= 0 ? last : active - 1);
+    } else if (event.key === "Enter" && active >= 0) {
+      event.preventDefault();
+      choose(results[active]);
+    }
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Where to?</h1>
+      <div className="search">
+        <input
+          className="input"
+          type="search"
+          role="combobox"
+          aria-label="Search cities"
+          aria-expanded={showBox}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={showBox && active >= 0 ? optionId(active) : undefined}
+          placeholder="Search cities"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setOpen(true);
+            setActiveIndex(-1);
+          }}
+          onKeyDown={onKeyDown}
+        />
+        {showBox && (
+          <div className="results">
+            {current === null ? (
+              <p className="status">Searching…</p>
+            ) : current.status === "error" ? (
+              <p className="status">
+                {current.message}
+                <Button variant="ghost" onClick={retry}>
+                  Retry
+                </Button>
+              </p>
+            ) : results.length === 0 ? (
+              <p className="status">No cities match "{q}"</p>
+            ) : null}
+            <ul className="options" role="listbox" id={listId} aria-label="Cities">
+              {results.map((city, index) => (
+                <li
+                  key={city.id}
+                  id={optionId(index)}
+                  role="option"
+                  aria-selected={index === active}
+                  className={index === active ? "option active" : "option"}
+                  onClick={() => choose(city)}
+                >
+                  <span>
+                    <strong>{city.name.slice(0, q.length)}</strong>
+                    {city.name.slice(q.length)}
+                  </span>
+                  <span className="country">{city.country}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {selected && (
+        <p className="selected">
+          Selected: {selected.name}, {selected.country}
+        </p>
+      )}
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.option { cursor: pointer; }
+.option.active { background: var(--subtle); }
+.selected { margin: var(--space-4) 0 0; }
+```
+
+Focus never leaves the input. The arrow keys move `activeIndex`, and `aria-activedescendant` tells screen readers which option to announce. That's the standard combobox design, and it means typing keeps working while a row is active.
+
+`active` is derived from `activeIndex` and the current results. When a new response has fewer rows, an old index can't point past the end of the list. Typing resets the index, because the rows it pointed at are about to change.
+
+Selecting a city sets the query, which changes the debounced value. Without the `open` check in the effect, picking Paris would fire a search for "Paris". The box is closed, so that request is wasted. Adding `open` to the dependencies also means Escape aborts a request that's still running.
+
+The listbox stays rendered, but empty, during "Searching…" and the other status rows, so `aria-controls` always points at an element that exists. Closing the box when the input loses focus is a common next step. Be careful if you add it: the blur happens before the click on an option, so handle `onMouseDown` on the options or the click never lands.
+
+---
+
+## Q87 · Sign-up form
+**Topic:** React forms and validation
+**Difficulty:** Medium
+**Kind:** UI
+**Skills:** react-state, react-components
+
+A sign-up form: validate it, submit it to a fake API with loading and error states, then split it into two steps. Forms test whether you can keep state small. Errors, "can submit" and "is this step valid" can all be derived from the values. To practise for a timed screen, give yourself 45 minutes for levels 1 and 2.
+
+**Set up:** run `bun create vite signup --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { SignUp } from "./SignUp";
+import "./styles.css";
+
+export default function App() {
+  return <SignUp />;
+}
+```
+
+```tsx
+// src/SignUp.tsx
+export function SignUp() {
+  return (
+    <main className="page">
+      <h1 className="title">Create your account</h1>
+      {/* TODO */}
+    </main>
+  );
+}
+```
+
+```ts
+// src/api.ts
+export class EmailTakenError extends Error {}
+
+/**
+ * Pretends to create an account. It answers after 800ms. The email
+ * taken@example.com is already registered, and fail@example.com fails with a
+ * server error.
+ */
+export function createAccount(data: {
+  email: string;
+  password: string;
+  name: string;
+  role?: string;
+}): Promise<{ id: string }> {
+  console.log("createAccount", data.email);
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const email = data.email.toLowerCase();
+      if (email === "taken@example.com") reject(new EmailTakenError("That email already has an account."));
+      else if (email === "fail@example.com") reject(new Error("Server error"));
+      else resolve({ id: crypto.randomUUID() });
+    }, 800);
+  });
+}
+```
+
+```tsx
+// src/ui.tsx
+import { type ComponentProps, useId } from "react";
+
+export function Button({
+  variant = "primary",
+  loading = false,
+  disabled,
+  className = "",
+  children,
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost"; loading?: boolean }) {
+  return (
+    <button
+      type="button"
+      className={`button button-${variant} ${className}`}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {loading ? "Working…" : children}
+    </button>
+  );
+}
+
+/** A labelled input. `error` replaces `hint` and marks the input invalid. */
+export function TextField({
+  label,
+  hint,
+  error,
+  ...props
+}: ComponentProps<"input"> & { label: string; hint?: string; error?: string }) {
+  const id = useId();
+  const noteId = `${id}-note`;
+  const note = error ?? hint;
+  return (
+    <div className="field">
+      <label htmlFor={id} className="label">
+        {label}
+      </label>
+      <input
+        id={id}
+        className="input"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={note ? noteId : undefined}
+        {...props}
+      />
+      {note && (
+        <p id={noteId} className={error ? "note error" : "note"}>
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  --danger: #dc2626;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 360px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover { background: var(--subtle); color: var(--text); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.label { font-size: 13px; font-weight: 500; }
+.input {
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.note { margin: 0; color: var(--muted); font-size: 13px; }
+.note.error { color: var(--danger); }
+```
+
+**The mockup**
+
+```text
+Create your account
+
+Name
+┌──────────────────────────────┐
+│ Ada Lovelace                 │
+└──────────────────────────────┘
+
+Email
+┌──────────────────────────────┐   ← --danger border
+│ ada@                         │
+└──────────────────────────────┘
+Enter a valid email address.        ← --danger, 13px
+
+Password
+┌──────────────────────────────┐
+│ ••••••••                     │
+└──────────────────────────────┘
+At least 8 characters.              ← --muted hint
+
+┌──────────────────────────────┐
+│        Create account        │
+└──────────────────────────────┘
+
+Two steps (level 3):
+
+Step 1 of 2                         ← --muted, 13px
+Your account
+  Email, Password
+  [          Continue          ]
+
+Step 2 of 2
+About you
+  Name, Role ▾
+  [ Back ]  [  Create account  ]
+```
+
+- **Form:** a column of fields, `--space-4` (16px) apart. The submit button fills the width and sits `--space-6` (24px) below the last field.
+- **Field:** use the codebase's `TextField`. It already has the label, hint and error styles.
+- **Form error (level 2):** a `--danger` 13px line, `--space-2` (8px) above the button.
+- **Done (level 2):** the heading "Welcome, Ada." and the line "We've sent a confirmation to ada@example.com." in place of the form.
+- **Steps (level 3):** "Step 1 of 2" in `--muted` 13px above the heading. On step 2, Back is a ghost `Button` on the left, and Create account fills the rest of the row, with `--space-2` (8px) between them.
+
+### Level 1 · Validate
+#### Prompt
+Build the form and validate it.
+
+- Name, Email and Password fields, all controlled, using `TextField`. Password has the hint "At least 8 characters."
+- The rules and their messages:
+  - Name must not be empty after trimming: "Enter your name."
+  - Email must look like `something@something.something` after trimming: "Enter a valid email address."
+  - Password must be 8 characters or more: "Use at least 8 characters."
+- Show no errors until the first submit. After that, the errors update as the user types: fixing a field clears its error.
+- On a valid submit, `console.log` the trimmed values. The API comes in level 2.
+- Use your own validation, not the browser's.
+
+Examples:
+
+- Submit the empty form: all three errors show.
+- Then type a name: the name error goes away and the other two stay.
+- Fill everything in correctly and submit: the values are logged.
+
+#### Hints
+1. The state is the three values and one boolean: has the user tried to submit yet? The errors are not state. A `validate(values)` function returns them on every render.
+2. Write `validate` as a plain function outside the component, returning an object with an optional message per field. Show `submitted ? errors.email : undefined`.
+3. Add `noValidate` to the `<form>`, so the browser's own popups for `type="email"` don't appear. Use `autoComplete` values (`name`, `email`, `new-password`) so password managers work.
+
+#### Model answer
+```tsx
+// src/SignUp.tsx
+import { useState } from "react";
+import { Button, TextField } from "./ui";
+
+interface Values {
+  name: string;
+  email: string;
+  password: string;
+}
+type Errors = Partial<Record<keyof Values, string>>;
+
+function validate(values: Values): Errors {
+  const errors: Errors = {};
+  if (!values.name.trim()) errors.name = "Enter your name.";
+  if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = "Enter a valid email address.";
+  if (values.password.length < 8) errors.password = "Use at least 8 characters.";
+  return errors;
+}
+
+export function SignUp() {
+  const [values, setValues] = useState<Values>({ name: "", email: "", password: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const errors = submitted ? validate(values) : {};
+
+  function update(field: keyof Values, value: string) {
+    setValues((values) => ({ ...values, [field]: value }));
+  }
+
+  function submit() {
+    setSubmitted(true);
+    if (Object.keys(validate(values)).length > 0) return;
+    console.log({ name: values.name.trim(), email: values.email.trim(), password: values.password });
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Create your account</h1>
+      <form
+        className="form"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        <TextField
+          label="Name"
+          autoComplete="name"
+          value={values.name}
+          error={errors.name}
+          onChange={(event) => update("name", event.target.value)}
+        />
+        <TextField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={values.email}
+          error={errors.email}
+          onChange={(event) => update("email", event.target.value)}
+        />
+        <TextField
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          hint="At least 8 characters."
+          value={values.password}
+          error={errors.password}
+          onChange={(event) => update("password", event.target.value)}
+        />
+        <Button type="submit" className="submit">
+          Create account
+        </Button>
+      </form>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.submit { width: 100%; margin-top: var(--space-2); }
+```
+
+The `.form` gap is 16px, and the 8px margin on the button makes the 24px gap the mockup asks for above it.
+
+The errors are derived. `validate` is a pure function of the values, and `submitted` decides whether to show its result. So an error disappears the moment its field becomes valid, with no "clear the error" code in any handler. The common mistake is an `errors` state set in `onChange`. It gets out of step as soon as one handler forgets to update it.
+
+`update` uses a computed key, `[field]: value`, so one function serves every field, and the updater form keeps it correct if two updates happen together. `keyof Values` means a typo in a field name is a type error.
+
+`TextField` already links the label, input and message with `useId`, and sets `aria-invalid` and `aria-describedby`. Using it gives you an accessible form without writing that wiring yourself. Not seeing what the codebase already gives you is the most common way to lose time in a screen like this.
+
+`noValidate` turns off the browser's own validation bubbles, so only your messages show, and they look the same in every browser.
+
+### Level 2 · Create the account
+#### Prompt
+Submit the form to `createAccount`.
+
+- While the request runs, the button shows its loading state (`loading` on `Button`), every field is disabled, and a second submit does nothing.
+- On success, replace the form with "Welcome, {name}." and "We've sent a confirmation to {email}.", as in the mockup.
+- If the API throws `EmailTakenError`, show "That email already has an account." on the email field. The error goes away when the email changes, and comes back if the user changes it back.
+- For any other error, show "Something went wrong. Try again." above the button. Hide it when the user submits again.
+
+Examples:
+
+- Submit with ada@example.com: "Working…" for 800ms, then "Welcome, Ada Lovelace."
+- Submit with taken@example.com: the email field shows the taken error. Edit the email: the error goes away.
+- Submit with fail@example.com: the form error shows, and the values are still there.
+
+#### Hints
+1. Model the request as one `status` value, `"editing" | "submitting" | "done"`, not several booleans that can contradict each other.
+2. Store the email the server rejected, not the error message. `values.email === takenEmail` then gives you an error that disappears and comes back as the user edits.
+3. `<fieldset disabled>` disables every control inside it at once. Use `try`/`catch` around `await createAccount(…)`, and check `error instanceof EmailTakenError`.
+
+#### Model answer
+```tsx
+// src/SignUp.tsx
+import { useState } from "react";
+import { createAccount, EmailTakenError } from "./api";
+import { Button, TextField } from "./ui";
+
+interface Values {
+  name: string;
+  email: string;
+  password: string;
+}
+type Errors = Partial<Record<keyof Values, string>>;
+
+function validate(values: Values, takenEmail: string | null): Errors {
+  const errors: Errors = {};
+  const email = values.email.trim().toLowerCase();
+  if (!values.name.trim()) errors.name = "Enter your name.";
+  if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = "Enter a valid email address.";
+  else if (email === takenEmail) errors.email = "That email already has an account.";
+  if (values.password.length < 8) errors.password = "Use at least 8 characters.";
+  return errors;
+}
+
+export function SignUp() {
+  const [values, setValues] = useState<Values>({ name: "", email: "", password: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"editing" | "submitting" | "done">("editing");
+  const [takenEmail, setTakenEmail] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const errors = submitted ? validate(values, takenEmail) : {};
+
+  function update(field: keyof Values, value: string) {
+    setValues((values) => ({ ...values, [field]: value }));
+  }
+
+  async function submit() {
+    setSubmitted(true);
+    if (status === "submitting") return;
+    if (Object.keys(validate(values, takenEmail)).length > 0) return;
+    setStatus("submitting");
+    setFormError(null);
+    const email = values.email.trim();
+    try {
+      await createAccount({ name: values.name.trim(), email, password: values.password });
+      setStatus("done");
+    } catch (error) {
+      setStatus("editing");
+      if (error instanceof EmailTakenError) setTakenEmail(email.toLowerCase());
+      else setFormError("Something went wrong. Try again.");
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <main className="page">
+        <h1 className="title">Welcome, {values.name.trim()}.</h1>
+        <p>We've sent a confirmation to {values.email.trim()}.</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="page">
+      <h1 className="title">Create your account</h1>
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        <fieldset className="form" disabled={status === "submitting"}>
+          <TextField
+            label="Name"
+            autoComplete="name"
+            value={values.name}
+            error={errors.name}
+            onChange={(event) => update("name", event.target.value)}
+          />
+          <TextField
+            label="Email"
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            error={errors.email}
+            onChange={(event) => update("email", event.target.value)}
+          />
+          <TextField
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+            hint="At least 8 characters."
+            value={values.password}
+            error={errors.password}
+            onChange={(event) => update("password", event.target.value)}
+          />
+          {formError && (
+            <p className="note error" role="alert">
+              {formError}
+            </p>
+          )}
+          <Button type="submit" className="submit" loading={status === "submitting"}>
+            Create account
+          </Button>
+        </fieldset>
+      </form>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+fieldset.form { margin: 0; padding: 0; border: 0; min-width: 0; }
+```
+
+`status` is one value with three states, so the form can't be "submitting" and "done" at once. With booleans like `isSubmitting` and `isDone`, that bad mix becomes possible.
+
+The taken email is stored as data, and `validate` turns it into an error. So the error is derived like the others. It goes away when the email changes, and comes back if the user types the taken address again, with no handler code. If you stored the message instead, you'd have to remember to clear it in `onChange`.
+
+`<fieldset disabled>` disables every input and the button in one place. `Button`'s `loading` prop shows "Working…" and sets `aria-busy`. The check on `status` at the start of `submit` guards against a second submit that arrives before React re-renders the disabled form.
+
+The form error has `role="alert"`, so screen readers announce it when it appears. The field errors don't need that, because `aria-describedby` links each one to its input, and screen readers read it when the user reaches the field.
+
+`submit` is `async`, but the `onSubmit` handler doesn't await it. React ignores the returned promise, and all errors are caught inside `submit`.
+
+### Level 3 · Two steps
+#### Prompt
+Split the form into two steps.
+
+- **Step 1, "Your account":** Email and Password, and a full-width Continue button.
+- **Step 2, "About you":** Name, and a Role `<select>` with the options Designer, Engineer, Product and Other. The first option, "Choose a role…", has an empty value. The rule is "Choose a role." Step 2 has a ghost Back button and a Create account button.
+- Show "Step 1 of 2" or "Step 2 of 2" above the heading.
+- Validate only the current step's fields. Continue moves on only when step 1 is valid. Errors on step 2 show only after you try to submit step 2.
+- Back keeps every value, and doesn't show errors on step 1.
+- When the step changes, focus goes to the first field of the new step.
+- If the API says the email is taken, go back to step 1 and show the error on the email field.
+- Style the select like the inputs, with the same label and error layout. `TextField` only renders an `<input>`, so write the select's markup yourself, and reuse the CSS classes.
+
+Examples:
+
+- Fill step 1 and press Continue: "Step 2 of 2", and the Name field has focus.
+- Press Back: the email and password are still filled in.
+- Submit step 2 with taken@example.com: you're back on step 1 with the taken error on Email.
+
+#### Hints
+1. Add `step` (0 or 1) to state. Keep all the values in one object across both steps. Validate everything with one function, and check only the current step's fields: `STEP_FIELDS[step].every((field) => !errors[field])`.
+2. Keep `submitted` per step by resetting it when the step changes. On step 1 with a taken email, set it back to true, so the error shows.
+3. `autoFocus` on each step's first field works only if React mounts new inputs. Both steps start with a `TextField` in the same place, so React reuses it. Put `key={step}` on the fieldset to make React mount a fresh one for each step.
+
+#### Model answer
+```tsx
+// src/SignUp.tsx
+import { useId, useState } from "react";
+import { createAccount, EmailTakenError } from "./api";
+import { Button, TextField } from "./ui";
+
+interface Values {
+  email: string;
+  password: string;
+  name: string;
+  role: string;
+}
+type Errors = Partial<Record<keyof Values, string>>;
+
+const ROLES = ["Designer", "Engineer", "Product", "Other"];
+const STEPS = [
+  { title: "Your account", fields: ["email", "password"] },
+  { title: "About you", fields: ["name", "role"] },
+] as const satisfies readonly { title: string; fields: readonly (keyof Values)[] }[];
+
+function validate(values: Values, takenEmail: string | null): Errors {
+  const errors: Errors = {};
+  const email = values.email.trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = "Enter a valid email address.";
+  else if (email === takenEmail) errors.email = "That email already has an account.";
+  if (values.password.length < 8) errors.password = "Use at least 8 characters.";
+  if (!values.name.trim()) errors.name = "Enter your name.";
+  if (!values.role) errors.role = "Choose a role.";
+  return errors;
+}
+
+export function SignUp() {
+  const [values, setValues] = useState<Values>({ email: "", password: "", name: "", role: "" });
+  const [step, setStep] = useState<0 | 1>(0);
+  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"editing" | "submitting" | "done">("editing");
+  const [takenEmail, setTakenEmail] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const roleId = useId();
+  const allErrors = validate(values, takenEmail);
+  const errors = submitted ? allErrors : {};
+  const stepIsValid = STEPS[step].fields.every((field) => !allErrors[field]);
+
+  function update(field: keyof Values, value: string) {
+    setValues((values) => ({ ...values, [field]: value }));
+  }
+
+  function goTo(next: 0 | 1) {
+    setStep(next);
+    setSubmitted(false);
+  }
+
+  async function submit() {
+    setSubmitted(true);
+    if (status === "submitting" || !stepIsValid) return;
+    if (step === 0) {
+      goTo(1);
+      return;
+    }
+    setStatus("submitting");
+    setFormError(null);
+    const email = values.email.trim();
+    try {
+      await createAccount({ email, password: values.password, name: values.name.trim(), role: values.role });
+      setStatus("done");
+    } catch (error) {
+      setStatus("editing");
+      if (error instanceof EmailTakenError) {
+        setTakenEmail(email.toLowerCase());
+        setStep(0);
+      } else {
+        setFormError("Something went wrong. Try again.");
+      }
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <main className="page">
+        <h1 className="title">Welcome, {values.name.trim()}.</h1>
+        <p>We've sent a confirmation to {values.email.trim()}.</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="page">
+      <p className="note">Step {step + 1} of 2</p>
+      <h1 className="title">{STEPS[step].title}</h1>
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        <fieldset key={step} className="form" disabled={status === "submitting"}>
+          {step === 0 ? (
+            <>
+              <TextField
+                label="Email"
+                type="email"
+                autoComplete="email"
+                autoFocus
+                value={values.email}
+                error={errors.email}
+                onChange={(event) => update("email", event.target.value)}
+              />
+              <TextField
+                label="Password"
+                type="password"
+                autoComplete="new-password"
+                hint="At least 8 characters."
+                value={values.password}
+                error={errors.password}
+                onChange={(event) => update("password", event.target.value)}
+              />
+              <Button type="submit" className="submit">
+                Continue
+              </Button>
+            </>
+          ) : (
+            <>
+              <TextField
+                label="Name"
+                autoComplete="name"
+                autoFocus
+                value={values.name}
+                error={errors.name}
+                onChange={(event) => update("name", event.target.value)}
+              />
+              <div className="field">
+                <label htmlFor={roleId} className="label">
+                  Role
+                </label>
+                <select
+                  id={roleId}
+                  className="input"
+                  value={values.role}
+                  aria-invalid={errors.role ? true : undefined}
+                  aria-describedby={errors.role ? `${roleId}-note` : undefined}
+                  onChange={(event) => update("role", event.target.value)}
+                >
+                  <option value="">Choose a role…</option>
+                  {ROLES.map((role) => (
+                    <option key={role}>{role}</option>
+                  ))}
+                </select>
+                {errors.role && (
+                  <p id={`${roleId}-note`} className="note error">
+                    {errors.role}
+                  </p>
+                )}
+              </div>
+              {formError && (
+                <p className="note error" role="alert">
+                  {formError}
+                </p>
+              )}
+              <div className="actions">
+                <Button variant="ghost" onClick={() => goTo(0)}>
+                  Back
+                </Button>
+                <Button type="submit" className="grow" loading={status === "submitting"}>
+                  Create account
+                </Button>
+              </div>
+            </>
+          )}
+        </fieldset>
+      </form>
+    </main>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.page > .note { margin: 0 0 var(--space-1); }
+.actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.grow { flex: 1; }
+```
+
+All the values live in one object, whatever step is showing. Back and Continue only change `step`, so nothing is lost when you move between steps. The steps are data: the `STEPS` array gives each step's title and fields. `satisfies` checks that every field name is a real key of `Values`, and keeps the literal types.
+
+There's still one `validate`, and each step checks only its own fields with `every`. Resetting `submitted` in `goTo` means a step's errors show only after you try to leave that step. When the server rejects the email, the code goes back to step 0 without calling `goTo`. `submitted` stays true, so the taken error shows straight away.
+
+`key={step}` is what makes `autoFocus` work. Without it, React compares the two steps, sees a `TextField` in the first position of both, and reuses the same input. Nothing mounts, so nothing gets focus. A different key tells React it's a different subtree and must mount it again. This also resets any input state the browser kept inside the old fields.
+
+The Back button is `type="button"`, which is the codebase `Button`'s default, so it doesn't submit the form.
+
+---
+
+## Q88 · Comment thread
+**Topic:** React components, recursion and immutable updates
+**Difficulty:** Hard
+**Kind:** UI
+**Skills:** react-components, react-state, trees
+
+A nested comment thread: render it as a tree, collapse replies, reply in place, and vote with sorting. The data is recursive, so the components are recursive too. Every update has to copy only the path from the root to the changed comment. To practise for a timed screen, give yourself 45 minutes for levels 1 to 3.
+
+**Set up:** run `bun create vite thread --template react-ts`, add the files below to `src/`, and remove the `index.css` import from `main.tsx`. Reply with the files you change.
+
+**The codebase**
+
+```tsx
+// src/App.tsx
+import { THREAD } from "./data";
+import { Thread } from "./Thread";
+import "./styles.css";
+
+export default function App() {
+  return (
+    <main className="page">
+      <h1 className="title">Discussion</h1>
+      <Thread initial={THREAD} />
+    </main>
+  );
+}
+```
+
+```tsx
+// src/Thread.tsx
+import type { Comment } from "./data";
+
+export function Thread({ initial }: { initial: Comment[] }) {
+  // TODO
+  return <p>{initial.length} comments go here.</p>;
+}
+```
+
+```ts
+// src/data.ts
+export interface Comment {
+  id: string;
+  author: string;
+  body: string;
+  createdAt: number; // ms since the epoch
+  score: number;
+  replies: Comment[];
+}
+
+const minutesAgo = (n: number) => Date.now() - n * 60_000;
+
+export const THREAD: Comment[] = [
+  {
+    id: "c1",
+    author: "Ada Lovelace",
+    body: "The engine might compose elaborate pieces of music.",
+    createdAt: minutesAgo(120),
+    score: 12,
+    replies: [
+      {
+        id: "c2",
+        author: "Charles Babbage",
+        body: "Only if someone writes the cards for it.",
+        createdAt: minutesAgo(90),
+        score: 4,
+        replies: [
+          { id: "c3", author: "Ada Lovelace", body: "Then someone will.", createdAt: minutesAgo(45), score: 9, replies: [] },
+        ],
+      },
+      { id: "c4", author: "Mary Somerville", body: "I'd like to hear it.", createdAt: minutesAgo(100), score: 4, replies: [] },
+    ],
+  },
+  {
+    id: "c5",
+    author: "Grace Hopper",
+    body: "Ship the first version, then improve it.",
+    createdAt: minutesAgo(30),
+    score: 15,
+    replies: [
+      { id: "c6", author: "Margaret Hamilton", body: "And test the error paths first.", createdAt: minutesAgo(10), score: 15, replies: [] },
+    ],
+  },
+  { id: "c7", author: "Alan Turing", body: "Can machines think?", createdAt: minutesAgo(5), score: 0, replies: [] },
+];
+
+export function timeAgo(ms: number): string {
+  const minutes = Math.round((Date.now() - ms) / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes}m`;
+  return `${Math.round(minutes / 60)}h`;
+}
+```
+
+```tsx
+// src/ui.tsx
+import type { ComponentProps } from "react";
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+  return <button type="button" className={`button button-${variant} ${className}`} {...props} />;
+}
+
+export function Avatar({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
+  return (
+    <span className="avatar" aria-hidden="true">
+      {initials}
+    </span>
+  );
+}
+```
+
+```css
+/* src/styles.css */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 8px;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --subtle: #f4f4f5;
+  --accent: #4f46e5;
+  font: 14px/20px system-ui, sans-serif;
+  color: var(--text);
+}
+body { margin: 0; }
+.page { max-width: 640px; margin: 0 auto; padding: var(--space-6); }
+.title { margin: 0 0 var(--space-6); font-size: 24px; line-height: 32px; }
+.button {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button-primary { background: var(--accent); color: #fff; }
+.button-ghost { background: none; color: var(--muted); }
+.button-ghost:hover { background: var(--subtle); color: var(--text); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+.input {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+```
+
+**The mockup**
+
+```text
+(GH) Grace Hopper · 30m
+     Ship the first version, then improve it.
+     ▲ 15   Reply   Hide 1 reply
+  │
+  │  (MH) Margaret Hamilton · 10m
+  │       And test the error paths first.
+  │       ▲ 15   Reply
+
+(AL) Ada Lovelace · 2h
+     The engine might compose elaborate pieces of music.
+     ▲ 12   Reply   Hide 3 replies
+  │
+  │  (MS) Mary Somerville · 2h
+  │       I'd like to hear it.
+  │       ▲ 4   Reply
+  │
+  │  (CB) Charles Babbage · 2h
+  │       Only if someone writes the cards for it.
+  │       ▲ 4   Reply   Hide 1 reply
+  │    │
+  │    │  (AL) Ada Lovelace · 45m
+  │    │       Then someone will.
+  │    │       ▲ 9   Reply
+```
+
+The mockup shows the order after level 4's sorting. Before level 4, keep the order of the data.
+
+- **Comment:** the `Avatar` (28px) on the left, `--space-3` (12px) gap, then the content. Comments are `--space-4` (16px) apart.
+- **Meta line:** the author in weight 600, " · ", then `timeAgo` in `--muted`, inside a `<time>` element.
+- **Body:** `--space-1` (4px) below the meta line.
+- **Actions:** `--space-1` (4px) below the body, ghost `Button`s 28px tall, 13px text, `--space-2` (8px) padding at the sides, with no gap between them. Before level 4, show the score as plain `--muted` text: "▲ 15".
+- **Replies:** indented under the parent, with a 2px `--border` line on the left. The line sits under the centre of the avatar: 13px left margin, `--space-4` (16px) left padding. `--space-4` (16px) above the first reply.
+- **Reply box (level 3):** under the comment's actions. A textarea, 3 rows, full width. Under it, "Post reply" (primary) and "Cancel" (ghost), `--space-2` (8px) apart.
+- **Voted (level 4):** the ▲ button is in `--accent`.
+
+### Level 1 · Render the thread
+#### Prompt
+Render the whole thread from the data.
+
+- `Thread` renders every comment in `initial`, and every reply at every depth, as in the mockup: avatar, meta line, body and score.
+- Replies are indented with the line on their left. Top-level comments have no line.
+- Use a list: each list of comments is a `<ul>`, each comment is an `<li>`, and each comment's content is an `<article>`.
+- Don't assume a maximum depth. The code must work for a thread nested 50 levels deep.
+
+Examples:
+
+- Ada's first comment shows its replies from Charles and Mary, and Charles's reply shows Ada's "Then someone will." one level deeper.
+- Alan Turing's comment has no replies, and no empty indented block under it.
+
+#### Hints
+1. The data is a tree, so the components can be too: a `CommentList` that renders a `CommentView` for each comment, and a `CommentView` that renders a `CommentList` for its replies.
+2. Render the replies list only when there are replies: `comment.replies.length > 0 && …`. Otherwise every leaf gets an empty indented `<ul>` with a line.
+3. Put the replies inside the comment's `<li>`, after its `<article>`. The line then runs down from the parent, as in the mockup.
+
+#### Model answer
+```tsx
+// src/Thread.tsx
+import { type Comment, timeAgo } from "./data";
+import { Avatar } from "./ui";
+
+export function Thread({ initial }: { initial: Comment[] }) {
+  return <CommentList comments={initial} />;
+}
+
+function CommentList({ comments }: { comments: Comment[] }) {
+  return (
+    <ul className="comments">
+      {comments.map((comment) => (
+        <li key={comment.id}>
+          <CommentView comment={comment} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CommentView({ comment }: { comment: Comment }) {
+  return (
+    <>
+      <article className="comment">
+        <Avatar name={comment.author} />
+        <div className="comment-main">
+          <p className="meta">
+            <span className="author">{comment.author}</span> ·{" "}
+            <time dateTime={new Date(comment.createdAt).toISOString()}>{timeAgo(comment.createdAt)}</time>
+          </p>
+          <p className="body">{comment.body}</p>
+          <div className="actions">
+            <span className="score">▲ {comment.score}</span>
+          </div>
+        </div>
+      </article>
+      {comment.replies.length > 0 && (
+        <div className="replies">
+          <CommentList comments={comment.replies} />
+        </div>
+      )}
+    </>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.comments { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.comment { display: flex; gap: var(--space-3); }
+.comment-main { flex: 1; min-width: 0; }
+.meta { margin: 0; color: var(--muted); }
+.author { color: var(--text); font-weight: 600; }
+.body { margin: var(--space-1) 0 0; }
+.actions { display: flex; align-items: center; margin-top: var(--space-1); }
+.actions .button { height: 28px; padding: 0 var(--space-2); font-size: 13px; }
+.score { padding: 0 var(--space-2) 0 0; color: var(--muted); font-size: 13px; }
+.replies { margin: var(--space-4) 0 0 13px; padding-left: var(--space-4); border-left: 2px solid var(--border); }
+```
+
+Two components that render each other mirror the data: a list of comments, where each comment has a list of replies. There's no depth counter and no maximum, so the recursion stops where the data stops, at comments with no replies.
+
+The `replies.length > 0` check keeps leaves clean. Without it, every comment with no replies gets an empty `<ul>` with a margin and a line.
+
+`key={comment.id}` uses the data's own id. These lists will be sorted and added to in later levels, so index keys would attach the wrong state to the wrong comment.
+
+`<time dateTime>` gives the relative "2h" a machine-readable value. `min-width: 0` on the content lets long words wrap inside a flex child instead of overflowing it, which matters more at deep levels where the column is narrow.
+
+### Level 2 · Collapse replies
+#### Prompt
+Let people hide and show replies.
+
+- A comment with replies gets a ghost button in its actions: "Hide 3 replies" when open, and "Show 3 replies" when collapsed. The number counts all replies below the comment, at every depth. Use "1 reply" for one.
+- Collapsing hides everything below that comment. The button has `aria-expanded`.
+- All comments start open.
+- A collapsed reply stays collapsed when you hide and then show its parent.
+
+Examples:
+
+- Ada's first comment says "Hide 3 replies": Charles, Ada's reply to him, and Mary.
+- Collapse Charles's comment, collapse Ada's, then open Ada's again: Charles is still collapsed.
+
+#### Hints
+1. Counting all replies is a recursive sum: each reply counts as 1, plus everything below it.
+2. If each `CommentView` keeps its own `useState`, the last rule breaks. Hiding the parent unmounts the child, and its state goes with it. Keep the collapsed ids in `Thread`, above everything that unmounts.
+3. Store a `Set` of collapsed ids. To update it, copy it: `const next = new Set(prev)`, add or delete, return `next`. Pass the set and a `toggle(id)` function down the tree.
+
+#### Model answer
+```tsx
+// src/Thread.tsx
+import { useState } from "react";
+import { type Comment, timeAgo } from "./data";
+import { Avatar, Button } from "./ui";
+
+interface Controls {
+  collapsed: ReadonlySet<string>;
+  toggle: (id: string) => void;
+}
+
+function countReplies(comment: Comment): number {
+  return comment.replies.reduce((total, reply) => total + 1 + countReplies(reply), 0);
+}
+
+export function Thread({ initial }: { initial: Comment[] }) {
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
+
+  function toggle(id: string) {
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  return <CommentList comments={initial} controls={{ collapsed, toggle }} />;
+}
+
+function CommentList({ comments, controls }: { comments: Comment[]; controls: Controls }) {
+  return (
+    <ul className="comments">
+      {comments.map((comment) => (
+        <li key={comment.id}>
+          <CommentView comment={comment} controls={controls} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CommentView({ comment, controls }: { comment: Comment; controls: Controls }) {
+  const replyCount = countReplies(comment);
+  const isOpen = !controls.collapsed.has(comment.id);
+  const noun = replyCount === 1 ? "reply" : "replies";
+
+  return (
+    <>
+      <article className="comment">
+        <Avatar name={comment.author} />
+        <div className="comment-main">
+          <p className="meta">
+            <span className="author">{comment.author}</span> ·{" "}
+            <time dateTime={new Date(comment.createdAt).toISOString()}>{timeAgo(comment.createdAt)}</time>
+          </p>
+          <p className="body">{comment.body}</p>
+          <div className="actions">
+            <span className="score">▲ {comment.score}</span>
+            {replyCount > 0 && (
+              <Button variant="ghost" aria-expanded={isOpen} onClick={() => controls.toggle(comment.id)}>
+                {isOpen ? "Hide" : "Show"} {replyCount} {noun}
+              </Button>
+            )}
+          </div>
+        </div>
+      </article>
+      {replyCount > 0 && isOpen && (
+        <div className="replies">
+          <CommentList comments={comment.replies} controls={controls} />
+        </div>
+      )}
+    </>
+  );
+}
+```
+
+The last rule decides where the state lives. State inside `CommentView` would be lost whenever an ancestor collapsed, because hiding a subtree unmounts it. Moving the set up to `Thread` keeps it alive for as long as the thread exists. The same reasoning applies to any state that must survive its component being removed.
+
+A `Set` gives fast lookups by id. React compares state by identity, so the update copies the set. Calling `add` on the existing set would change it in place, React would see the same object, and nothing would re-render. `ReadonlySet` makes TypeScript reject that mistake.
+
+`countReplies` is derived on each render. It's a small walk over the subtree, and the thread data changes in level 3, so a stored count would go stale.
+
+`controls` bundles what the tree needs and is passed through every level. With two or three things that's fine. If it grows, React context is the usual next step, so that `CommentList` doesn't have to pass on props it never uses.
+
+### Level 3 · Reply
+#### Prompt
+Let people reply to any comment.
+
+- Every comment gets a ghost "Reply" button. It opens the reply box under that comment's actions, as in the mockup. Only one reply box is open in the whole thread: opening another one closes the first.
+- "Post reply" adds a reply to that comment, as its last reply, with author "You", the current time, a score of 0 and no replies. It then closes the box. If that comment was collapsed, it opens, so the new reply is visible.
+- "Post reply" is disabled while the trimmed text is empty. "Cancel" closes the box without posting.
+- The textarea has focus when the box opens, and has an accessible name ("Reply to Ada Lovelace").
+- The thread becomes state in `Thread`, starting from `initial`.
+
+Examples:
+
+- Reply to Mary's comment with "Me too": it shows under Mary's, indented, by "You · just now". Ada's first comment now says "Hide 4 replies".
+- Open Reply on Charles's comment, then Reply on Alan's: only Alan's box is open.
+
+#### Hints
+1. "Only one box open" is a single value, `replyingTo: string | null`, in `Thread`. The text being typed can live in the reply box itself, because it only matters while the box is open.
+2. Adding a reply deep in the tree needs a recursive, immutable update: map over the list, return a new comment with the reply appended when the id matches, and otherwise recurse into its replies.
+3. `useState(initial)` uses `initial` only on the first render, and that's what you want here: the thread now owns its data. Opening the parent after posting is one more `setCollapsed` that deletes the id.
+
+#### Model answer
+```tsx
+// src/Thread.tsx
+import { useState } from "react";
+import { type Comment, timeAgo } from "./data";
+import { Avatar, Button } from "./ui";
+
+interface Controls {
+  collapsed: ReadonlySet<string>;
+  toggle: (id: string) => void;
+  replyingTo: string | null;
+  setReplyingTo: (id: string | null) => void;
+  post: (parentId: string, body: string) => void;
+}
+
+function countReplies(comment: Comment): number {
+  return comment.replies.reduce((total, reply) => total + 1 + countReplies(reply), 0);
+}
+
+function addReply(comments: Comment[], parentId: string, reply: Comment): Comment[] {
+  return comments.map((comment) =>
+    comment.id === parentId
+      ? { ...comment, replies: [...comment.replies, reply] }
+      : { ...comment, replies: addReply(comment.replies, parentId, reply) },
+  );
+}
+
+export function Thread({ initial }: { initial: Comment[] }) {
+  const [comments, setComments] = useState(initial);
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+
+  function toggle(id: string) {
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function post(parentId: string, body: string) {
+    const reply: Comment = {
+      id: crypto.randomUUID(),
+      author: "You",
+      body,
+      createdAt: Date.now(),
+      score: 0,
+      replies: [],
+    };
+    setComments((comments) => addReply(comments, parentId, reply));
+    setCollapsed((prev) => {
+      if (!prev.has(parentId)) return prev;
+      const next = new Set(prev);
+      next.delete(parentId);
+      return next;
+    });
+    setReplyingTo(null);
+  }
+
+  return (
+    <CommentList
+      comments={comments}
+      controls={{ collapsed, toggle, replyingTo, setReplyingTo, post }}
+    />
+  );
+}
+
+function CommentList({ comments, controls }: { comments: Comment[]; controls: Controls }) {
+  return (
+    <ul className="comments">
+      {comments.map((comment) => (
+        <li key={comment.id}>
+          <CommentView comment={comment} controls={controls} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CommentView({ comment, controls }: { comment: Comment; controls: Controls }) {
+  const replyCount = countReplies(comment);
+  const isOpen = !controls.collapsed.has(comment.id);
+  const noun = replyCount === 1 ? "reply" : "replies";
+
+  return (
+    <>
+      <article className="comment">
+        <Avatar name={comment.author} />
+        <div className="comment-main">
+          <p className="meta">
+            <span className="author">{comment.author}</span> ·{" "}
+            <time dateTime={new Date(comment.createdAt).toISOString()}>{timeAgo(comment.createdAt)}</time>
+          </p>
+          <p className="body">{comment.body}</p>
+          <div className="actions">
+            <span className="score">▲ {comment.score}</span>
+            <Button variant="ghost" onClick={() => controls.setReplyingTo(comment.id)}>
+              Reply
+            </Button>
+            {replyCount > 0 && (
+              <Button variant="ghost" aria-expanded={isOpen} onClick={() => controls.toggle(comment.id)}>
+                {isOpen ? "Hide" : "Show"} {replyCount} {noun}
+              </Button>
+            )}
+          </div>
+          {controls.replyingTo === comment.id && (
+            <ReplyBox
+              author={comment.author}
+              onPost={(body) => controls.post(comment.id, body)}
+              onCancel={() => controls.setReplyingTo(null)}
+            />
+          )}
+        </div>
+      </article>
+      {replyCount > 0 && isOpen && (
+        <div className="replies">
+          <CommentList comments={comment.replies} controls={controls} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function ReplyBox(props: { author: string; onPost: (body: string) => void; onCancel: () => void }) {
+  const [body, setBody] = useState("");
+  const text = body.trim();
+
+  return (
+    <form
+      className="reply-box"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (text) props.onPost(text);
+      }}
+    >
+      <textarea
+        className="input"
+        rows={3}
+        aria-label={`Reply to ${props.author}`}
+        autoFocus
+        value={body}
+        onChange={(event) => setBody(event.target.value)}
+      />
+      <div className="reply-actions">
+        <Button type="submit" disabled={!text}>
+          Post reply
+        </Button>
+        <Button variant="ghost" onClick={props.onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </form>
+  );
+}
+```
+
+Add to `styles.css`:
+
+```css
+.reply-box { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+.reply-box .input { resize: vertical; }
+.reply-actions { display: flex; gap: var(--space-2); }
+```
+
+`addReply` is the key piece. It copies the path from the root to the parent and appends to the parent's replies, without changing any existing object. React sees a new top-level array and re-renders. Nothing that other code holds a reference to has changed. Changing `comment.replies` in place would look like it works until something compares references, and then updates would go missing.
+
+This version copies every comment, not only the ones on the path. That's fine for a thread this size. A sharper version returns the same object for subtrees that don't contain the parent. That's a good follow-up question about rendering cost.
+
+Each piece of state lives as low as it can. `replyingTo` is in `Thread`, because "only one open" is a rule across the whole tree. The text being typed lives in `ReplyBox`, because nothing else needs it, and it should be thrown away on Cancel. Unmounting the box does that for free.
+
+`autoFocus` works because the box mounts when it opens. `useState(initial)` reads `initial` only once, so `Thread` now owns the data. If the parent passed a new `initial` later, it would be ignored. That's correct for a component that owns its data, but it's worth saying out loud in an interview.
+
+### Level 4 · Votes and order
+#### Prompt
+Add voting, and sort by score.
+
+- The score becomes a ghost button: "▲ 15". Clicking it adds your vote (+1), and clicking again removes it. You get one vote per comment. A voted button has `aria-pressed="true"` and the `--accent` colour.
+- At every depth, sort siblings by score, highest first. Break ties by putting the older comment first.
+- Sort when rendering. Don't reorder the stored thread, and don't change the stored `score`.
+- New replies follow the same order. A new reply has a score of 0, so it usually goes last.
+
+Examples:
+
+- At the start: Grace (15) is above Ada (12) and Alan (0). Under Ada, Mary (4, 100 minutes ago) is above Charles (4, 90 minutes ago).
+- Vote for Charles: he moves above Mary (5 against 4), and his button is accent-coloured.
+- Vote for Alan: he shows 1 and stays third.
+
+#### Hints
+1. Your votes are a separate `Set` of comment ids, like `collapsed`. The score you show is `comment.score + (voted.has(comment.id) ? 1 : 0)`, so the data never changes.
+2. Sort a copy in `CommentList`: `[...comments].sort(...)`. `Array.prototype.sort` sorts in place, and sorting the props array would change state during render.
+3. The comparator compares shown scores first, then times: `scoreOf(b) - scoreOf(a) || a.createdAt - b.createdAt`.
+
+#### Model answer
+```tsx
+// src/Thread.tsx
+import { useState } from "react";
+import { type Comment, timeAgo } from "./data";
+import { Avatar, Button } from "./ui";
+
+interface Controls {
+  collapsed: ReadonlySet<string>;
+  toggle: (id: string) => void;
+  replyingTo: string | null;
+  setReplyingTo: (id: string | null) => void;
+  post: (parentId: string, body: string) => void;
+  voted: ReadonlySet<string>;
+  toggleVote: (id: string) => void;
+}
+
+function countReplies(comment: Comment): number {
+  return comment.replies.reduce((total, reply) => total + 1 + countReplies(reply), 0);
+}
+
+function addReply(comments: Comment[], parentId: string, reply: Comment): Comment[] {
+  return comments.map((comment) =>
+    comment.id === parentId
+      ? { ...comment, replies: [...comment.replies, reply] }
+      : { ...comment, replies: addReply(comment.replies, parentId, reply) },
+  );
+}
+
+function toggleIn(set: ReadonlySet<string>, id: string): ReadonlySet<string> {
+  const next = new Set(set);
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  return next;
+}
+
+export function Thread({ initial }: { initial: Comment[] }) {
+  const [comments, setComments] = useState(initial);
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+  const [voted, setVoted] = useState<ReadonlySet<string>>(new Set());
+
+  function post(parentId: string, body: string) {
+    const reply: Comment = {
+      id: crypto.randomUUID(),
+      author: "You",
+      body,
+      createdAt: Date.now(),
+      score: 0,
+      replies: [],
+    };
+    setComments((comments) => addReply(comments, parentId, reply));
+    setCollapsed((prev) => (prev.has(parentId) ? toggleIn(prev, parentId) : prev));
+    setReplyingTo(null);
+  }
+
+  return (
+    <CommentList
+      comments={comments}
+      controls={{
+        collapsed,
+        toggle: (id) => setCollapsed((prev) => toggleIn(prev, id)),
+        replyingTo,
+        setReplyingTo,
+        post,
+        voted,
+        toggleVote: (id) => setVoted((prev) => toggleIn(prev, id)),
+      }}
+    />
+  );
+}
+
+function CommentList({ comments, controls }: { comments: Comment[]; controls: Controls }) {
+  const scoreOf = (comment: Comment) => comment.score + (controls.voted.has(comment.id) ? 1 : 0);
+  const sorted = [...comments].sort((a, b) => scoreOf(b) - scoreOf(a) || a.createdAt - b.createdAt);
+
+  return (
+    <ul className="comments">
+      {sorted.map((comment) => (
+        <li key={comment.id}>
+          <CommentView comment={comment} score={scoreOf(comment)} controls={controls} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CommentView(props: { comment: Comment; score: number; controls: Controls }) {
+  const { comment, score, controls } = props;
+  const replyCount = countReplies(comment);
+  const isOpen = !controls.collapsed.has(comment.id);
+  const hasVoted = controls.voted.has(comment.id);
+  const noun = replyCount === 1 ? "reply" : "replies";
+
+  return (
+    <>
+      <article className="comment">
+        <Avatar name={comment.author} />
+        <div className="comment-main">
+          <p className="meta">
+            <span className="author">{comment.author}</span> ·{" "}
+            <time dateTime={new Date(comment.createdAt).toISOString()}>{timeAgo(comment.createdAt)}</time>
+          </p>
+          <p className="body">{comment.body}</p>
+          <div className="actions">
+            <Button
+              variant="ghost"
+              className={hasVoted ? "voted" : ""}
+              aria-pressed={hasVoted}
+              aria-label={`Upvote, ${score} points`}
+              onClick={() => controls.toggleVote(comment.id)}
+            >
+              ▲ {score}
+            </Button>
+            <Button variant="ghost" onClick={() => controls.setReplyingTo(comment.id)}>
+              Reply
+            </Button>
+            {replyCount > 0 && (
+              <Button variant="ghost" aria-expanded={isOpen} onClick={() => controls.toggle(comment.id)}>
+                {isOpen ? "Hide" : "Show"} {replyCount} {noun}
+              </Button>
+            )}
+          </div>
+          {controls.replyingTo === comment.id && (
+            <ReplyBox
+              author={comment.author}
+              onPost={(body) => controls.post(comment.id, body)}
+              onCancel={() => controls.setReplyingTo(null)}
+            />
+          )}
+        </div>
+      </article>
+      {replyCount > 0 && isOpen && (
+        <div className="replies">
+          <CommentList comments={comment.replies} controls={controls} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function ReplyBox(props: { author: string; onPost: (body: string) => void; onCancel: () => void }) {
+  const [body, setBody] = useState("");
+  const text = body.trim();
+
+  return (
+    <form
+      className="reply-box"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (text) props.onPost(text);
+      }}
+    >
+      <textarea
+        className="input"
+        rows={3}
+        aria-label={`Reply to ${props.author}`}
+        autoFocus
+        value={body}
+        onChange={(event) => setBody(event.target.value)}
+      />
+      <div className="reply-actions">
+        <Button type="submit" disabled={!text}>
+          Post reply
+        </Button>
+        <Button variant="ghost" onClick={props.onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </form>
+  );
+}
+```
+
+Add to `styles.css`, and remove the now-unused `.score` rule:
+
+```css
+.actions .voted { color: var(--accent); }
+```
+
+Votes are a set of ids, and the score you see is derived: `comment.score` from the server, plus 1 if you voted. The stored thread never changes, so removing a vote can't drift. A server would also keep "the count" and "did I vote" apart.
+
+The order is derived too. Each `CommentList` sorts a copy of its own siblings on every render, so sorting applies at every depth with no extra code. New replies take their place on the next render. `sort` changes the array it's called on, so `[...comments]` matters. Sorting `comments` itself would change state during render.
+
+The comparator uses the shown score, so a vote moves a comment straight away. That can make a comment jump away from under the mouse. Many products sort once on load and then keep the order until the next refresh. That's a good trade-off to raise if the interviewer asks what you'd change.
+
+The three set toggles now share `toggleIn`. That's a real duplication removed, not an abstraction added early. `aria-pressed` makes the vote a toggle button for screen readers, and `aria-label` gives it a name that's clearer than "▲ 15".
+
+---

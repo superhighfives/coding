@@ -123,6 +123,7 @@ export async function submit(
 	});
 	const feedback = await d.grade({
 		title: question.title,
+		kind: question.kind,
 		intro: question.intro,
 		levels: question.levels,
 		level,

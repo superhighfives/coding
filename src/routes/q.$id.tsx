@@ -175,7 +175,7 @@ function LevelSection(props: {
 				</ol>
 			)}
 
-			{current && latest && <FeedbackCard attempt={latest} />}
+			{current && latest && <FeedbackCard attempt={latest} kind={q.kind} />}
 			{current && q.run && (
 				<Workspace
 					runId={q.run.id}
@@ -298,7 +298,13 @@ function Workspace({
 	);
 }
 
-function FeedbackCard({ attempt: a }: { attempt: AttemptRow }) {
+function FeedbackCard({
+	attempt: a,
+	kind,
+}: {
+	attempt: AttemptRow;
+	kind: string;
+}) {
 	const f = a.feedback;
 	return (
 		<div className="mt-6 rounded-lg border border-zinc-200 p-5 text-sm dark:border-zinc-800">
@@ -313,7 +319,10 @@ function FeedbackCard({ attempt: a }: { attempt: AttemptRow }) {
 			</p>
 			<FeedbackList title="What works" items={f.works} />
 			<FeedbackList title="Bugs, edge cases, design" items={f.issues} />
-			<FeedbackBlock title="Complexity" text={f.complexity} />
+			<FeedbackBlock
+				title={kind === "UI" ? "State and rendering" : "Complexity"}
+				text={f.complexity}
+			/>
 			<FeedbackBlock title="Going further" text={f.goingFurther} />
 			{a.score < 3 && (
 				<p className="mt-4 font-mono text-xs text-zinc-500">
@@ -383,7 +392,7 @@ function History({ attempts, q }: { attempts: AttemptRow[]; q: QuestionView }) {
 								<pre className="overflow-x-auto rounded bg-zinc-50 p-3 font-mono text-[13px] leading-6 dark:bg-zinc-900">
 									{a.answer}
 								</pre>
-								<FeedbackCard attempt={a} />
+								<FeedbackCard attempt={a} kind={q.kind} />
 							</div>
 						</details>
 					</li>
