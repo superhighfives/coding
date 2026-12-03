@@ -4,7 +4,7 @@ import {
 	notFound,
 	useRouter,
 } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { clearDraft, Editor } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
 import { Markdown } from "#/components/markdown";
@@ -20,6 +20,10 @@ import {
 	submitAnswer,
 	type VisibleLevel,
 } from "#/lib/api";
+
+/** Interview mode: the length of a typical front-end screen. */
+const INTERVIEW_MINUTES = 45;
+const interviewKey = (runId: number) => `coding:interview:${runId}`;
 
 export const Route = createFileRoute("/q/$id")({
 	loader: async ({ params }) => {
@@ -44,10 +48,31 @@ function QuestionPage() {
 	const router = useRouter();
 	const run = q.run;
 	const active = run?.status === "active";
+	const runId = run?.id;
+	const [interviewStartedAt, setInterviewStartedAt] = useState<number | null>(
+		null,
+	);
+
+	// localStorage only exists in the browser, so read it after hydration.
+	useEffect(() => {
+		const saved = runId ? localStorage.getItem(interviewKey(runId)) : null;
+		setInterviewStartedAt(saved ? Number(saved) : null);
+	}, [runId]);
 
 	async function start() {
 		await startQuestion({ data: q.id });
 		router.invalidate();
+	}
+
+	function startInterview(id: number) {
+		const now = Date.now();
+		localStorage.setItem(interviewKey(id), String(now));
+		setInterviewStartedAt(now);
+	}
+
+	function endInterview(id: number) {
+		localStorage.removeItem(interviewKey(id));
+		setInterviewStartedAt(null);
 	}
 
 	return (
@@ -121,11 +146,20 @@ function QuestionPage() {
 				</section>
 			)}
 
+			{active && run && (
+				<InterviewBar
+					startedAt={interviewStartedAt}
+					onStart={() => startInterview(run.id)}
+					onEnd={() => endInterview(run.id)}
+				/>
+			)}
+
 			{q.levels.map((l) => (
 				<LevelSection
 					key={l.n}
 					level={l}
 					q={q}
+					interview={active && interviewStartedAt !== null}
 					current={active && run?.level === l.n}
 					attempts={q.attempts.filter(
 						(a) => a.runId === run?.id && a.level === l.n,
@@ -138,9 +172,54 @@ function QuestionPage() {
 	);
 }
 
+function InterviewBar(props: {
+	startedAt: number | null;
+	onStart: () => void;
+	onEnd: () => void;
+}) {
+	if (props.startedAt === null) {
+		return (
+			<section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-zinc-300 p-4 dark:border-zinc-700">
+				<p className="text-sm text-zinc-500">
+					Practise it like the screen: {INTERVIEW_MINUTES} minutes on the clock,
+					with no hints, primer, starter, walkthrough or tutor.
+				</p>
+				<Button onClick={props.onStart}>Start interview mode</Button>
+			</section>
+		);
+	}
+	return (
+		<section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+			<Countdown startedAt={props.startedAt} />
+			<Button onClick={props.onEnd}>End interview mode</Button>
+		</section>
+	);
+}
+
+function Countdown({ startedAt }: { startedAt: number }) {
+	const [now, setNow] = useState(() => Date.now());
+
+	useEffect(() => {
+		const timer = setInterval(() => setNow(Date.now()), 1000);
+		return () => clearInterval(timer);
+	}, []);
+
+	const left = startedAt + INTERVIEW_MINUTES * 60_000 - now;
+	const seconds = Math.floor(Math.abs(left) / 1000);
+	const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+	return left >= 0 ? (
+		<span className="font-mono text-sm">Interview mode · {clock} left</span>
+	) : (
+		<span className="font-mono text-sm text-amber-600">
+			Time's up · {clock} over
+		</span>
+	);
+}
+
 function LevelSection(props: {
 	level: VisibleLevel;
 	q: QuestionView;
+	interview: boolean;
 	current: boolean;
 	attempts: AttemptRow[];
 }) {
@@ -181,6 +260,7 @@ function LevelSection(props: {
 					runId={q.run.id}
 					level={l}
 					q={q}
+					interview={props.interview}
 					key={`${q.run.id}-${l.n}`}
 				/>
 			)}
@@ -206,10 +286,12 @@ function Workspace({
 	runId,
 	level,
 	q,
+	interview,
 }: {
 	runId: number;
 	level: VisibleLevel;
 	q: QuestionView;
+	interview: boolean;
 }) {
 	const router = useRouter();
 	const [text, setText] = useState("");
@@ -242,7 +324,7 @@ function Workspace({
 
 	return (
 		<div className="mt-6 space-y-3">
-			{q.learning && (
+			{q.learning && !interview && (
 				<LearnPanel
 					runId={runId}
 					tier={q.tier}
@@ -269,24 +351,30 @@ function Workspace({
 				>
 					{busy === "grading" ? "Reviewing…" : "Submit ⌘↵"}
 				</Button>
-				<Button
-					onClick={() => act("other", () => showHint({ data: { runId } }))}
-					disabled={!!busy || hintsLeft <= 0}
-				>
-					Hint{hintsLeft > 0 ? ` (${hintsLeft} left)` : "s used"}
-				</Button>
-				<Button
-					onClick={() => act("other", () => showAnswer({ data: { runId } }))}
-					disabled={!!busy || !!level.answer}
-				>
-					Show answer
-				</Button>
-				<Button
-					onClick={() => act("other", () => skipLevel({ data: { runId } }))}
-					disabled={!!busy}
-				>
-					Skip level
-				</Button>
+				{!interview && (
+					<>
+						<Button
+							onClick={() => act("other", () => showHint({ data: { runId } }))}
+							disabled={!!busy || hintsLeft <= 0}
+						>
+							Hint{hintsLeft > 0 ? ` (${hintsLeft} left)` : "s used"}
+						</Button>
+						<Button
+							onClick={() =>
+								act("other", () => showAnswer({ data: { runId } }))
+							}
+							disabled={!!busy || !!level.answer}
+						>
+							Show answer
+						</Button>
+						<Button
+							onClick={() => act("other", () => skipLevel({ data: { runId } }))}
+							disabled={!!busy}
+						>
+							Skip level
+						</Button>
+					</>
+				)}
 				{error && (
 					<span className="font-mono text-xs text-red-600">{error}</span>
 				)}

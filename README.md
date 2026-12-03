@@ -98,6 +98,7 @@ Each piece lists the questions that use its skill, with your best score. Each qu
 - **Order:** every question once, easiest first. After that the ones you scored lowest on come back, starting again from level 1. A question's score is the average across its levels, with levels you didn't reach counting as 0.
 - **Questions stack up:** a new one arrives every morning whether or not you've finished the last. Each thread routes to its own question, so you can work on several at once.
 - **Web view** (behind Cloudflare Access): the latest question, the whole bank with your best scores, a TypeScript editor with the training wheels alongside (primer, starter, walkthrough, tutor), hints, skip and the model answer, and every past attempt. It also shows how far the help has faded for each skill. "Email me one now" sends one on demand.
+- **Interview mode** (web view): practise a question like a timed screen. It starts a 45-minute clock and hides every kind of help (primer, starter, walkthrough, tutor, hints, the model answer and skip) until you end it. The clock is kept in your browser per run, so a reload doesn't reset it.
 
 It's built with TanStack Start on Cloudflare Workers, D1 with Drizzle, Cloudflare Email Sending (outbound) and Email Routing (inbound), and the Claude API (`claude-sonnet-5-5`, structured output) for feedback. Tooling is Bun, Biome, Vite, Tailwind and Vitest.
 
