@@ -78,6 +78,8 @@ export function TicketEditor(props: {
 	const [active, setActive] = useState("src/App.tsx");
 	const latest = useRef(props);
 	latest.current = props;
+	const section = useRef<HTMLElement>(null);
+	useSnapIntoView(section);
 
 	// localStorage only exists in the browser, so read it after hydration.
 	useEffect(() => {
@@ -131,6 +133,7 @@ export function TicketEditor(props: {
 		// On a wide screen the workspace breaks out of the page column to the
 		// width and height of the window, like an IDE.
 		<section
+			ref={section}
 			aria-label="Workspace"
 			className="mt-10 border-t-2 border-zinc-300 pt-5 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col lg:pb-5 dark:border-zinc-700"
 		>
@@ -203,6 +206,35 @@ export function TicketEditor(props: {
 			<div className="mt-3">{props.children}</div>
 		</section>
 	);
+}
+
+/**
+ * On a wide screen the workspace is as tall as the window. When scrolling stops
+ * with it nearly in view, this scrolls it the rest of the way. CSS scroll snap
+ * can't: at the bottom of the page the browser keeps the end of the page.
+ */
+function useSnapIntoView(ref: React.RefObject<HTMLElement | null>) {
+	useEffect(() => {
+		const wide = window.matchMedia("(width >= 64rem)");
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		function settle() {
+			const top = ref.current?.getBoundingClientRect().top;
+			if (top === undefined || !wide.matches) return;
+			if (Math.abs(top) > 1 && Math.abs(top) < window.innerHeight / 4) {
+				window.scrollBy({ top, behavior: reduce.matches ? "auto" : "smooth" });
+			}
+		}
+		function onScroll() {
+			clearTimeout(timer);
+			timer = setTimeout(settle, 150);
+		}
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => {
+			clearTimeout(timer);
+			window.removeEventListener("scroll", onScroll);
+		};
+	}, [ref]);
 }
 
 function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
