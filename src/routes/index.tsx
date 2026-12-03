@@ -32,8 +32,6 @@ function Home() {
 			a.id.localeCompare(b.id, undefined, { numeric: true }),
 	);
 	const inProgress = bank.filter((q) => q.active);
-	const tickets = sorted.filter((q) => q.kind === "UI");
-	const rest = sorted.filter((q) => q.kind !== "UI");
 
 	return (
 		<main className="space-y-12">
@@ -150,26 +148,44 @@ function Home() {
 				</ul>
 			</section>
 
-			<section>
-				<Label>
-					Front-end tickets · {attempted(tickets)}/{tickets.length} attempted
-				</Label>
-				<p className="mb-3 max-w-prose text-sm text-zinc-500">
-					A small React codebase, a mockup and a feature to build, like a
-					front-end screen. Try one in interview mode.
-				</p>
-				<BankTable rows={tickets} />
-			</section>
-
-			<section>
-				<Label>
-					Bank · {attempted(rest)}/{rest.length} attempted
-				</Label>
-				<BankTable rows={rest} />
-			</section>
+			{GROUPS.map((g) => {
+				const rows = sorted.filter((q) => q.kind === g.kind);
+				if (!rows.length) return null;
+				return (
+					<section key={g.kind}>
+						<Label>
+							{g.title} · {attempted(rows)}/{rows.length} attempted
+						</Label>
+						<p className="mb-3 max-w-prose text-sm text-zinc-500">{g.blurb}</p>
+						<BankTable rows={rows} />
+					</section>
+				);
+			})}
 		</main>
 	);
 }
+
+/** The bank, one section per kind of question. */
+const GROUPS = [
+	{
+		kind: "UI",
+		title: "React",
+		blurb:
+			"A small React codebase, a mockup and a feature to build, like a front-end screen. Try one in interview mode.",
+	},
+	{
+		kind: "Classic",
+		title: "Classic",
+		blurb:
+			"Algorithm problems, with worked examples and a time and space complexity to aim for.",
+	},
+	{
+		kind: "Build",
+		title: "Build",
+		blurb:
+			"Build a small system, such as a key-value store or a rate limiter, a level at a time. Each level extends the last.",
+	},
+] as const;
 
 function attempted(rows: BankRow[]) {
 	return rows.filter((q) => q.best !== null).length;

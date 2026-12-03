@@ -90,8 +90,17 @@ function QuestionPage() {
 		setInterviewStartedAt(null);
 	}
 
+	// On a wide screen a ticket's workspace fills the window. When nothing comes
+	// after it, drop the layout's bottom padding so the page ends with it.
+	const currentLevel = q.levels.find((l) => l.n === run?.level);
+	const endsWithWorkspace =
+		active &&
+		q.kind === "UI" &&
+		!currentLevel?.answer &&
+		q.attempts.length === 0;
+
 	return (
-		<main className="space-y-10">
+		<main className={`space-y-10 ${endsWithWorkspace ? "lg:-mb-24" : ""}`}>
 			<header>
 				<p className="font-mono text-xs text-zinc-400">{q.id}</p>
 				<h1 className="mt-1 font-mono text-2xl font-medium tracking-tight">
