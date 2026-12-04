@@ -55,6 +55,7 @@ export async function upcoming(d: Store, count: number): Promise<string[]> {
 			id: questions.id,
 			num: questions.num,
 			difficulty: questions.difficulty,
+			kind: questions.kind,
 		})
 		.from(questions);
 	const history = (

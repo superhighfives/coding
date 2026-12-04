@@ -33,6 +33,19 @@ describe("pickNext", () => {
 		).toBe("Q65");
 	});
 
+	it("picks only the focus kind while one is free", () => {
+		const focused: PickerQuestion[] = [
+			...bank,
+			{ id: "Q09", num: 9, difficulty: "Hard", kind: "UI" },
+		];
+		expect(pickNext(focused, [], "UI")).toBe("Q09");
+		expect(pickNext(focused, [run("Q09", 5, 1)], "UI")).toBe("Q09");
+		expect(pickNext(focused, [run("Q09", null, 1, "active")], "UI")).toBe(
+			"Q02",
+		);
+		expect(pickNext(focused, [], null)).toBe("Q02");
+	});
+
 	it("then brings back the lowest best score", () => {
 		const history = [
 			run("Q01", 4, 1),

@@ -1,5 +1,6 @@
 import { Maximize2, Plus, RotateCw, Trash2, X } from "lucide-react";
 import {
+	Fragment,
 	type ReactNode,
 	type RefObject,
 	useCallback,
@@ -7,6 +8,8 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { getMockup } from "#/lib/api";
+import type { InspectMessage, InspectToggle } from "#/lib/inspect";
 import type { PreviewMessage } from "#/lib/preview";
 import { changedFiles, type Files, serializeFiles } from "#/lib/ticket-files";
 import { Editor } from "./editor";
@@ -240,7 +243,7 @@ export function TicketEditor(props: {
 						</button>
 					)}
 				</div>
-				<Preview files={files} />
+				<Preview files={files} runId={runId} level={level} />
 			</div>
 			<div className="mt-3">{props.children}</div>
 		</section>
@@ -368,7 +371,20 @@ function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
 
 type LogLine = { id: number; level: PreviewMessage["level"]; text: string };
 
-function Preview({ files }: { files: Files }) {
+/**
+ * The right-hand column: the live preview of your code, or the level's mockup
+ * to build towards.
+ */
+function Preview({
+	files,
+	runId,
+	level,
+}: {
+	files: Files;
+	runId: number;
+	level: number;
+}) {
+	const [view, setView] = useState<"preview" | "mockup">("preview");
 	const frame = useRef<HTMLIFrameElement>(null);
 	const [html, setHtml] = useState<string | null>(null);
 	const [buildError, setBuildError] = useState<string | null>(null);
@@ -423,8 +439,30 @@ function Preview({ files }: { files: Files }) {
 	return (
 		<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
 			<div className="flex items-center justify-between font-mono text-xs text-zinc-500">
-				<span>Preview · React dev build, StrictMode</span>
+				<div className="flex items-center gap-1">
+					{(["preview", "mockup"] as const).map((v) => (
+						<button
+							key={v}
+							type="button"
+							aria-pressed={view === v}
+							onClick={() => setView(v)}
+							className={`rounded px-2 py-1 capitalize ${
+								view === v
+									? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+									: "hover:text-zinc-900 dark:hover:text-zinc-100"
+							}`}
+						>
+							{v}
+						</button>
+					))}
+					<span className="ml-2 hidden xl:inline">
+						{view === "preview"
+							? "React dev build, StrictMode"
+							: "Click to inspect, like Figma"}
+					</span>
+				</div>
 				<button
+					hidden={view !== "preview"}
 					type="button"
 					onClick={() => {
 						setLogs([]);
@@ -436,12 +474,16 @@ function Preview({ files }: { files: Files }) {
 					Reload
 				</button>
 			</div>
-			{buildError && (
+			{view === "mockup" && <Mockup key={`${runId}-${level}`} runId={runId} />}
+			{view === "preview" && buildError && (
 				<pre className="overflow-x-auto whitespace-pre-wrap rounded-md border border-red-300 bg-red-50 p-3 font-mono text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
 					{buildError}
 				</pre>
 			)}
-			<div className="h-[24rem] overflow-hidden rounded-md border border-zinc-200 bg-white lg:h-auto lg:min-h-0 lg:flex-1 dark:border-zinc-800">
+			<div
+				hidden={view !== "preview"}
+				className="h-[24rem] overflow-hidden rounded-md border border-zinc-200 bg-white lg:h-auto lg:min-h-0 lg:flex-1 dark:border-zinc-800"
+			>
 				{html ? (
 					<iframe
 						key={reloads}
@@ -454,7 +496,10 @@ function Preview({ files }: { files: Files }) {
 					<p className="p-4 font-mono text-xs text-zinc-400">Building…</p>
 				)}
 			</div>
-			<div className="flex min-h-0 flex-col rounded-md border border-zinc-200 dark:border-zinc-800">
+			<div
+				hidden={view !== "preview"}
+				className="flex min-h-0 flex-col rounded-md border border-zinc-200 dark:border-zinc-800"
+			>
 				<div className="flex items-center justify-between border-b border-zinc-200 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:border-zinc-800">
 					<span>
 						Console
@@ -488,5 +533,123 @@ function Preview({ files }: { files: Files }) {
 				</ol>
 			</div>
 		</div>
+	);
+}
+
+/**
+ * The level's mockup: the model answer, rendered with an inspector. Like a
+ * Figma frame, it shows what to build, not how.
+ */
+function Mockup({ runId }: { runId: number }) {
+	const frame = useRef<HTMLIFrameElement>(null);
+	const [html, setHtml] = useState<string | null>(null);
+	const [failed, setFailed] = useState(false);
+	const [inspecting, setInspecting] = useState(true);
+	const [picked, setPicked] = useState<InspectMessage | null>(null);
+
+	useEffect(() => {
+		let cancelled = false;
+		(async () => {
+			const files = await getMockup({ data: { runId } });
+			const [{ buildPreview }, { withInspector }] = await Promise.all([
+				import("#/lib/preview"),
+				import("#/lib/inspect"),
+			]);
+			if (cancelled) return;
+			const build = files ? buildPreview(files) : null;
+			if (build?.ok) setHtml(withInspector(build.html));
+			else setFailed(true);
+		})().catch(() => !cancelled && setFailed(true));
+		return () => {
+			cancelled = true;
+		};
+	}, [runId]);
+
+	useEffect(() => {
+		function onMessage(e: MessageEvent) {
+			const data = e.data as InspectMessage | undefined;
+			if (
+				e.source === frame.current?.contentWindow &&
+				data?.source === "coding-inspect"
+			)
+				setPicked(data);
+		}
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
+	}, []);
+
+	function toggle() {
+		const on = !inspecting;
+		setInspecting(on);
+		const message: InspectToggle = { source: "coding-inspect-toggle", on };
+		frame.current?.contentWindow?.postMessage(message, "*");
+	}
+
+	return (
+		<>
+			<div className="h-[24rem] overflow-hidden rounded-md border border-zinc-200 bg-white lg:h-auto lg:min-h-0 lg:flex-1 dark:border-zinc-800">
+				{html ? (
+					<iframe
+						ref={frame}
+						title="Mockup"
+						srcDoc={html}
+						className="h-full w-full"
+					/>
+				) : (
+					<p className="p-4 font-mono text-xs text-zinc-400">
+						{failed ? "The mockup didn't load." : "Loading the mockup…"}
+					</p>
+				)}
+			</div>
+			<div className="flex min-h-0 flex-col rounded-md border border-zinc-200 dark:border-zinc-800">
+				<div className="flex items-center justify-between border-b border-zinc-200 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:border-zinc-800">
+					<span>
+						Inspect
+						{picked && (
+							<span className="ml-2 normal-case tracking-normal text-zinc-600 dark:text-zinc-300">
+								{picked.name} · {picked.size}
+							</span>
+						)}
+					</span>
+					<button
+						type="button"
+						onClick={toggle}
+						className="uppercase hover:text-zinc-900 dark:hover:text-zinc-100"
+						title={
+							inspecting
+								? "Let clicks through, to try hover and selected states"
+								: "Click elements to inspect them"
+						}
+					>
+						{inspecting ? "Interact" : "Inspect"}
+					</button>
+				</div>
+				<div className="h-[10rem] overflow-auto px-3 py-1 font-mono text-xs">
+					{picked ? (
+						<dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1">
+							{picked.styles.map((row) => (
+								<Fragment key={row.label}>
+									<dt className="text-zinc-400">{row.label}</dt>
+									<dd>
+										{row.token && (
+											<span className="mr-2 text-sky-600 dark:text-sky-400">
+												{row.token}
+											</span>
+										)}
+										<span className="text-zinc-500">{row.value}</span>
+									</dd>
+								</Fragment>
+							))}
+						</dl>
+					) : (
+						<p className="py-1 text-zinc-400">
+							{inspecting
+								? "Click an element to see its styles. Then hover another to measure the distance between them."
+								: "Interacting: clicks go to the mockup. Turn Inspect back on to measure."}
+						</p>
+					)}
+				</div>
+			</div>
+		</>
 	);
 }

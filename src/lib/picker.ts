@@ -1,4 +1,4 @@
-import type { Difficulty } from "#/db/schema";
+import type { Difficulty, Kind } from "#/db/schema";
 import { difficultyRank } from "./questions-md";
 
 /**
@@ -10,12 +10,19 @@ import { difficultyRank } from "./questions-md";
  *
  * Questions with a run still in progress are skipped, so you never get the
  * same question twice at once.
+ *
+ * While FOCUS is set, only questions of that kind are picked, by the same
+ * rules, until none is free. Set it to null to use the whole bank again.
  */
+
+/** UI tickets, to prepare for a UI mock-up interview. */
+export const FOCUS: Kind | null = "UI";
 
 export interface PickerQuestion {
 	id: string;
 	num: number;
 	difficulty: Difficulty;
+	kind?: Kind;
 }
 
 export interface PickerRun {
@@ -28,6 +35,7 @@ export interface PickerRun {
 export function pickNext(
 	bank: PickerQuestion[],
 	history: PickerRun[],
+	focus: Kind | null = FOCUS,
 ): string | null {
 	const active = new Set(
 		history.filter((r) => r.status === "active").map((r) => r.questionId),
@@ -39,7 +47,9 @@ export function pickNext(
 		byQuestion.set(r.questionId, list);
 	}
 
-	const candidates = bank.filter((q) => !active.has(q.id));
+	const free = bank.filter((q) => !active.has(q.id));
+	const focused = free.filter((q) => q.kind === focus);
+	const candidates = focused.length ? focused : free;
 	if (candidates.length === 0) return null;
 
 	const unseen = candidates

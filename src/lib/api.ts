@@ -37,6 +37,7 @@ import {
 	startRun,
 	submit,
 } from "./runs";
+import { stageFiles } from "./ticket-files";
 
 /**
  * Server functions behind the web view. Every one goes through `access`, which
@@ -421,6 +422,26 @@ export const skipLevel = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const { deps, run, question } = await activeRun(data.runId);
 		return { outcome: await advance(deps, run, question) };
+	});
+
+/**
+ * The mockup for a UI ticket's current level: the codebase with every model
+ * answer up to and including this level applied. The page renders it, the way
+ * an interview gives you a Figma frame. It holds the model answer's code, so
+ * the page never shows it as text.
+ */
+export const getMockup = createServerFn({ method: "GET" })
+	.middleware([access])
+	.validator((d: unknown) => RunInput.parse(d))
+	.handler(async ({ data }) => {
+		const found = await loadRun(appDeps(), { id: data.runId });
+		if (found?.question.kind !== "UI") return null;
+		const { run, question } = found;
+		const upTo = run.status === "done" ? question.levels.length : run.level;
+		return stageFiles(
+			question.intro,
+			question.levels.slice(0, upTo).map((l) => l.answer),
+		);
 	});
 
 export const emailMeOne = createServerFn({ method: "POST" })
