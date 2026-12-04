@@ -76,6 +76,8 @@ export function TicketEditor(props: {
 	onAnswer: (answer: string) => void;
 	onSubmit: () => void;
 	disabled: boolean;
+	/** Names the level, so it's still visible in focus mode. */
+	title: string;
 	/** The level's actions, shown under the editor and preview. */
 	children: ReactNode;
 }) {
@@ -144,6 +146,26 @@ export function TicketEditor(props: {
 			aria-label="Workspace"
 			className="mt-10 border-t-2 border-zinc-300 pt-5 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col lg:pb-5 dark:border-zinc-700"
 		>
+			<div className="mb-2 flex items-center justify-between gap-3 font-mono text-xs text-zinc-500">
+				<span>Editor · {props.title}</span>
+				<button
+					type="button"
+					onClick={focus.locked ? focus.exit : focus.enter}
+					className="hidden items-center gap-1.5 rounded px-2 py-1 text-zinc-500 hover:text-zinc-900 lg:inline-flex dark:hover:text-zinc-100"
+					title={
+						focus.locked
+							? "Give scrolling back to the page (Esc)"
+							: "Fill the window and stop the page scrolling"
+					}
+				>
+					{focus.locked ? (
+						<X className="size-3.5" aria-hidden />
+					) : (
+						<Maximize2 className="size-3.5" aria-hidden />
+					)}
+					{focus.locked ? "Exit focus" : "Focus"}
+				</button>
+			</div>
 			<div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
 				<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
 					<div className="flex flex-wrap items-center gap-1 font-mono text-xs">
@@ -174,23 +196,6 @@ export function TicketEditor(props: {
 							</button>
 						))}
 						<NewFile onAdd={addFile} />
-						<button
-							type="button"
-							onClick={focus.locked ? focus.exit : focus.enter}
-							className="ml-auto hidden items-center gap-1.5 rounded px-2 py-1 text-zinc-500 hover:text-zinc-900 lg:inline-flex dark:hover:text-zinc-100"
-							title={
-								focus.locked
-									? "Give scrolling back to the page (Esc)"
-									: "Fill the window and stop the page scrolling"
-							}
-						>
-							{focus.locked ? (
-								<X className="size-3.5" aria-hidden />
-							) : (
-								<Maximize2 className="size-3.5" aria-hidden />
-							)}
-							{focus.locked ? "Exit focus" : "Focus"}
-						</button>
 					</div>
 					{/* Fills the column, so the editor matches the preview's height. */}
 					<div className="relative min-h-[36rem] flex-1 lg:min-h-0">

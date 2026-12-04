@@ -487,6 +487,7 @@ function Workspace({
 					onAnswer={setText}
 					onSubmit={submit}
 					disabled={!!busy}
+					title={`Level ${level.n} · ${level.name}`}
 				>
 					{actions}
 				</TicketEditor>
