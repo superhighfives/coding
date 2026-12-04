@@ -29,7 +29,7 @@ export async function handleInbound(
 	opts: {
 		message: ForwardableEmailMessage;
 		env: InboundEnv;
-	} & Pick<DiscussDeps, "db" | "writeConcepts" | "discuss">,
+	} & Pick<DiscussDeps, "db" | "writeLesson" | "discuss">,
 ): Promise<string> {
 	const { message, db, env } = opts;
 
@@ -53,7 +53,7 @@ export async function handleInbound(
 		const sent = await sendDaily({
 			db,
 			env,
-			writeConcepts: opts.writeConcepts,
+			writeLesson: opts.writeLesson,
 		});
 		if (!sent.sent) {
 			await respond(
@@ -116,7 +116,7 @@ export async function handleInbound(
 		case "submit":
 			try {
 				const answer = await discussReply(
-					{ db, writeConcepts: opts.writeConcepts, discuss: opts.discuss },
+					{ db, writeLesson: opts.writeLesson, discuss: opts.discuss },
 					run,
 					question,
 					reply.text,

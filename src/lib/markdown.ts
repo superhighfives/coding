@@ -54,6 +54,21 @@ const marked = new Marked({
 	},
 });
 
+// Tables (a lesson's traces by hand) get borders inline, for the same reason.
+const CELL =
+	"border:1px solid #e4e4e7;padding:4px 8px;text-align:left;vertical-align:top";
+const TABLE_STYLES: [RegExp, string][] = [
+	[
+		/<table>/g,
+		'<table style="border-collapse:collapse;margin:12px 0;font-size:14px">',
+	],
+	[/<th(?=[ >])/g, `<th style="${CELL};background:#f4f4f5"`],
+	[/<td(?=[ >])/g, `<td style="${CELL}"`],
+];
+
 export function renderMarkdown(md: string): string {
-	return marked.parse(md, { async: false });
+	return TABLE_STYLES.reduce(
+		(html, [tag, styled]) => html.replace(tag, styled),
+		marked.parse(md, { async: false }),
+	);
 }

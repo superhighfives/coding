@@ -1,4 +1,5 @@
-import type { Concept, Level } from "#/db/schema";
+import type { Level } from "#/db/schema";
+import type { Lesson } from "./discuss";
 import { escapeHtml } from "./html";
 import { renderMarkdown } from "./markdown";
 
@@ -50,27 +51,31 @@ function onTheSite(q: QuestionInfo, appUrl: string): string {
 }
 
 /**
- * The daily email: the problem in a paragraph and a few questions about the
- * ideas behind it. You reply with your thinking; the code happens on the site.
+ * The daily email: a lesson on the ideas behind the problem, then a few
+ * questions to answer by reply. The code happens on the site. Without a
+ * lesson (Claude failed), the problem in a paragraph and a request for an
+ * approach.
  */
 export function questionEmail(
 	q: QuestionInfo,
 	token: string,
 	appUrl: string,
-	concepts: Concept[],
+	lesson: Lesson | null,
 ): Email {
 	const meta = `${q.topic} · ${q.difficulty}${q.levels.length > 1 ? ` · ${q.levels.length} levels` : ""}`;
 	const md = [
-		`## ${q.title}`,
+		`# ${q.title}`,
 		`_${meta}_`,
-		lead(q),
-		...(concepts.length
+		...(lesson
 			? [
-					"### Think it through",
-					concepts.map((c, i) => `${i + 1}. ${c.question}`).join("\n"),
-					"Reply with your thinking, a few sentences for each is plenty. You'll get a discussion back, not a score.",
+					lesson.body,
+					"***",
+					"## Questions for you",
+					lesson.questions.map((c, i) => `${i + 1}. ${c.question}`).join("\n"),
+					"Reply with your thinking: a few sentences each, no code. Ask about anything that didn't make sense, too. You'll get a discussion back, not a score.",
 				]
 			: [
+					lead(q),
 					"Reply with how you'd approach it, in a few sentences. You'll get a discussion back, not a score.",
 				]),
 		"***",

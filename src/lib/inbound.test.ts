@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
-import { attempts, concepts, messages, runs } from "#/db/schema";
+import { attempts, lessons, messages, runs } from "#/db/schema";
 import { SAMPLE_BANK } from "#/test/fixtures";
 import { upsertSql } from "../../scripts/seed-sql";
 import { sendDaily } from "./daily";
-import type { ConceptWriter, Discussant } from "./discuss";
+import type { Discussant, LessonWriter } from "./discuss";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { parseQuestions } from "./questions-md";
 
@@ -25,13 +25,16 @@ let proxy: Awaited<ReturnType<typeof getPlatformProxy<Cloudflare.Env>>>;
 let db: Db;
 const sent: { to?: string; subject: string; text?: string; reply: boolean }[] =
 	[];
-let conceptCalls = 0;
-const writeConcepts: ConceptWriter = async ({ title }) => {
-	conceptCalls++;
-	return [
-		{ question: `CONCEPT one for ${title}`, notes: "NOTES one" },
-		{ question: `CONCEPT two for ${title}`, notes: "NOTES two" },
-	];
+let lessonCalls = 0;
+const writeLesson: LessonWriter = async ({ title }) => {
+	lessonCalls++;
+	return {
+		body: `## The problem\n\nLESSON body for ${title}`,
+		questions: [
+			{ question: `QUESTION one for ${title}`, notes: "NOTES one" },
+			{ question: `QUESTION two for ${title}`, notes: "NOTES two" },
+		],
+	};
 };
 const discussSaw: string[][] = [];
 const discuss: Discussant = async (input) => {
@@ -113,7 +116,7 @@ function inbound(opts: {
 		},
 	} as unknown as ForwardableEmailMessage;
 	return {
-		run: () => handleInbound({ message, db, env, writeConcepts, discuss }),
+		run: () => handleInbound({ message, db, env, writeLesson, discuss }),
 		rejected: () => rejected,
 	};
 }
@@ -121,15 +124,16 @@ function inbound(opts: {
 describe("inbound replies", () => {
 	let token = "";
 
-	it("sends the easiest unseen question first, as concept questions", async () => {
-		const r = await sendDaily({ db, env, writeConcepts });
+	it("sends the easiest unseen question first, as a lesson with questions", async () => {
+		const r = await sendDaily({ db, env, writeLesson });
 		expect(r).toMatchObject({ sent: true, questionId: "PRS" });
 		if (r.sent) token = r.token;
 		expect(sent.at(-1)?.subject).toBe(`PRS · Pairs [#${token}]`);
-		expect(sent.at(-1)?.text).toContain("CONCEPT one for Pairs");
+		expect(sent.at(-1)?.text).toContain("LESSON body for Pairs");
+		expect(sent.at(-1)?.text).toContain("1. QUESTION one for Pairs");
 		expect(sent.at(-1)?.text).toContain(`${env.APP_URL}/q/PRS`);
 		expect(sent.at(-1)?.text).not.toContain("NOTES one");
-		const stored = await db.select().from(concepts);
+		const stored = await db.select().from(lessons);
 		expect(stored).toHaveLength(1);
 	});
 
@@ -168,7 +172,7 @@ describe("inbound replies", () => {
 		expect(await db.select().from(attempts)).toHaveLength(0);
 	});
 
-	it("keeps the conversation going in the thread, and reuses the questions", async () => {
+	it("keeps the conversation going in the thread, and reuses the lesson", async () => {
 		const subject = `Re: PRS · Pairs [#${token}]`;
 		expect(await inbound({ body: "stuck: why not sort?", subject }).run()).toBe(
 			"discussed",
@@ -178,7 +182,7 @@ describe("inbound replies", () => {
 			"tutor: DISCUSSION reply 1",
 			"you: why not sort?",
 		]);
-		expect(conceptCalls).toBe(1);
+		expect(lessonCalls).toBe(1);
 		const stored = await db.select().from(messages);
 		expect(stored.every((m) => m.level === 0)).toBe(true);
 	});
@@ -206,7 +210,7 @@ describe("inbound replies", () => {
 	it("`next` sends another question", async () => {
 		expect(await inbound({ body: "next" }).run()).toBe("sent CTR");
 		expect(await db.select().from(runs)).toHaveLength(2);
-		expect(conceptCalls).toBe(2);
+		expect(lessonCalls).toBe(2);
 	});
 
 	it("explains when it can't find the question", async () => {

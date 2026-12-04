@@ -5,16 +5,23 @@ import { parseQuestions } from "./questions-md";
 
 const [q] = parseQuestions(SAMPLE_BANK);
 const appUrl = "https://example.com/coding";
-const concepts = [
-	{ question: "Why a `Map` over an object?", notes: "SECRET NOTES one" },
-	{ question: "What should an unseen word return?", notes: "SECRET NOTES two" },
-];
+const lesson = {
+	body: "## The problem\n\nA `Map` keeps a count for each word.",
+	questions: [
+		{ question: "Why a `Map` over an object?", notes: "SECRET NOTES one" },
+		{
+			question: "What should an unseen word return?",
+			notes: "SECRET NOTES two",
+		},
+	],
+};
 
 describe("emails", () => {
-	it("asks about the ideas and sends you to the site for the code", () => {
-		const e = questionEmail(q, "abc234", appUrl, concepts);
+	it("teaches the ideas, asks questions, and sends you to the site for the code", () => {
+		const e = questionEmail(q, "abc234", appUrl, lesson);
 		expect(e.subject).toBe("CTR · Counter [#abc234]");
-		expect(e.text).toContain("Build a counter.");
+		expect(e.text).toContain("A `Map` keeps a count for each word.");
+		expect(e.text).toContain("## Questions for you");
 		expect(e.text).toContain("1. Why a `Map` over an object?");
 		expect(e.text).toContain("2. What should an unseen word return?");
 		expect(e.text).toContain(`[CTR · Counter](${appUrl}/q/CTR)`);
@@ -24,14 +31,15 @@ describe("emails", () => {
 		expect(e.text).not.toContain("SECRET NOTES");
 	});
 
-	it("still goes out, asking for an approach, without concept questions", () => {
-		const e = questionEmail(q, "abc234", appUrl, []);
+	it("still goes out without a lesson, with the problem and a request for an approach", () => {
+		const e = questionEmail(q, "abc234", appUrl, null);
+		expect(e.text).toContain("Build a counter.");
 		expect(e.text).toContain("how you'd approach it");
-		expect(e.text).not.toContain("Think it through");
+		expect(e.text).not.toContain("Questions for you");
 	});
 
 	it("uses level 1's first paragraph when there's no intro", () => {
-		const e = questionEmail({ ...q, intro: "" }, "abc234", appUrl, concepts);
+		const e = questionEmail({ ...q, intro: "" }, "abc234", appUrl, null);
 		expect(e.text).toContain("Implement `count(word)`.");
 	});
 

@@ -1,6 +1,6 @@
 # coding
 
-One TypeScript problem a day. The email asks about the ideas behind it, and Claude talks your thinking through in the thread. You write the code on the site, where Claude reviews it.
+One TypeScript problem a day. The email is a lesson on the ideas behind it, with a few questions at the end, and Claude talks your answers and questions through in the thread. You write the code on the site, where Claude reviews it.
 
 I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell at a house party (I am very cool) and I didn't do very well, so I wanted to brush up on my TypeScript and coding questions. This is how I'm doing it: a problem lands in my inbox every morning, I reply with how I'd think about it, then I build it on the site and get proper feedback. It's built to be self-hosted, so you can run your own.
 
@@ -10,7 +10,7 @@ I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions 
 
 ### A question arrives
 
-Every morning a question lands in your inbox: the problem in a paragraph and three questions about the ideas behind it, such as which structure fits, the trap, or a trade-off. Reply with your thinking, a few sentences each, and Claude replies in the thread like a senior engineer in a design chat: what's right, what's missing, one follow-up question, and the level where you'll put it into practice. There's no score by email. The email links to the question on the web view, which has the editor.
+Every morning a lesson lands in your inbox. It introduces the problem in plain words, explains every idea it uses from the start (what it is, where it comes from, a small example, a trace by hand, the usual mistake), and ends with a glossary and a few questions. Reply with your thinking and anything that didn't make sense, and Claude replies in the thread like a tutor: it answers your questions first, then what's right, what's missing, one follow-up question, and the level where you'll put it into practice. There's no score by email. The email links to the question on the web view, which has the editor.
 
 ![The question on the web view](docs/screenshots/question.png)
 
@@ -78,7 +78,7 @@ Each piece lists the questions that use its skill, with your best score. Each qu
 
 ## How it works
 
-- **7 AM Pacific:** a cron emails the next question from `questions/questions.md`, as a few questions about its ideas. Claude writes them the first time a question goes out, then they're kept.
+- **7 AM Pacific:** a cron emails the next question from `questions/questions.md`, as a lesson on its ideas with questions at the end. Claude writes the lesson the first time a question goes out, then it's kept.
 - **Email is for thinking:** reply with your thinking and Claude discusses it in the thread, with no score. If you send code, it says to submit it on the site and discusses the ideas in it. Reply `next` for another question. The level-by-level commands (`hint`, `step`, `answer` and so on) now point you to the site.
 - **Levels:** most questions are small builds in three or four levels: a key-value store, then add expiry, then backups. You get level 1 first. Score 3 or more and the next level comes back with your feedback, along with the model answer for the level you just did. The rest are classic one-level data structure and algorithm problems.
 - **Submit** on the site with code, pseudocode or a plan. Claude scores it from 1 to 5 with what works, bugs and edge cases, time and space complexity, and a question to take it further.
@@ -164,7 +164,7 @@ Not built yet, but where this is heading.
 | Worker entry: fetch, `scheduled`, `email` | `src/server.ts`                                                                                             |
 | Daily pick and send                       | `src/lib/daily.ts`, `src/lib/picker.ts`                                                                     |
 | Runs, levels, hints, skips                | `src/lib/runs.ts`                                                                                           |
-| Inbound replies, concept questions        | `src/lib/inbound.ts`, `src/lib/reply.ts`, `src/lib/discuss.ts`                                              |
+| Inbound replies, lessons                  | `src/lib/inbound.ts`, `src/lib/reply.ts`, `src/lib/discuss.ts`                                              |
 | Training wheels: guides, tutor, fading    | `src/lib/guide.ts`, `src/lib/tutor.ts`, `src/lib/learn.ts`, `src/lib/fading.ts`, `src/components/learn.tsx` |
 | Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output)                                           |
 | Emails                                    | `src/lib/emails.ts`, `src/lib/markdown.ts`, `src/lib/mailer.ts`                                             |
