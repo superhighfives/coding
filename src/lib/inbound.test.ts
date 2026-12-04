@@ -11,6 +11,7 @@ import { prepareNext, sendDaily } from "./daily";
 import type { Discussant, LessonWriter } from "./discuss";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { parseQuestions } from "./questions-md";
+import { getFocus, setFocus, upcoming } from "./runs";
 
 /**
  * End to end against a real (local, throwaway) D1: the daily send, then replies
@@ -123,6 +124,15 @@ function inbound(opts: {
 
 describe("inbound replies", () => {
 	let token = "";
+
+	it("sends the chosen kind first, falling back to any while none is free", async () => {
+		// The migration starts on UI, and the sample bank has none, so any kind goes.
+		expect(await getFocus({ db })).toBe("UI");
+		await setFocus({ db }, "Build");
+		expect(await upcoming({ db }, 2)).toEqual(["CTR", "PRS"]);
+		await setFocus({ db }, null);
+		expect(await upcoming({ db }, 2)).toEqual(["PRS", "CTR"]);
+	});
 
 	it("sends the easiest unseen question first, as a lesson with questions", async () => {
 		const r = await sendDaily({ db, env, writeLesson });

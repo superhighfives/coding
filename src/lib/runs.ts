@@ -1,6 +1,13 @@
 import { and, desc, eq } from "drizzle-orm";
 import type { Db } from "#/db";
-import { attempts, type Feedback, questions, runs } from "#/db/schema";
+import {
+	attempts,
+	type Feedback,
+	type Kind,
+	questions,
+	runs,
+	settings,
+} from "#/db/schema";
 import { helpLevel } from "./fading";
 import type { Grader } from "./grader";
 import { PASS_SCORE, pickNext, runScore } from "./picker";
@@ -68,9 +75,10 @@ export async function upcoming(d: Store, count: number): Promise<string[]> {
 			})
 			.from(runs)
 	).map((h) => ({ ...h, startedAt: h.startedAt.getTime() }));
+	const focus = await getFocus(d);
 	const ids: string[] = [];
 	while (ids.length < count) {
-		const id = pickNext(bank, history);
+		const id = pickNext(bank, history, focus);
 		if (!id) break;
 		ids.push(id);
 		history.push({
@@ -81,6 +89,19 @@ export async function upcoming(d: Store, count: number): Promise<string[]> {
 		});
 	}
 	return ids;
+}
+
+/** The kind of question to send, set on the home page. Null for any. */
+export async function getFocus(d: Store): Promise<Kind | null> {
+	const row = await d.db.query.settings.findFirst();
+	return row?.focus ?? null;
+}
+
+export async function setFocus(d: Store, focus: Kind | null): Promise<void> {
+	await d.db
+		.insert(settings)
+		.values({ id: 1, focus })
+		.onConflictDoUpdate({ target: settings.id, set: { focus } });
 }
 
 export async function startRun(

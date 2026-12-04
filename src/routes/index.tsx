@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button, Label, Pill, Score } from "#/components/ui";
-import { type BankRow, emailMeOne, getOverview } from "#/lib/api";
+import type { Kind } from "#/db/schema";
+import { type BankRow, chooseFocus, emailMeOne, getOverview } from "#/lib/api";
 
 export const Route = createFileRoute("/")({
 	loader: () => getOverview(),
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { today, bank, skills } = Route.useLoaderData();
+	const { today, bank, skills, focus } = Route.useLoaderData();
 	const router = useRouter();
 	const [sending, setSending] = useState<"idle" | "sending" | "sent" | "empty">(
 		"idle",
@@ -67,6 +68,7 @@ function Home() {
 				) : (
 					<p className="text-sm text-zinc-500">Nothing sent yet.</p>
 				)}
+				<FocusPicker focus={focus} />
 				<div className="mt-4 flex items-center gap-3">
 					<Button
 						variant="primary"
@@ -246,5 +248,51 @@ function BankTable({ rows }: { rows: BankRow[] }) {
 				))}
 			</tbody>
 		</table>
+	);
+}
+
+const FOCUSES: { value: Kind | null; label: string }[] = [
+	{ value: "UI", label: "UI tickets" },
+	{ value: "Build", label: "Build" },
+	{ value: "Classic", label: "Classic" },
+	{ value: null, label: "Everything" },
+];
+
+/** Which kind of question the daily email, `next` and "Email me one now" send. */
+function FocusPicker({ focus }: { focus: Kind | null }) {
+	const router = useRouter();
+	const [saving, setSaving] = useState(false);
+
+	async function choose(value: Kind | null) {
+		setSaving(true);
+		try {
+			await chooseFocus({ data: value });
+			await router.invalidate();
+		} finally {
+			setSaving(false);
+		}
+	}
+
+	return (
+		<fieldset className="mt-4 flex flex-wrap items-center gap-1 font-mono text-xs">
+			<legend className="sr-only">Kind of question to send</legend>
+			<span className="mr-2 text-zinc-500">Send me</span>
+			{FOCUSES.map((f) => (
+				<button
+					key={f.label}
+					type="button"
+					aria-pressed={focus === f.value}
+					disabled={saving}
+					onClick={() => choose(f.value)}
+					className={`rounded px-2 py-1 ${
+						focus === f.value
+							? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+							: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+					}`}
+				>
+					{f.label}
+				</button>
+			))}
+		</fieldset>
 	);
 }

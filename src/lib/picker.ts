@@ -11,12 +11,9 @@ import { difficultyRank } from "./questions-md";
  * Questions with a run still in progress are skipped, so you never get the
  * same question twice at once.
  *
- * While FOCUS is set, only questions of that kind are picked, by the same
- * rules, until none is free. Set it to null to use the whole bank again.
+ * With a focus (a kind, set on the home page), only questions of that kind
+ * are picked, by the same rules, until none is free.
  */
-
-/** UI tickets, to prepare for a UI mock-up interview. */
-export const FOCUS: Kind | null = "UI";
 
 export interface PickerQuestion {
 	id: string;
@@ -35,7 +32,7 @@ export interface PickerRun {
 export function pickNext(
 	bank: PickerQuestion[],
 	history: PickerRun[],
-	focus: Kind | null = FOCUS,
+	focus: Kind | null = null,
 ): string | null {
 	const active = new Set(
 		history.filter((r) => r.status === "active").map((r) => r.questionId),

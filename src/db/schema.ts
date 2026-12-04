@@ -119,6 +119,15 @@ export const guides = sqliteTable(
 );
 
 /**
+ * Preferences set on the site. One row, id 1, made by its migration.
+ * `focus` is the kind of question the daily email sends, or null for any.
+ */
+export const settings = sqliteTable("settings", {
+	id: integer("id").primaryKey(),
+	focus: text("focus").$type<Kind>(),
+});
+
+/**
  * The lesson in a question's daily email, written by Claude the first time
  * the question goes out, and kept: an explanation of every idea the question
  * uses, then a few questions to answer by reply.
