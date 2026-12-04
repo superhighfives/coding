@@ -24,11 +24,14 @@ An `async` function always returns a promise. Inside it, `await` pauses that fun
 
 ```ts
 async function loadUser(id: string): Promise<User> {
-  const res = await fetch(`/api/users/${id}`);
+  const res = await fetch(`/api/users/${encodeURIComponent(id)}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
 ```
+
+> [!WARNING]
+> **Encode values that you put in a URL.** If `id` comes from a user or another system, a value such as `"1/../../admin"` or `"1?role=admin"` changes which URL you call. `encodeURIComponent` escapes `/`, `?`, `#` and `&`, so the value can't add path segments or a query. The server must still check that the caller can see that user.
 
 Only the `async` function pauses. The rest of the program carries on while it waits.
 

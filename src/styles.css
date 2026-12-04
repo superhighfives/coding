@@ -32,6 +32,10 @@ html.workspace-locked {
 	@apply prose-pre:rounded-md prose-pre:border prose-pre:border-zinc-200 prose-pre:bg-zinc-50 prose-pre:text-zinc-900 prose-pre:text-[13px] prose-pre:leading-6;
 	@apply dark:prose-pre:border-zinc-800 dark:prose-pre:bg-zinc-900 dark:prose-pre:text-zinc-100;
 }
+.md .callout-warning {
+	@apply my-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100;
+	@apply prose-p:my-2 prose-strong:text-inherit prose-code:text-inherit;
+}
 .md :not(pre) > code {
 	@apply rounded bg-zinc-100 px-1 py-0.5 dark:bg-zinc-800;
 }

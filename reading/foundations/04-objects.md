@@ -79,8 +79,11 @@ Object.fromEntries([["a", 1], ["b", 2]]); // { a: 1, b: 2 }
 ## Watch out for
 
 - Spread is shallow. `{ ...book }` still shares `book.tags`. Change it with `{ ...book, tags: [...book.tags, "classic"] }`.
-- Objects as lookups have traps: keys are always strings, `"constructor"` already exists on every object, and integer-like keys get reordered. Use a `Map` for counting and lookups.
+- Objects as lookups have traps: keys are always strings, and integer-like keys get reordered. Use a `Map` for counting and lookups.
 - `obj.key` and `obj["key"]` are the same thing. `obj[key]` uses the variable's value.
+
+> [!WARNING]
+> **Be careful with keys you don't control.** Every object already has keys such as `constructor`, and `__proto__` sets the object's prototype instead of adding a key. With keys from users, URLs or JSON, `counts[key]` can read a function or ignore a write. In a hand-written deep merge, the same keys can change `Object.prototype` for the whole program (prototype pollution). Use a `Map`, or `Object.create(null)` if you need a plain object.
 
 ## Try it
 

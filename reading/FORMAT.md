@@ -43,5 +43,6 @@ A small exercise that isn't one of the questions.
 - **In short:** required. Shows on the index.
 - Use examples that aren't the questions, so reading never gives an answer away.
 - Keep the blank lines around the content inside `<details>`, or the Markdown in it won't render.
+- When an example is risky with untrusted input, add a warning banner after it: a quote that starts with `[!WARNING]`, then a bold one-line rule and why. Don't use a banner for general tips.
 
 `src/lib/reading.test.ts` checks that every file parses and that every skill has at least one piece.

@@ -63,6 +63,14 @@ const marked = new Marked({
 				? false
 				: `<pre><code class="language-${name}">${html}</code></pre>`;
 		},
+		// GitHub's alert syntax: a quote that starts with [!WARNING] is a banner.
+		blockquote({ tokens }) {
+			const body = this.parser.parse(tokens);
+			const warning = body.replace(/^<p>\[!WARNING\]\s*/, "<p>");
+			return warning === body
+				? `<blockquote>\n${body}</blockquote>\n`
+				: `<aside class="callout-warning">\n${warning}</aside>\n`;
+		},
 	},
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { highlight } from "./highlight";
+import { highlight, markdownToHtml } from "./highlight";
 import { renderMarkdown } from "./markdown";
 
 describe("highlight", () => {
@@ -36,5 +36,17 @@ describe("highlight", () => {
 		expect(html).toContain("&lt;b&gt;");
 		expect(html).toContain("font-style:italic");
 		expect(html).not.toContain("class=");
+	});
+
+	it("turns a [!WARNING] quote into a banner, and leaves other quotes alone", () => {
+		const html = markdownToHtml(
+			"> [!WARNING]\n> **Spread props, not data.** Why.",
+		);
+		expect(html).toContain('<aside class="callout-warning">');
+		expect(html).toContain(
+			"<p><strong>Spread props, not data.</strong> Why.</p>",
+		);
+		expect(html).not.toContain("[!WARNING]");
+		expect(markdownToHtml("> A quote.")).toContain("<blockquote>");
 	});
 });

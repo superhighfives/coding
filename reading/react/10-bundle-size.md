@@ -58,7 +58,9 @@ Frameworks with server functions or server components make this the default. It'
 
 - Barrel files (an `index.ts` that re-exports everything) can defeat tree-shaking, pulling in a whole folder to use one function.
 - Splitting too finely: many tiny chunks means many requests. Route-level splitting plus a few lazy heavy components is the sweet spot.
-- Server-only secrets or code imported into a client component by accident. Beyond size, that's a security problem.
+
+> [!WARNING]
+> **Everything that client code imports goes to the browser.** That includes an API key in a shared config file, and server-only helpers that a component imports by accident. In Vite, every `import.meta.env.VITE_*` variable is public. Keep secrets in server environment variables, and read them only in server-only code, such as a server function.
 
 ## Try it
 

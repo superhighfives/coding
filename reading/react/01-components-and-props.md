@@ -11,8 +11,8 @@ function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | 
   return <span className={tone === "warn" ? "text-amber-600" : "text-zinc-500"}>{label}</span>;
 }
 
-<Badge label="Draft" />
-<Badge label="Overdue" tone="warn" />
+const draft = <Badge label="Draft" />;
+const overdue = <Badge label="Overdue" tone="warn" />;
 ```
 
 The rules:
@@ -54,6 +54,11 @@ export function Button(
 ```
 
 It takes the one prop it cares about (`variant`), merges `className`, and spreads the rest (`onClick`, `disabled`, `aria-*`) onto the real `<button>`. Callers use it like a normal button, with no list of props to keep up to date.
+
+> [!WARNING]
+> **Spread props, not data.** `{...rest}` is safe here because the keys come from code that calls `Button`, and TypeScript checks them. Don't spread an object from an API response, the URL or `localStorage` onto an element. One unexpected key, such as `dangerouslySetInnerHTML` or an unchecked `href`, is an injection point (XSS). Pick the fields you need and pass them one by one.
+>
+> Order matters too: a prop after the spread wins. `className` comes after `{...rest}`, so it is always merged. `type="button"` comes before, so a caller can still choose `type="submit"`.
 
 ## Keep props boring
 
