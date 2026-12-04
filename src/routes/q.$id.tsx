@@ -6,7 +6,7 @@ import {
 	useRouter,
 } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { clearDraft, Editor } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
 import { Markdown } from "#/components/markdown";
@@ -35,10 +35,15 @@ import {
 	submitAnswer,
 	type VisibleLevel,
 } from "#/lib/api";
+import { levelTimes } from "#/lib/picker";
 import { parseFiles, stageFiles } from "#/lib/ticket-files";
 
-/** Interview mode: the length of a CodeSignal progressive assessment, all levels. */
-const INTERVIEW_MINUTES = 90;
+/**
+ * Interview mode's clock. UI tickets practise a 55-minute UI mock-up
+ * interview, less about 10 minutes of talking. The rest use the length of a
+ * CodeSignal progressive assessment, all levels.
+ */
+const interviewMinutes = (kind: string) => (kind === "UI" ? 45 : 90);
 const interviewKey = (runId: number) => `coding:interview:${runId}`;
 
 export const Route = createFileRoute("/q/$id")({
@@ -167,9 +172,12 @@ function QuestionPage() {
 			)}
 
 			{run && !active && (
-				<section className="flex items-center justify-between rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+				<section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
 					<span className="font-mono text-sm">
 						Finished · <Score value={run.score} />
+						{interviewStartedAt !== null && (
+							<LevelTimes startedAt={interviewStartedAt} q={q} runId={run.id} />
+						)}
 					</span>
 					<Button onClick={start}>Go again from level 1</Button>
 				</section>
@@ -177,6 +185,12 @@ function QuestionPage() {
 
 			{active && run && (
 				<InterviewBar
+					minutes={interviewMinutes(q.kind)}
+					times={
+						interviewStartedAt !== null && (
+							<LevelTimes startedAt={interviewStartedAt} q={q} runId={run.id} />
+						)
+					}
 					startedAt={interviewStartedAt}
 					onStart={() => startInterview(run.id)}
 					onEnd={() => endInterview(run.id)}
@@ -202,6 +216,9 @@ function QuestionPage() {
 }
 
 function InterviewBar(props: {
+	minutes: number;
+	/** How long each level took so far. */
+	times: ReactNode;
 	startedAt: number | null;
 	onStart: () => void;
 	onEnd: () => void;
@@ -210,7 +227,7 @@ function InterviewBar(props: {
 		return (
 			<section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-zinc-300 p-4 dark:border-zinc-700">
 				<p className="text-sm text-zinc-500">
-					Practise it like the screen: {INTERVIEW_MINUTES} minutes on the clock,
+					Practise it like the screen: {props.minutes} minutes on the clock,
 					with no hints, primer, starter, walkthrough or tutor.
 				</p>
 				<Button onClick={props.onStart}>Start interview mode</Button>
@@ -219,13 +236,54 @@ function InterviewBar(props: {
 	}
 	return (
 		<section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-			<Countdown startedAt={props.startedAt} />
+			<span className="font-mono text-sm">
+				<Countdown startedAt={props.startedAt} minutes={props.minutes} />
+				{props.times}
+			</span>
 			<Button onClick={props.onEnd}>End interview mode</Button>
 		</section>
 	);
 }
 
-function Countdown({ startedAt }: { startedAt: number }) {
+/** Per-level times, such as " · L1 9:40 · L2 8:35 · L3 –". */
+function LevelTimes(props: {
+	startedAt: number;
+	q: QuestionView;
+	runId: number;
+}) {
+	const times = levelTimes(
+		props.startedAt,
+		props.q.totalLevels,
+		props.q.attempts.filter((a) => a.runId === props.runId),
+	);
+	if (times.every((t) => t === null)) return null;
+	return (
+		<span
+			className="text-zinc-500"
+			title="Time from the level before to your first pass. Skipped or unfinished levels show –."
+		>
+			{times.map((t, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: one slot per level, in order.
+				<span key={i}>
+					{" · "}L{i + 1} {t === null ? "–" : clock(t)}
+				</span>
+			))}
+		</span>
+	);
+}
+
+const clock = (ms: number) => {
+	const seconds = Math.floor(Math.abs(ms) / 1000);
+	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
+
+function Countdown({
+	startedAt,
+	minutes,
+}: {
+	startedAt: number;
+	minutes: number;
+}) {
 	const [now, setNow] = useState(() => Date.now());
 
 	useEffect(() => {
@@ -233,15 +291,11 @@ function Countdown({ startedAt }: { startedAt: number }) {
 		return () => clearInterval(timer);
 	}, []);
 
-	const left = startedAt + INTERVIEW_MINUTES * 60_000 - now;
-	const seconds = Math.floor(Math.abs(left) / 1000);
-	const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+	const left = startedAt + minutes * 60_000 - now;
 	return left >= 0 ? (
-		<span className="font-mono text-sm">Interview mode · {clock} left</span>
+		<span>Interview mode · {clock(left)} left</span>
 	) : (
-		<span className="font-mono text-sm text-amber-600">
-			Time's up · {clock} over
-		</span>
+		<span className="text-amber-600">Time's up · {clock(left)} over</span>
 	);
 }
 

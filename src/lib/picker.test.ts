@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	levelTimes,
 	type PickerQuestion,
 	type PickerRun,
 	pickNext,
@@ -77,5 +78,32 @@ describe("runScore", () => {
 			]),
 		).toBe(1);
 		expect(runScore(1, [])).toBeNull();
+	});
+});
+
+describe("levelTimes", () => {
+	const min = 60_000;
+	const at = (level: number, score: number, minutes: number) => ({
+		level,
+		score,
+		createdAt: minutes * min,
+	});
+
+	it("times each level from the one before, using its first pass", () => {
+		expect(
+			levelTimes(0, 4, [
+				at(1, 2, 5), // a fail doesn't count
+				at(1, 4, 9),
+				at(1, 5, 12), // nor a later pass
+				at(2, 3, 20),
+			]),
+		).toEqual([9 * min, 11 * min, null, null]);
+	});
+
+	it("ignores attempts from before the session started", () => {
+		expect(levelTimes(30 * min, 2, [at(1, 5, 10), at(1, 4, 40)])).toEqual([
+			10 * min,
+			null,
+		]);
 	});
 });

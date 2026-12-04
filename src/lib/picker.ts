@@ -91,3 +91,33 @@ export function runScore(
 
 /** A level unlocks the next one at this score or above. */
 export const PASS_SCORE = 3;
+
+/**
+ * How long each level took in an interview-mode session, in ms: from the
+ * end of the level before (or the start) to the first passing attempt. Null
+ * for a level not passed since the start, such as one skipped or not reached.
+ * A skipped level's time counts towards the next level passed.
+ */
+export function levelTimes(
+	startedAt: number,
+	totalLevels: number,
+	attempts: { level: number; score: number; createdAt: number }[],
+): (number | null)[] {
+	const times: (number | null)[] = [];
+	let from = startedAt;
+	for (let n = 1; n <= totalLevels; n++) {
+		const passed = attempts
+			.filter(
+				(a) => a.level === n && a.score >= PASS_SCORE && a.createdAt >= from,
+			)
+			.map((a) => a.createdAt);
+		if (!passed.length) {
+			times.push(null);
+			continue;
+		}
+		const at = Math.min(...passed);
+		times.push(at - from);
+		from = at;
+	}
+	return times;
+}
