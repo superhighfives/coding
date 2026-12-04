@@ -144,14 +144,24 @@ export function TicketEditor(props: {
 		<section
 			ref={section}
 			aria-label="Workspace"
-			className="mt-10 border-t-2 border-zinc-300 pt-5 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col lg:pb-5 dark:border-zinc-700"
+			// Focus mode scrolls the section's top edge to the window's, so the
+			// divider would sit on the window edge: hide it and trim the padding.
+			className={`mt-10 border-t-2 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col ${
+				focus.locked
+					? "border-transparent pt-3 lg:pb-3"
+					: "border-zinc-300 pt-5 lg:pb-5 dark:border-zinc-700"
+			}`}
 		>
 			<div className="mb-2 flex items-center justify-between gap-3 font-mono text-xs text-zinc-500">
 				<span>Editor · {props.title}</span>
 				<button
 					type="button"
 					onClick={focus.locked ? focus.exit : focus.enter}
-					className="hidden items-center gap-1.5 rounded px-2 py-1 text-zinc-500 hover:text-zinc-900 lg:inline-flex dark:hover:text-zinc-100"
+					className={`hidden items-center gap-1.5 rounded px-2 py-1 lg:inline-flex ${
+						focus.locked
+							? "text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+							: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+					}`}
 					title={
 						focus.locked
 							? "Give scrolling back to the page (Esc)"
