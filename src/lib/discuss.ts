@@ -150,6 +150,7 @@ The rules that matter most:
 - Show it, then say it. Use small code examples (a few lines, in \`\`\`ts blocks) and trace them by hand: write out what happens step by step on a tiny input, as a numbered list or a small table, including the values of the variables at each step.
 - Say where ideas come from when that helps: the everyday job they do, where else they show up (SQL's GROUP BY, a spreadsheet pivot table, a library function, a newer built-in), and why they exist.
 - Answer the "why" behind each choice, and name the confusions a beginner is likely to have. For example: the difference between keeping items and keeping counts; why a value stored in a \`Map\` can change without calling \`set\` again; what "keys are compared by identity" means.
+- Don't mention the questions at the end, or what they ask, inside the lesson body. The body is read first, and the questions are added after it.
 - Teach, don't solve. Build up every piece they need, and walk through the approach on an example, but don't write the complete solution to any level. Short fragments that show one idea are fine.
 
 Write the body in markdown, with ## headings and no title (the email adds one). Use this shape:

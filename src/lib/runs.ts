@@ -41,6 +41,15 @@ export function newToken(): string {
 export async function startNext(
 	d: Store,
 ): Promise<{ run: Run; question: Question } | null> {
+	const [id] = await upcoming(d, 1);
+	return id ? startRun(d, id) : null;
+}
+
+/**
+ * The ids of the next `count` questions to go out, in order, if each one is
+ * started in turn and nothing else changes. Fewer if the bank runs out.
+ */
+export async function upcoming(d: Store, count: number): Promise<string[]> {
 	const bank = await d.db
 		.select({
 			id: questions.id,
@@ -48,20 +57,29 @@ export async function startNext(
 			difficulty: questions.difficulty,
 		})
 		.from(questions);
-	const history = await d.db
-		.select({
-			questionId: runs.questionId,
-			status: runs.status,
-			score: runs.score,
-			startedAt: runs.startedAt,
-		})
-		.from(runs);
-	const id = pickNext(
-		bank,
-		history.map((h) => ({ ...h, startedAt: h.startedAt.getTime() })),
-	);
-	if (!id) return null;
-	return startRun(d, id);
+	const history = (
+		await d.db
+			.select({
+				questionId: runs.questionId,
+				status: runs.status,
+				score: runs.score,
+				startedAt: runs.startedAt,
+			})
+			.from(runs)
+	).map((h) => ({ ...h, startedAt: h.startedAt.getTime() }));
+	const ids: string[] = [];
+	while (ids.length < count) {
+		const id = pickNext(bank, history);
+		if (!id) break;
+		ids.push(id);
+		history.push({
+			questionId: id,
+			status: "active",
+			score: null,
+			startedAt: now(d),
+		});
+	}
+	return ids;
 }
 
 export async function startRun(

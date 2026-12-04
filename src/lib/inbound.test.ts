@@ -7,7 +7,7 @@ import { type Db, getDb } from "#/db";
 import { attempts, lessons, messages, runs } from "#/db/schema";
 import { SAMPLE_BANK } from "#/test/fixtures";
 import { upsertSql } from "../../scripts/seed-sql";
-import { sendDaily } from "./daily";
+import { prepareNext, sendDaily } from "./daily";
 import type { Discussant, LessonWriter } from "./discuss";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { parseQuestions } from "./questions-md";
@@ -137,6 +137,12 @@ describe("inbound replies", () => {
 		expect(stored).toHaveLength(1);
 	});
 
+	it("writes the next question's lesson ahead, so `next` doesn't wait", async () => {
+		expect(await prepareNext({ db, writeLesson })).toEqual(["CTR"]);
+		expect(await db.select().from(lessons)).toHaveLength(2);
+		expect(lessonCalls).toBe(2);
+	});
+
 	it("rejects mail that isn't from the owner or failed DMARC", async () => {
 		const stranger = inbound({ body: "hello", from: "x@evil.com" });
 		expect(await stranger.run()).toBe("rejected");
@@ -182,7 +188,7 @@ describe("inbound replies", () => {
 			"tutor: DISCUSSION reply 1",
 			"you: why not sort?",
 		]);
-		expect(lessonCalls).toBe(1);
+		expect(lessonCalls).toBe(2);
 		const stored = await db.select().from(messages);
 		expect(stored.every((m) => m.level === 0)).toBe(true);
 	});
@@ -210,7 +216,8 @@ describe("inbound replies", () => {
 	it("`next` sends another question", async () => {
 		expect(await inbound({ body: "next" }).run()).toBe("sent CTR");
 		expect(await db.select().from(runs)).toHaveLength(2);
-		expect(lessonCalls).toBe(2);
+		expect(lessonCalls).toBe(2); // written ahead, not now
+		expect(sent.at(-1)?.text).toContain("LESSON body for Counter");
 	});
 
 	it("explains when it can't find the question", async () => {
