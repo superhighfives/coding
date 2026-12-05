@@ -69,6 +69,10 @@ export function Editor(props: {
 					syntaxHighlighting(classHighlighter),
 					reindentPaste,
 					EditorState.tabSize.of(2),
+					// Lets styles.css hide the active line highlight under a selection.
+					EditorView.editorAttributes.compute(["selection"], (state) => ({
+						class: state.selection.main.empty ? "" : "cm-has-selection",
+					})),
 					EditorView.theme({
 						".cm-scroller": {
 							fontFamily: "var(--font-mono)",
