@@ -33,7 +33,7 @@ export async function guideFor(
 		where: and(eq(guides.questionId, q.id), eq(guides.level, level)),
 	});
 	if (found) return found;
-	const guide = await d.writeGuide({
+	const { placeholder, ...guide } = await d.writeGuide({
 		title: q.title,
 		kind: q.kind,
 		intro: q.intro,
@@ -41,6 +41,7 @@ export async function guideFor(
 		levels: q.levels,
 		level,
 	});
+	if (placeholder) return guide;
 	await d.db
 		.insert(guides)
 		.values({

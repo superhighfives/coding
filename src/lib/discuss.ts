@@ -26,6 +26,8 @@ import type { Question, Run, Store } from "./runs";
 export interface Lesson {
 	body: string; // markdown
 	questions: LessonQuestion[];
+	/** Written without an API key. Not stored, so a real one comes later. */
+	placeholder?: boolean;
 }
 
 export interface LessonInput {
@@ -62,7 +64,8 @@ export async function lessonFor(
 		where: eq(lessons.questionId, q.id),
 	});
 	if (found) return { body: found.body, questions: found.questions };
-	const lesson = await d.writeLesson(input(q));
+	const { placeholder, ...lesson } = await d.writeLesson(input(q));
+	if (placeholder) return lesson;
 	await d.db
 		.insert(lessons)
 		.values({
@@ -260,6 +263,7 @@ export function createDiscussant(opts: ClaudeOptions): Discussant {
 }
 
 const placeholderLesson: LessonWriter = async (input) => ({
+	placeholder: true,
 	body: `## The problem\n\nPlaceholder lesson: set \`ANTHROPIC_API_KEY\` to have Claude write a real one for ${input.title}.`,
 	questions: [
 		{

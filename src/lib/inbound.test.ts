@@ -1,6 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
@@ -151,6 +152,25 @@ describe("inbound replies", () => {
 		expect(await prepareNext({ db, writeLesson })).toEqual(["CTR"]);
 		expect(await db.select().from(lessons)).toHaveLength(2);
 		expect(lessonCalls).toBe(2);
+	});
+
+	it("doesn't keep a placeholder lesson, so a real one comes later", async () => {
+		const ctr = eq(lessons.questionId, "CTR");
+		const [kept] = await db.select().from(lessons).where(ctr);
+		await db.delete(lessons).where(ctr);
+		let calls = 0;
+		const placeholder: LessonWriter = async ({ title }) => {
+			calls++;
+			return {
+				placeholder: true,
+				body: `Placeholder for ${title}`,
+				questions: [],
+			};
+		};
+		await prepareNext({ db, writeLesson: placeholder });
+		expect(calls).toBe(1);
+		expect(await db.select().from(lessons).where(ctr)).toHaveLength(0);
+		await db.insert(lessons).values(kept);
 	});
 
 	it("rejects mail that isn't from the owner or failed DMARC", async () => {
