@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
-import { clearDraft, Editor } from "#/components/editor";
+import { clearDraft, Editor, useAutocomplete } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
 import { Markdown } from "#/components/markdown";
 import {
@@ -379,6 +379,8 @@ function Workspace({
 	const router = useRouter();
 	const [text, setText] = useState("");
 	const [editorVersion, setEditorVersion] = useState(0);
+	// Set with the switch in a ticket's workspace; kept per browser.
+	const [autocomplete] = useAutocomplete();
 	const [busy, setBusy] = useState<null | "grading" | "other">(null);
 	const [error, setError] = useState<string | null>(null);
 	const key = `coding:${runId}:${level.n}`;
@@ -553,6 +555,7 @@ function Workspace({
 						onChange={setText}
 						onSubmit={submit}
 						disabled={!!busy}
+						autocomplete={autocomplete}
 					/>
 					{actions}
 				</>

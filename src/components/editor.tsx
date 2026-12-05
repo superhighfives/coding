@@ -1,18 +1,24 @@
-import { indentWithTab } from "@codemirror/commands";
+import { autocompletion } from "@codemirror/autocomplete";
+import { indentWithTab, selectLine } from "@codemirror/commands";
 import { css } from "@codemirror/lang-css";
 import { javascript } from "@codemirror/lang-javascript";
 import { indentRange, syntaxHighlighting } from "@codemirror/language";
+import { gotoLine } from "@codemirror/search";
 import { EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { classHighlighter } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * A TypeScript editor (or TSX or CSS, with `language`). Uncontrolled: it reports changes, and the draft is kept
  * in localStorage under `storageKey` so a reload doesn't lose your work.
  * ⌘/Ctrl+Enter calls onSubmit. Pasted code is re-indented to fit, and
  * ⌘/Ctrl+S re-indents the whole draft.
+ *
+ * Most of VS Code's shortcuts work as they come (⌘D, ⌥↑/↓, ⌘/, ⇧⌘K). The
+ * keymap adds the ones CodeMirror binds to other keys: ⌘L selects the line,
+ * Ctrl+G goes to a line and ⇧⌥F formats (re-indents).
  */
 export function Editor(props: {
 	storageKey: string;
@@ -21,6 +27,8 @@ export function Editor(props: {
 	disabled?: boolean;
 	language?: "ts" | "tsx" | "css";
 	className?: string;
+	/** False turns off completion suggestions, as in an IDE without them. */
+	autocomplete?: boolean;
 }) {
 	const host = useRef<HTMLDivElement>(null);
 	const view = useRef<EditorView | null>(null);
@@ -46,8 +54,13 @@ export function Editor(props: {
 						},
 						indentWithTab,
 						{ key: "Mod-s", run: reindentAll },
+						{ key: "Shift-Alt-f", run: reindentAll },
+						{ key: "Mod-l", run: selectLine },
+						{ key: "Ctrl-g", run: gotoLine },
 					]),
 					basicSetup,
+					// No sources means no suggestions, even on Ctrl+Space.
+					props.autocomplete === false ? autocompletion({ override: [] }) : [],
 					props.language === "css"
 						? css()
 						: javascript({ typescript: true, jsx: props.language === "tsx" }),
@@ -73,7 +86,7 @@ export function Editor(props: {
 		});
 		view.current = v;
 		return () => v.destroy();
-	}, [props.storageKey, props.language]);
+	}, [props.storageKey, props.language, props.autocomplete]);
 
 	useEffect(() => {
 		view.current?.dom.toggleAttribute("inert", !!props.disabled);
@@ -104,4 +117,22 @@ function reindentAll(view: EditorView): boolean {
 	const changes = indentRange(view.state, 0, view.state.doc.length);
 	if (!changes.empty) view.dispatch({ changes, userEvent: "indent" });
 	return true;
+}
+
+const AUTOCOMPLETE_KEY = "coding:autocomplete";
+
+/** Whether completion suggestions are on, kept in this browser. On by default. */
+export function useAutocomplete(): [boolean, (on: boolean) => void] {
+	const [on, setOn] = useState(true);
+	// localStorage only exists in the browser, so read it after hydration.
+	useEffect(() => {
+		setOn(localStorage.getItem(AUTOCOMPLETE_KEY) !== "off");
+	}, []);
+	return [
+		on,
+		(next: boolean) => {
+			localStorage.setItem(AUTOCOMPLETE_KEY, next ? "on" : "off");
+			setOn(next);
+		},
+	];
 }

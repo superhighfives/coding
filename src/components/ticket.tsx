@@ -1,4 +1,4 @@
-import { Maximize2, Plus, RotateCw, Trash2, X } from "lucide-react";
+import { Folder, Maximize2, Plus, RotateCw, Trash2, X } from "lucide-react";
 import {
 	Fragment,
 	type ReactNode,
@@ -12,7 +12,7 @@ import { getMockup } from "#/lib/api";
 import type { InspectMessage, InspectToggle } from "#/lib/inspect";
 import type { PreviewMessage } from "#/lib/preview";
 import { changedFiles, type Files, serializeFiles } from "#/lib/ticket-files";
-import { Editor } from "./editor";
+import { Editor, useAutocomplete } from "./editor";
 
 /**
  * The files of a run live in localStorage, one key per file, so the code
@@ -92,6 +92,8 @@ export function TicketEditor(props: {
 	latest.current = props;
 	const section = useRef<HTMLElement>(null);
 	const focus = useFocusMode(section);
+	const [quickOpen, setQuickOpen] = useState(false);
+	const [autocomplete, setAutocomplete] = useAutocomplete();
 
 	// localStorage only exists in the browser, so read it after hydration.
 	useEffect(() => {
@@ -147,6 +149,13 @@ export function TicketEditor(props: {
 		<section
 			ref={section}
 			aria-label="Workspace"
+			// ⌘P opens a file by name, as in VS Code, while focus is in here.
+			onKeyDown={(e) => {
+				if (e.key === "p" && (e.metaKey || e.ctrlKey) && !e.shiftKey) {
+					e.preventDefault();
+					setQuickOpen(true);
+				}
+			}}
 			// Focus mode scrolls the section's top edge to the window's, so the
 			// divider would sit on the window edge: hide it and trim the padding.
 			className={`mt-10 border-t-2 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col ${
@@ -155,8 +164,17 @@ export function TicketEditor(props: {
 					: "border-zinc-300 pt-5 lg:pb-5 dark:border-zinc-700"
 			}`}
 		>
-			<div className="mb-2 flex items-center justify-between gap-3 font-mono text-xs text-zinc-500">
-				<span>Editor · {props.title}</span>
+			<div className="mb-2 flex items-center gap-3 font-mono text-xs text-zinc-500">
+				<span className="mr-auto">Editor · {props.title}</span>
+				<button
+					type="button"
+					aria-pressed={autocomplete}
+					onClick={() => setAutocomplete(!autocomplete)}
+					className="rounded px-2 py-1 hover:text-zinc-900 dark:hover:text-zinc-100"
+					title="Completion suggestions in the editor. Ask your interviewer whether CodeSignal has them."
+				>
+					Autocomplete {autocomplete ? "on" : "off"}
+				</button>
 				<button
 					type="button"
 					onClick={focus.locked ? focus.exit : focus.enter}
@@ -181,56 +199,61 @@ export function TicketEditor(props: {
 			</div>
 			<div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
 				<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
-					<div className="flex flex-wrap items-center gap-1 font-mono text-xs">
-						{paths.map((path) => (
-							<button
-								key={path}
-								type="button"
-								onClick={() => setActive(path)}
-								className={`rounded px-2 py-1 ${
-									path === active
-										? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-										: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
-								}`}
-								title={
-									changed.has(path) ? `${path} (changed this level)` : path
-								}
-							>
-								{path.replace(/^src\//, "")}
-								{changed.has(path) && (
-									<>
-										<span
-											className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle"
-											aria-hidden
-										/>
-										<span className="sr-only"> (changed)</span>
-									</>
-								)}
-							</button>
-						))}
+					<div className="flex items-center justify-between gap-2 font-mono text-xs">
+						<span
+							className="truncate rounded bg-zinc-200 px-2 py-1 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+							title="⌘P to open a file by name"
+						>
+							{active}
+							{changed.has(active) && (
+								<span
+									className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle"
+									aria-hidden
+								/>
+							)}
+						</span>
 						<NewFile onAdd={addFile} />
 					</div>
 					{/* Fills the column, so the editor matches the preview's height. */}
-					<div className="relative min-h-[36rem] flex-1 lg:min-h-0">
-						<Editor
-							className="cm-fill absolute inset-0"
-							key={active}
-							storageKey={fileKey(runId, active)}
-							language={
-								active.endsWith(".css")
-									? "css"
-									: active.endsWith(".tsx")
-										? "tsx"
-										: "ts"
-							}
-							onChange={(text) =>
-								setFiles((f) =>
-									f && f[active] !== text ? { ...f, [active]: text } : f,
-								)
-							}
-							onSubmit={() => latest.current.onSubmit()}
-							disabled={props.disabled}
+					<div className="grid flex-1 gap-2 sm:grid-cols-[11rem_1fr] lg:min-h-0">
+						<FileTree
+							paths={paths}
+							active={active}
+							changed={changed}
+							onOpen={setActive}
 						/>
+						<div className="relative min-h-[36rem] lg:min-h-0">
+							{quickOpen && (
+								<QuickOpen
+									paths={paths}
+									onOpen={(path) => {
+										setActive(path);
+										setQuickOpen(false);
+									}}
+									onClose={() => setQuickOpen(false)}
+								/>
+							)}
+							<Editor
+								autocomplete={autocomplete}
+								className="cm-fill absolute inset-0"
+								key={active}
+								storageKey={fileKey(runId, active)}
+								language={
+									active.endsWith(".css")
+										? "css"
+										: active.endsWith(".tsx")
+											? "tsx"
+											: "ts"
+								}
+								onChange={(text) =>
+									setFiles((f) =>
+										f && f[active] !== text ? { ...f, [active]: text } : f,
+									)
+								}
+								onSubmit={() => latest.current.onSubmit()}
+								disabled={props.disabled}
+							/>
+						</div>
 					</div>
 					{!(active in props.codebase) && (
 						<button
@@ -651,5 +674,146 @@ function Mockup({ runId }: { runId: number }) {
 				</div>
 			</div>
 		</>
+	);
+}
+
+/** Folders first, then files, by name at each level, as in VS Code. */
+function byTree(a: string, b: string): number {
+	const x = a.split("/");
+	const y = b.split("/");
+	for (let i = 0; ; i++) {
+		const xFile = i === x.length - 1;
+		const yFile = i === y.length - 1;
+		if (x[i] !== y[i] || xFile || yFile) {
+			if (xFile !== yFile) return xFile ? 1 : -1;
+			return x[i].localeCompare(y[i]);
+		}
+	}
+}
+
+/** The files as a tree of folders, like an IDE's explorer. */
+function FileTree(props: {
+	paths: string[];
+	active: string;
+	changed: Set<string>;
+	onOpen: (path: string) => void;
+}) {
+	const rows: ReactNode[] = [];
+	let open: string[] = [];
+	for (const path of [...props.paths].sort(byTree)) {
+		const parts = path.split("/");
+		const dirs = parts.slice(0, -1);
+		let same = 0;
+		while (same < dirs.length && dirs[same] === open[same]) same++;
+		for (let i = same; i < dirs.length; i++) {
+			rows.push(
+				<li
+					key={`${dirs.slice(0, i + 1).join("/")}/`}
+					className="flex items-center gap-1.5 py-0.5 text-zinc-400"
+					style={{ paddingLeft: `${i * 0.75 + 0.5}rem` }}
+				>
+					<Folder className="size-3.5" aria-hidden />
+					{dirs[i]}
+				</li>,
+			);
+		}
+		open = dirs;
+		rows.push(
+			<li key={path}>
+				<button
+					type="button"
+					onClick={() => props.onOpen(path)}
+					aria-current={path === props.active ? "true" : undefined}
+					className={`flex w-full items-center gap-1.5 py-0.5 pr-2 text-left ${
+						path === props.active
+							? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+							: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+					}`}
+					style={{ paddingLeft: `${dirs.length * 0.75 + 0.5}rem` }}
+				>
+					<span className="truncate">{parts.at(-1)}</span>
+					{props.changed.has(path) && (
+						<>
+							<span
+								className="ml-auto inline-block size-1.5 shrink-0 rounded-full bg-amber-500"
+								aria-hidden
+							/>
+							<span className="sr-only"> (changed)</span>
+						</>
+					)}
+				</button>
+			</li>,
+		);
+	}
+	return (
+		<nav
+			aria-label="Files"
+			className="overflow-auto rounded-md border border-zinc-200 py-1 font-mono text-xs dark:border-zinc-800"
+		>
+			<ul>{rows}</ul>
+		</nav>
+	);
+}
+
+/** ⌘P: type part of a file's name, then Enter to open it. */
+function QuickOpen(props: {
+	paths: string[];
+	onOpen: (path: string) => void;
+	onClose: () => void;
+}) {
+	const [query, setQuery] = useState("");
+	const [index, setIndex] = useState(0);
+	// Letters in order, not necessarily together: "stp" finds SettingsPage.tsx.
+	const pattern = new RegExp(
+		[...query.toLowerCase()]
+			.map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+			.join(".*"),
+	);
+	const matches = props.paths.filter((p) => pattern.test(p.toLowerCase()));
+	const current = Math.min(index, matches.length - 1);
+
+	return (
+		<div className="absolute inset-x-4 top-2 z-10 rounded-md border border-zinc-300 bg-white font-mono text-xs shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+			<input
+				// biome-ignore lint/a11y/noAutofocus: it opens on ⌘P, so typing goes here.
+				autoFocus
+				value={query}
+				onChange={(e) => {
+					setQuery(e.target.value);
+					setIndex(0);
+				}}
+				onBlur={props.onClose}
+				onKeyDown={(e) => {
+					if (e.key === "Escape") props.onClose();
+					else if (e.key === "ArrowDown")
+						setIndex((i) => Math.min(i + 1, matches.length - 1));
+					else if (e.key === "ArrowUp") setIndex((i) => Math.max(i - 1, 0));
+					else if (e.key === "Enter" && matches[current])
+						props.onOpen(matches[current]);
+					else return;
+					e.preventDefault();
+				}}
+				placeholder="Go to file"
+				aria-label="Go to file"
+				className="w-full border-b border-zinc-200 bg-transparent px-3 py-2 outline-none dark:border-zinc-800"
+			/>
+			<ul>
+				{matches.map((p, i) => (
+					<li key={p}>
+						<button
+							type="button"
+							// Keep focus in the field, so its blur doesn't close the list first.
+							onMouseDown={(e) => e.preventDefault()}
+							onClick={() => props.onOpen(p)}
+							className={`block w-full px-3 py-1 text-left ${
+								i === current ? "bg-zinc-200 dark:bg-zinc-800" : ""
+							}`}
+						>
+							{p}
+						</button>
+					</li>
+				))}
+			</ul>
+		</div>
 	);
 }
