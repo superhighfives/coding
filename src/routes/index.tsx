@@ -12,6 +12,7 @@ export const Route = createFileRoute("/")({
 function Home() {
 	const { today, bank, skills, focus } = Route.useLoaderData();
 	const router = useRouter();
+	const [savingFocus, setSavingFocus] = useState(false);
 	const [sending, setSending] = useState<"idle" | "sending" | "sent" | "empty">(
 		"idle",
 	);
@@ -68,12 +69,12 @@ function Home() {
 				) : (
 					<p className="text-sm text-zinc-500">Nothing sent yet.</p>
 				)}
-				<FocusPicker focus={focus} />
+				<FocusPicker focus={focus} onSaving={setSavingFocus} />
 				<div className="mt-4 flex items-center gap-3">
 					<Button
 						variant="primary"
 						onClick={send}
-						disabled={sending === "sending"}
+						disabled={sending === "sending" || savingFocus}
 					>
 						{sending === "sending" ? "Sending…" : "Email me one now"}
 					</Button>
@@ -259,40 +260,60 @@ const FOCUSES: { value: Kind | null; label: string }[] = [
 ];
 
 /** Which kind of question the daily email, `next` and "Email me one now" send. */
-function FocusPicker({ focus }: { focus: Kind | null }) {
+function FocusPicker({
+	focus,
+	onSaving,
+}: {
+	focus: Kind | null;
+	onSaving: (saving: boolean) => void;
+}) {
 	const router = useRouter();
-	const [saving, setSaving] = useState(false);
+	// The choice being saved, shown as selected before the save finishes.
+	const [pending, setPending] = useState<{ value: Kind | null } | null>(null);
+	const shown = pending ? pending.value : focus;
 
 	async function choose(value: Kind | null) {
-		setSaving(true);
+		setPending({ value });
+		onSaving(true);
 		try {
-			await chooseFocus({ data: value });
-			await router.invalidate();
+			await Promise.all([
+				// sync waits for the new focus to load, so the old one doesn't flash back.
+				chooseFocus({ data: value }).then(() =>
+					router.invalidate({ sync: true }),
+				),
+				// A fast save would flash "Saving…" for a moment; hold it for a second.
+				new Promise((resolve) => setTimeout(resolve, 1000)),
+			]);
 		} finally {
-			setSaving(false);
+			setPending(null);
+			onSaving(false);
 		}
 	}
 
 	return (
-		<fieldset className="mt-4 flex flex-wrap items-center gap-1 font-mono text-xs">
+		<fieldset
+			aria-busy={pending !== null}
+			className="mt-4 flex flex-wrap items-center gap-1 font-mono text-xs"
+		>
 			<legend className="sr-only">Kind of question to send</legend>
 			<span className="mr-2 text-zinc-500">Send me</span>
 			{FOCUSES.map((f) => (
 				<button
 					key={f.label}
 					type="button"
-					aria-pressed={focus === f.value}
-					disabled={saving}
+					aria-pressed={shown === f.value}
+					disabled={pending !== null}
 					onClick={() => choose(f.value)}
-					className={`rounded px-2 py-1 ${
-						focus === f.value
+					className={`rounded px-2 py-1 transition-opacity disabled:cursor-wait disabled:opacity-40 ${
+						shown === f.value
 							? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-							: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+							: "text-zinc-500 enabled:hover:text-zinc-900 dark:enabled:hover:text-zinc-100"
 					}`}
 				>
 					{f.label}
 				</button>
 			))}
+			{pending && <span className="ml-2 text-zinc-500">Saving…</span>}
 		</fieldset>
 	);
 }
