@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
-import { attempts, messages, runs } from "#/db/schema";
+import { attempts, emails, messages, runs } from "#/db/schema";
 import { SAMPLE_BANK } from "#/test/fixtures";
 import { upsertSql } from "../../scripts/seed-sql";
 import { sendDaily } from "./daily";
@@ -223,6 +223,26 @@ describe("inbound replies", () => {
 		expect(await inbound({ body: "next" }).run()).toBe("sent CTR");
 		expect(await db.select().from(runs)).toHaveLength(2);
 		expect(sent.at(-1)?.text).toContain("LESSON body for Counter");
+	});
+
+	it("carries on from the subject when the run is gone", async () => {
+		// A reset deletes runs, but old emails still name the question.
+		await db.delete(messages);
+		await db.delete(emails);
+		await db.delete(runs);
+		const subject = "Re: PRS · Pairs [#zzzzzz]";
+		expect(await inbound({ body: "why a Map?", subject }).run()).toBe(
+			"discussed",
+		);
+		expect(discussSaw.at(-1)).toEqual(["you: why a Map?"]);
+		const [run] = await db.select().from(runs);
+		expect(run).toMatchObject({ questionId: "PRS", status: "active" });
+		expect(sent.at(-1)?.subject).toBe(`Re: PRS · Pairs [#${run.token}]`);
+		// The next reply, with no token, finds that run instead of starting one.
+		expect(
+			await inbound({ body: "and then?", subject: "Re: PRS · Pairs" }).run(),
+		).toBe("discussed");
+		expect(await db.select().from(runs)).toHaveLength(1);
 	});
 
 	it("explains when it can't find the question", async () => {

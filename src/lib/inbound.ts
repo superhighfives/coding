@@ -1,7 +1,7 @@
-import { inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import PostalMime from "postal-mime";
 import type { Db } from "#/db";
-import { emails } from "#/db/schema";
+import { emails, questions } from "#/db/schema";
 import { sendDaily } from "./daily";
 import { type DiscussDeps, discussReply } from "./discuss";
 import { discussionEmail, noticeEmail } from "./emails";
@@ -9,10 +9,11 @@ import { type MailEnv, sendMail } from "./mailer";
 import {
 	htmlToText,
 	parseReply,
+	questionIdFromSubject,
 	referencedIds,
 	tokenFromSubject,
 } from "./reply";
-import { loadRun } from "./runs";
+import { activeRunFor, loadRun, startRun } from "./runs";
 
 /**
  * Handles a reply that Email Routing hands to the Worker. Only mail from
@@ -143,7 +144,12 @@ export async function handleInbound(
 	}
 }
 
-/** In-Reply-To/References first, then the token in the subject. */
+/**
+ * In-Reply-To/References first, then the token in the subject. If the run is
+ * gone (a reset deletes runs), the subject still names the question, and the
+ * lesson comes from its file, so the reply carries on in the question's
+ * active run, or a new one.
+ */
 async function findRun(
 	db: Db,
 	h: { inReplyTo?: string | null; references?: string | null; subject: string },
@@ -159,7 +165,16 @@ async function findRun(
 		if (runId !== undefined) return loadRun({ db }, { id: runId });
 	}
 	const token = tokenFromSubject(h.subject);
-	return token ? loadRun({ db }, { token }) : null;
+	const found = token ? await loadRun({ db }, { token }) : null;
+	if (found) return found;
+	const questionId = questionIdFromSubject(h.subject);
+	if (!questionId) return null;
+	const question = await db.query.questions.findFirst({
+		where: eq(questions.id, questionId),
+	});
+	if (!question) return null;
+	const active = await activeRunFor({ db }, questionId);
+	return active ? { run: active, question } : startRun({ db }, questionId);
 }
 
 /**

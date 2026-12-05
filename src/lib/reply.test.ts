@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	parseReply,
+	questionIdFromSubject,
 	referencedIds,
 	stripQuoted,
 	tokenFromSubject,
@@ -78,6 +79,11 @@ describe("threading", () => {
 			"k3x9q2",
 		);
 		expect(tokenFromSubject("Re: hello")).toBeNull();
+	});
+
+	it("finds the question ID in a subject", () => {
+		expect(questionIdFromSubject("Re: UND · Undo stack [#z4ga48]")).toBe("UND");
+		expect(questionIdFromSubject("Re: hello")).toBeNull();
 	});
 
 	it("orders referenced ids In-Reply-To first, then newest reference", () => {

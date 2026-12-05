@@ -87,6 +87,11 @@ export function tokenFromSubject(subject: string): string | null {
 	return subject.match(/\[#([a-z0-9]{6})\]/i)?.[1].toLowerCase() ?? null;
 }
 
+/** The question ID in a subject, e.g. "KVS" in "Re: KVS · Key-value store". */
+export function questionIdFromSubject(subject: string): string | null {
+	return subject.match(/\b([A-Z]{3}) · /)?.[1] ?? null;
+}
+
 /** Message ids from In-Reply-To and References, newest first, without <>. */
 export function referencedIds(headers: {
 	inReplyTo?: string | null;
