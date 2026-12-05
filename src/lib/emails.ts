@@ -87,10 +87,19 @@ export function questionEmail(
 	return build(subjectFor(q, token), md, appUrl, q.id);
 }
 
+/**
+ * The subject of a reply to `subject`, with one "Re:". Gmail threads only
+ * while the subject stays the same, so replies keep the incoming one, even
+ * when its run is gone and the reply lands in a new run.
+ */
+export function replySubject(subject: string): string {
+	return `Re: ${subject.replace(/^(\s*re:\s*)+/i, "")}`;
+}
+
 /** Claude's reply to your thinking, in the thread. */
 export function discussionEmail(opts: {
 	q: QuestionInfo;
-	token: string;
+	subject: string;
 	appUrl: string;
 	reply: string;
 }): Email {
@@ -100,12 +109,7 @@ export function discussionEmail(opts: {
 		"Reply to keep talking it through.",
 		onTheSite(opts.q, opts.appUrl),
 	].join("\n\n");
-	return build(
-		`Re: ${subjectFor(opts.q, opts.token)}`,
-		md,
-		opts.appUrl,
-		opts.q.id,
-	);
+	return build(replySubject(opts.subject), md, opts.appUrl, opts.q.id);
 }
 
 export function noticeEmail(

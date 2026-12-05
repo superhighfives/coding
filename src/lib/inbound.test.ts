@@ -237,11 +237,12 @@ describe("inbound replies", () => {
 		expect(discussSaw.at(-1)).toEqual(["you: why a Map?"]);
 		const [run] = await db.select().from(runs);
 		expect(run).toMatchObject({ questionId: "PRS", status: "active" });
-		expect(sent.at(-1)?.subject).toBe(`Re: PRS · Pairs [#${run.token}]`);
-		// The next reply, with no token, finds that run instead of starting one.
-		expect(
-			await inbound({ body: "and then?", subject: "Re: PRS · Pairs" }).run(),
-		).toBe("discussed");
+		// Same subject, so the reply stays in the email thread.
+		expect(sent.at(-1)?.subject).toBe(subject);
+		// The next reply still has the dead token, and finds that run.
+		expect(await inbound({ body: "and then?", subject }).run()).toBe(
+			"discussed",
+		);
 		expect(await db.select().from(runs)).toHaveLength(1);
 	});
 

@@ -4,7 +4,7 @@ import type { Db } from "#/db";
 import { emails, questions } from "#/db/schema";
 import { sendDaily } from "./daily";
 import { type DiscussDeps, discussReply } from "./discuss";
-import { discussionEmail, noticeEmail } from "./emails";
+import { discussionEmail, noticeEmail, replySubject } from "./emails";
 import { type MailEnv, sendMail } from "./mailer";
 import {
 	htmlToText,
@@ -55,7 +55,7 @@ export async function handleInbound(
 		if (!sent.sent) {
 			await respond(
 				noticeEmail(
-					`Re: ${subject}`,
+					replySubject(subject),
 					"The question bank is empty. Seed it first.",
 					env.APP_URL,
 				),
@@ -72,7 +72,7 @@ export async function handleInbound(
 	if (!found) {
 		await respond(
 			noticeEmail(
-				`Re: ${subject}`,
+				replySubject(subject),
 				"I couldn't tell which question this is for. Reply to the question's own email (its subject ends in a code like `[#k3x9q2]`), or reply `next` for a new one.",
 				env.APP_URL,
 			),
@@ -86,7 +86,7 @@ export async function handleInbound(
 		case "empty":
 			await respond(
 				noticeEmail(
-					`Re: ${subject}`,
+					replySubject(subject),
 					"That reply looked empty. Write your thinking above the quoted text and send it again.",
 					env.APP_URL,
 				),
@@ -102,7 +102,7 @@ export async function handleInbound(
 		case "next-level":
 			await respond(
 				noticeEmail(
-					`Re: ${subject}`,
+					replySubject(subject),
 					`Hints, the walkthrough, starter code and the model answers are on the site now, next to the editor: [${question.id} · ${question.title}](${link}). Reply here with your thinking any time.`,
 					env.APP_URL,
 				),
@@ -121,7 +121,7 @@ export async function handleInbound(
 				await respond(
 					discussionEmail({
 						q: question,
-						token: run.token,
+						subject,
 						appUrl: env.APP_URL,
 						reply: answer,
 					}),
@@ -133,7 +133,7 @@ export async function handleInbound(
 				const reason = err instanceof Error ? err.message : String(err);
 				await respond(
 					noticeEmail(
-						`Re: ${subject}`,
+						replySubject(subject),
 						`Something went wrong replying to that: ${reason}\n\nSend it again to try again.`,
 						env.APP_URL,
 					),
