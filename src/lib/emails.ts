@@ -1,6 +1,6 @@
 import type { Level } from "#/db/schema";
-import type { Lesson } from "./discuss";
 import { escapeHtml } from "./html";
+import type { Lesson } from "./lesson";
 import { renderMarkdown } from "./markdown";
 
 /**

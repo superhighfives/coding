@@ -68,3 +68,7 @@ Why it works, edge cases, time and space complexity.
 - **UI tickets** practise a front-end screen: extend a small React codebase to match a mockup. Write them in CodeSignal's four-level order where you can: render the mockup, add interaction, fetch from the codebase's fake API, then extend the design. The intro holds a set-up line, **The codebase** (one fenced block per file, each starting with a `// src/…` comment) and **The mockup** (a text wireframe and the spec values you'd read in Figma's inspect panel). Model answers give every changed file in full, plus any new CSS. The workspace renders the model answers as the level's mockup, so each level's answer must show the finished design for that level. The grader uses a UI rubric for this kind, and feedback says "State and rendering" where other kinds say "Complexity".
 - Levels are revealed one at a time. A level unlocks once the previous one scores 3 or more, or you reply `next level`.
 - Every question ends with a line containing only `---`. Don't use `---` anywhere else.
+
+## After adding or changing a question
+
+Write its lesson and guides with `bun scripts/write-guides.ts --only <ID>`, read the file it makes in `questions/guides/`, and commit it with the question. A test fails, and CI won't deploy, while any question or level has none. If you change a level's prompt or model answer, delete that level's guide from the file and write it again. [AGENTS.md](../AGENTS.md) has the full steps.

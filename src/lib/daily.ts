@@ -1,10 +1,9 @@
-import { eq } from "drizzle-orm";
 import type { Db } from "#/db";
-import { questions } from "#/db/schema";
-import { type Lesson, type LessonWriter, lessonFor } from "./discuss";
+import { lessonFor } from "./discuss";
 import { questionEmail } from "./emails";
+import type { Lesson } from "./lesson";
 import { type MailEnv, sendMail } from "./mailer";
-import { startNext, upcoming } from "./runs";
+import { startNext } from "./runs";
 
 /**
  * The daily email: pick the next question, start a run, and mail a lesson on
@@ -15,7 +14,6 @@ import { startNext, upcoming } from "./runs";
 export async function sendDaily(opts: {
 	db: Db;
 	env: MailEnv & { APP_URL: string };
-	writeLesson: LessonWriter;
 }): Promise<
 	{ sent: false } | { sent: true; questionId: string; token: string }
 > {
@@ -25,7 +23,7 @@ export async function sendDaily(opts: {
 	// If Claude can't write the lesson, the email still goes, asking for an approach.
 	let lesson: Lesson | null = null;
 	try {
-		lesson = await lessonFor(opts, question);
+		lesson = await lessonFor(question);
 	} catch (err) {
 		console.error("lesson", question.id, err);
 	}
@@ -37,29 +35,4 @@ export async function sendDaily(opts: {
 		kind: "question",
 	});
 	return { sent: true, questionId: question.id, token: run.token };
-}
-
-/**
- * Writes the lessons for the next questions ahead of time, so that a `next`
- * reply or "Email me one now" doesn't wait minutes for one. The email handler
- * must finish before the sending mail server times out, or it can retry and
- * start a second run. Runs after the daily send, in the cron.
- */
-export async function prepareNext(
-	opts: { db: Db; writeLesson: LessonWriter },
-	count = 2,
-): Promise<string[]> {
-	const ids = await upcoming(opts, count);
-	for (const id of ids) {
-		const question = await opts.db.query.questions.findFirst({
-			where: eq(questions.id, id),
-		});
-		if (!question) continue;
-		try {
-			await lessonFor(opts, question);
-		} catch (err) {
-			console.error("lesson ahead", id, err);
-		}
-	}
-	return ids;
 }

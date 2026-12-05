@@ -2,14 +2,14 @@ import { and, asc, desc, eq } from "drizzle-orm";
 import {
 	attempts,
 	type GuideStep,
-	guides,
 	type HelpUse,
 	messages,
 	questions,
 	runs,
 } from "#/db/schema";
 import { skillCounts } from "./fading";
-import type { Guide, GuideWriter } from "./guide";
+import type { Guide } from "./guide";
+import { guideForLevel } from "./guides";
 import type { Question, Run, Store } from "./runs";
 import type { Tutor } from "./tutor";
 
@@ -19,38 +19,20 @@ import type { Tutor } from "./tutor";
  */
 
 export interface LearnDeps extends Store {
-	writeGuide: GuideWriter;
 	tutor: Tutor;
 }
 
-/** The stored guide for a level, writing it first if this is the first time. */
+/** The level's guide, from its file in questions/guides/. */
 export async function guideFor(
-	d: Pick<LearnDeps, "db" | "now" | "writeGuide">,
-	q: Question,
+	q: { id: string },
 	level: number,
 ): Promise<Guide> {
-	const found = await d.db.query.guides.findFirst({
-		where: and(eq(guides.questionId, q.id), eq(guides.level, level)),
-	});
-	if (found) return found;
-	const { placeholder, ...guide } = await d.writeGuide({
-		title: q.title,
-		kind: q.kind,
-		intro: q.intro,
-		skills: q.skills,
-		levels: q.levels,
-		level,
-	});
-	if (placeholder) return guide;
-	await d.db
-		.insert(guides)
-		.values({
-			questionId: q.id,
-			level,
-			...guide,
-			createdAt: new Date(d.now?.() ?? Date.now()),
-		})
-		.onConflictDoNothing();
+	const guide = await guideForLevel(q.id, level);
+	if (!guide) {
+		throw new Error(
+			`No guide for ${q.id} level ${level} yet. Run scripts/write-guides.ts.`,
+		);
+	}
 	return guide;
 }
 
@@ -75,7 +57,7 @@ export async function noteHelp(
  * previous one, whose reveal you can now read), or null when there are none left.
  */
 export async function nextStep(
-	d: Pick<LearnDeps, "db" | "now" | "writeGuide">,
+	d: Store,
 	run: Run,
 	q: Question,
 ): Promise<{
@@ -84,7 +66,7 @@ export async function nextStep(
 	step: GuideStep | null;
 	previous: GuideStep | null;
 }> {
-	const guide = await guideFor(d, q, run.level);
+	const guide = await guideFor(q, run.level);
 	const total = guide.steps.length;
 	const use = await noteHelp(d, run, (u) => ({
 		...u,
@@ -127,11 +109,7 @@ export async function askTutor(
 		orderBy: desc(attempts.createdAt),
 	});
 	const stepsOpened = run.help[run.level]?.steps ?? 0;
-	const guide = stepsOpened
-		? await d.db.query.guides.findFirst({
-				where: and(eq(guides.questionId, q.id), eq(guides.level, run.level)),
-			})
-		: undefined;
+	const guide = stepsOpened ? await guideForLevel(q.id, run.level) : null;
 	const reply = await d.tutor({
 		title: q.title,
 		kind: q.kind,

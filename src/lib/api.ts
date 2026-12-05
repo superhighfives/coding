@@ -6,7 +6,6 @@ import {
 	attempts,
 	type Feedback,
 	type GuideStep,
-	guides,
 	type HelpUse,
 	messages,
 	questions,
@@ -16,6 +15,7 @@ import { verifyAccess } from "./access";
 import { appDeps } from "./context";
 import { sendDaily } from "./daily";
 import { type Tier, tierFor, tierForCount } from "./fading";
+import { guideForLevel } from "./guides";
 import { markdownToHtml } from "./highlight";
 import {
 	askTutor,
@@ -299,7 +299,6 @@ export type QuestionView = NonNullable<Awaited<ReturnType<typeof getQuestion>>>;
 export interface LearningState {
 	level: number;
 	help: HelpUse;
-	written: boolean; // has the guide for this level been written yet
 	primer: string | null; // once opened
 	starter: string | null; // once opened
 	totalSteps: number | null;
@@ -315,9 +314,7 @@ async function learningState(
 	run: Run,
 ): Promise<LearningState> {
 	const help = run.help[run.level] ?? {};
-	const guide = await db.query.guides.findFirst({
-		where: and(eq(guides.questionId, q.id), eq(guides.level, run.level)),
-	});
+	const guide = await guideForLevel(q.id, run.level);
 	const opened = help.steps ?? 0;
 	const chat = await db
 		.select()
@@ -327,7 +324,6 @@ async function learningState(
 	return {
 		level: run.level,
 		help,
-		written: !!guide,
 		primer: guide && help.primer ? guide.primer : null,
 		starter: guide && help.starter ? guide.starter : null,
 		totalSteps: guide ? guide.steps.length : null,
@@ -460,7 +456,7 @@ export const emailMeOne = createServerFn({ method: "POST" })
 	.middleware([access])
 	.handler(async () => sendDaily(appDeps()));
 
-/** Opens the primer or starter code (writing the guide if it's the first time). */
+/** Opens the primer or starter code. */
 export const openHelp = createServerFn({ method: "POST" })
 	.middleware([access])
 	.validator((d: unknown) =>
@@ -468,7 +464,7 @@ export const openHelp = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const { deps, run, question } = await activeRun(data.runId);
-		const guide = await guideFor(deps, question, run.level);
+		const guide = await guideFor(question, run.level);
 		await noteHelp(deps, run, (u) => ({ ...u, [data.part]: true }));
 		return { text: data.part === "primer" ? guide.primer : guide.starter };
 	});

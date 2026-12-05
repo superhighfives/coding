@@ -2,7 +2,6 @@ import { sql } from "drizzle-orm";
 import {
 	index,
 	integer,
-	primaryKey,
 	real,
 	sqliteTable,
 	text,
@@ -100,47 +99,12 @@ export const attempts = sqliteTable(
 );
 
 /**
- * Training wheels for one level, written by Claude the first time they're
- * needed and kept, so every later look is instant and the same.
- */
-export const guides = sqliteTable(
-	"guides",
-	{
-		questionId: text("question_id")
-			.notNull()
-			.references(() => questions.id),
-		level: integer("level").notNull(),
-		primer: text("primer").notNull(),
-		starter: text("starter").notNull(),
-		steps: text("steps", { mode: "json" }).$type<GuideStep[]>().notNull(),
-		createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
-	},
-	(t) => [primaryKey({ columns: [t.questionId, t.level] })],
-);
-
-/**
  * Preferences set on the site. One row, id 1, made by its migration.
  * `focus` is the kind of question the daily email sends, or null for any.
  */
 export const settings = sqliteTable("settings", {
 	id: integer("id").primaryKey(),
 	focus: text("focus").$type<Kind>(),
-});
-
-/**
- * The lesson in a question's daily email, written by Claude the first time
- * the question goes out, and kept: an explanation of every idea the question
- * uses, then a few questions to answer by reply.
- */
-export const lessons = sqliteTable("lessons", {
-	questionId: text("question_id")
-		.primaryKey()
-		.references(() => questions.id),
-	body: text("body").notNull(), // markdown
-	questions: text("questions", { mode: "json" })
-		.$type<LessonQuestion[]>()
-		.notNull(),
-	createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
 });
 
 /**

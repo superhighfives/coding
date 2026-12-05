@@ -1,8 +1,7 @@
 import { env as workerEnv } from "cloudflare:workers";
 import { getDb } from "#/db";
-import { createDiscussant, createLessonWriter } from "./discuss";
+import { createDiscussant } from "./discuss";
 import { createGrader } from "./grader";
-import { createGuideWriter } from "./guide";
 import { createTutor } from "./tutor";
 
 /** The real dependencies, from the Worker's bindings. */
@@ -15,9 +14,7 @@ export function appDeps(env: Cloudflare.Env = workerEnv) {
 	return {
 		db: getDb(env.DB),
 		grade: createGrader(claude),
-		writeGuide: createGuideWriter(claude),
 		tutor: createTutor(claude),
-		writeLesson: createLessonWriter(claude),
 		discuss: createDiscussant(claude),
 		env,
 	};

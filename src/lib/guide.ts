@@ -11,15 +11,13 @@ import {
 /**
  * Writes the training wheels for one level: a short concept primer, starter
  * code with TODOs where the logic goes, and a step-by-step walkthrough you
- * work through one step at a time. Generated once per level and stored.
+ * work through one step at a time. Written ahead by scripts/write-guides.ts.
  */
 
 export interface Guide {
 	primer: string;
 	starter: string;
 	steps: GuideStep[];
-	/** Written without an API key. Not stored, so a real one comes later. */
-	placeholder?: boolean;
 }
 
 export interface GuideInput {
@@ -70,9 +68,10 @@ This problem is a front-end ticket: a small existing React and TypeScript codeba
 - starter: the file or files this level changes, as TSX that compiles. Include the props and state with their types, the JSX structure with class names from the codebase's CSS, and \`// TODO\` comments in each handler and wherever behaviour goes. Start each file with a \`// src/...\` comment. Reuse the codebase's components. For levels after the first, show only what changes.
 - steps: go from ticket to working UI. List the interactions and states the ticket and mockup ask for; decide what state is needed, where it lives and what can be computed; build the static markup to match the mockup with what the codebase already has; wire up the interactions; handle the empty states, edge cases and accessibility the ticket names; check every example.`;
 
+/** For scripts/write-guides.ts, which writes every guide ahead of time. */
 export function createGuideWriter(opts: ClaudeOptions): GuideWriter {
 	const client = createClient(opts);
-	if (!client) return placeholderGuide;
+	if (!client) throw new Error("Writing guides needs ANTHROPIC_API_KEY.");
 	return async (input) => {
 		const lvl = input.levels[input.level - 1];
 		const response = await client.beta.messages.parse({
@@ -93,35 +92,10 @@ export function createGuideWriter(opts: ClaudeOptions): GuideWriter {
 				},
 			],
 		});
+		opts.onUsage?.(response.usage);
 		if (response.stop_reason === "refusal" || !response.parsed_output) {
 			throw new Error(`Couldn't write the guide (${response.stop_reason})`);
 		}
 		return response.parsed_output;
 	};
 }
-
-const placeholderGuide: GuideWriter = async (input) => {
-	const lvl = input.levels[input.level - 1];
-	return {
-		placeholder: true,
-		primer: `Placeholder primer: set \`ANTHROPIC_API_KEY\` to have Claude write a real one for ${input.title}, level ${lvl.n}.`,
-		starter: `// TODO: ${lvl.name}\n`,
-		steps: [
-			{
-				title: "Work an example by hand",
-				task: "Take the first worked example and trace it on paper.",
-				reveal: "Placeholder step.",
-			},
-			{
-				title: "Pick a data structure",
-				task: "What do you need to look up quickly?",
-				reveal: "Placeholder step.",
-			},
-			{
-				title: "Write it",
-				task: "Fill in the starter code.",
-				reveal: "Placeholder step.",
-			},
-		],
-	};
-};

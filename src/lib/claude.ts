@@ -7,6 +7,8 @@ export interface ClaudeOptions {
 	apiKey?: string;
 	baseURL?: string;
 	workspaceId?: string; // for keys that aren't scoped to a workspace
+	/** Called with each response's token counts, so a script can report cost. */
+	onUsage?: (usage: { input_tokens: number; output_tokens: number }) => void;
 }
 
 /** Null without an API key, so callers can fall back to placeholders. */

@@ -1,15 +1,15 @@
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { eq } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
-import { attempts, lessons, messages, runs } from "#/db/schema";
+import { attempts, messages, runs } from "#/db/schema";
 import { SAMPLE_BANK } from "#/test/fixtures";
 import { upsertSql } from "../../scripts/seed-sql";
-import { prepareNext, sendDaily } from "./daily";
-import type { Discussant, LessonWriter } from "./discuss";
+import { sendDaily } from "./daily";
+import type { Discussant } from "./discuss";
+import type { GuideFile } from "./guides";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { parseQuestions } from "./questions-md";
 import { getFocus, setFocus, upcoming } from "./runs";
@@ -27,17 +27,21 @@ let proxy: Awaited<ReturnType<typeof getPlatformProxy<Cloudflare.Env>>>;
 let db: Db;
 const sent: { to?: string; subject: string; text?: string; reply: boolean }[] =
 	[];
-let lessonCalls = 0;
-const writeLesson: LessonWriter = async ({ title }) => {
-	lessonCalls++;
-	return {
+// SAMPLE_BANK's questions aren't in questions/guides/, so their lessons are made here.
+vi.mock("./guides", () => {
+	const lesson = (title: string) => ({
 		body: `## The problem\n\nLESSON body for ${title}`,
 		questions: [
 			{ question: `QUESTION one for ${title}`, notes: "NOTES one" },
 			{ question: `QUESTION two for ${title}`, notes: "NOTES two" },
 		],
+	});
+	const files: Record<string, GuideFile> = {
+		PRS: { lesson: lesson("Pairs"), levels: {} },
+		CTR: { lesson: lesson("Counter"), levels: {} },
 	};
-};
+	return { guideFile: async (id: string) => files[id] ?? null };
+});
 const discussSaw: string[][] = [];
 const discuss: Discussant = async (input) => {
 	discussSaw.push(input.conversation.map((m) => `${m.role}: ${m.content}`));
@@ -118,7 +122,7 @@ function inbound(opts: {
 		},
 	} as unknown as ForwardableEmailMessage;
 	return {
-		run: () => handleInbound({ message, db, env, writeLesson, discuss }),
+		run: () => handleInbound({ message, db, env, discuss }),
 		rejected: () => rejected,
 	};
 }
@@ -136,7 +140,7 @@ describe("inbound replies", () => {
 	});
 
 	it("sends the easiest unseen question first, as a lesson with questions", async () => {
-		const r = await sendDaily({ db, env, writeLesson });
+		const r = await sendDaily({ db, env });
 		expect(r).toMatchObject({ sent: true, questionId: "PRS" });
 		if (r.sent) token = r.token;
 		expect(sent.at(-1)?.subject).toBe(`PRS · Pairs [#${token}]`);
@@ -144,33 +148,6 @@ describe("inbound replies", () => {
 		expect(sent.at(-1)?.text).toContain("1. QUESTION one for Pairs");
 		expect(sent.at(-1)?.text).toContain(`${env.APP_URL}/q/PRS`);
 		expect(sent.at(-1)?.text).not.toContain("NOTES one");
-		const stored = await db.select().from(lessons);
-		expect(stored).toHaveLength(1);
-	});
-
-	it("writes the next question's lesson ahead, so `next` doesn't wait", async () => {
-		expect(await prepareNext({ db, writeLesson })).toEqual(["CTR"]);
-		expect(await db.select().from(lessons)).toHaveLength(2);
-		expect(lessonCalls).toBe(2);
-	});
-
-	it("doesn't keep a placeholder lesson, so a real one comes later", async () => {
-		const ctr = eq(lessons.questionId, "CTR");
-		const [kept] = await db.select().from(lessons).where(ctr);
-		await db.delete(lessons).where(ctr);
-		let calls = 0;
-		const placeholder: LessonWriter = async ({ title }) => {
-			calls++;
-			return {
-				placeholder: true,
-				body: `Placeholder for ${title}`,
-				questions: [],
-			};
-		};
-		await prepareNext({ db, writeLesson: placeholder });
-		expect(calls).toBe(1);
-		expect(await db.select().from(lessons).where(ctr)).toHaveLength(0);
-		await db.insert(lessons).values(kept);
 	});
 
 	it("rejects mail that isn't from the owner or failed DMARC", async () => {
@@ -208,7 +185,7 @@ describe("inbound replies", () => {
 		expect(await db.select().from(attempts)).toHaveLength(0);
 	});
 
-	it("keeps the conversation going in the thread, and reuses the lesson", async () => {
+	it("keeps the conversation going in the thread", async () => {
 		const subject = `Re: PRS · Pairs [#${token}]`;
 		expect(await inbound({ body: "stuck: why not sort?", subject }).run()).toBe(
 			"discussed",
@@ -218,7 +195,6 @@ describe("inbound replies", () => {
 			"tutor: DISCUSSION reply 1",
 			"you: why not sort?",
 		]);
-		expect(lessonCalls).toBe(2);
 		const stored = await db.select().from(messages);
 		expect(stored.every((m) => m.level === 0)).toBe(true);
 	});
@@ -246,7 +222,6 @@ describe("inbound replies", () => {
 	it("`next` sends another question", async () => {
 		expect(await inbound({ body: "next" }).run()).toBe("sent CTR");
 		expect(await db.select().from(runs)).toHaveLength(2);
-		expect(lessonCalls).toBe(2); // written ahead, not now
 		expect(sent.at(-1)?.text).toContain("LESSON body for Counter");
 	});
 

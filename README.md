@@ -78,11 +78,11 @@ Each piece lists the questions that use its skill, with your best score. Each qu
 
 ## How it works
 
-- **7 AM Pacific:** a cron emails the next question from `questions/questions.md`, as a lesson on its ideas with questions at the end. Claude writes the lesson the first time a question goes out, then it's kept.
+- **7 AM Pacific:** a cron emails the next question from `questions/questions.md`, as a lesson on its ideas with questions at the end. The lessons are written ahead (see [Lessons and guides](#lessons-and-guides-written-ahead)).
 - **Email is for thinking:** reply with your thinking and Claude discusses it in the thread, with no score. If you send code, it says to submit it on the site and discusses the ideas in it. Reply `next` for another question. The level-by-level commands (`hint`, `step`, `answer` and so on) now point you to the site.
 - **Levels:** most questions are small builds in three or four levels: a key-value store, then add expiry, then backups. You get level 1 first. Score 3 or more and the next level comes back with your feedback, along with the model answer for the level you just did. The rest are classic one-level data structure and algorithm problems.
 - **Submit** on the site with code, pseudocode or a plan. Claude scores it from 1 to 5 with what works, bugs and edge cases, time and space complexity, and a question to take it further.
-- **Training wheels:** for when you don't know where to start. Each level comes with a short primer on the idea behind it (using a `Map` as a tally, a stack for undo, a sliding window) and starter code with the signatures in place and the logic left as plain-English TODOs. Claude writes these the first time a level needs them, then they're kept.
+- **Training wheels:** for when you don't know where to start. Each level comes with a short primer on the idea behind it (using a `Map` as a tally, a stack for undo, a sliding window) and starter code with the signatures in place and the logic left as plain-English TODOs. They're written ahead, so they open at once.
   - **Walkthrough:** on the site, it takes you through the level one step at a time: work an example by hand, pick a data structure, plan, write the core, handle edge cases, check the cost. You try each step before seeing how to think about it.
   - **Tutor:** on the site, say what's confusing you. Claude replies with a nudge and one guiding question, never the answer. It can see your editor too.
   - **Fading:** help fades per skill (maps, sorting, recursion, graphs and so on). After two scores of 4 or more without the walkthrough or tutor, the primer stops coming up front; after four, the starter code does too. Everything stays available on request, and using help never changes your score.
@@ -140,6 +140,20 @@ The bank is `questions/questions.md`, and [questions/FORMAT.md](questions/FORMAT
 
 After editing it, run `bun run seed:remote`. Seeding upserts by id, so it never touches your attempts.
 
+### Lessons and guides, written ahead
+
+Each question's lesson and each level's guide (primer, starter code and walkthrough) are written once by Claude and kept in `questions/guides/<ID>.json`. They're bundled at build time, like the reading, so they ship on deploy with nothing to seed and nobody waits for them. The database keeps only what happens: runs, attempts and feedback, tutor conversations and settings.
+
+After adding a question, write its files before you deploy. A test fails while any question or level has none.
+
+```sh
+bun scripts/write-guides.ts --only ABC      # write one question
+bun scripts/write-guides.ts --limit 3       # the first 3 questions with gaps
+bun scripts/write-guides.ts                 # everything missing
+```
+
+Writing needs `ANTHROPIC_API_KEY`, from the environment or `.dev.vars`. It skips what's already in a file, so you can stop it and run it again, and it prints the token use and cost at the end. To write a piece again, delete it from the file.
+
 ## Run your own
 
 Fork it, then change the few places that name me: `OWNER_EMAIL`, `FROM_EMAIL`, `APP_URL` and the route in `wrangler.jsonc`. Then follow [SETUP.md](SETUP.md).
@@ -161,17 +175,17 @@ Not built yet, but where this is heading.
 
 ## How it fits together
 
-| Piece                                     | Where                                                                                                       |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Worker entry: fetch, `scheduled`, `email` | `src/server.ts`                                                                                             |
-| Daily pick and send                       | `src/lib/daily.ts`, `src/lib/picker.ts`                                                                     |
-| Runs, levels, hints, skips                | `src/lib/runs.ts`                                                                                           |
-| Inbound replies, lessons                  | `src/lib/inbound.ts`, `src/lib/reply.ts`, `src/lib/discuss.ts`                                              |
-| Training wheels: guides, tutor, fading    | `src/lib/guide.ts`, `src/lib/tutor.ts`, `src/lib/learn.ts`, `src/lib/fading.ts`, `src/components/learn.tsx` |
-| Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output)                                           |
-| Emails                                    | `src/lib/emails.ts`, `src/lib/markdown.ts`, `src/lib/mailer.ts`                                             |
-| Web pages                                 | `src/routes/index.tsx`, `src/routes/q.$id.tsx`, `src/components/`                                           |
-| Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                                                                       |
-| Schema                                    | `src/db/schema.ts`, `drizzle/`                                                                              |
-| Bank parser and seed                      | `src/lib/questions-md.ts`, `scripts/seed.ts`                                                                |
-| Reading                                   | `reading/`, `src/lib/reading.ts`, `src/routes/read.index.tsx`, `src/routes/read.$slug.tsx`                  |
+| Piece                                     | Where                                                                                                                            |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Worker entry: fetch, `scheduled`, `email` | `src/server.ts`                                                                                                                  |
+| Daily pick and send                       | `src/lib/daily.ts`, `src/lib/picker.ts`                                                                                          |
+| Runs, levels, hints, skips                | `src/lib/runs.ts`                                                                                                                |
+| Inbound replies, lessons                  | `src/lib/inbound.ts`, `src/lib/reply.ts`, `src/lib/discuss.ts`                                                                   |
+| Training wheels: guides, tutor, fading    | `src/lib/guide.ts`, `src/lib/guides.ts`, `src/lib/tutor.ts`, `src/lib/learn.ts`, `src/lib/fading.ts`, `src/components/learn.tsx` |
+| Feedback                                  | `src/lib/grader.ts` (`claude-sonnet-5-5`, structured JSON output)                                                                |
+| Emails                                    | `src/lib/emails.ts`, `src/lib/markdown.ts`, `src/lib/mailer.ts`                                                                  |
+| Web pages                                 | `src/routes/index.tsx`, `src/routes/q.$id.tsx`, `src/components/`                                                                |
+| Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                                                                                            |
+| Schema                                    | `src/db/schema.ts`, `drizzle/`                                                                                                   |
+| Bank parser and seed                      | `src/lib/questions-md.ts`, `scripts/seed.ts`                                                                                     |
+| Reading                                   | `reading/`, `src/lib/reading.ts`, `src/routes/read.index.tsx`, `src/routes/read.$slug.tsx`                                       |
