@@ -143,133 +143,136 @@ export function TicketEditor(props: {
 		);
 	}
 
+	// On a wide screen the workspace breaks out of the page column to the
+	// width and height of the window, like an IDE.
+	const breakout =
+		"lg:relative lg:left-1/2 lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2";
 	return (
-		// On a wide screen the workspace breaks out of the page column to the
-		// width and height of the window, like an IDE.
-		<section
-			ref={section}
-			aria-label="Workspace"
-			// ⌘P opens a file by name, as in VS Code, while focus is in here.
-			onKeyDown={(e) => {
-				if (e.key === "p" && (e.metaKey || e.ctrlKey) && !e.shiftKey) {
-					e.preventDefault();
-					setQuickOpen(true);
-				}
-			}}
-			// Focus mode scrolls the section's top edge to the window's, so the
-			// divider would sit on the window edge: hide it and trim the padding.
-			className={`mt-10 border-t-2 lg:relative lg:left-1/2 lg:flex lg:h-dvh lg:w-[calc(100vw-2.5rem)] lg:-translate-x-1/2 lg:flex-col ${
-				focus.locked
-					? "border-transparent pt-3 lg:pb-3"
-					: "border-zinc-300 pt-5 lg:pb-5 dark:border-zinc-700"
-			}`}
-		>
-			<div className="mb-2 flex items-center gap-3 font-mono text-xs text-zinc-500">
-				<span className="mr-auto">Editor · {props.title}</span>
-				<button
-					type="button"
-					aria-pressed={autocomplete}
-					onClick={() => setAutocomplete(!autocomplete)}
-					className="rounded px-2 py-1 hover:text-zinc-900 dark:hover:text-zinc-100"
-					title="Completion suggestions in the editor. Ask your interviewer whether CodeSignal has them."
-				>
-					Autocomplete {autocomplete ? "on" : "off"}
-				</button>
-				<button
-					type="button"
-					onClick={focus.locked ? focus.exit : focus.enter}
-					className={`hidden items-center gap-1.5 rounded px-2 py-1 lg:inline-flex ${
-						focus.locked
-							? "text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
-							: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
-					}`}
-					title={
-						focus.locked
-							? "Give scrolling back to the page (Esc)"
-							: "Fill the window and stop the page scrolling"
+		<div className="mt-10">
+			{/* Outside the section, so focus mode (which scrolls the section's top
+			    edge to the window's) leaves it just out of view. */}
+			<hr
+				className={`border-t-2 border-zinc-300 dark:border-zinc-700 ${breakout}`}
+			/>
+			<section
+				ref={section}
+				aria-label="Workspace"
+				// ⌘P opens a file by name, as in VS Code, while focus is in here.
+				onKeyDown={(e) => {
+					if (e.key === "p" && (e.metaKey || e.ctrlKey) && !e.shiftKey) {
+						e.preventDefault();
+						setQuickOpen(true);
 					}
-				>
-					{focus.locked ? (
-						<X className="size-3.5" aria-hidden />
-					) : (
-						<Maximize2 className="size-3.5" aria-hidden />
-					)}
-					{focus.locked ? "Exit focus" : "Focus"}
-				</button>
-			</div>
-			<div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
-				<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
-					<div className="flex items-center justify-between gap-2 font-mono text-xs">
-						<span
-							className="truncate rounded bg-zinc-200 px-2 py-1 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-							title="⌘P to open a file by name"
-						>
-							{active}
-							{changed.has(active) && (
-								<span
-									className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle"
-									aria-hidden
-								/>
-							)}
-						</span>
-						<NewFile onAdd={addFile} />
-					</div>
-					{/* Fills the column, so the editor matches the preview's height. */}
-					<div className="grid flex-1 gap-2 sm:grid-cols-[11rem_1fr] lg:min-h-0">
-						<FileTree
-							paths={paths}
-							active={active}
-							changed={changed}
-							onOpen={setActive}
-						/>
-						<div className="relative min-h-[36rem] lg:min-h-0">
-							{quickOpen && (
-								<QuickOpen
-									paths={paths}
-									onOpen={(path) => {
-										setActive(path);
-										setQuickOpen(false);
-									}}
-									onClose={() => setQuickOpen(false)}
-								/>
-							)}
-							<Editor
-								autocomplete={autocomplete}
-								className="cm-fill absolute inset-0"
-								key={active}
-								storageKey={fileKey(runId, active)}
-								language={
-									active.endsWith(".css")
-										? "css"
-										: active.endsWith(".tsx")
-											? "tsx"
-											: "ts"
-								}
-								onChange={(text) =>
-									setFiles((f) =>
-										f && f[active] !== text ? { ...f, [active]: text } : f,
-									)
-								}
-								onSubmit={() => latest.current.onSubmit()}
-								disabled={props.disabled}
-							/>
-						</div>
-					</div>
-					{!(active in props.codebase) && (
-						<button
-							type="button"
-							onClick={() => deleteFile(active)}
-							className="inline-flex items-center gap-1.5 self-start font-mono text-xs text-zinc-400 hover:text-red-600"
-						>
-							<Trash2 className="size-3.5" aria-hidden />
-							Delete {active}
-						</button>
-					)}
+				}}
+				className={`pt-3 lg:flex lg:h-dvh lg:flex-col lg:pb-5 ${breakout}`}
+			>
+				<div className="mb-2 flex items-center gap-3 font-mono text-xs text-zinc-500">
+					<span className="mr-auto">Editor · {props.title}</span>
+					<button
+						type="button"
+						aria-pressed={autocomplete}
+						onClick={() => setAutocomplete(!autocomplete)}
+						className="rounded px-2 py-1 hover:text-zinc-900 dark:hover:text-zinc-100"
+						title="Completion suggestions in the editor. Ask your interviewer whether CodeSignal has them."
+					>
+						Autocomplete {autocomplete ? "on" : "off"}
+					</button>
+					<button
+						type="button"
+						onClick={focus.locked ? focus.exit : focus.enter}
+						className={`hidden items-center gap-1.5 rounded px-2 py-1 lg:inline-flex ${
+							focus.locked
+								? "text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+								: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+						}`}
+						title={
+							focus.locked
+								? "Give scrolling back to the page (Esc)"
+								: "Fill the window and stop the page scrolling"
+						}
+					>
+						{focus.locked ? (
+							<X className="size-3.5" aria-hidden />
+						) : (
+							<Maximize2 className="size-3.5" aria-hidden />
+						)}
+						{focus.locked ? "Exit focus" : "Focus"}
+					</button>
 				</div>
-				<Preview files={files} runId={runId} level={level} />
-			</div>
-			<div className="mt-3">{props.children}</div>
-		</section>
+				<div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
+					<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
+						<div className="flex items-center justify-between gap-2 font-mono text-xs">
+							<span
+								className="truncate rounded bg-zinc-200 px-2 py-1 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+								title="⌘P to open a file by name"
+							>
+								{active}
+								{changed.has(active) && (
+									<span
+										className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle"
+										aria-hidden
+									/>
+								)}
+							</span>
+							<NewFile onAdd={addFile} />
+						</div>
+						{/* Fills the column, so the editor matches the preview's height. */}
+						<div className="grid flex-1 gap-2 sm:grid-cols-[11rem_1fr] lg:min-h-0">
+							<FileTree
+								paths={paths}
+								active={active}
+								changed={changed}
+								onOpen={setActive}
+							/>
+							<div className="relative min-h-[36rem] lg:min-h-0">
+								{quickOpen && (
+									<QuickOpen
+										paths={paths}
+										onOpen={(path) => {
+											setActive(path);
+											setQuickOpen(false);
+										}}
+										onClose={() => setQuickOpen(false)}
+									/>
+								)}
+								<Editor
+									autocomplete={autocomplete}
+									className="cm-fill absolute inset-0"
+									key={active}
+									storageKey={fileKey(runId, active)}
+									language={
+										active.endsWith(".css")
+											? "css"
+											: active.endsWith(".tsx")
+												? "tsx"
+												: "ts"
+									}
+									onChange={(text) =>
+										setFiles((f) =>
+											f && f[active] !== text ? { ...f, [active]: text } : f,
+										)
+									}
+									onSubmit={() => latest.current.onSubmit()}
+									disabled={props.disabled}
+								/>
+							</div>
+						</div>
+						{!(active in props.codebase) && (
+							<button
+								type="button"
+								onClick={() => deleteFile(active)}
+								className="inline-flex items-center gap-1.5 self-start font-mono text-xs text-zinc-400 hover:text-red-600"
+							>
+								<Trash2 className="size-3.5" aria-hidden />
+								Delete {active}
+							</button>
+						)}
+					</div>
+					<Preview files={files} runId={runId} level={level} />
+				</div>
+				<div className="mt-3">{props.children}</div>
+			</section>
+		</div>
 	);
 }
 
