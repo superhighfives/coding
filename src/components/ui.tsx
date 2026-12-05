@@ -75,8 +75,8 @@ export function Button(
 	const { variant = "ghost", className = "", ...rest } = props;
 	const styles =
 		variant === "primary"
-			? "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-			: "border border-zinc-300 text-zinc-700 hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white";
+			? "bg-zinc-900 text-white enabled:hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:enabled:hover:bg-white"
+			: "border border-zinc-300 text-zinc-700 enabled:hover:border-zinc-500 enabled:hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:enabled:hover:border-zinc-500 dark:enabled:hover:text-white";
 	return (
 		<button
 			type="button"

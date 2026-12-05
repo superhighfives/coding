@@ -25,11 +25,16 @@ export function LearnPanel(props: {
 }) {
 	const { runId, tier, learning: l } = props;
 	const router = useRouter();
-	const [busy, setBusy] = useState<string | null>(null);
+	// What's opening, shown on its own button: the panel's foot is off screen.
+	const [busy, setBusy] = useState<{ parts: Part[]; label: string } | null>(
+		null,
+	);
 	const [error, setError] = useState<string | null>(null);
+	const label = (part: Part, idle: string) =>
+		busy?.parts.includes(part) ? busy.label : idle;
 
-	async function act(label: string, fn: () => Promise<unknown>) {
-		setBusy(label);
+	async function act(parts: Part[], label: string, fn: () => Promise<unknown>) {
+		setBusy({ parts, label });
 		setError(null);
 		try {
 			await fn();
@@ -50,6 +55,7 @@ export function LearnPanel(props: {
 		if (!wantPrimer && !wantStarter) return;
 		autoOpened.current = true;
 		act(
+			[...(wantPrimer ? ["primer" as const] : []), "starter"],
 			l.written ? "Opening…" : "Writing your guide (first time only)…",
 			async () => {
 				if (wantPrimer) await openHelp({ data: { runId, part: "primer" } });
@@ -82,10 +88,12 @@ export function LearnPanel(props: {
 					<Button
 						disabled={!!busy}
 						onClick={() =>
-							act(writing, () => openHelp({ data: { runId, part: "primer" } }))
+							act(["primer"], writing, () =>
+								openHelp({ data: { runId, part: "primer" } }),
+							)
 						}
 					>
-						Show the primer
+						{label("primer", "Show the primer")}
 					</Button>
 				)}
 			</Section>
@@ -113,10 +121,12 @@ export function LearnPanel(props: {
 					<Button
 						disabled={!!busy}
 						onClick={() =>
-							act(writing, () => openHelp({ data: { runId, part: "starter" } }))
+							act(["starter"], writing, () =>
+								openHelp({ data: { runId, part: "starter" } }),
+							)
 						}
 					>
-						Show starter code
+						{label("starter", "Show starter code")}
 					</Button>
 				)}
 			</Section>
@@ -146,16 +156,17 @@ export function LearnPanel(props: {
 						className="mt-3"
 						disabled={!!busy}
 						onClick={() =>
-							act(l.written ? "Opening…" : writing, () =>
-								openStep({ data: { runId } }),
-							)
+							act(["step"], writing, () => openStep({ data: { runId } }))
 						}
 					>
-						{stepsOpened === 0
-							? "Start the walkthrough"
-							: stepsOpened === l.totalSteps
-								? "Show how to think about it"
-								: "I've had a go: show me, then the next step"}
+						{label(
+							"step",
+							stepsOpened === 0
+								? "Start the walkthrough"
+								: stepsOpened === l.totalSteps
+									? "Show how to think about it"
+									: "I've had a go: show me, then the next step",
+						)}
 					</Button>
 				)}
 				{stepsDone && (
@@ -167,16 +178,12 @@ export function LearnPanel(props: {
 
 			<Tutor runId={runId} messages={l.messages} draft={props.draft} />
 
-			{(busy || error) && (
-				<p
-					className={`font-mono text-xs ${error ? "text-red-600" : "text-zinc-500"}`}
-				>
-					{error ?? busy}
-				</p>
-			)}
+			{error && <p className="font-mono text-xs text-red-600">{error}</p>}
 		</div>
 	);
 }
+
+type Part = "primer" | "starter" | "step";
 
 function tierLabel(tier: Tier) {
 	if (tier === "full") return "full help: primer and starter come open";
