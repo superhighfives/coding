@@ -1,4 +1,4 @@
-import { Command, CornerDownLeft } from "lucide-react";
+import { ChevronRight, Command, CornerDownLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** Model-written text: escaped, with `code` spans kept. */
@@ -85,6 +85,22 @@ export function Button(
 		/>
 	);
 }
+
+/**
+ * The open/closed arrow for a <summary>, in place of the browser's triangle.
+ * Its <details> needs the "group" class, and the <summary> needs SUMMARY.
+ */
+export function DisclosureIcon() {
+	return (
+		<ChevronRight
+			className="size-3.5 shrink-0 transition-transform group-open:rotate-90"
+			aria-hidden
+		/>
+	);
+}
+
+/** Hides the browser's own triangle on a <summary>. */
+export const SUMMARY = "list-none [&::-webkit-details-marker]:hidden";
 
 /** A ⌘ keyboard shortcut, drawn with icons. */
 export function Shortcut({ keyName }: { keyName: string }) {

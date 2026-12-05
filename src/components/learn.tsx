@@ -9,7 +9,7 @@ import {
 } from "#/lib/api";
 import { highlight } from "#/lib/highlight";
 import { Markdown } from "./markdown";
-import { Button, InlineText } from "./ui";
+import { Button, DisclosureIcon, InlineText, SUMMARY } from "./ui";
 
 /**
  * Training wheels on the web view: the primer, starter code, the step-by-step
@@ -56,7 +56,7 @@ export function LearnPanel(props: {
 		autoOpened.current = true;
 		act(
 			[...(wantPrimer ? ["primer" as const] : []), "starter"],
-			l.written ? "Opening…" : "Writing your guide (first time only)…",
+			"Opening…",
 			async () => {
 				if (wantPrimer) await openHelp({ data: { runId, part: "primer" } });
 				if (wantStarter) await openHelp({ data: { runId, part: "starter" } });
@@ -64,9 +64,6 @@ export function LearnPanel(props: {
 		);
 	});
 
-	const writing = l.written
-		? "Opening…"
-		: "Writing your guide (first time only)…";
 	const stepsOpened = l.stepsOpened;
 	const stepsDone = l.totalSteps !== null && stepsOpened > l.totalSteps;
 
@@ -83,12 +80,12 @@ export function LearnPanel(props: {
 
 			<Section title="The idea behind it" open={tier === "full"}>
 				{l.primer ? (
-					<Markdown>{l.primer}</Markdown>
+					<Markdown compact>{l.primer}</Markdown>
 				) : (
 					<Button
 						disabled={!!busy}
 						onClick={() =>
-							act(["primer"], writing, () =>
+							act(["primer"], "Opening…", () =>
 								openHelp({ data: { runId, part: "primer" } }),
 							)
 						}
@@ -121,7 +118,7 @@ export function LearnPanel(props: {
 					<Button
 						disabled={!!busy}
 						onClick={() =>
-							act(["starter"], writing, () =>
+							act(["starter"], "Opening…", () =>
 								openHelp({ data: { runId, part: "starter" } }),
 							)
 						}
@@ -141,11 +138,11 @@ export function LearnPanel(props: {
 							</p>
 							<p className="mt-0.5 font-medium">{s.title}</p>
 							<div className="mt-1">
-								<Markdown>{s.task}</Markdown>
+								<Markdown compact>{s.task}</Markdown>
 							</div>
 							{s.revealed && (
 								<div className="mt-2 border-l-2 border-emerald-300 pl-3 dark:border-emerald-800">
-									<Markdown>{s.reveal}</Markdown>
+									<Markdown compact>{s.reveal}</Markdown>
 								</div>
 							)}
 						</li>
@@ -156,7 +153,7 @@ export function LearnPanel(props: {
 						className="mt-3"
 						disabled={!!busy}
 						onClick={() =>
-							act(["step"], writing, () => openStep({ data: { runId } }))
+							act(["step"], "Opening…", () => openStep({ data: { runId } }))
 						}
 					>
 						{label(
@@ -201,7 +198,10 @@ function Section(props: {
 			open={props.open}
 			className="group border-t border-zinc-100 pt-3 dark:border-zinc-900"
 		>
-			<summary className="cursor-pointer select-none font-mono text-xs text-zinc-600 dark:text-zinc-400">
+			<summary
+				className={`flex cursor-pointer select-none items-center gap-1 font-mono text-xs text-zinc-600 dark:text-zinc-400 ${SUMMARY}`}
+			>
+				<DisclosureIcon />
 				{props.title}
 			</summary>
 			<div className="mt-3">{props.children}</div>
@@ -250,7 +250,7 @@ function Tutor(props: {
 							{m.role}
 						</span>
 						{m.role === "tutor" ? (
-							<Markdown>{m.content}</Markdown>
+							<Markdown compact>{m.content}</Markdown>
 						) : (
 							<InlineText>{m.content}</InlineText>
 						)}

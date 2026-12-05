@@ -11,7 +11,12 @@ import {
 import { getMockup } from "#/lib/api";
 import type { InspectMessage, InspectToggle } from "#/lib/inspect";
 import type { PreviewMessage } from "#/lib/preview";
-import { changedFiles, type Files, serializeFiles } from "#/lib/ticket-files";
+import {
+	changedFiles,
+	definitionAt,
+	type Files,
+	serializeFiles,
+} from "#/lib/ticket-files";
 import { Editor, useAutocomplete } from "./editor";
 
 /**
@@ -93,6 +98,25 @@ export function TicketEditor(props: {
 	const section = useRef<HTMLElement>(null);
 	const focus = useFocusMode(section);
 	const [quickOpen, setQuickOpen] = useState(false);
+	// Panel sizes, set by dragging the handles between them.
+	const split = useResizable({
+		key: "split",
+		initial: 50,
+		min: 25,
+		max: 75,
+		unit: "%",
+		axis: "x",
+		grow: "after",
+	});
+	const tree = useResizable({
+		key: "tree",
+		initial: 176,
+		min: 120,
+		max: 320,
+		unit: "px",
+		axis: "x",
+		grow: "after",
+	});
 	const [autocomplete, setAutocomplete] = useAutocomplete();
 
 	// localStorage only exists in the browser, so read it after hydration.
@@ -182,7 +206,7 @@ export function TicketEditor(props: {
 						onClick={focus.locked ? focus.exit : focus.enter}
 						className={`hidden items-center gap-1.5 rounded px-2 py-1 lg:inline-flex ${
 							focus.locked
-								? "text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+								? "text-red-600 hover:text-red-700 focus-visible:outline-current dark:text-red-400 dark:hover:text-red-300"
 								: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
 						}`}
 						title={
@@ -199,30 +223,42 @@ export function TicketEditor(props: {
 						{focus.locked ? "Exit focus" : "Focus"}
 					</button>
 				</div>
-				<div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
+				<div
+					className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,var(--split))_0.5rem_minmax(0,1fr)] lg:gap-0"
+					style={{ "--split": split.value }}
+				>
 					<div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
 						<div className="flex items-center justify-between gap-2 font-mono text-xs">
 							<span
-								className="truncate rounded bg-zinc-200 px-2 py-1 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+								className="truncate rounded bg-amber-100 px-2 py-1 text-amber-900 dark:bg-amber-400/15 dark:text-amber-300"
 								title="⌘P to open a file by name"
 							>
 								{active}
 								{changed.has(active) && (
 									<span
-										className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle"
+										className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle dark:bg-amber-400"
 										aria-hidden
 									/>
 								)}
 							</span>
-							<NewFile onAdd={addFile} />
 						</div>
 						{/* Fills the column, so the editor matches the preview's height. */}
-						<div className="grid flex-1 gap-2 sm:grid-cols-[11rem_1fr] lg:min-h-0">
+						<div
+							className="grid flex-1 gap-2 sm:grid-cols-[var(--tree)_0.5rem_minmax(0,1fr)] sm:gap-0 lg:min-h-0"
+							style={{ "--tree": tree.value }}
+						>
 							<FileTree
 								paths={paths}
 								active={active}
 								changed={changed}
 								onOpen={setActive}
+								onAdd={addFile}
+							/>
+							<Handle
+								axis="x"
+								label="Resize the file tree"
+								className="hidden sm:flex"
+								handle={tree.handle}
 							/>
 							<div className="relative min-h-[36rem] lg:min-h-0">
 								{quickOpen && (
@@ -254,6 +290,16 @@ export function TicketEditor(props: {
 									}
 									onSubmit={() => latest.current.onSubmit()}
 									disabled={props.disabled}
+									definition={(doc, pos) => {
+										const target = definitionAt(doc, pos, active, paths);
+										return (
+											target && {
+												from: target.from,
+												to: target.to,
+												open: () => setActive(target.path),
+											}
+										);
+									}}
 								/>
 							</div>
 						</div>
@@ -268,6 +314,12 @@ export function TicketEditor(props: {
 							</button>
 						)}
 					</div>
+					<Handle
+						axis="x"
+						label="Resize the editor and preview"
+						className="hidden lg:flex"
+						handle={split.handle}
+					/>
 					<Preview files={files} runId={runId} level={level} />
 				</div>
 				<div className="mt-3">{props.children}</div>
@@ -310,6 +362,32 @@ function useFocusMode(ref: RefObject<HTMLElement | null>) {
 		const wide = window.matchMedia("(width >= 64rem)");
 		const onKey = (event: KeyboardEvent) => {
 			if (event.key === "Escape" && !event.defaultPrevented) exit();
+			if (event.key === "Tab" && !event.defaultPrevented) trapTab(event);
+		};
+		// Tab and ⇧Tab wrap within the workspace: the page behind it can't scroll
+		// to show what has focus.
+		const trapTab = (event: KeyboardEvent) => {
+			const section = ref.current;
+			if (!section) return;
+			const stops = [
+				...section.querySelectorAll<HTMLElement>(
+					'a[href], button, input, select, textarea, [contenteditable="true"], [tabindex]:not([tabindex="-1"])',
+				),
+			].filter(
+				(el) =>
+					!el.matches(":disabled") &&
+					el.tabIndex >= 0 &&
+					el.getClientRects().length > 0,
+			);
+			if (stops.length === 0) return;
+			const first = stops[0];
+			const last = stops[stops.length - 1];
+			const at = document.activeElement;
+			const inside = at instanceof Node && section.contains(at);
+			if (!inside || (event.shiftKey ? at === first : at === last)) {
+				event.preventDefault();
+				(event.shiftKey ? last : first).focus();
+			}
 		};
 		const onWidth = () => {
 			if (!wide.matches) setLocked(false);
@@ -322,7 +400,7 @@ function useFocusMode(ref: RefObject<HTMLElement | null>) {
 			window.removeEventListener("keydown", onKey);
 			wide.removeEventListener("change", onWidth);
 		};
-	}, [locked, exit]);
+	}, [locked, exit, ref]);
 
 	// Enter when a scroll towards the workspace pauses with it nearly in view.
 	useEffect(() => {
@@ -366,7 +444,7 @@ function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
 			<button
 				type="button"
 				onClick={() => setName("")}
-				className="inline-flex items-center gap-1 rounded px-2 py-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+				className="flex w-full items-center gap-1.5 py-0.5 pr-2 pl-5 text-zinc-400 focus-visible:rounded focus-visible:-outline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100"
 			>
 				<Plus className="size-3.5" aria-hidden />
 				File
@@ -375,6 +453,7 @@ function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
 	}
 	return (
 		<form
+			className="px-1"
 			onSubmit={(e) => {
 				e.preventDefault();
 				if (onAdd(name.trim())) setName(null);
@@ -389,7 +468,7 @@ function NewFile({ onAdd }: { onAdd: (name: string) => boolean }) {
 				onBlur={() => !name && setName(null)}
 				placeholder="Name.tsx, then Enter"
 				aria-label="New file name"
-				className="w-44 rounded border border-zinc-300 bg-transparent px-2 py-0.5 dark:border-zinc-700"
+				className="w-full rounded border border-zinc-300 bg-transparent px-2 py-0.5 dark:border-zinc-700"
 			/>
 		</form>
 	);
@@ -416,6 +495,15 @@ function Preview({
 	const [buildError, setBuildError] = useState<string | null>(null);
 	const [reloads, setReloads] = useState(0);
 	const [logs, setLogs] = useState<LogLine[]>([]);
+	const consoleSize = useResizable({
+		key: "console",
+		initial: 160,
+		min: 64,
+		max: 480,
+		unit: "px",
+		axis: "y",
+		grow: "before",
+	});
 	const nextId = useRef(0);
 
 	// Rebuild a moment after typing stops. The preview module is large, so it
@@ -522,6 +610,13 @@ function Preview({
 					<p className="p-4 font-mono text-xs text-zinc-400">Building…</p>
 				)}
 			</div>
+			<Handle
+				axis="y"
+				label="Resize the console"
+				className="-my-1.5 hidden h-3 lg:flex"
+				hidden={view !== "preview"}
+				handle={consoleSize.handle}
+			/>
 			<div
 				hidden={view !== "preview"}
 				className="flex min-h-0 flex-col rounded-md border border-zinc-200 dark:border-zinc-800"
@@ -541,7 +636,10 @@ function Preview({
 						Clear
 					</button>
 				</div>
-				<ol className="h-[10rem] overflow-auto font-mono text-xs">
+				<ol
+					className="h-[10rem] overflow-auto font-mono text-xs lg:h-(--console)"
+					style={{ "--console": consoleSize.value }}
+				>
 					{logs.map((l) => (
 						<li
 							key={l.id}
@@ -700,6 +798,7 @@ function FileTree(props: {
 	active: string;
 	changed: Set<string>;
 	onOpen: (path: string) => void;
+	onAdd: (name: string) => boolean;
 }) {
 	const rows: ReactNode[] = [];
 	let open: string[] = [];
@@ -727,7 +826,7 @@ function FileTree(props: {
 					type="button"
 					onClick={() => props.onOpen(path)}
 					aria-current={path === props.active ? "true" : undefined}
-					className={`flex w-full items-center gap-1.5 py-0.5 pr-2 text-left ${
+					className={`flex w-full items-center gap-1.5 py-0.5 pr-2 text-left focus-visible:rounded focus-visible:-outline-offset-2 ${
 						path === props.active
 							? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
 							: "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
@@ -738,7 +837,7 @@ function FileTree(props: {
 					{props.changed.has(path) && (
 						<>
 							<span
-								className="ml-auto inline-block size-1.5 shrink-0 rounded-full bg-amber-500"
+								className="ml-auto inline-block size-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400"
 								aria-hidden
 							/>
 							<span className="sr-only"> (changed)</span>
@@ -754,6 +853,7 @@ function FileTree(props: {
 			className="overflow-auto rounded-md border border-zinc-200 py-1 font-mono text-xs dark:border-zinc-800"
 		>
 			<ul>{rows}</ul>
+			<NewFile onAdd={props.onAdd} />
 		</nav>
 	);
 }
@@ -817,6 +917,134 @@ function QuickOpen(props: {
 					</li>
 				))}
 			</ul>
+		</div>
+	);
+}
+
+/**
+ * A size you set by dragging a handle, kept per browser. `unit` is "%" for
+ * a share of the handle's parent, or "px". `grow` says which way of moving
+ * the pointer makes the panel bigger: "after" for a panel before the handle
+ * (left or above), "before" for one after it (the console, below).
+ */
+function useResizable(opts: {
+	key: string;
+	initial: number;
+	min: number;
+	max: number;
+	unit: "%" | "px";
+	axis: "x" | "y";
+	grow: "after" | "before";
+}) {
+	const storageKey = `coding:size:${opts.key}`;
+	const [size, setSize] = useState(opts.initial);
+	// Read after mount: localStorage isn't there during server rendering.
+	useEffect(() => {
+		const saved = Number(localStorage.getItem(storageKey));
+		if (saved) setSize(Math.min(opts.max, Math.max(opts.min, saved)));
+	}, [storageKey, opts.min, opts.max]);
+
+	const clamp = (n: number) => Math.min(opts.max, Math.max(opts.min, n));
+	// From the latest size, so key presses between renders add up.
+	const save = (change: (n: number) => number) =>
+		setSize((n) => {
+			const next = clamp(change(n));
+			localStorage.setItem(storageKey, String(next));
+			return next;
+		});
+
+	function onPointerDown(event: React.PointerEvent<HTMLElement>) {
+		if (event.button !== 0) return;
+		event.preventDefault();
+		const handle = event.currentTarget;
+		const parent = handle.parentElement;
+		if (!parent) return;
+		const total =
+			opts.axis === "x"
+				? parent.getBoundingClientRect().width
+				: parent.getBoundingClientRect().height;
+		const start = opts.axis === "x" ? event.clientX : event.clientY;
+		const from = size;
+		const root = document.documentElement;
+		root.classList.add(opts.axis === "x" ? "resizing-x" : "resizing-y");
+		handle.setPointerCapture(event.pointerId);
+		const onMove = (e: PointerEvent) => {
+			const moved = (opts.axis === "x" ? e.clientX : e.clientY) - start;
+			const px = opts.grow === "after" ? moved : -moved;
+			setSize(clamp(from + (opts.unit === "%" ? (px / total) * 100 : px)));
+		};
+		const onUp = (e: PointerEvent) => {
+			onMove(e);
+			root.classList.remove("resizing-x", "resizing-y");
+			handle.removeEventListener("pointermove", onMove);
+			handle.removeEventListener("pointerup", onUp);
+			handle.removeEventListener("pointercancel", onUp);
+			save((n) => n);
+		};
+		handle.addEventListener("pointermove", onMove);
+		handle.addEventListener("pointerup", onUp);
+		handle.addEventListener("pointercancel", onUp);
+	}
+
+	function onKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+		const keys =
+			opts.axis === "x"
+				? { less: "ArrowLeft", more: "ArrowRight" }
+				: { less: "ArrowUp", more: "ArrowDown" };
+		const step = (opts.unit === "%" ? 2 : 16) * (event.shiftKey ? 4 : 1);
+		const sign = opts.grow === "after" ? 1 : -1;
+		if (event.key === keys.more) save((n) => n + step * sign);
+		else if (event.key === keys.less) save((n) => n - step * sign);
+		else if (event.key === "Home") save(() => opts.initial);
+		else return;
+		event.preventDefault();
+	}
+
+	return {
+		size,
+		value: `${size}${opts.unit}`,
+		handle: {
+			tabIndex: 0,
+			"aria-orientation":
+				opts.axis === "x" ? ("vertical" as const) : ("horizontal" as const),
+			"aria-valuenow": Math.round(size),
+			"aria-valuemin": opts.min,
+			"aria-valuemax": opts.max,
+			onPointerDown,
+			onKeyDown,
+			onDoubleClick: () => save(() => opts.initial),
+		},
+	};
+}
+
+/** The bar you drag. A thin line that shows on hover, focus or drag. */
+function Handle(props: {
+	axis: "x" | "y";
+	label: string;
+	className?: string;
+	hidden?: boolean;
+	handle: ReturnType<typeof useResizable>["handle"];
+}) {
+	return (
+		// biome-ignore lint/a11y/useSemanticElements: a focusable splitter you drag; an <hr> can't take focus or keys.
+		<div
+			{...props.handle}
+			role="separator"
+			hidden={props.hidden}
+			aria-label={props.label}
+			title="Drag to resize. Double-click to reset."
+			className={`group relative flex touch-none items-center justify-center outline-none ${
+				props.axis === "x"
+					? "cursor-col-resize self-stretch"
+					: "cursor-row-resize"
+			} ${props.className ?? ""}`}
+		>
+			<span
+				className={`rounded-full bg-zinc-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:bg-amber-500 group-focus-visible:opacity-100 dark:group-focus-visible:bg-amber-400 group-active:opacity-100 dark:bg-zinc-600 ${
+					props.axis === "x" ? "h-8 w-1" : "h-1 w-8"
+				}`}
+				aria-hidden
+			/>
 		</div>
 	);
 }

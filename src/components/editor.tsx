@@ -4,8 +4,13 @@ import { css } from "@codemirror/lang-css";
 import { javascript } from "@codemirror/lang-javascript";
 import { indentRange, syntaxHighlighting } from "@codemirror/language";
 import { gotoLine } from "@codemirror/search";
-import { EditorState } from "@codemirror/state";
-import { EditorView, keymap } from "@codemirror/view";
+import { EditorState, StateEffect, StateField } from "@codemirror/state";
+import {
+	Decoration,
+	type DecorationSet,
+	EditorView,
+	keymap,
+} from "@codemirror/view";
 import { classHighlighter } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import { useEffect, useRef, useState } from "react";
@@ -29,6 +34,15 @@ export function Editor(props: {
 	className?: string;
 	/** False turns off completion suggestions, as in an IDE without them. */
 	autocomplete?: boolean;
+	/**
+	 * Go to definition: what ⌘-click (Ctrl-click off a Mac) at `pos` opens,
+	 * with the span to highlight while ⌘ is held over it, or null for
+	 * nothing. (⌥-click adds a cursor.)
+	 */
+	definition?: (
+		doc: string,
+		pos: number,
+	) => { from: number; to: number; open: () => void } | null;
 }) {
 	const host = useRef<HTMLDivElement>(null);
 	const view = useRef<EditorView | null>(null);
@@ -38,6 +52,31 @@ export function Editor(props: {
 	useEffect(() => {
 		if (!host.current) return;
 		const initial = localStorage.getItem(props.storageKey) ?? "";
+
+		// Go to definition: what's under the pointer while ⌘ (or Ctrl) is held.
+		let pointer: { x: number; y: number } | null = null;
+		const definitionAt = (
+			view: EditorView,
+			event: { metaKey: boolean; ctrlKey: boolean } | null,
+		) => {
+			const find = latest.current.definition;
+			if (!find || !pointer || !event || !(event.metaKey || event.ctrlKey))
+				return null;
+			const pos = view.posAtCoords(pointer);
+			return pos === null ? null : find(view.state.doc.toString(), pos);
+		};
+		const highlight = (
+			view: EditorView,
+			event: { metaKey: boolean; ctrlKey: boolean } | null,
+		) => {
+			const target = definitionAt(view, event);
+			const next = target && { from: target.from, to: target.to };
+			const now = view.state.field(goToHighlight).iter();
+			const same = next
+				? now.value !== null && now.from === next.from && now.to === next.to
+				: now.value === null;
+			if (!same) view.dispatch({ effects: setGoTo.of(next) });
+		};
 		latest.current.onChange(initial);
 		const v = new EditorView({
 			parent: host.current,
@@ -79,6 +118,26 @@ export function Editor(props: {
 							lineHeight: "1.6",
 						},
 					}),
+					// ⌥-click adds a cursor, as in VS Code, so ⌘-click is free for go to definition.
+					EditorView.clickAddsSelectionRange.of((event) => event.altKey),
+					goToHighlight,
+					EditorView.domEventHandlers({
+						mousedown(event, view) {
+							const target = definitionAt(view, event);
+							if (!target) return false;
+							event.preventDefault();
+							target.open();
+							return true;
+						},
+						mousemove(event, view) {
+							pointer = { x: event.clientX, y: event.clientY };
+							highlight(view, event);
+						},
+						mouseleave(_event, view) {
+							pointer = null;
+							highlight(view, null);
+						},
+					}),
 					EditorView.updateListener.of((u) => {
 						if (!u.docChanged) return;
 						const text = u.state.doc.toString();
@@ -89,7 +148,18 @@ export function Editor(props: {
 			}),
 		});
 		view.current = v;
-		return () => v.destroy();
+
+		// ⌘ pressed or let go while the pointer rests on the editor.
+		const onKey = (event: KeyboardEvent) => {
+			if (event.key === "Meta" || event.key === "Control") highlight(v, event);
+		};
+		window.addEventListener("keydown", onKey);
+		window.addEventListener("keyup", onKey);
+		return () => {
+			window.removeEventListener("keydown", onKey);
+			window.removeEventListener("keyup", onKey);
+			v.destroy();
+		};
 	}, [props.storageKey, props.language, props.autocomplete]);
 
 	useEffect(() => {
@@ -98,6 +168,25 @@ export function Editor(props: {
 
 	return <div ref={host} className={props.className} />;
 }
+
+// The span ⌘-click would open, highlighted while ⌘ is held over it.
+const setGoTo = StateEffect.define<{ from: number; to: number } | null>();
+const goToMark = Decoration.mark({ class: "cm-goto" });
+const goToHighlight = StateField.define<DecorationSet>({
+	create: () => Decoration.none,
+	update(marks, tr) {
+		for (const effect of tr.effects) {
+			if (effect.is(setGoTo)) {
+				const span = effect.value;
+				return span
+					? Decoration.set([goToMark.range(span.from, span.to)])
+					: Decoration.none;
+			}
+		}
+		return tr.docChanged ? Decoration.none : marks;
+	},
+	provide: (field) => EditorView.decorations.from(field),
+});
 
 export function clearDraft(key: string) {
 	localStorage.removeItem(key);

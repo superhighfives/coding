@@ -6,10 +6,11 @@ import {
 	useRouter,
 } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { clearDraft, Editor, useAutocomplete } from "#/components/editor";
 import { LearnPanel } from "#/components/learn";
 import { Markdown } from "#/components/markdown";
+import { Shortcuts } from "#/components/shortcuts";
 import {
 	loadOrStartFiles,
 	resetFiles,
@@ -18,11 +19,13 @@ import {
 } from "#/components/ticket";
 import {
 	Button,
+	DisclosureIcon,
 	InlineText,
 	Label,
 	Pill,
 	Score,
 	Shortcut,
+	SUMMARY,
 } from "#/components/ui";
 import {
 	type AttemptRow,
@@ -350,10 +353,13 @@ function LevelSection(props: {
 
 			{l.answer && (
 				<details
-					className="mt-6 rounded-md border border-zinc-200 dark:border-zinc-800"
+					className="group mt-6 rounded-md border border-zinc-200 dark:border-zinc-800"
 					open={!current}
 				>
-					<summary className="cursor-pointer select-none px-4 py-2 font-mono text-xs text-zinc-500">
+					<summary
+						className={`flex cursor-pointer select-none items-center gap-1 px-4 py-2 font-mono text-xs text-zinc-500 ${SUMMARY}`}
+					>
+						<DisclosureIcon />
 						Model answer
 					</summary>
 					<div className="border-t border-zinc-200 px-4 py-2 dark:border-zinc-800">
@@ -445,8 +451,31 @@ function Workspace({
 		} else {
 			localStorage.setItem(key, code);
 		}
+		revealEditor.current = true;
 		setEditorVersion((v) => v + 1);
 	}
+
+	// After the starter goes in, bring the editor into view with the cursor in it.
+	const editorBox = useRef<HTMLDivElement>(null);
+	const revealEditor = useRef(false);
+	useEffect(() => {
+		if (!revealEditor.current || editorVersion === 0) return;
+		// Next frame: the new editor is in place by then, even when React runs
+		// effects twice in development and makes the editor again.
+		const frame = requestAnimationFrame(() => {
+			revealEditor.current = false;
+			const box = editorBox.current;
+			const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+			box?.scrollIntoView({
+				behavior: still ? "auto" : "smooth",
+				block: "start",
+			});
+			box
+				?.querySelector<HTMLElement>(".cm-content")
+				?.focus({ preventScroll: true });
+		});
+		return () => cancelAnimationFrame(frame);
+	}, [editorVersion]);
 
 	const actions = (
 		<div className="flex flex-wrap items-center gap-2">
@@ -515,9 +544,9 @@ function Workspace({
 					/>
 				</span>
 			)}
-			<span className="ml-auto inline-flex items-center gap-1 font-mono text-xs text-zinc-400">
-				{ticket && !text && "Change a file to submit · "}
-				<Shortcut keyName="S" /> to fix indenting
+			<span className="ml-auto inline-flex items-center gap-2 font-mono text-xs text-zinc-400">
+				{ticket && !text && "Change a file to submit ·"}
+				<Shortcuts ticket={ticket} autocomplete={autocomplete} />
 			</span>
 		</div>
 	);
@@ -533,33 +562,35 @@ function Workspace({
 					onUseStarter={applyStarter}
 				/>
 			)}
-			{ticket ? (
-				<TicketEditor
-					key={editorVersion}
-					runId={runId}
-					level={level.n}
-					start={start}
-					codebase={parseFiles(q.intro)}
-					onAnswer={setText}
-					onSubmit={submit}
-					disabled={!!busy}
-					title={`Level ${level.n} · ${level.name}`}
-				>
-					{actions}
-				</TicketEditor>
-			) : (
-				<>
-					<Editor
+			<div ref={editorBox} className="scroll-mt-4">
+				{ticket ? (
+					<TicketEditor
 						key={editorVersion}
-						storageKey={key}
-						onChange={setText}
+						runId={runId}
+						level={level.n}
+						start={start}
+						codebase={parseFiles(q.intro)}
+						onAnswer={setText}
 						onSubmit={submit}
 						disabled={!!busy}
-						autocomplete={autocomplete}
-					/>
-					{actions}
-				</>
-			)}
+						title={`Level ${level.n} · ${level.name}`}
+					>
+						{actions}
+					</TicketEditor>
+				) : (
+					<>
+						<Editor
+							key={editorVersion}
+							storageKey={key}
+							onChange={setText}
+							onSubmit={submit}
+							disabled={!!busy}
+							autocomplete={autocomplete}
+						/>
+						{actions}
+					</>
+				)}
+			</div>
 		</div>
 	);
 }
@@ -639,8 +670,11 @@ function History({ attempts, q }: { attempts: AttemptRow[]; q: QuestionView }) {
 			<ul className="space-y-2">
 				{attempts.map((a) => (
 					<li key={a.id}>
-						<details className="rounded-md border border-zinc-200 dark:border-zinc-800">
-							<summary className="flex cursor-pointer select-none items-center gap-3 px-4 py-2 font-mono text-xs">
+						<details className="group rounded-md border border-zinc-200 dark:border-zinc-800">
+							<summary
+								className={`flex cursor-pointer select-none items-center gap-3 px-4 py-2 font-mono text-xs ${SUMMARY}`}
+							>
+								<DisclosureIcon />
 								<Score value={a.score} />
 								<span>
 									L{a.level} · {q.levelNames[a.level - 1]}

@@ -4,6 +4,7 @@ import { buildPreview } from "./preview";
 import { parseQuestions } from "./questions-md";
 import {
 	changedFiles,
+	definitionAt,
 	parseFiles,
 	serializeFiles,
 	stageFiles,
@@ -53,5 +54,65 @@ describe("ticket files", () => {
 				expect(build, `${q.id} L${n}`).toMatchObject({ ok: true });
 			}
 		}
+	});
+});
+
+describe("go to definition", () => {
+	const paths = [
+		"src/App.tsx",
+		"src/SettingsPage.tsx",
+		"src/components/Tabs.tsx",
+		"src/styles.css",
+	];
+	const app = [
+		'import { SettingsPage } from "./SettingsPage";',
+		'import { Tabs as TabBar } from "./components/Tabs";',
+		'import "./styles.css";',
+		"",
+		"export default function App() {",
+		"  return <SettingsPage />;",
+		"}",
+	].join("\n");
+	// What's at `offset` into the first `text`: the file, and the text to highlight.
+	const goTo = (
+		doc: string,
+		text: string,
+		offset: number,
+		from = "src/App.tsx",
+	) => {
+		const found = definitionAt(doc, doc.indexOf(text) + offset, from, paths);
+		return found && { path: found.path, text: doc.slice(found.from, found.to) };
+	};
+
+	it("opens the file behind an import's path, highlighting the path", () => {
+		expect(goTo(app, '"./SettingsPage"', 4)).toEqual({
+			path: "src/SettingsPage.tsx",
+			text: '"./SettingsPage"',
+		});
+		expect(goTo(app, '"./styles.css"', 3)).toEqual({
+			path: "src/styles.css",
+			text: '"./styles.css"',
+		});
+	});
+
+	it("opens the file a name is imported from, renamed or not", () => {
+		expect(goTo(app, "<SettingsPage", 3)).toEqual({
+			path: "src/SettingsPage.tsx",
+			text: "SettingsPage",
+		});
+		expect(goTo(app, "TabBar", 1)).toEqual({
+			path: "src/components/Tabs.tsx",
+			text: "TabBar",
+		});
+		const tabs = 'import { Section } from "../SettingsPage";\nlet s: Section;';
+		expect(goTo(tabs, "Section;", 2, "src/components/Tabs.tsx")).toEqual({
+			path: "src/SettingsPage.tsx",
+			text: "Section",
+		});
+	});
+
+	it("does nothing for a name that isn't imported", () => {
+		expect(goTo(app, "App()", 1)).toBeNull();
+		expect(goTo(app, "return", 1)).toBeNull();
 	});
 });
