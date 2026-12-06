@@ -30426,8 +30426,6 @@ Edge cases: `maxStops` of 0 (direct fares only), `from === to` (0), unreachable 
 
 A settings page shows three sections stacked one above the other. Design wants them as tabs. You'll build a `Tabs` component that matches the mockup, then make it work with a keyboard and a screen reader, then link each tab to the URL. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
 
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
-
 **The codebase**
 
 ```tsx
@@ -30946,8 +30944,6 @@ For this shape of problem, `useSyncExternalStore` is the more exact tool. It rea
 **Skills:** react-state
 
 A shopping list: add items, tick them off as you buy them, filter, and keep the list when the page reloads. It looks small, but it covers most of what an interviewer checks in a state question: controlled inputs, immutable updates, derived values and lists with keys. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -31564,8 +31560,6 @@ Saving is an effect because `localStorage` is outside React. The `[items]` depen
 **Skills:** react-state, react-components
 
 A small shop: a grid of products and a cart button in the header. You'll add products to a cart, build the cart panel from the mockup, then respect stock limits and move the cart logic into a reducer. The main questions are where the cart state lives and what is derived from it. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -32269,8 +32263,6 @@ The stock limit is enforced twice, on purpose. The reducer makes it impossible t
 
 A search box that suggests cities as you type. The fake API answers after a random delay, so responses can come back out of order, the same way a real network does. You'll fetch results, handle loading, errors and empty results, fix race conditions, debounce the requests, and make the list work from the keyboard. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
 
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
-
 **The codebase**
 
 ```tsx
@@ -32972,8 +32964,6 @@ The listbox stays rendered, but empty, during "Searching…" and the other statu
 
 A sign-up form: validate it, submit it to a fake API with loading and error states, then split it into two steps. Forms test whether you can keep state small. Errors, "can submit" and "is this step valid" can all be derived from the values. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
 
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
-
 **The codebase**
 
 ```tsx
@@ -33673,8 +33663,6 @@ The Back button is `type="button"`, which is the codebase `Button`'s default, so
 **Skills:** react-components, react-state, trees
 
 A nested comment thread: render it as a tree, collapse replies, reply in place, and vote with sorting. The data is recursive, so the components are recursive too. Every update has to copy only the path from the root to the changed comment. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -34485,8 +34473,6 @@ The three set toggles now share `toggleIn`. That's a real duplication removed, n
 
 A help page lists every question with its answer, which makes it long. Design wants an accordion. You'll render the questions in groups, open and close them, make the accordion accessible, load the questions from a fake API, and add search and links to a question. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
 
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
-
 **The codebase**
 
 ```tsx
@@ -35244,8 +35230,6 @@ The linked question needs two steps, because its element doesn't exist until the
 **Skills:** react-state, react-effects, react-components
 
 A team directory shows everyone in a table. You'll render the table from the mockup, sort it by clicking the column headings, move sorting and paging to a fake server, then add filters and keep the table's state in the URL. The main question is what state the page needs. One query object turns out to drive almost everything. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -36020,8 +36004,6 @@ The URL is a view of the query. `readHash` runs once, as the initial state (`use
 **Skills:** react-effects, react-state, react-components
 
 An inbox lets you archive messages, but nothing tells you it worked. Design wants toasts: small notices in the corner that close themselves. You'll render a stack of toasts, give them timers that pause on hover, archive on a fake server with Undo and errors, then turn the toasts into a provider any component can use. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -36913,8 +36895,6 @@ Error toasts are `sticky`: the effect returns before it sets a timer. A message 
 **Skills:** react-components, react-effects, react-state
 
 A photo gallery: a grid of thumbnails that opens a lightbox. You'll render the grid from the mockup, build an accessible lightbox with the keyboard, load photos a page at a time from a fake API, then add favorites that last between visits. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -37811,8 +37791,6 @@ The heart is a sibling of the thumbnail button, placed over it with `position: a
 **Skills:** react-state, react-components, react-effects
 
 A settings page where you choose which notifications you get, by email and by push. You'll render a grid of switches, keep a draft with Save and Cancel, load and save through a fake API, then add quiet hours with validation and a warning before leaving with unsaved changes. The main questions are nested immutable updates and keeping "saved" apart from "what's on screen". The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
@@ -38820,8 +38798,6 @@ The `beforeunload` listener exists only while `dirty` is true, so a saved page d
 **Skills:** react-state, react-effects, react-components
 
 A small task board with three columns. You'll render the board from the mockup, move cards with buttons and with drag and drop, save moves to a fake server that answers out of order and sometimes fails, then add a work-in-progress limit and a filter. The hard parts are focus after a move, and rolling back a failed move without undoing a newer one. The four levels follow CodeSignal's order: render, interact, fetch, extend. To practise for a timed screen, use interview mode: 45 minutes for every level, the coding part of a 55-minute interview.
-
-**Set up:** the workspace on the question page has these files and a live preview. If you reply by email, send the files you change.
 
 **The codebase**
 
