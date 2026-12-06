@@ -27,6 +27,23 @@ let proxy: Awaited<ReturnType<typeof getPlatformProxy<Cloudflare.Env>>>;
 let db: Db;
 const sent: { to?: string; subject: string; text?: string; reply: boolean }[] =
 	[];
+// The bank is SAMPLE_BANK here, not questions/questions.md. It's also seeded
+// into D1 below, while runs still have a foreign key to the questions table.
+vi.mock("./bank", async () => {
+	const { SAMPLE_BANK } = await import("#/test/fixtures");
+	const { parseQuestions } = await import("./questions-md");
+	const bank = parseQuestions(SAMPLE_BANK);
+	const index = bank.map(({ intro: _i, levels, ...meta }) => ({
+		...meta,
+		levelCount: levels.length,
+	}));
+	return {
+		bankIndex: () => index,
+		metaById: (id: string) => index.find((q) => q.id === id) ?? null,
+		metaByNum: (num: number) => index.find((q) => q.num === num) ?? null,
+		questionById: async (id: string) => bank.find((q) => q.id === id) ?? null,
+	};
+});
 // SAMPLE_BANK's questions aren't in questions/guides/, so their lessons are made here.
 vi.mock("./guides", () => {
 	const lesson = (title: string) => ({
