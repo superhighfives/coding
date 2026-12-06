@@ -14,6 +14,7 @@ import {
 import { classHighlighter } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import { useEffect, useRef, useState } from "react";
+import { tsx } from "#/lib/tsx";
 
 /**
  * A TypeScript editor (or TSX or CSS, with `language`). Uncontrolled: it reports changes, and the draft is kept
@@ -102,7 +103,9 @@ export function Editor(props: {
 					props.autocomplete === false ? autocompletion({ override: [] }) : [],
 					props.language === "css"
 						? css()
-						: javascript({ typescript: true, jsx: props.language === "tsx" }),
+						: props.language === "tsx"
+							? tsx()
+							: javascript({ typescript: true }),
 					// The same tok-* classes as code in the Markdown, so they share colors.
 					// basicSetup's own style is only a fallback, so this replaces it.
 					syntaxHighlighting(classHighlighter),
