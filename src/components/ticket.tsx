@@ -331,16 +331,11 @@ export function TicketEditor(props: {
 /**
  * Focus mode, on a wide screen. The workspace is as tall as the window, so
  * scrolling it flush with the top and locking the page makes it work like an
- * editor: the wheel only moves the code, preview and console. The Focus button
- * enters it, and so does pausing a scroll with the workspace nearly in view.
- * Exit or Escape gives scrolling back, and it won't enter on its own again
- * until the workspace has left the view.
+ * editor: the wheel only moves the code, preview and console. Only the Focus
+ * button enters it; Exit or Escape gives scrolling back.
  */
 function useFocusMode(ref: RefObject<HTMLElement | null>) {
 	const [locked, setLocked] = useState(false);
-	const lockedRef = useRef(false);
-	lockedRef.current = locked;
-	const dismissed = useRef(false);
 
 	const enter = useCallback(() => {
 		const top = ref.current?.getBoundingClientRect().top;
@@ -350,10 +345,7 @@ function useFocusMode(ref: RefObject<HTMLElement | null>) {
 		setLocked(true);
 	}, [ref]);
 
-	const exit = useCallback(() => {
-		dismissed.current = true;
-		setLocked(false);
-	}, []);
+	const exit = useCallback(() => setLocked(false), []);
 
 	// Lock the page while focused. Leave on Escape, or if the window narrows.
 	useEffect(() => {
@@ -401,38 +393,6 @@ function useFocusMode(ref: RefObject<HTMLElement | null>) {
 			wide.removeEventListener("change", onWidth);
 		};
 	}, [locked, exit, ref]);
-
-	// Enter when a scroll towards the workspace pauses with it nearly in view.
-	useEffect(() => {
-		const wide = window.matchMedia("(width >= 64rem)");
-		let timer: ReturnType<typeof setTimeout> | undefined;
-		let lastY = window.scrollY;
-		let direction = 0;
-		const near = () => {
-			const top = ref.current?.getBoundingClientRect().top;
-			return top !== undefined && Math.abs(top) < window.innerHeight / 6
-				? top
-				: null;
-		};
-		function onScroll() {
-			const y = window.scrollY;
-			if (y !== lastY) direction = Math.sign(y - lastY);
-			lastY = y;
-			if (lockedRef.current) return;
-			if (near() === null) dismissed.current = false;
-			clearTimeout(timer);
-			timer = setTimeout(() => {
-				const top = near();
-				if (top === null || !wide.matches || dismissed.current) return;
-				if (Math.abs(top) <= 1 || Math.sign(top) === direction) enter();
-			}, 200);
-		}
-		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => {
-			clearTimeout(timer);
-			window.removeEventListener("scroll", onScroll);
-		};
-	}, [ref, enter]);
 
 	return { locked, enter, exit };
 }
