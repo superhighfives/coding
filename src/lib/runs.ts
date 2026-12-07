@@ -4,10 +4,10 @@ import {
 	attempts,
 	type Feedback,
 	type Kind,
-	questions,
 	runs,
 	settings,
 } from "#/db/schema";
+import { bankIndex, type Question, questionById } from "./bank";
 import { helpLevel } from "./fading";
 import type { Grader } from "./grader";
 import { PASS_SCORE, pickNext, runScore } from "./picker";
@@ -29,7 +29,7 @@ export interface Deps extends Store {
 }
 
 export type Run = typeof runs.$inferSelect;
-export type Question = typeof questions.$inferSelect;
+export type { Question };
 
 export type Outcome =
 	| { kind: "retry" }
@@ -57,14 +57,7 @@ export async function startNext(
  * started in turn and nothing else changes. Fewer if the bank runs out.
  */
 export async function upcoming(d: Store, count: number): Promise<string[]> {
-	const bank = await d.db
-		.select({
-			id: questions.id,
-			num: questions.num,
-			difficulty: questions.difficulty,
-			kind: questions.kind,
-		})
-		.from(questions);
+	const bank = bankIndex();
 	const history = (
 		await d.db
 			.select({
@@ -108,9 +101,7 @@ export async function startRun(
 	d: Store,
 	questionId: string,
 ): Promise<{ run: Run; question: Question }> {
-	const question = await d.db.query.questions.findFirst({
-		where: eq(questions.id, questionId),
-	});
+	const question = await questionById(questionId);
 	if (!question) throw new Error(`No question ${questionId}`);
 	const [run] = await d.db
 		.insert(runs)
@@ -127,9 +118,7 @@ export async function loadRun(
 		where: "id" in where ? eq(runs.id, where.id) : eq(runs.token, where.token),
 	});
 	if (!run) return null;
-	const question = await d.db.query.questions.findFirst({
-		where: eq(questions.id, run.questionId),
-	});
+	const question = await questionById(run.questionId);
 	if (!question) return null;
 	return { run, question };
 }

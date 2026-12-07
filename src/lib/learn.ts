@@ -4,9 +4,9 @@ import {
 	type GuideStep,
 	type HelpUse,
 	messages,
-	questions,
 	runs,
 } from "#/db/schema";
+import { metaById } from "./bank";
 import { skillCounts } from "./fading";
 import type { Guide } from "./guide";
 import { guideForLevel } from "./guides";
@@ -146,12 +146,17 @@ export async function askTutor(
 export async function currentSkillCounts(d: Store) {
 	const rows = await d.db
 		.select({
-			skills: questions.skills,
+			questionId: runs.questionId,
 			score: attempts.score,
 			help: attempts.help,
 		})
 		.from(attempts)
-		.innerJoin(runs, eq(attempts.runId, runs.id))
-		.innerJoin(questions, eq(runs.questionId, questions.id));
-	return skillCounts(rows);
+		.innerJoin(runs, eq(attempts.runId, runs.id));
+	// A question since removed from the bank has no skills to count.
+	return skillCounts(
+		rows.flatMap(({ questionId, ...r }) => {
+			const q = metaById(questionId);
+			return q ? [{ ...r, skills: q.skills }] : [];
+		}),
+	);
 }

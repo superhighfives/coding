@@ -1,7 +1,8 @@
-import { eq, inArray } from "drizzle-orm";
+import { inArray } from "drizzle-orm";
 import PostalMime from "postal-mime";
 import type { Db } from "#/db";
-import { emails, questions } from "#/db/schema";
+import { emails } from "#/db/schema";
+import { questionById } from "./bank";
 import { sendDaily } from "./daily";
 import { type DiscussDeps, discussReply } from "./discuss";
 import { discussionEmail, noticeEmail, replySubject } from "./emails";
@@ -169,9 +170,7 @@ async function findRun(
 	if (found) return found;
 	const questionId = questionIdFromSubject(h.subject);
 	if (!questionId) return null;
-	const question = await db.query.questions.findFirst({
-		where: eq(questions.id, questionId),
-	});
+	const question = await questionById(questionId);
 	if (!question) return null;
 	const active = await activeRunFor({ db }, questionId);
 	return active ? { run: active, question } : startRun({ db }, questionId);

@@ -8,10 +8,10 @@ import {
 	type GuideStep,
 	type HelpUse,
 	messages,
-	questions,
 	runs,
 } from "#/db/schema";
 import { verifyAccess } from "./access";
+import { bankIndex, metaByNum, questionById } from "./bank";
 import { appDeps } from "./context";
 import { sendDaily } from "./daily";
 import { type Tier, tierFor, tierForCount } from "./fading";
@@ -81,7 +81,7 @@ export const getOverview = createServerFn({ method: "GET" })
 	.middleware([access])
 	.handler(async () => {
 		const { db } = appDeps();
-		const bank = await db.select().from(questions).orderBy(questions.num);
+		const bank = bankIndex();
 		const allRuns = await db.select().from(runs).orderBy(desc(runs.startedAt));
 		const rows: BankRow[] = bank.map((q) => {
 			const mine = allRuns.filter((r) => r.questionId === q.id);
@@ -93,7 +93,7 @@ export const getOverview = createServerFn({ method: "GET" })
 				difficulty: q.difficulty,
 				kind: q.kind,
 				skills: q.skills,
-				levels: q.levels.length,
+				levels: q.levelCount,
 				best: bestScore(mine),
 				runs: mine.length,
 				active: active ? { level: active.level } : null,
@@ -157,7 +157,7 @@ export const getReading = createServerFn({ method: "GET" })
 
 		const { db } = appDeps();
 		const bank = piece.skills.length
-			? (await db.select().from(questions).orderBy(questions.num))
+			? bankIndex()
 					.filter((q) => q.skills.some((s) => piece.skills.includes(s)))
 					.sort(
 						(a, b) =>
@@ -228,11 +228,9 @@ export const getQuestion = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const deps = appDeps();
 		const old = data.match(/^Q(\d+)$/);
-		const q = await deps.db.query.questions.findFirst({
-			where: old
-				? eq(questions.num, Number(old[1]))
-				: eq(questions.id, data.toUpperCase()),
-		});
+		const q = await questionById(
+			old ? (metaByNum(Number(old[1]))?.id ?? "") : data.toUpperCase(),
+		);
 		if (!q) return null;
 		const id = q.id;
 		const mine = await deps.db
