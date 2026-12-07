@@ -1,4 +1,4 @@
-import type { Difficulty, Kind } from "#/db/schema";
+import type { Difficulty, Kind } from "./questions-md";
 import { difficultyRank } from "./questions-md";
 
 /**

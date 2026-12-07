@@ -1,10 +1,20 @@
-import type { Difficulty, Kind, Level } from "#/db/schema";
-
 /**
  * Parses questions/questions.md (format in questions/FORMAT.md). Throws with
  * the question id and a reason on anything malformed, so a bad edit fails the
- * seed loudly instead of seeding half a question.
+ * build (see bank-plugin.ts) instead of shipping half a question.
  */
+
+/** One level of a question, as parsed from questions/questions.md. */
+export interface Level {
+	n: number;
+	name: string;
+	prompt: string;
+	hints: string[];
+	answer: string;
+}
+
+export type Difficulty = "Intro" | "Easy" | "Medium" | "Hard";
+export type Kind = "Build" | "Classic" | "UI";
 
 export interface ParsedQuestion {
 	id: string;

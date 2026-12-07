@@ -1,10 +1,10 @@
-import type { Kind, Level } from "#/db/schema";
 import {
 	type ClaudeOptions,
 	createClient,
 	MODEL,
 	questionContext,
 } from "./claude";
+import type { Kind, Level } from "./questions-md";
 
 /**
  * The back-and-forth: you say where you're stuck, Claude replies with a nudge

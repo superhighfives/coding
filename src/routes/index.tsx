@@ -1,8 +1,8 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button, Label, Pill, Score } from "#/components/ui";
-import type { Kind } from "#/db/schema";
 import { type BankRow, chooseFocus, emailMeOne, getOverview } from "#/lib/api";
+import type { Kind } from "#/lib/questions-md";
 
 export const Route = createFileRoute("/")({
 	loader: () => getOverview(),

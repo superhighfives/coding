@@ -82,6 +82,13 @@ The overview and reading pages only need the metadata, so they shouldn't load qu
 - `bun run dev`: the home page, the bank, `/q/TAB`, an old `/q/Q12` link, a reading page, "Email me one now", and a local reply through `/cdn-cgi/handler/email`. **PR 1:** the home page lists all 94, `/q/TAB` renders, `/q/Q12` redirects to `/q/GES`, an unknown ID is a 404, and reading pages list their questions. The email paths are covered by `inbound.test.ts`. After PR 2, repeat with the table gone.
 - After PR 2: the row counts from step 3 match on the live database, and the live pages above still load.
 
+## What PR 2 found
+
+- Drizzle's generated migration dropped `questions` first and used `PRAGMA foreign_keys=OFF`. D1 doesn't support that pragma, and `runs` still referenced `questions` at that point, so the drop would fail. `drizzle/0008_drop_questions.sql` was rewritten by hand: `PRAGMA defer_foreign_keys = on`, then rebuild `runs`, and drop `questions` last.
+- `wrangler d1 export` output can't be imported back as is, because it inserts `attempts` before creating `runs`. To test on a copy, apply migrations 0000–0007 to a fresh local database, then insert the backup's rows parent-first.
+- On a copy of the live data (backup from 2026-12-07T06:44:05Z, kept outside the repo): row counts stayed the same (runs 4, attempts 3, messages 4, emails 8, settings 1), `runs` was identical before and after, `PRAGMA foreign_key_check` was empty, the foreign keys to `runs` were still enforced, and the `runs` id sequence carried on from 10.
+- With the table gone in dev, the home page lists all 94 questions, `/q/TAB`, `/q/Q12` and the reading pages load, and the daily send starts a run.
+
 ## Out of scope
 
 - Moving the reading pieces (`reading/`) or anything that's already in files.

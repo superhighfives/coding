@@ -1,12 +1,13 @@
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { GuideStep, Kind, Level } from "#/db/schema";
+import type { GuideStep } from "#/db/schema";
 import {
 	type ClaudeOptions,
 	createClient,
 	MODEL,
 	questionContext,
 } from "./claude";
+import type { Kind, Level } from "./questions-md";
 
 /**
  * Writes the training wheels for one level: a short concept primer, starter

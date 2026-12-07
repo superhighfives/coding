@@ -1,8 +1,9 @@
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { Feedback, Kind, Level } from "#/db/schema";
+import type { Feedback } from "#/db/schema";
 import { type ClaudeOptions, createClient, MODEL } from "./claude";
 import { PASS_SCORE } from "./picker";
+import type { Kind, Level } from "./questions-md";
 
 /**
  * Grades one answer to one level with Claude, returning structured feedback.
