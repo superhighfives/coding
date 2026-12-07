@@ -57,12 +57,12 @@ export async function handleInbound(
 			await respond(
 				noticeEmail(
 					replySubject(subject),
-					"The question bank is empty. Seed it first.",
+					"Every question already has a run going, so there's nothing new to send.",
 					env.APP_URL,
 				),
 			);
 		}
-		return sent.sent ? `sent ${sent.questionId}` : "bank empty";
+		return sent.sent ? `sent ${sent.questionId}` : "nothing to send";
 	}
 
 	const found = await findRun(db, {

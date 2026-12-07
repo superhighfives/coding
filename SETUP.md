@@ -28,7 +28,6 @@ Paste the `database_id` it prints into `wrangler.jsonc` (replacing the zeros), c
 
 ```sh
 bun run db:migrate
-bun run seed:remote
 ```
 
 ## 3. Email out (Cloudflare Email Sending)

@@ -105,7 +105,6 @@ No Cloudflare login or API key needed. Outbound email is simulated and written t
 bun install
 cp .dev.vars.example .dev.vars          # add ANTHROPIC_API_KEY to get real feedback
 bun run db:migrate:local
-bun run seed:local
 bun run dev                              # http://localhost:3000
 ```
 
@@ -138,11 +137,11 @@ bun run build
 
 The bank is `questions/questions.md`, and [questions/FORMAT.md](questions/FORMAT.md) describes the format. Each question is `## Qnn · Title`, then `**Topic:**`, `**Difficulty:**`, `**Kind:**` and `**Skills:**`, an optional intro, then one `### Level n · Name` per level, each with `#### Prompt`, `#### Hints` and `#### Model answer`, and a final `---`.
 
-After editing it, run `bun run seed:remote`. Seeding upserts by id, so it never touches your attempts.
+It's built into the Worker at build time (`src/lib/bank-plugin.ts`), so edits ship on deploy, with their guides. If the file doesn't parse, the build fails.
 
 ### Lessons and guides, written ahead
 
-Each question's lesson and each level's guide (primer, starter code and walkthrough) are written once by Claude and kept in `questions/guides/<ID>.json`. They're bundled at build time, like the reading, so they ship on deploy with nothing to seed and nobody waits for them. The database keeps only what happens: runs, attempts and feedback, tutor conversations and settings.
+Each question's lesson and each level's guide (primer, starter code and walkthrough) are written once by Claude and kept in `questions/guides/<ID>.json`. They're bundled at build time, like the reading, so they ship on deploy and nobody waits for them. The database keeps only what happens: runs, attempts and feedback, tutor conversations and settings.
 
 After adding a question, write its files before you deploy. A test fails while any question or level has none.
 
@@ -187,5 +186,5 @@ Not built yet, but where this is heading.
 | Web pages                                 | `src/routes/index.tsx`, `src/routes/q.$id.tsx`, `src/components/`                                                                |
 | Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                                                                                            |
 | Schema                                    | `src/db/schema.ts`, `drizzle/`                                                                                                   |
-| Bank parser and seed                      | `src/lib/questions-md.ts`, `scripts/seed.ts`                                                                                     |
+| Bank parser and build                     | `src/lib/questions-md.ts`, `src/lib/bank-plugin.ts`, `src/lib/bank.ts`                                                           |
 | Reading                                   | `reading/`, `src/lib/reading.ts`, `src/routes/read.index.tsx`, `src/routes/read.$slug.tsx`                                       |

@@ -1,12 +1,13 @@
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { Kind, LessonQuestion, Level } from "#/db/schema";
+import type { LessonQuestion } from "#/db/schema";
 import {
 	type ClaudeOptions,
 	createClient,
 	MODEL,
 	questionContext,
 } from "./claude";
+import type { Kind, Level } from "./questions-md";
 
 /**
  * Writes the lesson in a question's daily email: an explanation of every idea

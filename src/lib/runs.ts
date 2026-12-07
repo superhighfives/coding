@@ -1,16 +1,11 @@
 import { and, desc, eq } from "drizzle-orm";
 import type { Db } from "#/db";
-import {
-	attempts,
-	type Feedback,
-	type Kind,
-	runs,
-	settings,
-} from "#/db/schema";
+import { attempts, type Feedback, runs, settings } from "#/db/schema";
 import { bankIndex, type Question, questionById } from "./bank";
 import { helpLevel } from "./fading";
 import type { Grader } from "./grader";
 import { PASS_SCORE, pickNext, runScore } from "./picker";
+import type { Kind } from "./questions-md";
 
 /**
  * A run's lifecycle, shared by the email and web sides: start a question,
@@ -44,7 +39,7 @@ export function newToken(): string {
 	return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
 }
 
-/** Picks the next question and starts a run on it. Null if the bank is empty. */
+/** Picks the next question and starts a run on it. Null if none is free. */
 export async function startNext(
 	d: Store,
 ): Promise<{ run: Run; question: Question } | null> {

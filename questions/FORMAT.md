@@ -38,7 +38,7 @@ Why it works, edge cases, time and space complexity.
 ---
 ````
 
-- **Id:** three capital letters, unique, taken from the title (`KVS` for Key-value store). Ids are stable: seeding upserts by id, and runs link to it. Add new questions at the end of the file: a question's place in the file orders the bank, and old `Qnn` links find their question by that place.
+- **Id:** three capital letters, unique, taken from the title (`KVS` for Key-value store). Ids are stable: runs record the id, so renaming one loses its history. Add new questions at the end of the file: a question's place in the file orders the bank, and old `Qnn` links find their question by that place.
 - **Difficulty:** `Intro`, `Easy`, `Medium` or `Hard` (the whole question). New questions go out easiest first, then in file order. `Intro` is the foundations track: small, single-skill problems that teach one pattern each.
 - **Skills:** one to three from this list, most important first. Training wheels fade per skill as you improve.
   - `arrays`: loops, indexes, `map`/`filter`/`reduce`

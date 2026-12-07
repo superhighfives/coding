@@ -5,13 +5,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
 import { attempts, emails, messages, runs } from "#/db/schema";
-import { SAMPLE_BANK } from "#/test/fixtures";
-import { upsertSql } from "../../scripts/seed-sql";
 import { sendDaily } from "./daily";
 import type { Discussant } from "./discuss";
 import type { GuideFile } from "./guides";
 import { handleInbound, isTrustedSender } from "./inbound";
-import { parseQuestions } from "./questions-md";
 import { getFocus, setFocus, upcoming } from "./runs";
 
 /**
@@ -27,8 +24,7 @@ let proxy: Awaited<ReturnType<typeof getPlatformProxy<Cloudflare.Env>>>;
 let db: Db;
 const sent: { to?: string; subject: string; text?: string; reply: boolean }[] =
 	[];
-// The bank is SAMPLE_BANK here, not questions/questions.md. It's also seeded
-// into D1 below, while runs still have a foreign key to the questions table.
+// The bank is SAMPLE_BANK here, not questions/questions.md.
 vi.mock("./bank", async () => {
 	const { SAMPLE_BANK } = await import("#/test/fixtures");
 	const { parseQuestions } = await import("./questions-md");
@@ -90,9 +86,6 @@ beforeAll(async () => {
 		)) {
 			if (stmt.trim()) await proxy.env.DB.prepare(stmt).run();
 		}
-	}
-	for (const stmt of upsertSql(parseQuestions(SAMPLE_BANK)).split("\n")) {
-		await proxy.env.DB.prepare(stmt).run();
 	}
 	db = getDb(proxy.env.DB);
 }, 30_000);

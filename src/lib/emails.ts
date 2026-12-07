@@ -1,7 +1,7 @@
-import type { Level } from "#/db/schema";
 import { escapeHtml } from "./html";
 import type { Lesson } from "./lesson";
 import { renderMarkdown } from "./markdown";
+import type { Level } from "./questions-md";
 
 /**
  * Every email the app sends. Each builder returns a subject plus matching

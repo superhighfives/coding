@@ -1,4 +1,3 @@
-import { sql } from "drizzle-orm";
 import {
 	index,
 	integer,
@@ -6,38 +5,7 @@ import {
 	sqliteTable,
 	text,
 } from "drizzle-orm/sqlite-core";
-import type { Skill } from "#/lib/questions-md";
-
-/** One level of a question, as parsed from questions/questions.md. */
-export interface Level {
-	n: number;
-	name: string;
-	prompt: string;
-	hints: string[];
-	answer: string;
-}
-
-export type Difficulty = "Intro" | "Easy" | "Medium" | "Hard";
-export type Kind = "Build" | "Classic" | "UI";
-
-/** The bank. Seeded from questions/questions.md, upserted by id. */
-export const questions = sqliteTable("questions", {
-	id: text("id").primaryKey(), // "KVS"
-	num: integer("num").notNull(), // place in questions.md, for ordering
-	title: text("title").notNull(),
-	topic: text("topic").notNull(),
-	difficulty: text("difficulty").$type<Difficulty>().notNull(),
-	kind: text("kind").$type<Kind>().notNull(),
-	skills: text("skills", { mode: "json" })
-		.$type<Skill[]>()
-		.notNull()
-		.default([]),
-	intro: text("intro").notNull().default(""),
-	levels: text("levels", { mode: "json" }).$type<Level[]>().notNull(),
-	updatedAt: integer("updated_at", { mode: "timestamp_ms" })
-		.notNull()
-		.default(sql`(unixepoch() * 1000)`),
-});
+import type { Kind } from "#/lib/questions-md";
 
 export type RunStatus = "active" | "done";
 
@@ -49,9 +17,9 @@ export const runs = sqliteTable(
 	"runs",
 	{
 		id: integer("id").primaryKey({ autoIncrement: true }),
-		questionId: text("question_id")
-			.notNull()
-			.references(() => questions.id),
+		// A question's id in questions/questions.md. Not a foreign key: the bank
+		// is built into the Worker, and a removed question's runs stay.
+		questionId: text("question_id").notNull(),
 		token: text("token").notNull().unique(),
 		level: integer("level").notNull().default(1), // the level you're on
 		status: text("status").$type<RunStatus>().notNull().default("active"),
