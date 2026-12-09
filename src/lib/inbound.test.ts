@@ -20,7 +20,14 @@ import { ESSAYS, essaySubject } from "./essays";
 import type { GuideFile } from "./guides";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { sendMail } from "./mailer";
-import { getFocus, setFocus, startRun, upcoming } from "./runs";
+import {
+	getDaily,
+	getFocus,
+	setDaily,
+	setFocus,
+	startRun,
+	upcoming,
+} from "./runs";
 
 /**
  * End to end against a real (local, throwaway) D1: the daily essay, then
@@ -290,6 +297,16 @@ describe("inbound replies", () => {
 });
 
 describe("essay replies", () => {
+	it("sends a question instead when the home page asks for questions", async () => {
+		expect(await getDaily({ db })).toBe("essays");
+		await setDaily({ db }, "questions");
+		const r = await sendDaily({ db, env });
+		await setDaily({ db }, "essays");
+		expect(r).toMatchObject({ sent: true, questionId: expect.any(String) });
+		expect(sent.at(-1)?.subject).toMatch(/\[#\w+\]$/);
+		expect(sent.at(-1)?.text).toContain("## Questions for you");
+	});
+
 	it("sends the essays in order, with tomorrow's named", async () => {
 		await db.delete(essayEmails);
 		const first = await sendDaily({ db, env });

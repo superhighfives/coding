@@ -67,12 +67,13 @@ export async function handleInbound(
 			await respond(
 				noticeEmail(
 					replySubject(subject),
-					"There are no essays to send yet.",
+					"There's nothing new to send. Every question already has a run going, or there are no essays yet.",
 					env.APP_URL,
 				),
 			);
 		}
-		return sent.sent ? `sent ${sent.essay}` : "nothing to send";
+		if (!sent.sent) return "nothing to send";
+		return `sent ${"essay" in sent ? sent.essay : sent.questionId}`;
 	}
 
 	const headers = {

@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `daily` text DEFAULT 'essays' NOT NULL;

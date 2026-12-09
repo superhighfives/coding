@@ -72,6 +72,11 @@ export const attempts = sqliteTable(
  */
 export const settings = sqliteTable("settings", {
 	id: integer("id").primaryKey(),
+	/** What the daily email sends: an essay, or a question of kind `focus`. */
+	daily: text("daily")
+		.$type<"essays" | "questions">()
+		.notNull()
+		.default("essays"),
 	focus: text("focus").$type<Kind>(),
 });
 

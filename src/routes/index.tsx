@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { today, bank, skills, focus } = Route.useLoaderData();
+	const { today, bank, skills, daily, focus } = Route.useLoaderData();
 	const router = useRouter();
 	const [savingFocus, setSavingFocus] = useState(false);
 	const [sending, setSending] = useState<"idle" | "sending" | "sent" | "empty">(
@@ -69,7 +69,10 @@ function Home() {
 				) : (
 					<p className="text-sm text-zinc-500">Nothing sent yet.</p>
 				)}
-				<FocusPicker focus={focus} onSaving={setSavingFocus} />
+				<FocusPicker
+					choice={daily === "essays" ? "essays" : focus}
+					onSaving={setSavingFocus}
+				/>
 				<div className="mt-4 flex items-center gap-3">
 					<Button
 						variant="primary"
@@ -252,32 +255,36 @@ function BankTable({ rows }: { rows: BankRow[] }) {
 	);
 }
 
-const FOCUSES: { value: Kind | null; label: string }[] = [
+/** An essay, or a question of one kind (null for any kind). */
+type Choice = "essays" | Kind | null;
+
+const FOCUSES: { value: Choice; label: string }[] = [
+	{ value: "essays", label: "Essays" },
 	{ value: "UI", label: "UI tickets" },
 	{ value: "Build", label: "Build" },
 	{ value: "Classic", label: "Classic" },
-	{ value: null, label: "Everything" },
+	{ value: null, label: "Any question" },
 ];
 
-/** Which kind of question the daily email, `next` and "Email me one now" send. */
+/** What the daily email, `next` and "Email me one now" send. */
 function FocusPicker({
-	focus,
+	choice,
 	onSaving,
 }: {
-	focus: Kind | null;
+	choice: Choice;
 	onSaving: (saving: boolean) => void;
 }) {
 	const router = useRouter();
 	// The choice being saved, shown as selected before the save finishes.
-	const [pending, setPending] = useState<{ value: Kind | null } | null>(null);
-	const shown = pending ? pending.value : focus;
+	const [pending, setPending] = useState<{ value: Choice } | null>(null);
+	const shown = pending ? pending.value : choice;
 
-	async function choose(value: Kind | null) {
+	async function choose(value: Choice) {
 		setPending({ value });
 		onSaving(true);
 		try {
 			await Promise.all([
-				// sync waits for the new focus to load, so the old one doesn't flash back.
+				// sync waits for the new choice to load, so the old one doesn't flash back.
 				chooseFocus({ data: value }).then(() =>
 					router.invalidate({ sync: true }),
 				),
@@ -295,7 +302,7 @@ function FocusPicker({
 			aria-busy={pending !== null}
 			className="mt-4 flex flex-wrap items-center gap-1 font-mono text-xs"
 		>
-			<legend className="sr-only">Kind of question to send</legend>
+			<legend className="sr-only">What to send</legend>
 			<span className="mr-2 text-zinc-500">Send me</span>
 			{FOCUSES.map((f) => (
 				<button

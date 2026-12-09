@@ -1,5 +1,6 @@
 import { type Essay, type EssayLinks, essaySubject } from "./essays";
 import { escapeHtml } from "./html";
+import type { Lesson } from "./lesson";
 import { renderInline, renderMarkdown } from "./markdown";
 import type { Level } from "./questions-md";
 
@@ -25,6 +26,22 @@ export interface QuestionInfo {
 	levels: Level[];
 }
 
+export function subjectFor(q: QuestionInfo, token: string): string {
+	return `${q.id} · ${q.title} [#${token}]`;
+}
+
+/** The first paragraph of prose: the intro's, or level 1's for one-level questions. */
+function lead(q: QuestionInfo): string {
+	for (const text of [q.intro, q.levels[0]?.prompt ?? ""]) {
+		const para = text
+			.split(/\n\s*\n/)
+			.map((p) => p.trim())
+			.find((p) => p && !/^(```|\*\*|#|[-*] |\d+\. )/.test(p));
+		if (para) return para;
+	}
+	return "";
+}
+
 /** Where the code happens, by kind. */
 function onTheSite(q: QuestionInfo, appUrl: string): string {
 	const what =
@@ -32,6 +49,43 @@ function onTheSite(q: QuestionInfo, appUrl: string): string {
 			? "the codebase, the mockup and a live preview"
 			: "the editor, the examples, hints and a walkthrough";
 	return `**Build it on the site:** [${q.id} · ${q.title}](${appUrl}/q/${q.id}) has ${what}.`;
+}
+
+/**
+ * The daily question email, when the home page asks for questions: a lesson
+ * on the ideas behind the problem, then a few questions to answer by reply.
+ * The code happens on the site. Without a lesson (Claude failed), the problem
+ * in a paragraph and a request for an approach.
+ */
+export function questionEmail(
+	q: QuestionInfo,
+	token: string,
+	appUrl: string,
+	lesson: Lesson | null,
+): Email {
+	const meta = `${q.topic} · ${q.difficulty}${q.levels.length > 1 ? ` · ${q.levels.length} levels` : ""}`;
+	const md = [
+		`# ${q.title}`,
+		`_${meta}_`,
+		...(lesson
+			? [
+					lesson.body,
+					"***",
+					"## Questions for you",
+					lesson.questions.map((c, i) => `${i + 1}. ${c.question}`).join("\n"),
+					"Reply with your thinking: a few sentences each, no code. Ask about anything that didn't make sense, too. You'll get a discussion back, not a score.",
+				]
+			: [
+					lead(q),
+					"Reply with how you'd approach it, in a few sentences. You'll get a discussion back, not a score.",
+				]),
+		"***",
+		onTheSite(q, appUrl),
+		"Reply `next` for another question.",
+	]
+		.filter(Boolean)
+		.join("\n\n");
+	return build(subjectFor(q, token), md, appUrl, `/q/${q.id}`);
 }
 
 const SERIF = "Georgia, 'Times New Roman', serif";

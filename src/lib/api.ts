@@ -31,11 +31,13 @@ import { primaryReading, READINGS, TRACKS } from "./reading";
 import {
 	activeRunFor,
 	advance,
+	getDaily,
 	getFocus,
 	loadRun,
 	type Run,
 	revealAnswer,
 	revealHint,
+	setDaily,
 	setFocus,
 	startRun,
 	submit,
@@ -112,17 +114,29 @@ export const getOverview = createServerFn({ method: "GET" })
 			tier: tierForCount(counts.get(s) ?? 0),
 			read: primaryReading(s)?.slug ?? null,
 		}));
-		return { today, bank: rows, skills, focus: await getFocus({ db }) };
+		return {
+			today,
+			bank: rows,
+			skills,
+			daily: await getDaily({ db }),
+			focus: await getFocus({ db }),
+		};
 	});
 
-/** Sets the kind of question the daily email sends. Null for any. */
+/**
+ * Sets what the daily email sends: "essays", or questions of one kind (null
+ * for any kind).
+ */
 export const chooseFocus = createServerFn({ method: "POST" })
 	.middleware([access])
 	.validator((d: unknown) =>
-		z.enum(["UI", "Build", "Classic"]).nullable().parse(d),
+		z.enum(["essays", "UI", "Build", "Classic"]).nullable().parse(d),
 	)
 	.handler(async ({ data }) => {
-		await setFocus(appDeps(), data);
+		const deps = appDeps();
+		if (data === "essays") return setDaily(deps, "essays");
+		await setFocus(deps, data);
+		await setDaily(deps, "questions");
 	});
 
 export const getReadingIndex = createServerFn({ method: "GET" })

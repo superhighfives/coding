@@ -92,6 +92,21 @@ export async function setFocus(d: Store, focus: Kind | null): Promise<void> {
 		.onConflictDoUpdate({ target: settings.id, set: { focus } });
 }
 
+export type Daily = "essays" | "questions";
+
+/** What the daily email sends, set on the home page. Essays by default. */
+export async function getDaily(d: Store): Promise<Daily> {
+	const row = await d.db.query.settings.findFirst();
+	return row?.daily ?? "essays";
+}
+
+export async function setDaily(d: Store, daily: Daily): Promise<void> {
+	await d.db
+		.insert(settings)
+		.values({ id: 1, daily })
+		.onConflictDoUpdate({ target: settings.id, set: { daily } });
+}
+
 export async function startRun(
 	d: Store,
 	questionId: string,
