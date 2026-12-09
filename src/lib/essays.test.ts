@@ -59,11 +59,11 @@ describe("essays", () => {
 		expect(bad).toEqual([]);
 	});
 
-	it("are long reads", () => {
-		const short = ESSAYS.filter((e) => words(e) < 1200).map(
+	it("are long reads, but not too long", () => {
+		const off = ESSAYS.filter((e) => words(e) < 1200 || words(e) > 2000).map(
 			(e) => `${e.slug}: ${words(e)} words`,
 		);
-		expect(short).toEqual([]);
+		expect(off).toEqual([]);
 	});
 
 	it("fit in an email that Gmail shows whole", () => {

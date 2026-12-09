@@ -34,4 +34,4 @@ A paragraph or two that sets the scene.
 - Don't end with questions for the reader. The email invites a reply.
 - Write in American English.
 
-Run `bun scripts/essay-coverage.ts` to see what no essay links yet. `src/lib/essays.test.ts` checks that every essay parses, links only to pages that exist, is long enough, and fits in an email that Gmail shows whole.
+Run `bun scripts/essay-coverage.ts` to see what no essay links yet. `src/lib/essays.test.ts` checks that every essay parses, links only to pages that exist, is 1,200 to 2,000 words long, and fits in an email that Gmail shows whole.
