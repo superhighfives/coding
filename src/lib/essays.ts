@@ -83,8 +83,8 @@ export const ESSAYS = parseAll(
 	Object.fromEntries(
 		Object.entries(files)
 			.map(([p, md]) => [p.replace(/^\/essays\//, ""), md] as const)
-			// FORMAT.md sits beside the essays.
-			.filter(([name]) => name !== "FORMAT.md"),
+			// FORMAT.md and MAP.md sit beside the essays.
+			.filter(([name]) => /^\d/.test(name)),
 	),
 );
 

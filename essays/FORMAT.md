@@ -2,7 +2,7 @@
 
 The daily email sends one essay. An essay is a long read on one question, such as "Why do so many problems come down to a Map?" It draws on several ideas, links to the reading and the questions on the site, and ends with "Go deeper" and "Push yourself" lists. Reply to the email to talk it through.
 
-Each essay is one file at `essays/<nn>-<slug>.md`:
+[MAP.md](MAP.md) is the plan: which essays come next, and the questions and reading each one links. Each essay is one file at `essays/<nn>-<slug>.md`:
 
 - **Order:** the number. The daily email sends essays in this order. When every essay has gone out, the one sent longest ago comes round again. To add one, give it the number where it fits. If you have had the essays after it, it comes next.
 - **Slug:** the rest of the name. It's the URL (`/essays/<slug>`) and how sends are tracked, so never rename one.
@@ -34,4 +34,4 @@ A paragraph or two that sets the scene.
 - Don't end with questions for the reader. The email invites a reply.
 - Write in American English.
 
-`src/lib/essays.test.ts` checks that every essay parses, links only to pages that exist, is long enough, and fits in an email that Gmail shows whole.
+Run `bun scripts/essay-coverage.ts` to see what no essay links yet. `src/lib/essays.test.ts` checks that every essay parses, links only to pages that exist, is long enough, and fits in an email that Gmail shows whole.
