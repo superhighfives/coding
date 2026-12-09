@@ -109,6 +109,37 @@ export const emails = sqliteTable(
 	(t) => [index("emails_run_idx").on(t.runId)],
 );
 
+/**
+ * Essay mail: each essay sent (`kind` "essay"), and each reply in its thread.
+ * The essay rows tell the daily email what's next. `messageId` lets a reply's
+ * In-Reply-To find its essay; it's null when the send didn't return one.
+ */
+export const essayEmails = sqliteTable(
+	"essay_emails",
+	{
+		id: integer("id").primaryKey({ autoIncrement: true }),
+		// An essay's slug in essays/. Not a foreign key: essays are built in.
+		essaySlug: text("essay_slug").notNull(),
+		messageId: text("message_id").unique(),
+		kind: text("kind").notNull(),
+		createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+	},
+	(t) => [index("essay_emails_essay_idx").on(t.essaySlug)],
+);
+
+/** Talking an essay through by email. One conversation per essay, every time it's sent. */
+export const essayMessages = sqliteTable(
+	"essay_messages",
+	{
+		id: integer("id").primaryKey({ autoIncrement: true }),
+		essaySlug: text("essay_slug").notNull(),
+		role: text("role").$type<"you" | "tutor">().notNull(),
+		content: text("content").notNull(),
+		createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+	},
+	(t) => [index("essay_messages_essay_idx").on(t.essaySlug)],
+);
+
 export interface LessonQuestion {
 	question: string;
 	/** What a strong answer covers. For the reply only, never shown. */

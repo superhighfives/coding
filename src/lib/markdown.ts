@@ -72,3 +72,8 @@ export function renderMarkdown(md: string): string {
 		marked.parse(md, { async: false }),
 	);
 }
+
+/** One line of markdown (bold, code, links) without a wrapping <p>. */
+export function renderInline(md: string): string {
+	return marked.parseInline(md, { async: false });
+}

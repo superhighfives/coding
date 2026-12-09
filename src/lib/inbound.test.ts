@@ -1,19 +1,31 @@
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { type Db, getDb } from "#/db";
-import { attempts, emails, messages, runs } from "#/db/schema";
+import {
+	attempts,
+	emails,
+	essayEmails,
+	essayMessages,
+	messages,
+	runs,
+} from "#/db/schema";
 import { sendDaily } from "./daily";
 import type { Discussant } from "./discuss";
+import type { EssayDiscussant } from "./essay-discuss";
+import { ESSAYS, essaySubject } from "./essays";
 import type { GuideFile } from "./guides";
 import { handleInbound, isTrustedSender } from "./inbound";
-import { getFocus, setFocus, upcoming } from "./runs";
+import { sendMail } from "./mailer";
+import { getFocus, setFocus, startRun, upcoming } from "./runs";
 
 /**
- * End to end against a real (local, throwaway) D1: the daily send, then replies
- * arriving as raw email, with a fake grader and a fake outbound mailer.
+ * End to end against a real (local, throwaway) D1: the daily essay, then
+ * replies arriving as raw email, to essays and to older question emails, with
+ * fake discussants and a fake outbound mailer.
  */
 
 const OWNER = "me@example.com";
@@ -59,6 +71,11 @@ const discussSaw: string[][] = [];
 const discuss: Discussant = async (input) => {
 	discussSaw.push(input.conversation.map((m) => `${m.role}: ${m.content}`));
 	return `DISCUSSION reply ${input.conversation.length}`;
+};
+const essaySaw: string[][] = [];
+const discussEssay: EssayDiscussant = async (input) => {
+	essaySaw.push(input.conversation.map((m) => `${m.role}: ${m.content}`));
+	return `ESSAY reply ${input.conversation.length} on ${input.essay.slug}`;
 };
 let counter = 0;
 const env = {
@@ -132,7 +149,7 @@ function inbound(opts: {
 		},
 	} as unknown as ForwardableEmailMessage;
 	return {
-		run: () => handleInbound({ message, db, env, discuss }),
+		run: () => handleInbound({ message, db, env, discuss, discussEssay }),
 		rejected: () => rejected,
 	};
 }
@@ -149,15 +166,18 @@ describe("inbound replies", () => {
 		expect(await upcoming({ db }, 2)).toEqual(["PRS", "CTR"]);
 	});
 
-	it("sends the easiest unseen question first, as a lesson with questions", async () => {
-		const r = await sendDaily({ db, env });
-		expect(r).toMatchObject({ sent: true, questionId: "PRS" });
-		if (r.sent) token = r.token;
+	it("still threads replies to a question email sent before essays", async () => {
+		// The daily email used to send questions. Their threads still get replies.
+		const { run } = await startRun({ db }, "PRS");
+		token = run.token;
+		await sendMail({
+			db,
+			env,
+			email: { subject: `PRS · Pairs [#${token}]`, text: "PRS", html: "" },
+			runId: run.id,
+			kind: "question",
+		});
 		expect(sent.at(-1)?.subject).toBe(`PRS · Pairs [#${token}]`);
-		expect(sent.at(-1)?.text).toContain("LESSON body for Pairs");
-		expect(sent.at(-1)?.text).toContain("1. QUESTION one for Pairs");
-		expect(sent.at(-1)?.text).toContain(`${env.APP_URL}/q/PRS`);
-		expect(sent.at(-1)?.text).not.toContain("NOTES one");
 	});
 
 	it("rejects mail that isn't from the owner or failed DMARC", async () => {
@@ -229,10 +249,13 @@ describe("inbound replies", () => {
 		}
 	});
 
-	it("`next` sends another question", async () => {
-		expect(await inbound({ body: "next" }).run()).toBe("sent CTR");
-		expect(await db.select().from(runs)).toHaveLength(2);
-		expect(sent.at(-1)?.text).toContain("LESSON body for Counter");
+	it("`next` sends the next essay, and starts no run", async () => {
+		const before = await db.select().from(runs);
+		expect(await inbound({ body: "next" }).run()).toBe(
+			`sent ${ESSAYS[0].slug}`,
+		);
+		expect(await db.select().from(runs)).toEqual(before);
+		expect(sent.at(-1)?.subject).toBe(essaySubject(ESSAYS[0]));
 	});
 
 	it("carries on from the subject when the run is gone", async () => {
@@ -260,6 +283,81 @@ describe("inbound replies", () => {
 		expect(
 			await inbound({ body: "some thoughts", subject: "Re: hello" }).run(),
 		).toBe("no run");
-		expect(sent.at(-1)?.text).toContain("couldn't tell which question");
+		expect(sent.at(-1)?.text).toContain(
+			"couldn't tell which essay or question",
+		);
+	});
+});
+
+describe("essay replies", () => {
+	it("sends the essays in order, with tomorrow's named", async () => {
+		await db.delete(essayEmails);
+		const first = await sendDaily({ db, env });
+		expect(first).toEqual({ sent: true, essay: ESSAYS[0].slug });
+		expect(sent.at(-1)?.subject).toBe(essaySubject(ESSAYS[0]));
+		expect(sent.at(-1)?.text).toContain(ESSAYS[0].dek);
+		expect(sent.at(-1)?.text).toContain(`Tomorrow: **${ESSAYS[1].title}**`);
+		expect(await sendDaily({ db, env })).toEqual({
+			sent: true,
+			essay: ESSAYS[1].slug,
+		});
+	});
+
+	it("talks an essay through by In-Reply-To, and carries on in the thread", async () => {
+		const [sentRow] = await db
+			.select()
+			.from(essayEmails)
+			.where(eq(essayEmails.essaySlug, ESSAYS[0].slug));
+		const r = await inbound({
+			body: "Why not just use an object?\n\nOn Mon, coding wrote:\n> essay",
+			inReplyTo: `<${sentRow.messageId}>`,
+			subject: "Re: anything",
+		}).run();
+		expect(r).toBe("discussed essay");
+		expect(sent.at(-1)).toMatchObject({ reply: true });
+		expect(sent.at(-1)?.text).toContain(`ESSAY reply 1 on ${ESSAYS[0].slug}`);
+		expect(sent.at(-1)?.text).toContain(
+			`${env.APP_URL}/essays/${ESSAYS[0].slug}`,
+		);
+
+		// A reply to Claude's reply finds the essay by that message.
+		const [discussion] = await db
+			.select()
+			.from(essayEmails)
+			.where(eq(essayEmails.kind, "discussion"));
+		expect(
+			await inbound({
+				body: "And for counting?",
+				inReplyTo: `<${discussion.messageId}>`,
+			}).run(),
+		).toBe("discussed essay");
+		expect(essaySaw.at(-1)).toEqual([
+			"you: Why not just use an object?",
+			`tutor: ESSAY reply 1 on ${ESSAYS[0].slug}`,
+			"you: And for counting?",
+		]);
+	});
+
+	it("finds the essay from the subject when the headers are gone", async () => {
+		const subject = `Re: ${essaySubject(ESSAYS[1])}`;
+		expect(await inbound({ body: "Loved this one.", subject }).run()).toBe(
+			"discussed essay",
+		);
+		expect(essaySaw.at(-1)).toEqual(["you: Loved this one."]);
+		expect(sent.at(-1)?.subject).toBe(subject);
+		const stored = await db.select().from(essayMessages);
+		expect(stored.filter((m) => m.essaySlug === ESSAYS[1].slug)).toHaveLength(
+			2,
+		);
+	});
+
+	it("points the old help commands to the site", async () => {
+		const subject = `Re: ${essaySubject(ESSAYS[1])}`;
+		expect(await inbound({ body: "hint", subject }).run()).toBe(
+			"pointed to site (hint)",
+		);
+		expect(sent.at(-1)?.text).toContain(
+			`${env.APP_URL}/essays/${ESSAYS[1].slug}`,
+		);
 	});
 });

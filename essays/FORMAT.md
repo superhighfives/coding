@@ -1,0 +1,37 @@
+# Essay format
+
+The daily email sends one essay. An essay is a long read on one question, such as "Why do so many problems come down to a Map?" It draws on several ideas, links to the reading and the questions on the site, and ends with "Go deeper" and "Push yourself" lists. Reply to the email to talk it through.
+
+Each essay is one file at `essays/<nn>-<slug>.md`:
+
+- **Order:** the number. The daily email sends essays in this order. When every essay has gone out, the one sent longest ago comes round again. To add one, give it the number where it fits. If you have had the essays after it, it comes next.
+- **Slug:** the rest of the name. It's the URL (`/essays/<slug>`) and how sends are tracked, so never rename one.
+
+An essay looks like this:
+
+```md
+# Why so many problems come down to a Map
+
+**In short:** One or two sentences: the question, and why it matters.
+**Minutes:** 10
+**Reading:** map-and-set, objects
+**Practice:** WRD, GRP, ANA, LRU
+
+A paragraph or two that sets the scene.
+
+## A subheading
+
+…
+```
+
+- **In short:** required. It shows under the title, in the email and on the index.
+- **Minutes:** required. About how long it takes to read.
+- **Reading:** one to five reading slugs (`reading/<track>/<nn>-<slug>.md`), in the order to read them next. They show as "Go deeper".
+- **Practice:** two to six question IDs from `questions/questions.md`, easiest first. They show as "Push yourself", with your best score.
+- **Links:** write site links as paths: `[a Map](/read/map-and-set)`, `[Group by](/q/GRP)`, `[the essay on time](/essays/time-is-an-input)`. The email adds the site's address.
+- **Length:** 1,200 to 2,000 words. Keep paragraphs short, since it's read on a phone.
+- Use `##` subheadings, short ` ```ts ` examples, and small tables to trace code by hand. Use examples that aren't the questions, so an essay never gives an answer away.
+- Don't end with questions for the reader. The email invites a reply.
+- Write in American English.
+
+`src/lib/essays.test.ts` checks that every essay parses, links only to pages that exist, is long enough, and fits in an email that Gmail shows whole.

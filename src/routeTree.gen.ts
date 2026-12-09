@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EssaysIndexRouteImport } from './routes/essays.index'
+import { Route as EssaysSlugRouteImport } from './routes/essays.$slug'
 import { Route as QIdRouteImport } from './routes/q.$id'
 import { Route as ReadIndexRouteImport } from './routes/read.index'
 import { Route as ReadSlugRouteImport } from './routes/read.$slug'
@@ -18,6 +20,16 @@ import { Route as ApiCronDailyRouteImport } from './routes/api/cron.daily'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EssaysIndexRoute = EssaysIndexRouteImport.update({
+  id: '/essays/',
+  path: '/essays/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EssaysSlugRoute = EssaysSlugRouteImport.update({
+  id: '/essays/$slug',
+  path: '/essays/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QIdRoute = QIdRouteImport.update({
@@ -43,38 +55,68 @@ const ApiCronDailyRoute = ApiCronDailyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/essays/$slug': typeof EssaysSlugRoute
   '/q/$id': typeof QIdRoute
   '/read/$slug': typeof ReadSlugRoute
+  '/essays/': typeof EssaysIndexRoute
   '/read/': typeof ReadIndexRoute
   '/api/cron/daily': typeof ApiCronDailyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/essays/$slug': typeof EssaysSlugRoute
   '/q/$id': typeof QIdRoute
   '/read/$slug': typeof ReadSlugRoute
+  '/essays': typeof EssaysIndexRoute
   '/read': typeof ReadIndexRoute
   '/api/cron/daily': typeof ApiCronDailyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/essays/$slug': typeof EssaysSlugRoute
   '/q/$id': typeof QIdRoute
   '/read/$slug': typeof ReadSlugRoute
+  '/essays/': typeof EssaysIndexRoute
   '/read/': typeof ReadIndexRoute
   '/api/cron/daily': typeof ApiCronDailyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/q/$id' | '/read/$slug' | '/read/' | '/api/cron/daily'
+  fullPaths:
+    | '/'
+    | '/essays/$slug'
+    | '/q/$id'
+    | '/read/$slug'
+    | '/essays/'
+    | '/read/'
+    | '/api/cron/daily'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/q/$id' | '/read/$slug' | '/read' | '/api/cron/daily'
-  id: '__root__' | '/' | '/q/$id' | '/read/$slug' | '/read/' | '/api/cron/daily'
+  to:
+    | '/'
+    | '/essays/$slug'
+    | '/q/$id'
+    | '/read/$slug'
+    | '/essays'
+    | '/read'
+    | '/api/cron/daily'
+  id:
+    | '__root__'
+    | '/'
+    | '/essays/$slug'
+    | '/q/$id'
+    | '/read/$slug'
+    | '/essays/'
+    | '/read/'
+    | '/api/cron/daily'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EssaysSlugRoute: typeof EssaysSlugRoute
   QIdRoute: typeof QIdRoute
   ReadSlugRoute: typeof ReadSlugRoute
+  EssaysIndexRoute: typeof EssaysIndexRoute
   ReadIndexRoute: typeof ReadIndexRoute
   ApiCronDailyRoute: typeof ApiCronDailyRoute
 }
@@ -86,6 +128,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/essays/': {
+      id: '/essays/'
+      path: '/essays'
+      fullPath: '/essays/'
+      preLoaderRoute: typeof EssaysIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/essays/$slug': {
+      id: '/essays/$slug'
+      path: '/essays/$slug'
+      fullPath: '/essays/$slug'
+      preLoaderRoute: typeof EssaysSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/q/$id': {
@@ -121,8 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EssaysSlugRoute: EssaysSlugRoute,
   QIdRoute: QIdRoute,
   ReadSlugRoute: ReadSlugRoute,
+  EssaysIndexRoute: EssaysIndexRoute,
   ReadIndexRoute: ReadIndexRoute,
   ApiCronDailyRoute: ApiCronDailyRoute,
 }

@@ -3,7 +3,7 @@ import { appDeps } from "#/lib/context";
 import { sendDaily } from "#/lib/daily";
 
 /**
- * Sends the daily question on demand, guarded by `x-cron-secret`. The cron
+ * Sends the daily essay on demand, guarded by `x-cron-secret`. The cron
  * trigger calls sendDaily directly (src/server.ts); this is for testing.
  */
 export const Route = createFileRoute("/api/cron/daily")({

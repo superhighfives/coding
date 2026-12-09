@@ -1,11 +1,18 @@
 import { inArray } from "drizzle-orm";
 import PostalMime from "postal-mime";
 import type { Db } from "#/db";
-import { emails } from "#/db/schema";
+import { emails, essayEmails } from "#/db/schema";
 import { questionById } from "./bank";
 import { sendDaily } from "./daily";
 import { type DiscussDeps, discussReply } from "./discuss";
-import { discussionEmail, noticeEmail, replySubject } from "./emails";
+import {
+	discussionEmail,
+	essayDiscussionEmail,
+	noticeEmail,
+	replySubject,
+} from "./emails";
+import { discussEssayReply, type EssayDiscussDeps } from "./essay-discuss";
+import { type Essay, essayFromSubject, findEssay } from "./essays";
 import { type MailEnv, sendMail } from "./mailer";
 import {
 	htmlToText,
@@ -21,8 +28,9 @@ import { activeRunFor, loadRun, startRun } from "./runs";
  * OWNER_EMAIL that passed DMARC (as stamped by Cloudflare's MX) gets through:
  * anything else is rejected before it can trigger a send or an API call.
  *
- * Email is for talking through ideas. Whatever you write gets a discussion
- * back; code is written and graded on the site.
+ * Email is for talking through ideas. A reply to an essay gets a conversation
+ * about it; a reply to an older question email gets a discussion of the
+ * question. Code is written and graded on the site.
  */
 
 export type InboundEnv = MailEnv & { APP_URL: string };
@@ -31,7 +39,8 @@ export async function handleInbound(
 	opts: {
 		message: ForwardableEmailMessage;
 		env: InboundEnv;
-	} & Pick<DiscussDeps, "db" | "discuss">,
+	} & Pick<DiscussDeps, "db" | "discuss"> &
+		Pick<EssayDiscussDeps, "discussEssay">,
 ): Promise<string> {
 	const { message, db, env } = opts;
 
@@ -49,7 +58,8 @@ export async function handleInbound(
 		email: Parameters<typeof sendMail>[0]["email"],
 		runId?: number,
 		kind = "notice",
-	) => sendMail({ db, env, email, runId, kind, reply: message });
+		essaySlug?: string,
+	) => sendMail({ db, env, email, runId, essaySlug, kind, reply: message });
 
 	if (reply.kind === "next") {
 		const sent = await sendDaily({ db, env });
@@ -57,24 +67,73 @@ export async function handleInbound(
 			await respond(
 				noticeEmail(
 					replySubject(subject),
-					"Every question already has a run going, so there's nothing new to send.",
+					"There are no essays to send yet.",
 					env.APP_URL,
 				),
 			);
 		}
-		return sent.sent ? `sent ${sent.questionId}` : "nothing to send";
+		return sent.sent ? `sent ${sent.essay}` : "nothing to send";
 	}
 
-	const found = await findRun(db, {
+	const headers = {
 		inReplyTo: mail.inReplyTo ?? message.headers.get("in-reply-to"),
 		references: mail.references ?? message.headers.get("references"),
 		subject,
-	});
+	};
+	const essay = await findEssayThread(db, headers);
+	if (essay) {
+		const notice = (md: string) =>
+			respond(
+				noticeEmail(replySubject(subject), md, env.APP_URL),
+				undefined,
+				"notice",
+				essay.slug,
+			);
+		if (reply.kind === "empty") {
+			await notice(
+				"That reply looked empty. Write your thoughts above the quoted text and send it again.",
+			);
+			return "empty";
+		}
+		if (reply.kind !== "tutor" && reply.kind !== "submit") {
+			await notice(
+				`Hints, starter code and the model answers live with each question on the site. This essay's are under "Push yourself" on [its page](${env.APP_URL}/essays/${essay.slug}). Reply here with your thoughts any time.`,
+			);
+			return `pointed to site (${reply.kind})`;
+		}
+		try {
+			const answer = await discussEssayReply(
+				{ db, discussEssay: opts.discussEssay },
+				essay,
+				reply.text,
+			);
+			await respond(
+				essayDiscussionEmail({
+					essay,
+					subject,
+					appUrl: env.APP_URL,
+					reply: answer,
+				}),
+				undefined,
+				"discussion",
+				essay.slug,
+			);
+			return "discussed essay";
+		} catch (err) {
+			const reason = err instanceof Error ? err.message : String(err);
+			await notice(
+				`Something went wrong replying to that: ${reason}\n\nSend it again to try again.`,
+			);
+			return `error: ${reason}`;
+		}
+	}
+
+	const found = await findRun(db, headers);
 	if (!found) {
 		await respond(
 			noticeEmail(
 				replySubject(subject),
-				"I couldn't tell which question this is for. Reply to the question's own email (its subject ends in a code like `[#k3x9q2]`), or reply `next` for a new one.",
+				"I couldn't tell which essay or question this is for. Reply to its own email, or reply `next` for the next essay.",
 				env.APP_URL,
 			),
 		);
@@ -143,6 +202,24 @@ export async function handleInbound(
 				return `error: ${reason}`;
 			}
 	}
+}
+
+/** The essay a reply is about: by In-Reply-To/References, then by its subject. */
+async function findEssayThread(
+	db: Db,
+	h: { inReplyTo?: string | null; references?: string | null; subject: string },
+): Promise<Essay | undefined> {
+	const ids = referencedIds(h);
+	if (ids.length) {
+		const rows = await db
+			.select({ messageId: essayEmails.messageId, slug: essayEmails.essaySlug })
+			.from(essayEmails)
+			.where(inArray(essayEmails.messageId, ids));
+		const bySlug = new Map(rows.map((r) => [r.messageId, r.slug]));
+		const slug = ids.map((id) => bySlug.get(id)).find((s) => s !== undefined);
+		if (slug) return findEssay(slug);
+	}
+	return essayFromSubject(h.subject);
 }
 
 /**

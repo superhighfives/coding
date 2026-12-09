@@ -1,0 +1,137 @@
+import { bankIndex } from "./bank";
+import { READINGS } from "./reading";
+
+/**
+ * Essays: the long reads the daily email sends, one a day. Each lives in
+ * `essays/<nn>-<slug>.md` (see essays/FORMAT.md). The number is the order.
+ */
+
+export interface Essay {
+	/** The URL, and how sends are tracked. Never rename one. */
+	slug: string;
+	title: string;
+	/** The question, and why it matters. Shown under the title. */
+	dek: string;
+	minutes: number;
+	/** Reading slugs, for "Go deeper". */
+	reading: string[];
+	/** Question ids, for "Push yourself". */
+	practice: string[];
+	body: string;
+}
+
+const list = (value: string | undefined) =>
+	(value ?? "")
+		.split(",")
+		.map((s) => s.trim())
+		.filter(Boolean);
+
+/** Parses one file. `name` is its file name, e.g. `01-the-map-habit.md`. */
+export function parseEssay(name: string, md: string): Essay {
+	const slug = name.match(/^\d+-([a-z0-9-]+)\.md$/)?.[1];
+	if (!slug) throw new Error(`${name}: name it <nn>-<slug>.md`);
+
+	const lines = md.replace(/\r\n/g, "\n").split("\n");
+	const titleAt = lines.findIndex((l) => l.startsWith("# "));
+	if (titleAt === -1) throw new Error(`${name}: missing a # title`);
+	const fields = new Map<string, string>();
+	let i = titleAt + 1;
+	for (; i < lines.length; i++) {
+		const field = lines[i].match(/^\*\*(\w[\w ]*):\*\*\s*(.*)$/);
+		if (field) fields.set(field[1], field[2].trim());
+		else if (lines[i].trim()) break;
+	}
+
+	const dek = fields.get("In short");
+	if (!dek) throw new Error(`${name}: missing **In short:**`);
+	const minutes = Number(fields.get("Minutes"));
+	if (!Number.isInteger(minutes) || minutes < 1)
+		throw new Error(`${name}: **Minutes:** must be a whole number`);
+
+	return {
+		slug,
+		title: lines[titleAt].slice(2).trim(),
+		dek,
+		minutes,
+		reading: list(fields.get("Reading")),
+		practice: list(fields.get("Practice")),
+		body: lines.slice(i).join("\n").trim(),
+	};
+}
+
+/** Every essay, in file order. Slugs are unique. */
+export function parseAll(files: Record<string, string>): Essay[] {
+	const all = Object.keys(files)
+		.sort()
+		.map((name) => parseEssay(name, files[name]));
+	const seen = new Set<string>();
+	for (const e of all) {
+		if (seen.has(e.slug)) throw new Error(`duplicate essay slug ${e.slug}`);
+		seen.add(e.slug);
+	}
+	return all;
+}
+
+// Bundled at build time, so edits ship on deploy with no seeding.
+const files = import.meta.glob<string>("/essays/*.md", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+
+export const ESSAYS = parseAll(
+	Object.fromEntries(
+		Object.entries(files)
+			.map(([p, md]) => [p.replace(/^\/essays\//, ""), md] as const)
+			// FORMAT.md sits beside the essays.
+			.filter(([name]) => name !== "FORMAT.md"),
+	),
+);
+
+export const findEssay = (slug: string) => ESSAYS.find((e) => e.slug === slug);
+
+/** The pieces and questions an essay points to, with their titles. Unknown ones are left out. */
+export function essayLinks(essay: Essay) {
+	const bank = bankIndex();
+	return {
+		reading: essay.reading.flatMap((slug) => {
+			const r = READINGS.find((x) => x.slug === slug);
+			return r ? [{ slug, title: r.title, summary: r.summary }] : [];
+		}),
+		practice: essay.practice.flatMap((id) => {
+			const q = bank.find((x) => x.id === id);
+			return q ? [{ id, title: q.title, difficulty: q.difficulty }] : [];
+		}),
+	};
+}
+
+export type EssayLinks = ReturnType<typeof essayLinks>;
+
+/**
+ * The essay to send next, given when each was last sent (by slug). The first
+ * one in order that hasn't gone out wins, so an essay added early is picked up
+ * next. Once all have gone out, the one sent longest ago comes round again.
+ */
+export function pickEssay(
+	essays: Essay[],
+	sent: Map<string, number>,
+): { essay: Essay; review: boolean } | null {
+	if (!essays.length) return null;
+	const fresh = essays.find((e) => !sent.has(e.slug));
+	if (fresh) return { essay: fresh, review: false };
+	const oldest = essays.reduce((a, b) =>
+		(sent.get(b.slug) ?? 0) < (sent.get(a.slug) ?? 0) ? b : a,
+	);
+	return { essay: oldest, review: true };
+}
+
+/** "Essay · <title>", so a reply's subject still finds the essay. */
+export const essaySubject = (e: Pick<Essay, "title">) => `Essay · ${e.title}`;
+
+export function essayFromSubject(subject: string): Essay | undefined {
+	const title = subject
+		.replace(/^(\s*re:\s*)+/i, "")
+		.match(/^Essay · (.+)$/)?.[1]
+		?.trim();
+	return title ? ESSAYS.find((e) => e.title === title) : undefined;
+}

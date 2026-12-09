@@ -1,11 +1,11 @@
 import type { Db } from "#/db";
-import { emails } from "#/db/schema";
+import { emails, essayEmails } from "#/db/schema";
 import type { Email } from "./emails";
 import { normalizeMessageId } from "./reply";
 
 /**
- * Sends to the owner and records the Message-ID against the run, so a reply's
- * In-Reply-To finds its way back. `reply` threads onto an inbound message
+ * Sends to the owner and records the Message-ID against the run or essay, so
+ * a reply's In-Reply-To finds its way back. `reply` threads onto an inbound message
  * (Cloudflare sets In-Reply-To and References); otherwise it's a new thread.
  */
 
@@ -21,6 +21,7 @@ export async function sendMail(opts: {
 	env: MailEnv;
 	email: Email;
 	runId?: number;
+	essaySlug?: string;
 	kind: string;
 	reply?: ForwardableEmailMessage;
 }): Promise<string> {
@@ -41,6 +42,21 @@ export async function sendMail(opts: {
 			.values({
 				messageId: normalizeMessageId(result.messageId),
 				runId: opts.runId,
+				kind: opts.kind,
+				createdAt: new Date(),
+			})
+			.onConflictDoNothing();
+	}
+	// Recorded even without a Message-ID: the "essay" rows are what the daily
+	// email counts as sent.
+	if (opts.essaySlug !== undefined) {
+		await opts.db
+			.insert(essayEmails)
+			.values({
+				essaySlug: opts.essaySlug,
+				messageId: result?.messageId
+					? normalizeMessageId(result.messageId)
+					: null,
 				kind: opts.kind,
 				createdAt: new Date(),
 			})

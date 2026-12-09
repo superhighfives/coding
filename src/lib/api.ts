@@ -14,6 +14,7 @@ import { verifyAccess } from "./access";
 import { bankIndex, metaByNum, questionById } from "./bank";
 import { appDeps } from "./context";
 import { sendDaily } from "./daily";
+import { ESSAYS, essayLinks } from "./essays";
 import { type Tier, tierFor, tierForCount } from "./fading";
 import { guideForLevel } from "./guides";
 import { markdownToHtml } from "./highlight";
@@ -189,6 +190,54 @@ export const getReading = createServerFn({ method: "GET" })
 				difficulty: q.difficulty,
 				best: bestScore(theirRuns.filter((r) => r.questionId === q.id)),
 			})),
+		};
+	});
+
+export const getEssayIndex = createServerFn({ method: "GET" })
+	.middleware([access])
+	.handler(() =>
+		ESSAYS.map((e) => ({
+			slug: e.slug,
+			title: e.title,
+			dek: e.dek,
+			minutes: e.minutes,
+		})),
+	);
+
+/** One essay, the next in order, and what it points to, with your best scores. */
+export const getEssay = createServerFn({ method: "GET" })
+	.middleware([access])
+	.validator((slug: unknown) =>
+		z
+			.string()
+			.regex(/^[a-z0-9-]+$/)
+			.parse(slug),
+	)
+	.handler(async ({ data: slug }) => {
+		const at = ESSAYS.findIndex((e) => e.slug === slug);
+		if (at === -1) return null;
+		const essay = ESSAYS[at];
+		const next = ESSAYS[at + 1];
+		const links = essayLinks(essay);
+		const ids = links.practice.map((q) => q.id);
+		const theirRuns = ids.length
+			? await appDeps()
+					.db.select()
+					.from(runs)
+					.where(inArray(runs.questionId, ids))
+			: [];
+		return {
+			title: essay.title,
+			dek: essay.dek,
+			minutes: essay.minutes,
+			// Highlighted here so the browser never loads the parser.
+			html: markdownToHtml(essay.body),
+			reading: links.reading,
+			practice: links.practice.map((q) => ({
+				...q,
+				best: bestScore(theirRuns.filter((r) => r.questionId === q.id)),
+			})),
+			next: next ? { slug: next.slug, title: next.title } : null,
 		};
 	});
 

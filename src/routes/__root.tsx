@@ -53,6 +53,12 @@ function Shell({ children }: { children: ReactNode }) {
 								lessons
 							</Link>
 							<Link
+								to="/essays"
+								className="text-zinc-500 hover:text-zinc-900 data-[status=active]:text-zinc-900 dark:hover:text-zinc-100 dark:data-[status=active]:text-zinc-100"
+							>
+								essays
+							</Link>
+							<Link
 								to="/read"
 								className="text-zinc-500 hover:text-zinc-900 data-[status=active]:text-zinc-900 dark:hover:text-zinc-100 dark:data-[status=active]:text-zinc-100"
 							>

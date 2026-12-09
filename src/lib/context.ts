@@ -1,6 +1,7 @@
 import { env as workerEnv } from "cloudflare:workers";
 import { getDb } from "#/db";
 import { createDiscussant } from "./discuss";
+import { createEssayDiscussant } from "./essay-discuss";
 import { createGrader } from "./grader";
 import { createTutor } from "./tutor";
 
@@ -16,6 +17,7 @@ export function appDeps(env: Cloudflare.Env = workerEnv) {
 		grade: createGrader(claude),
 		tutor: createTutor(claude),
 		discuss: createDiscussant(claude),
+		discussEssay: createEssayDiscussant({ ...claude, appUrl: env.APP_URL }),
 		env,
 	};
 }

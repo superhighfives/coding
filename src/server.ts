@@ -5,7 +5,7 @@ import { handleInbound } from "#/lib/inbound";
 
 /**
  * Worker entry: TanStack Start handles fetch (the web view, server functions,
- * /api/cron/daily); `scheduled` sends the daily question; `email` takes
+ * /api/cron/daily); `scheduled` sends the daily essay; `email` takes
  * replies from Email Routing.
  */
 export default {
