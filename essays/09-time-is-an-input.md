@@ -4,6 +4,7 @@
 **Minutes:** 8
 **Reading:** time-and-expiry, designing-a-class, classes, map-and-set
 **Practice:** EXP, KVS, LDB, RTL, TSS
+**Kind:** Build
 
 Imagine a function that decides whether a saved copy of a web page is still fresh. Here is a first try:
 

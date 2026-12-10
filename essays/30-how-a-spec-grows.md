@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** working-a-problem, designing-a-class
 **Practice:** KVS, BNK, LIB, PUB
+**Kind:** Build
 
 Some timed assessments give you one class and four levels. A common format allows about 90 minutes. Level 1 asks for a few methods. Each later level adds a feature to the same class, and the tests for earlier levels often keep running.
 

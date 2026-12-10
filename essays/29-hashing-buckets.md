@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** map-and-set, binary-search
 **Practice:** FLG, URL, DFL, HSH
+**Kind:** Build
 
 A small library has 26 shelves and a rule: a book goes on the shelf for the first letter of its title. To find a book, you don't walk every shelf. You read the title, go to one shelf, and look only there.
 

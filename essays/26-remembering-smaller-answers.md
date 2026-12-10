@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** dynamic-programming, recursion
 **Practice:** VND, COI, WBK, EDT, DIF
+**Kind:** Classic
 
 [The essay on recursion](/essays/recursion-is-trust) ended with a warning. A recursive function can be correct and still be far too slow, because it asks the same smaller questions many times. Counting the ways up 30 stairs took more than two and a half million calls.
 

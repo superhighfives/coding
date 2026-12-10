@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** values-and-variables, objects, state
 **Practice:** DUP, DEQ, THR
+**Kind:** Classic
 
 Say you draw shapes on a grid. A user clicks the same square twice, and you store both clicks as points. Later you want the distinct points, so you put them in a `Set`:
 

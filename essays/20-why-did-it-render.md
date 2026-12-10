@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** rendering-cost, context, bundle-size
 **Practice:** TBL, TST, KAN
+**Kind:** UI
 
 In a React interview, the screen works, and then the interviewer asks, "What happens when I type in this box?" A good answer names which components run again and why. A weak answer reaches for `memo` and hopes.
 

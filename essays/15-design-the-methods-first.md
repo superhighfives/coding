@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** designing-a-class, classes
 **Practice:** CRT, PRK, INV, LIB, FSY
+**Kind:** Build
 
 A timed "build a class" task starts with a short spec. Level 1 asks for three or four methods. The clock is running, so the instinct is to type `class`, add an array, and start filling it.
 

@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** sorting, arrays, generics, types
 **Practice:** GST, ANA, BNK, LDB, FSY
+**Kind:** Build
 
 A bookshop page lists books by author. It looks right in every test. Then a customer says that two books by the same author change places from one day to the next.
 

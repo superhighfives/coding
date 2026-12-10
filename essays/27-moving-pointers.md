@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** linked-lists
 **Practice:** REV, LRU, BUF, MEM
+**Kind:** Build
 
 You're listening to a playlist. You tap "Play next" on a song, and the app puts it right after the current one.
 

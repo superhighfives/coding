@@ -3,10 +3,10 @@ import type { Db } from "#/db";
 import { essayEmails } from "#/db/schema";
 import { lessonFor } from "./discuss";
 import { essayEmail, questionEmail } from "./emails";
-import { ESSAYS, essayLinks, pickEssay } from "./essays";
+import { essayLinks, essaysOfKind, pickEssay } from "./essays";
 import type { Lesson } from "./lesson";
 import { type MailEnv, sendMail } from "./mailer";
-import { getDaily, startNext } from "./runs";
+import { getDaily, getFocus, startNext } from "./runs";
 
 type DailyOpts = {
 	db: Db;
@@ -21,8 +21,8 @@ export type DailyResult =
 
 /**
  * The daily email: an essay, or a question if the home page asks for
- * questions. Runs from the cron, `/api/cron/daily`, the `next` reply, and
- * "Email me one now".
+ * questions. Both are of the kind the home page asks for, or any kind. Runs
+ * from the cron, `/api/cron/daily`, the `next` reply, and "Email me one now".
  */
 export async function sendDaily(opts: DailyOpts): Promise<DailyResult> {
 	return (await getDaily({ db: opts.db })) === "questions"
@@ -30,20 +30,29 @@ export async function sendDaily(opts: DailyOpts): Promise<DailyResult> {
 		: sendEssay(opts);
 }
 
-/** The next essay. Questions start on the site, from the essay's links. */
-async function sendEssay(opts: DailyOpts): Promise<DailyResult> {
-	const rows = await opts.db
+/** When each essay was last sent, in ms, by slug. Essays never sent are missing. */
+export async function essaySends(db: Db): Promise<Map<string, number>> {
+	const rows = await db
 		.select({ slug: essayEmails.essaySlug, at: max(essayEmails.createdAt) })
 		.from(essayEmails)
 		.where(eq(essayEmails.kind, "essay"))
 		.groupBy(essayEmails.essaySlug);
-	const sent = new Map(rows.map((r) => [r.slug, r.at?.getTime() ?? 0]));
-	const picked = pickEssay(ESSAYS, sent);
+	return new Map(rows.map((r) => [r.slug, r.at?.getTime() ?? 0]));
+}
+
+/**
+ * The next essay of the chosen kind. Questions start on the site, from the
+ * essay's links.
+ */
+async function sendEssay(opts: DailyOpts): Promise<DailyResult> {
+	const essays = essaysOfKind(await getFocus({ db: opts.db }));
+	const sent = await essaySends(opts.db);
+	const picked = pickEssay(essays, sent);
 	if (!picked) return { sent: false };
 	const { essay, review } = picked;
 	// Tomorrow's is the one picked once today's counts as sent.
 	const next = pickEssay(
-		ESSAYS,
+		essays,
 		sent.set(essay.slug, opts.now ?? Date.now()),
 	)?.essay;
 	await sendMail({

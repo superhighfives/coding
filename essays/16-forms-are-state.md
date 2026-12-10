@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** state, components-and-props
 **Practice:** LST, SGN, NTF
+**Kind:** UI
 
 Most mockups in a React UI interview have a form somewhere. Forms look easy, so people start typing at once. Twenty minutes later, they have six `useState` calls, an error that will not go away, and a button that sends the request twice.
 

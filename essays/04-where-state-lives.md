@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** state, components-and-props, effects, children-and-composition, context
 **Practice:** TAB, LST, SHP, CTY, KAN
+**Kind:** UI
 
 Say you have a list of book titles and a box that narrows the list as you type. Two things change on the screen: the text in the box and the list under it. Only one of them is new information. The text comes from the user. The list comes from the books and the text. Knowing which is which decides where the data should live.
 

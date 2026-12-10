@@ -320,6 +320,14 @@ describe("essay replies", () => {
 		});
 	});
 
+	it("sends only essays of the kind the home page asks for", async () => {
+		await setFocus({ db }, "UI");
+		const r = await sendDaily({ db, env });
+		await setFocus({ db }, null);
+		const firstUi = ESSAYS.find((e) => e.kind === "UI");
+		expect(r).toEqual({ sent: true, essay: firstUi?.slug });
+	});
+
 	it("talks an essay through by In-Reply-To, and carries on in the thread", async () => {
 		const [sentRow] = await db
 			.select()

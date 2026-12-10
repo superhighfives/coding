@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** graphs, stacks-and-queues
 **Practice:** RCH, ISL, GRD, PRM, WEB
+**Kind:** Classic
 
 Picture a small text adventure. You stand in the hall. A door leads to the kitchen, another to the library, and a trapdoor in the cellar drops into a vault. The player asks a simple question: can I get to the vault from here, and how?
 

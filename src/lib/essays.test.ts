@@ -96,6 +96,7 @@ describe("picking the next essay", () => {
 			minutes: 1,
 			reading: [],
 			practice: [],
+			kind: "Classic",
 			body: "",
 		}),
 	);

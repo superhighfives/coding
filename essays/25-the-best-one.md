@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** heaps, sorting
 **Practice:** TOP, KTH, RTY, RTE, BAT
+**Kind:** Classic
 
 A phone has a clock app with forty alarms. Some repeat, some are one-off, and the user adds and deletes them all day. The app has one job at any moment: know which alarm rings next.
 

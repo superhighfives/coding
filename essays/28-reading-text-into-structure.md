@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** parsing, strings, recursion
 **Practice:** CFG, LOG, EXR, JSN, VMS
+**Kind:** Build
 
 A shop adds a search box. People type `tag:red -sold "two words"`: items tagged red, not sold, with that exact phrase. The first version splits on spaces:
 

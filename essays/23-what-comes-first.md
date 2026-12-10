@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** graphs, recursion
 **Practice:** DEP, CRS, SHT, VCS
+**Kind:** Build
 
 It is early, and you are getting dressed. Socks go on before shoes. So do pants, unless you like a challenge. The belt waits for the pants and the shirt. The jacket waits for the shirt and the belt. The watch can go on whenever you like.
 

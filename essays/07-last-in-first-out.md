@@ -4,6 +4,7 @@
 **Minutes:** 8
 **Reading:** stacks-and-queues, recursion, parsing, graphs
 **Practice:** UND, RCH, BRK, CMD, EXR
+**Kind:** Build
 
 Press Ctrl+Z in a text editor. The last change goes away first. Press it again and the change before that goes. You never reach the first change while a later one still exists. That order has a name, and a plain JavaScript array can hold it.
 

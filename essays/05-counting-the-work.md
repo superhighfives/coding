@@ -4,6 +4,7 @@
 **Minutes:** 8
 **Reading:** big-o, sorting, binary-search, two-pointers
 **Practice:** GES, MID, TWO, ROT, TSS
+**Kind:** Classic
 
 Suppose you have two lists of names, and you want the names that appear in both. A short line of code does it:
 

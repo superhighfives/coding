@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** designing-a-class, classes
 **Practice:** TKT, SNK, VND, AUC, RTY
+**Kind:** Build
 
 A search box fetches results. The first version of its state often looks like this:
 

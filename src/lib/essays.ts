@@ -1,4 +1,5 @@
 import { bankIndex } from "./bank";
+import type { Kind } from "./questions-md";
 import { READINGS } from "./reading";
 
 /**
@@ -17,6 +18,8 @@ export interface Essay {
 	reading: string[];
 	/** Question ids, for "Push yourself". */
 	practice: string[];
+	/** The kind of question it prepares you for. "Send me" can ask for one kind. */
+	kind: Kind;
 	body: string;
 }
 
@@ -48,6 +51,10 @@ export function parseEssay(name: string, md: string): Essay {
 	if (!Number.isInteger(minutes) || minutes < 1)
 		throw new Error(`${name}: **Minutes:** must be a whole number`);
 
+	const kind = fields.get("Kind");
+	if (kind !== "UI" && kind !== "Build" && kind !== "Classic")
+		throw new Error(`${name}: **Kind:** must be UI, Build or Classic`);
+
 	return {
 		slug,
 		title: lines[titleAt].slice(2).trim(),
@@ -55,6 +62,7 @@ export function parseEssay(name: string, md: string): Essay {
 		minutes,
 		reading: list(fields.get("Reading")),
 		practice: list(fields.get("Practice")),
+		kind,
 		body: lines.slice(i).join("\n").trim(),
 	};
 }
@@ -87,6 +95,10 @@ export const ESSAYS = parseAll(
 			.filter(([name]) => /^\d/.test(name)),
 	),
 );
+
+/** The essays "Send me" allows: one kind, or every essay (null). */
+export const essaysOfKind = (kind: Kind | null) =>
+	kind ? ESSAYS.filter((e) => e.kind === kind) : ESSAYS;
 
 export const findEssay = (slug: string) => ESSAYS.find((e) => e.slug === slug);
 

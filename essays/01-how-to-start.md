@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** working-a-problem, big-o
 **Practice:** SUM, WRD, CRT
+**Kind:** Classic
 
 Tomorrow you will open a question and see an empty function. The prompt makes sense. The examples make sense. But your mind goes quiet when you look at the editor, and you don't know what the first line should be.
 

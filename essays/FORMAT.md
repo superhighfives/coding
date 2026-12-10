@@ -16,6 +16,7 @@ An essay looks like this:
 **Minutes:** 10
 **Reading:** map-and-set, objects
 **Practice:** WRD, GRP, ANA, LRU
+**Kind:** Classic
 
 A paragraph or two that sets the scene.
 
@@ -28,6 +29,7 @@ A paragraph or two that sets the scene.
 - **Minutes:** required. About how long it takes to read.
 - **Reading:** one to five reading slugs (`reading/<track>/<nn>-<slug>.md`), in the order to read them next. They show as "Go deeper".
 - **Practice:** two to six question IDs from `questions/questions.md`, easiest first. They show as "Push yourself", with your best score.
+- **Kind:** required. `UI`, `Build` or `Classic`: the kind of question it prepares you for. Use the kind that most of its practice questions have. When "Send me" asks for one kind, the daily email sends only essays of that kind.
 - **Links:** write site links as paths: `[a Map](/read/map-and-set)`, `[Group by](/q/GRP)`, `[the essay on time](/essays/time-is-an-input)`. The email adds the site's address.
 - **Length:** 1,200 to 2,000 words. Keep paragraphs short, since it's read on a phone.
 - Use `##` subheadings, short ` ```ts ` examples, and small tables to trace code by hand.

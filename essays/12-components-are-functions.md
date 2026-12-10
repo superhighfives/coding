@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** components-and-props, children-and-composition, compound-components
 **Practice:** TAB, FAQ, GAL, THR
+**Kind:** UI
 
 In a React UI interview, you rarely start from an empty file. You get a small codebase with a `Button`, a `Card` and some styles, and a mockup of a screen to build. Half the test is the new screen. The other half is how you use what is already there.
 

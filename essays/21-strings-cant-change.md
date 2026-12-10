@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** strings, arrays
 **Practice:** WRD, PAL, URL, LUS, TOK
+**Kind:** Classic
 
 A checkout page shows a saved card as `************4444`. The first version of the code loops over the number and sets each digit to `*`, except the last four. In TypeScript it doesn't compile. In an old JavaScript file it runs with no error, and the full card number goes to the page.
 

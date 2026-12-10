@@ -4,6 +4,7 @@
 **Minutes:** 8
 **Reading:** functions-and-closures, values-and-variables, the-event-loop, promises-and-async
 **Practice:** SLP, EVT, DBN, POL
+**Kind:** Classic
 
 Suppose a page must count how many times a button is clicked. The simplest code uses a variable outside the function:
 

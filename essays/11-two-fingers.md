@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** two-pointers, arrays
 **Practice:** SUM, PAL, MID
+**Kind:** Classic
 
 Search a list by hand, and you don't compare each number with every other number. You put a finger on each of two numbers, look, and move one finger. A few moves later, you have the answer.
 

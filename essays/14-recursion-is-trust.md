@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** recursion, trees
 **Practice:** FLT, WLK, BST, LCA, SUB, AUT
+**Kind:** Classic
 
 Most people meet recursion the same way. Someone shows a function that calls itself, and they try to follow it. One call opens another, and after four levels the trace falls apart.
 

@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** intervals, sorting, heaps
 **Practice:** MRG, MTG, CAL, HTL
+**Kind:** Classic
 
 A TV recorder has one tuner. Someone sets it to record five shows tonight, in no special order. Which shows will it miss, because the tuner is busy with another show when they start?
 

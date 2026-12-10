@@ -1,8 +1,7 @@
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { useState } from "react";
-import { Button, Label, Pill, Score } from "#/components/ui";
-import { type BankRow, chooseFocus, emailMeOne, getOverview } from "#/lib/api";
-import type { Kind } from "#/lib/questions-md";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { DailyEmail } from "#/components/daily-email";
+import { Label, Pill, Score } from "#/components/ui";
+import { type BankRow, getOverview } from "#/lib/api";
 
 export const Route = createFileRoute("/")({
 	loader: () => getOverview(),
@@ -10,20 +9,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { today, bank, skills, daily, focus } = Route.useLoaderData();
-	const router = useRouter();
-	const [savingFocus, setSavingFocus] = useState(false);
-	const [sending, setSending] = useState<"idle" | "sending" | "sent" | "empty">(
-		"idle",
-	);
-
-	async function send() {
-		setSending("sending");
-		const result = await emailMeOne();
-		setSending(result.sent ? "sent" : "empty");
-		router.invalidate();
-	}
-
+	const { today, bank, skills, daily, focus, nextEssay, now } =
+		Route.useLoaderData();
 	const order = { Intro: 0, Easy: 1, Medium: 2, Hard: 3 } as Record<
 		string,
 		number
@@ -69,24 +56,9 @@ function Home() {
 				) : (
 					<p className="text-sm text-zinc-500">Nothing sent yet.</p>
 				)}
-				<FocusPicker
-					choice={daily === "essays" ? "essays" : focus}
-					onSaving={setSavingFocus}
-				/>
-				<div className="mt-4 flex items-center gap-3">
-					<Button
-						variant="primary"
-						onClick={send}
-						disabled={sending === "sending" || savingFocus}
-					>
-						{sending === "sending" ? "Sending…" : "Email me one now"}
-					</Button>
-					<span className="font-mono text-xs text-zinc-500">
-						{sending === "sent" && "Sent. Check your inbox."}
-						{sending === "empty" && "Nothing left to send."}
-					</span>
-				</div>
 			</section>
+
+			<DailyEmail choice={{ daily, focus }} nextEssay={nextEssay} now={now} />
 
 			{inProgress.length > 1 && (
 				<section>
@@ -252,75 +224,5 @@ function BankTable({ rows }: { rows: BankRow[] }) {
 				))}
 			</tbody>
 		</table>
-	);
-}
-
-/** An essay, or a question of one kind (null for any kind). */
-type Choice = "essays" | Kind | null;
-
-const FOCUSES: { value: Choice; label: string }[] = [
-	{ value: "essays", label: "Essays" },
-	{ value: "UI", label: "UI tickets" },
-	{ value: "Build", label: "Build" },
-	{ value: "Classic", label: "Classic" },
-	{ value: null, label: "Any question" },
-];
-
-/** What the daily email, `next` and "Email me one now" send. */
-function FocusPicker({
-	choice,
-	onSaving,
-}: {
-	choice: Choice;
-	onSaving: (saving: boolean) => void;
-}) {
-	const router = useRouter();
-	// The choice being saved, shown as selected before the save finishes.
-	const [pending, setPending] = useState<{ value: Choice } | null>(null);
-	const shown = pending ? pending.value : choice;
-
-	async function choose(value: Choice) {
-		setPending({ value });
-		onSaving(true);
-		try {
-			await Promise.all([
-				// sync waits for the new choice to load, so the old one doesn't flash back.
-				chooseFocus({ data: value }).then(() =>
-					router.invalidate({ sync: true }),
-				),
-				// A fast save would flash "Saving…" for a moment; hold it for a second.
-				new Promise((resolve) => setTimeout(resolve, 1000)),
-			]);
-		} finally {
-			setPending(null);
-			onSaving(false);
-		}
-	}
-
-	return (
-		<fieldset
-			aria-busy={pending !== null}
-			className="mt-4 flex flex-wrap items-center gap-1 font-mono text-xs"
-		>
-			<legend className="sr-only">What to send</legend>
-			<span className="mr-2 text-zinc-500">Send me</span>
-			{FOCUSES.map((f) => (
-				<button
-					key={f.label}
-					type="button"
-					aria-pressed={shown === f.value}
-					disabled={pending !== null}
-					onClick={() => choose(f.value)}
-					className={`rounded px-2 py-1 transition-opacity disabled:cursor-wait disabled:opacity-40 ${
-						shown === f.value
-							? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-							: "text-zinc-500 enabled:hover:text-zinc-900 dark:enabled:hover:text-zinc-100"
-					}`}
-				>
-					{f.label}
-				</button>
-			))}
-			{pending && <span className="ml-2 text-zinc-500">Saving…</span>}
-		</fieldset>
 	);
 }

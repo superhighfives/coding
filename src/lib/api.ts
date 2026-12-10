@@ -13,8 +13,8 @@ import {
 import { verifyAccess } from "./access";
 import { bankIndex, metaByNum, questionById } from "./bank";
 import { appDeps } from "./context";
-import { sendDaily } from "./daily";
-import { ESSAYS, essayLinks } from "./essays";
+import { essaySends, sendDaily } from "./daily";
+import { ESSAYS, essayLinks, essaysOfKind, pickEssay } from "./essays";
 import { type Tier, tierFor, tierForCount } from "./fading";
 import { guideForLevel } from "./guides";
 import { markdownToHtml } from "./highlight";
@@ -114,29 +114,45 @@ export const getOverview = createServerFn({ method: "GET" })
 			tier: tierForCount(counts.get(s) ?? 0),
 			read: primaryReading(s)?.slug ?? null,
 		}));
+		const daily = await getDaily({ db });
+		const focus = await getFocus({ db });
+		const nextEssay =
+			daily === "essays"
+				? (pickEssay(essaysOfKind(focus), await essaySends(db))?.essay ?? null)
+				: null;
 		return {
 			today,
 			bank: rows,
 			skills,
-			daily: await getDaily({ db }),
-			focus: await getFocus({ db }),
+			daily,
+			focus,
+			nextEssay: nextEssay && {
+				slug: nextEssay.slug,
+				title: nextEssay.title,
+				minutes: nextEssay.minutes,
+			},
+			now: Date.now(),
 		};
 	});
 
 /**
- * Sets what the daily email sends: "essays", or questions of one kind (null
- * for any kind).
+ * Sets what the daily email sends: essays or questions, of one kind (null for
+ * any kind).
  */
-export const chooseFocus = createServerFn({ method: "POST" })
+export const chooseDaily = createServerFn({ method: "POST" })
 	.middleware([access])
 	.validator((d: unknown) =>
-		z.enum(["essays", "UI", "Build", "Classic"]).nullable().parse(d),
+		z
+			.object({
+				daily: z.enum(["essays", "questions"]),
+				focus: z.enum(["UI", "Build", "Classic"]).nullable(),
+			})
+			.parse(d),
 	)
 	.handler(async ({ data }) => {
 		const deps = appDeps();
-		if (data === "essays") return setDaily(deps, "essays");
-		await setFocus(deps, data);
-		await setDaily(deps, "questions");
+		await setFocus(deps, data.focus);
+		await setDaily(deps, data.daily);
 	});
 
 export const getReadingIndex = createServerFn({ method: "GET" })
@@ -209,14 +225,24 @@ export const getReading = createServerFn({ method: "GET" })
 
 export const getEssayIndex = createServerFn({ method: "GET" })
 	.middleware([access])
-	.handler(() =>
-		ESSAYS.map((e) => ({
+	.handler(async () => {
+		const { db } = appDeps();
+		const sends = await essaySends(db);
+		const daily = await getDaily({ db });
+		const next =
+			daily === "essays"
+				? pickEssay(essaysOfKind(await getFocus({ db })), sends)?.essay.slug
+				: undefined;
+		return ESSAYS.map((e) => ({
 			slug: e.slug,
 			title: e.title,
 			dek: e.dek,
 			minutes: e.minutes,
-		})),
-	);
+			kind: e.kind,
+			sentAt: sends.get(e.slug) ?? null,
+			next: e.slug === next,
+		}));
+	});
 
 /** One essay, the next in order, and what it points to, with your best scores. */
 export const getEssay = createServerFn({ method: "GET" })

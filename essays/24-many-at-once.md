@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** promises-and-async, the-event-loop
 **Practice:** DFL, POL, WEB, CSV, RTR
+**Kind:** Build
 
 A weather page shows ten cities. Each city needs one request, and each request takes a few hundred milliseconds. Write the obvious loop, and the page takes three seconds to load. Change two lines, and it takes a third of a second.
 

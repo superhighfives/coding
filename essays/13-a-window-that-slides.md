@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** sliding-window, map-and-set
 **Practice:** SUM, STR, LUS, RTL
+**Kind:** Classic
 
 Picture a weather dashboard. It shows a line for the average temperature over the last seven days, and it draws one point for each day of the year.
 

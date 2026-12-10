@@ -134,7 +134,7 @@ export async function handleInbound(
 		await respond(
 			noticeEmail(
 				replySubject(subject),
-				"I couldn't tell which essay or question this is for. Reply to its own email, or reply `next` for the next essay.",
+				"I couldn't tell which essay or question this is for. Reply to its own email, or reply `next` for the next one.",
 				env.APP_URL,
 			),
 		);

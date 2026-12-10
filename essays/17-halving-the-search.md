@@ -4,6 +4,7 @@
 **Minutes:** 8
 **Reading:** binary-search, big-o
 **Practice:** GES, ROT, TSS, HSH, PAG
+**Kind:** Build
 
 A test passed in version 0 of your app. It fails in version 15. One change between them broke it. You could run the test on each version in turn. Or you could test version 8, learn which half holds the change, and throw the other half away.
 

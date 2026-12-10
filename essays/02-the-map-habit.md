@@ -4,6 +4,7 @@
 **Minutes:** 10
 **Reading:** map-and-set, objects, arrays, big-o
 **Practice:** WRD, DUP, GRP, TWO, ANA, LRU
+**Kind:** Classic
 
 Say you run a small shop. You have a list of customers and a list of orders. You want to print each order next to the customer's name. The first version most people write works. It is also slow in a way that shows up later, when the shop grows.
 

@@ -4,6 +4,7 @@
 **Minutes:** 9
 **Reading:** effects, waterfalls, custom-hooks-and-render-props
 **Practice:** FAQ, CTY, GAL, TBL, TST
+**Kind:** UI
 
 In a timed React screen, `useEffect` causes the most trouble. You reach for it when something "should happen when X changes". Then the screen flickers, a request goes out twice, or a number gets stuck. Most of these bugs come from one wrong idea: that an effect runs code when a value changes.
 
