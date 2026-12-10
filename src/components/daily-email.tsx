@@ -99,7 +99,7 @@ export function DailyEmail({
 			/>
 			<Postmark
 				now={now}
-				className="pointer-events-none absolute top-5 right-3 w-44 -rotate-6 text-amber-600/70 sm:right-6 sm:w-56 dark:text-amber-400/60"
+				className="pointer-events-none absolute top-4 -right-10 w-52 -rotate-6 text-amber-600/70 sm:-right-12 sm:w-64 dark:text-amber-400/60"
 			/>
 
 			<div className="relative space-y-5 p-5 sm:p-6">
@@ -238,7 +238,7 @@ function Postmark({ now, className }: { now: number; className?: string }) {
 	const year = date.getUTCFullYear();
 	const waves = [34, 46, 58, 70, 82].map((y) => {
 		let d = `M114 ${y}`;
-		for (let x = 114; x < 210; x += 16) d += ` q4 -5 8 0 t8 0`;
+		for (let x = 114; x < 220; x += 16) d += ` q4 -5 8 0 t8 0`;
 		return d;
 	});
 
