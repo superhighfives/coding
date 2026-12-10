@@ -63,12 +63,10 @@ function EssayIndex() {
 		const reduce = window.matchMedia(
 			"(prefers-reduced-motion: reduce)",
 		).matches;
-		document
-			.getElementById(`essay-${slug}`)
-			?.scrollIntoView({
-				behavior: reduce ? "auto" : "smooth",
-				block: "start",
-			});
+		document.getElementById(`essay-${slug}`)?.scrollIntoView({
+			behavior: reduce ? "auto" : "smooth",
+			block: "start",
+		});
 	}
 
 	const sent = essays.filter((e) => e.sentAt !== null).length;
@@ -105,7 +103,7 @@ function EssayIndex() {
 			/>
 
 			{/* One mark per essay, in order: sent, next, or still to come. Each one jumps to its card. */}
-			<ol aria-label="Essays in order" className="-mt-8 flex gap-0.5">
+			<ol aria-label="Essays in order" className="flex gap-0.5">
 				{essays.map((e, i) => (
 					<li key={e.slug} className="relative flex-1">
 						<button
@@ -119,7 +117,11 @@ function EssayIndex() {
 							/>
 							<span
 								aria-hidden
-								className={`pointer-events-none absolute bottom-full z-10 mb-1 hidden whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[11px] text-zinc-700 shadow-sm group-hover:block group-focus-visible:block dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 ${
+								className={`pointer-events-none absolute top-full z-10 -mt-0.5 hidden whitespace-nowrap rounded-md border bg-white px-2 py-1 font-mono text-[11px] shadow-sm group-hover:block group-focus-visible:block dark:bg-zinc-900 ${
+									e.next
+										? "border-amber-500/50 text-amber-700 dark:border-amber-400/40 dark:text-amber-400"
+										: "border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
+								} ${
 									// Keep the tooltip on screen at the ends of the row.
 									i < 4
 										? "left-0"
@@ -128,7 +130,13 @@ function EssayIndex() {
 											: "left-1/2 -translate-x-1/2"
 								}`}
 							>
-								<span className="text-zinc-400">
+								<span
+									className={
+										e.next
+											? "text-amber-700/60 dark:text-amber-400/60"
+											: "text-zinc-400"
+									}
+								>
 									{String(i + 1).padStart(2, "0")}
 								</span>{" "}
 								{e.title}
