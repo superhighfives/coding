@@ -30,7 +30,13 @@ A paragraph or two that sets the scene.
 - **Practice:** two to six question IDs from `questions/questions.md`, easiest first. They show as "Push yourself", with your best score.
 - **Links:** write site links as paths: `[a Map](/read/map-and-set)`, `[Group by](/q/GRP)`, `[the essay on time](/essays/time-is-an-input)`. The email adds the site's address.
 - **Length:** 1,200 to 2,000 words. Keep paragraphs short, since it's read on a phone.
-- Use `##` subheadings, short ` ```ts ` examples, and small tables to trace code by hand. Use examples that aren't the questions, so an essay never gives an answer away.
+- Use `##` subheadings, short ` ```ts ` examples, and small tables to trace code by hand.
+- **Never give an answer away.** Before you write, read every level of each Practice question: the prompt, the hints and the model answer. Then:
+  - Use examples that aren't in `questions/questions.md`. Check by searching for the task, not only the title.
+  - Show no code that is a question's model answer, or one with the names changed. If the topic's standard algorithm is the answer (a topological sort, a concurrency pool, a heap class), teach it in prose with a hand trace instead.
+  - Don't put a question's hint 1 next to its link. A link line says what the question asks or what to watch for, never how to solve it.
+  - Explaining a technique in prose is fine, even if a hint names it. That is what the essay is for.
+  - A reading the essay links must follow the same rules, or the essay can't hide what the reading shows.
 - Don't end with questions for the reader. The email invites a reply.
 - Write in American English.
 
