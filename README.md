@@ -4,13 +4,25 @@ One essay a day on the ideas behind TypeScript problem solving, with links to th
 
 I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell at a house party (I am very cool) and I didn't do very well, so I wanted to brush up on my TypeScript and coding questions. This is how I'm doing it: a problem lands in my inbox every morning, I reply with how I'd think about it, then I build it on the site and get proper feedback. It's built to be self-hosted, so you can run your own.
 
-![The web view: the latest question, training wheels by skill, and the question bank](docs/screenshots/home.png)
+![The lessons page: the questions in progress, latest first, and training wheels by skill](docs/screenshots/home.png)
+
+## Features
+
+- **A daily email:** an essay or a lesson every morning, about Classic, Build or UI questions. Reply to talk it through with Claude.
+- **Essays:** 30 long reads, about 9 minutes each, sent in order. Each one builds the ideas behind a question up from the start.
+- **Lessons:** 94 questions in levels, from foundations to multi-level builds and React tickets. Claude scores each level from 1 to 5.
+- **Training wheels:** a primer, starter code, a step-by-step walkthrough and a tutor. They fade per skill as you improve.
+- **Concepts:** short pages, about 3 minutes each, on one idea each. Look one up when a question or an essay needs it.
+- **Interview mode:** a timed run with all help hidden, like a real screen.
+- **UI tickets:** a small codebase, a live preview and a mockup you can measure, as in Figma.
 
 ## What it looks like
 
 ### An essay arrives
 
 Every morning an essay lands in your inbox: a 1,200 to 2,000 word read on one question, such as why so many problems come down to a `Map`. It builds the ideas up from the start, with small examples and traces by hand, and links inline to the concepts and the questions. It ends with "Go deeper" (concepts) and "Push yourself" (questions on the site). There's nothing to answer. Reply if you want to ask about something, push back, or follow a thread, and Claude talks it through with you. The essays live in `essays/`, and [essays/FORMAT.md](essays/FORMAT.md) describes the format. Each one also has a page at `/essays/<slug>`.
+
+![The essays page: search, filters, one bar per essay in the order they're sent, and the essay cards](docs/screenshots/essays.png)
 
 ![The question on the web view](docs/screenshots/question.png)
 
@@ -75,6 +87,14 @@ When you want to brush up rather than solve, **concepts** (`/read`) has short pi
 - **React and front end:** components and props, composition, state, effects, context, compound components, custom hooks, rendering cost, waterfalls, bundle size. The examples come from this app's own components.
 
 Each piece lists the questions that use its skill, with your best score. Each question links back to its concept, and the skills under training wheels link to theirs. The files live in `reading/`, and [reading/FORMAT.md](reading/FORMAT.md) describes the format. They're bundled at build time, so there's nothing to seed.
+
+![The concepts page: search, a filter per track, and the concept cards](docs/screenshots/concepts.png)
+
+### Choose what comes
+
+The **email** page (`/email`) chooses what the daily email sends: lessons or essays, about Classic, Build or UI, or Surprise me for any of the three. "Email me one now" sends the next one at once.
+
+![The email page: lessons or essays, then one of four groups](docs/screenshots/email.png)
 
 ## How it works
 
