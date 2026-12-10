@@ -110,16 +110,23 @@ function EssayIndex() {
 						<Link
 							to="/essays/$slug"
 							params={{ slug: e.slug }}
-							className="flex h-full flex-col rounded-lg border border-zinc-200 p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+							className={`flex h-full flex-col rounded-lg border border-zinc-200 p-4 transition hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600 ${
+								// A sent essay fades, so what's still to come stands out.
+								e.sentAt !== null && !e.next
+									? "opacity-50 hover:opacity-100"
+									: ""
+							}`}
 						>
 							<span className="flex items-start justify-between gap-3 font-mono text-sm font-medium">
 								<span>
 									<span className="text-zinc-400">{e.number}</span> {e.title}
 								</span>
-								{/* The same color as its bar above, so the two connect. */}
+								{/* Amber for the next one, like its bar above. */}
 								<span
 									aria-hidden
-									className={`mt-1.5 size-2 shrink-0 rounded-full ${markColor(e)}`}
+									className={`mt-1.5 size-2 shrink-0 rounded-full ${
+										e.next ? markColor(e) : "bg-zinc-200 dark:bg-zinc-800"
+									}`}
 								/>
 							</span>
 							<span className="mt-1.5 flex-1 text-sm text-zinc-500">
