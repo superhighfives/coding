@@ -56,6 +56,21 @@ function EssayIndex() {
 		navigate({ search: (prev) => ({ ...prev, ...next }), replace: true });
 	}
 
+	// Scrolls to an essay's card. Clears the search and filter first if they hide it.
+	async function jumpTo(slug: string) {
+		if (!shown.some((e) => e.slug === slug))
+			await navigate({ search: {}, replace: true });
+		const reduce = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		document
+			.getElementById(`essay-${slug}`)
+			?.scrollIntoView({
+				behavior: reduce ? "auto" : "smooth",
+				block: "start",
+			});
+	}
+
 	const sent = essays.filter((e) => e.sentAt !== null).length;
 	const shown = essays
 		.map((e, i) => ({ ...e, number: String(i + 1).padStart(2, "0") }))
@@ -89,14 +104,37 @@ function EssayIndex() {
 				count={`${shown.length} of ${essays.length} · ${sent} sent`}
 			/>
 
-			{/* One mark per essay, in order: sent, next, or still to come. */}
-			<ol className="-mt-6 flex gap-0.5" aria-hidden>
-				{essays.map((e) => (
-					<li
-						key={e.slug}
-						title={e.title}
-						className={`h-1.5 flex-1 rounded-full ${markColor(e)}`}
-					/>
+			{/* One mark per essay, in order: sent, next, or still to come. Each one jumps to its card. */}
+			<ol aria-label="Essays in order" className="-mt-8 flex gap-0.5">
+				{essays.map((e, i) => (
+					<li key={e.slug} className="relative flex-1">
+						<button
+							type="button"
+							onClick={() => jumpTo(e.slug)}
+							aria-label={`${String(i + 1).padStart(2, "0")} ${e.title}`}
+							className="group block w-full py-2 focus-visible:outline-none"
+						>
+							<span
+								className={`block h-1.5 rounded-full transition-transform group-hover:scale-y-150 group-focus-visible:scale-y-150 ${markColor(e)}`}
+							/>
+							<span
+								aria-hidden
+								className={`pointer-events-none absolute bottom-full z-10 mb-1 hidden whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[11px] text-zinc-700 shadow-sm group-hover:block group-focus-visible:block dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 ${
+									// Keep the tooltip on screen at the ends of the row.
+									i < 4
+										? "left-0"
+										: i >= essays.length - 4
+											? "right-0"
+											: "left-1/2 -translate-x-1/2"
+								}`}
+							>
+								<span className="text-zinc-400">
+									{String(i + 1).padStart(2, "0")}
+								</span>{" "}
+								{e.title}
+							</span>
+						</button>
+					</li>
 				))}
 			</ol>
 
@@ -106,7 +144,7 @@ function EssayIndex() {
 
 			<ol className="grid gap-3 sm:grid-cols-2">
 				{shown.map((e) => (
-					<li key={e.slug}>
+					<li key={e.slug} id={`essay-${e.slug}`} className="scroll-mt-6">
 						<Link
 							to="/essays/$slug"
 							params={{ slug: e.slug }}
