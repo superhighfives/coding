@@ -112,31 +112,26 @@ function EssayIndex() {
 							params={{ slug: e.slug }}
 							className={`flex h-full flex-col rounded-lg border border-zinc-200 p-4 transition hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600 ${
 								// A sent essay fades, so what's still to come stands out.
-								e.sentAt !== null && !e.next ? "opacity-60 hover:opacity-80" : ""
+								e.sentAt !== null && !e.next
+									? "opacity-60 hover:opacity-80"
+									: ""
 							}`}
 						>
-							<span className="flex items-start justify-between gap-3 font-mono text-sm font-medium">
+							<span
+								className={`font-mono text-sm font-medium ${
+									e.next ? "text-amber-700 dark:text-amber-400" : ""
+								}`}
+							>
 								<span
-									className={e.next ? "text-amber-700 dark:text-amber-400" : ""}
+									className={
+										e.next
+											? "text-amber-700/60 dark:text-amber-400/60"
+											: "text-zinc-400"
+									}
 								>
-									<span
-										className={
-											e.next
-												? "text-amber-700/60 dark:text-amber-400/60"
-												: "text-zinc-400"
-										}
-									>
-										{e.number}
-									</span>{" "}
-									{e.title}
-								</span>
-								{/* Amber for the next one, like its bar above. */}
-								<span
-									aria-hidden
-									className={`mt-1.5 size-2 shrink-0 rounded-full ${
-										e.next ? markColor(e) : "bg-zinc-200 dark:bg-zinc-800"
-									}`}
-								/>
+									{e.number}
+								</span>{" "}
+								{e.title}
 							</span>
 							<span className="mt-1.5 flex-1 text-sm text-zinc-500">
 								{/* The card is one link, so a link in the dek shows as its text. */}
