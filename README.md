@@ -1,6 +1,6 @@
 # coding
 
-One essay a day on the ideas behind TypeScript problem solving, with links to the reading and the questions that put it into practice. Reply to talk it through with Claude in the thread. You write the code on the site, where Claude reviews it.
+One essay a day on the ideas behind TypeScript problem solving, with links to the concepts and the questions that put it into practice. Reply to talk it through with Claude in the thread. You write the code on the site, where Claude reviews it.
 
 I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions and Solutions_ by Gayle Laakmann McDowell at a house party (I am very cool) and I didn't do very well, so I wanted to brush up on my TypeScript and coding questions. This is how I'm doing it: a problem lands in my inbox every morning, I reply with how I'd think about it, then I build it on the site and get proper feedback. It's built to be self-hosted, so you can run your own.
 
@@ -10,7 +10,7 @@ I picked up a copy of _Cracking the Coding Interview: 189 Programming Questions 
 
 ### An essay arrives
 
-Every morning an essay lands in your inbox: a 1,200 to 2,000 word read on one question, such as why so many problems come down to a `Map`. It builds the ideas up from the start, with small examples and traces by hand, and links inline to the reading and the questions. It ends with "Go deeper" (reading) and "Push yourself" (questions on the site). There's nothing to answer. Reply if you want to ask about something, push back, or follow a thread, and Claude talks it through with you. The essays live in `essays/`, and [essays/FORMAT.md](essays/FORMAT.md) describes the format. Each one also has a page at `/essays/<slug>`.
+Every morning an essay lands in your inbox: a 1,200 to 2,000 word read on one question, such as why so many problems come down to a `Map`. It builds the ideas up from the start, with small examples and traces by hand, and links inline to the concepts and the questions. It ends with "Go deeper" (concepts) and "Push yourself" (questions on the site). There's nothing to answer. Reply if you want to ask about something, push back, or follow a thread, and Claude talks it through with you. The essays live in `essays/`, and [essays/FORMAT.md](essays/FORMAT.md) describes the format. Each one also has a page at `/essays/<slug>`.
 
 ![The question on the web view](docs/screenshots/question.png)
 
@@ -65,20 +65,20 @@ Open the walkthrough on the web view to work through a level one step at a time,
 
 As you get the hang of a skill, the help fades: first the primer stops coming up front, then the starter code. It's all still there when you ask.
 
-### Reading
+### Concepts
 
-When you want to brush up rather than solve, `/read` has short pieces on the ideas behind the questions. They read like the primers, but each one stands alone: the idea in plain words, small examples, when to reach for it, what trips people up, and a "try it" with the answer folded away. They use the same four tracks as the future plans further down:
+When you want to brush up rather than solve, **concepts** (`/read`) has short pieces, about 3 minutes each, on the ideas behind the questions. Essays are the long reads that tie several ideas together. A concept is one idea, to look up when you need it. They read like the primers, but each one stands alone: the idea in plain words, small examples, when to reach for it, what trips people up, and a "try it" with the answer folded away. They use the same four tracks as the future plans further down:
 
 - **Foundations:** values and references, functions and closures, arrays, objects, `Map` and `Set`, strings, types, generics, classes, sorting, promises, the event loop.
 - **Classic computer science:** Big O, two pointers, sliding windows, binary search, stacks and queues, linked lists, recursion, trees, graphs, heaps, dynamic programming.
 - **Interview-style problems:** working a problem from a blank page, designing a class, time and expiry, intervals, parsing.
 - **React and front end:** components and props, composition, state, effects, context, compound components, custom hooks, rendering cost, waterfalls, bundle size. The examples come from this app's own components.
 
-Each piece lists the questions that use its skill, with your best score. Each question links back to its reading, and the skills under training wheels link to theirs. The pieces live in `reading/`, and [reading/FORMAT.md](reading/FORMAT.md) describes the format. They're bundled at build time, so there's nothing to seed.
+Each piece lists the questions that use its skill, with your best score. Each question links back to its concept, and the skills under training wheels link to theirs. The files live in `reading/`, and [reading/FORMAT.md](reading/FORMAT.md) describes the format. They're bundled at build time, so there's nothing to seed.
 
 ## How it works
 
-- **7 AM Pacific:** a cron emails the next essay from `essays/`, in order. When every essay has gone out, the one sent longest ago comes round again. To get questions in place of essays, choose a kind of question under **Send me** on the home page. Each one comes with a lesson on its ideas and a few questions to answer by reply.
+- **7 AM Pacific:** a cron emails the next essay from `essays/`, in order. When every essay has gone out, the one sent longest ago comes round again. The **email** page (`/email`) chooses what comes: essays or lessons, about Classic, Build or UI, or Surprise me for any of the three. A lesson is a question with a short lesson on its ideas and a few questions to answer by reply.
 - **Email is for reading and talking:** reply to an essay and Claude talks it through in the thread, with no score. The conversation is kept per essay. Reply `next` to get the next one now. The level-by-level commands (`hint`, `step`, `answer` and so on) point you to the site. Replies to question emails sent before the essays still get a discussion of the question.
 - **Levels:** most questions are small builds in three or four levels: a key-value store, then add expiry, then backups. You get level 1 first. Score 3 or more and the next level comes back with your feedback, along with the model answer for the level you just did. The rest are classic one-level data structure and algorithm problems.
 - **Submit** on the site with code, pseudocode or a plan. Claude scores it from 1 to 5 with what works, bugs and edge cases, time and space complexity, and a question to take it further.
@@ -88,9 +88,9 @@ Each piece lists the questions that use its skill, with your best score. Each qu
   - **Fading:** help fades per skill (maps, sorting, recursion, graphs and so on). After two scores of 4 or more without the walkthrough or tutor, the primer stops coming up front; after four, the starter code does too. Everything stays available on request, and using help never changes your score.
 - **React tickets:** twelve tickets in the shape of a front-end screen: a small existing codebase, a text mockup with Figma-style spec values, and a feature to build in levels. The newer ones follow CodeSignal's four-level order: render, interact, fetch from a fake API, then extend. On the web view you edit the codebase's files in tabs next to a live preview and its console. The preview runs React's development build in StrictMode, so it shows the same warnings as a Vite dev server, but it doesn't type-check. Your files carry over from level to level, and Submit sends the files you changed in that level. Claude grades them on behavior, where state lives, what's derived, effects, reuse of the codebase, the mockup and accessibility.
 - **Foundations first:** 18 small problems, one pattern each, come before the main bank: counting with a `Map`, sorting with comparators, two pointers, a stack, a queue, recursion, binary search, BFS, promises and so on.
-- **Order:** every question once, easiest first. After that the ones you scored lowest on come back, starting again from level 1. A question's score is the average across its levels, with levels you didn't reach counting as 0. When the daily email sends questions, **Send me** on the home page picks the kind: UI tickets, Build, Classic or any question. Only that kind is sent, by the same rules, until none is free.
+- **Order:** every question once, easiest first. After that the ones you scored lowest on come back, starting again from level 1. A question's score is the average across its levels, with levels you didn't reach counting as 0. When the daily email sends lessons, the group on the **email** page picks the kind: Classic, Build, UI or Surprise me. Only that kind is sent, by the same rules, until none is free.
 - **Questions stack up:** a new one arrives every morning whether or not you've finished the last. Each thread routes to its own question, so you can discuss several at once.
-- **Web view** (behind Cloudflare Access): the latest question, the whole bank with your best scores, a TypeScript editor with the training wheels alongside (primer, starter, walkthrough, tutor), hints, skip and the model answer, and every past attempt. It also shows how far the help has faded for each skill. "Email me one now" sends one on demand.
+- **Web view** (behind Cloudflare Access): the questions in progress, latest first, the whole bank with your best scores, a TypeScript editor with the training wheels alongside (primer, starter, walkthrough, tutor), hints, skip and the model answer, and every past attempt. It also shows how far the help has faded for each skill. On the email page, "Email me one now" sends one on demand.
 - **Interview mode** (web view): practise a question like a timed screen. It starts a clock: 45 minutes for a UI ticket (the coding part of a 55-minute UI mock-up interview), 90 for other questions (a CodeSignal progressive assessment). It hides every kind of help (primer, starter, walkthrough, tutor, hints, the model answer and skip) until you end it. The bar shows how long each level took. The clock is kept in your browser per run, so a reload doesn't reset it.
 - **Mockup** (UI tickets): next to the preview, the level's finished design, rendered from the model answers. Click an element to see its size, font, colors and spacing, with the CSS variable each value matches. Then hover another element to measure the distance between them, as in Figma. Switch to Interact to try hover and selected states. It stays on in interview mode, as Figma does in the real interview.
 - **Workspace** (UI tickets): a file tree, ⌘P to open a file by name, and VS Code's main shortcuts (⌘D, ⌥↑/↓, ⌘/, ⇧⌘K, ⌘L, Ctrl+G, ⇧⌥F to format), to feel like CodeSignal's Monaco editor. **Autocomplete** has an on/off switch in the header, kept per browser; it applies to every editor.
@@ -141,7 +141,7 @@ It's built into the Worker at build time (`src/lib/bank-plugin.ts`), so edits sh
 
 ### Lessons and guides, written ahead
 
-Each question's lesson and each level's guide (primer, starter code and walkthrough) are written once by Claude and kept in `questions/guides/<ID>.json`. They're bundled at build time, like the reading, so they ship on deploy and nobody waits for them. The database keeps only what happens: runs, attempts and feedback, tutor conversations and settings.
+Each question's lesson and each level's guide (primer, starter code and walkthrough) are written once by Claude and kept in `questions/guides/<ID>.json`. They're bundled at build time, like the concepts, so they ship on deploy and nobody waits for them. The database keeps only what happens: runs, attempts and feedback, tutor conversations and settings.
 
 After adding a question, write its files before you deploy. A test fails while any question or level has none.
 
@@ -187,4 +187,4 @@ Not built yet, but where this is heading.
 | Server functions, Access check            | `src/lib/api.ts`, `src/lib/access.ts`                                                                                            |
 | Schema                                    | `src/db/schema.ts`, `drizzle/`                                                                                                   |
 | Bank parser and build                     | `src/lib/questions-md.ts`, `src/lib/bank-plugin.ts`, `src/lib/bank.ts`                                                           |
-| Reading                                   | `reading/`, `src/lib/reading.ts`, `src/routes/read.index.tsx`, `src/routes/read.$slug.tsx`                                       |
+| Concepts                                  | `reading/`, `src/lib/reading.ts`, `src/routes/read.index.tsx`, `src/routes/read.$slug.tsx`                                       |

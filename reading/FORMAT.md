@@ -1,6 +1,6 @@
-# Reading format
+# Concept format
 
-The reading is short pieces on the ideas behind the questions. They're like the training-wheels primers, but standalone, so you can read them any time.
+The site calls these pages **concepts**: short pieces, about 3 minutes each, on the ideas behind the questions. The files live in `reading/`. They're like the training-wheels primers, but standalone, so you can read them any time.
 
 Each piece is one file at `reading/<track>/<nn>-<slug>.md`:
 
@@ -41,7 +41,7 @@ A small exercise that isn't one of the questions.
 
 - **Skills:** zero to three from the skill list in [questions/FORMAT.md](../questions/FORMAT.md). This is how a piece ties to the lessons. Its page lists every question with one of these skills, and each question page links back to it. Leave the line out for pieces with no matching skill (Big O, React).
 - **In short:** required. Shows on the index.
-- Use examples that aren't the questions, so reading never gives an answer away.
+- Use examples that aren't the questions, so a concept never gives an answer away.
 - Keep the blank lines around the content inside `<details>`, or the Markdown in it won't render.
 - When an example is risky with untrusted input, add a warning banner after it: a quote that starts with `[!WARNING]`, then a bold one-line rule and why. Don't use a banner for general tips.
 
