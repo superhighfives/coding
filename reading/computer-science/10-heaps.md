@@ -17,61 +17,26 @@ The tree lives in a plain array. For the item at index `i`:
 
 ## Adding: sift up
 
-Put the new item at the end, then swap it with its parent while it's smaller than the parent.
+Put the new item at the end of the array. Then compare it with its parent. If it's smaller, swap them, and compare again from the parent's index. Stop when the parent is smaller or equal, or when the item reaches the root.
 
-```ts
-class MinHeap {
-  #items: number[] = [];
+Push 5, 3, 8 and 1 into an empty min-heap:
 
-  get size() {
-    return this.#items.length;
-  }
+| Push | Array after the append | Swaps                   | Array after    |
+| ---- | ---------------------- | ----------------------- | -------------- |
+| 5    | 5                      | none                    | 5              |
+| 3    | 5, 3                   | 3 < 5                   | 3, 5           |
+| 8    | 3, 5, 8                | none, 8 > 3             | 3, 5, 8        |
+| 1    | 3, 5, 8, 1             | 1 < 5, then 1 < 3       | 1, 3, 8, 5     |
 
-  peek(): number | undefined {
-    return this.#items[0];
-  }
-
-  push(value: number): void {
-    const a = this.#items;
-    a.push(value);
-    let i = a.length - 1;
-    while (i > 0) {
-      const parent = Math.floor((i - 1) / 2);
-      if (a[parent] <= a[i]) break;
-      [a[parent], a[i]] = [a[i], a[parent]];
-      i = parent;
-    }
-  }
-}
-```
+The last push climbs two levels: from index 3 to its parent at 1, then to the root at 0.
 
 ## Removing the top: sift down
 
-Take the root. Move the last item into the root's place, then swap it with its smaller child while it's bigger than that child.
+Take the root; that's the answer. Move the last item into the root's place. Then compare it with its children. If the smaller child is smaller than it, swap them, and repeat from that child's index. Stop when both children are bigger or equal, or when there are no children.
 
-```ts
-  pop(): number | undefined {
-    const a = this.#items;
-    const top = a[0];
-    const last = a.pop();
-    if (a.length === 0 || last === undefined) return top;
-    a[0] = last;
-    let i = 0;
-    while (true) {
-      const l = 2 * i + 1;
-      const r = l + 1;
-      let smallest = i;
-      if (l < a.length && a[l] < a[smallest]) smallest = l;
-      if (r < a.length && a[r] < a[smallest]) smallest = r;
-      if (smallest === i) break;
-      [a[smallest], a[i]] = [a[i], a[smallest]];
-      i = smallest;
-    }
-    return top;
-  }
-```
+Pop from `1, 3, 8, 5`: take 1, and move 5 to the root, giving `5, 3, 8`. Its children are 3 and 8. The smaller is 3, and 3 < 5, so swap: `3, 5, 8`. Index 1 has no children, so stop. The next pop would return 3.
 
-Each sift moves one level per step, and the tree is about log₂ n levels tall, so both are O(log n).
+Each sift moves one level per step, and the tree is about log₂ n levels tall, so both are O(log n). The details to get right are the index formulas, the empty-heap case, and picking the *smaller* child when sifting down.
 
 To store objects (jobs, routes), compare with a function instead of `<`: pass a `compare(a, b)` into the constructor, the same way you'd pass one to `sort`.
 
@@ -96,24 +61,20 @@ If the collection doesn't change after you build it, sorting once is simpler.
 
 ## Try it
 
-Using the `MinHeap` above, write `smallestK(nums: number[], k: number): number[]`, which returns the k smallest numbers in ascending order.
+Push 7, 2, 9, 4 and 1 into an empty min-heap, one at a time, and write the array after each push. Then pop once, and write the array again.
 
 <details>
-<summary>One way to do it</summary>
+<summary>The answer</summary>
 
-```ts
-function smallestK(nums: number[], k: number): number[] {
-  const heap = new MinHeap();
-  for (const n of nums) heap.push(n);
-  const out: number[] = [];
-  while (out.length < k && heap.size > 0) {
-    const next = heap.pop();
-    if (next !== undefined) out.push(next);
-  }
-  return out;
-}
-```
+| Step   | Array           |
+| ------ | --------------- |
+| push 7 | 7               |
+| push 2 | 2, 7            |
+| push 9 | 2, 7, 9         |
+| push 4 | 2, 4, 9, 7      |
+| push 1 | 1, 2, 9, 7, 4   |
+| pop    | 2, 4, 9, 7      |
 
-Pushing all n items is O(n log n), and k pops is O(k log n). (The "top k" trick above, with a max-heap of size k, gets this down to O(n log k).)
+Pushing 4 swaps it with 7. Pushing 1 swaps it with 4, then with 2. The pop returns 1, moves 4 to the root, and swaps it with its smaller child, 2. At index 1, its only child is 7, which is bigger, so it stops.
 
 </details>

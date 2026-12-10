@@ -39,34 +39,21 @@ The tree lives in a plain array, in level order, with no nodes or pointers. For 
 - its parent is at `(i - 1) >> 1`, which is `Math.floor((i - 1) / 2)` for these indices
 - its children are at `2i + 1` and `2i + 2`
 
-To add an item, put it at the end of the array, then swap it with its parent while it should be above that parent. This is the sift-up:
+To add an item, put it at the end of the array, then swap it with its parent while it should be above that parent. This is the **sift-up**. To take the top, move the last item into the root's place, then swap it down with its smaller child until it fits. This is the **sift-down**.
+
+The examples below use a small `Heap<T>` class with this shape:
 
 ```ts
 class Heap<T> {
-	#items: T[] = [];
-
-	// Negative when a must be nearer the top than b.
-	constructor(private readonly compare: (a: T, b: T) => number) {}
-
-	peek(): T | undefined {
-		return this.#items[0];
-	}
-
-	push(item: T): void {
-		const a = this.#items;
-		a.push(item);
-		let i = a.length - 1;
-		while (i > 0) {
-			const parent = (i - 1) >> 1;
-			if (this.compare(a[i], a[parent]) >= 0) break;
-			[a[i], a[parent]] = [a[parent], a[i]];
-			i = parent;
-		}
-	}
+	// compare(a, b) is negative when a must be nearer the top than b.
+	constructor(compare: (a: T, b: T) => number);
+	push(item: T): void; // append, then sift up
+	pop(): T | undefined; // take the root, then sift down
+	peek(): T | undefined; // read index 0
 }
 ```
 
-`peek` reads index 0, so it is O(1). The [heaps reading](/read/heaps) has the rest of the class: `size`, and `pop` with its sift-down.
+`peek` reads index 0, so it is O(1). The [heaps reading](/read/heaps) traces both sifts by hand. Writing the class is one of the practice questions.
 
 ## Trace a sift-up
 
@@ -85,7 +72,7 @@ Two swaps, and wake is on top. Then push meds at 435. It lands at index 4, swaps
 
 As a list, that array is not sorted: 540 sits before 480. As a tree, every parent is smaller than its children. That is all the heap promises, and it is enough to answer "what's next?"
 
-Each swap climbs one level, and a tree of n items is about log₂ n levels tall, so a push is O(log n). The sift-down in `pop` moves the last item to the root, then swaps it down with its smaller child until it fits. That is also O(log n).
+Each swap climbs one level, and a tree of n items is about log₂ n levels tall, so a push is O(log n). A pop's sift-down is also O(log n), for the same reason.
 
 ## The comparator picks the direction
 
