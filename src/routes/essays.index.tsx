@@ -163,11 +163,7 @@ function EssayIndex() {
 									: ""
 							}`}
 						>
-							<span
-								className={`font-mono text-sm font-medium ${
-									e.next ? "text-sky-700 dark:text-sky-400" : ""
-								}`}
-							>
+							<span className="font-mono text-sm font-medium">
 								<span
 									className={
 										e.next
