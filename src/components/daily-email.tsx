@@ -28,8 +28,6 @@ type Accent = {
 	/** A quieter "picked", for the second row. */
 	soft: string;
 	dot: string;
-	icon: string;
-	postmark: string;
 };
 
 /** Essays are amber and lessons are sky, so the format shows at a glance. */
@@ -39,15 +37,11 @@ const ACCENTS: Record<Daily, Accent> = {
 			"border-amber-500 ring-amber-500 dark:border-amber-400 dark:ring-amber-400",
 		soft: "border-amber-500/40 bg-amber-500/5 dark:border-amber-400/30 dark:bg-amber-400/5",
 		dot: "bg-amber-500 dark:bg-amber-400",
-		icon: "bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-400",
-		postmark: "text-amber-600/70 dark:text-amber-400/60",
 	},
 	questions: {
 		picked: "border-sky-500 ring-sky-500 dark:border-sky-400 dark:ring-sky-400",
 		soft: "border-sky-500/40 bg-sky-500/5 dark:border-sky-400/30 dark:bg-sky-400/5",
 		dot: "bg-sky-500 dark:bg-sky-400",
-		icon: "bg-sky-100 text-sky-700 dark:bg-sky-400/10 dark:text-sky-400",
-		postmark: "text-sky-600/70 dark:text-sky-400/60",
 	},
 };
 
@@ -121,15 +115,13 @@ export function DailyEmail({
 			<div className="relative overflow-hidden rounded-[10px] bg-zinc-50 dark:bg-zinc-950">
 				<Postmark
 					now={now}
-					className={`pointer-events-none absolute top-3 -right-8 w-44 -rotate-6 transition-colors sm:-right-10 sm:w-56 ${accent.postmark}`}
+					className="pointer-events-none absolute top-3 -right-8 w-44 -rotate-6 text-zinc-400 sm:-right-10 sm:w-56 dark:text-zinc-600"
 				/>
 
 				<div className="relative space-y-5 p-5 sm:p-6">
-					<header className="flex min-h-24 items-end gap-3 pr-36 sm:min-h-28 sm:pr-56">
-						<span
-							className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${accent.icon}`}
-						>
-							<Mail className="size-4.5" aria-hidden />
+					<header className="flex min-h-24 items-center gap-3 pr-36 sm:min-h-28 sm:pr-56">
+						<span className="grid size-11 shrink-0 place-items-center rounded-xl bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800/70 dark:text-zinc-300">
+							<Mail className="size-5.5" aria-hidden />
 						</span>
 						<div>
 							<h2
