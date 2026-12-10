@@ -33,13 +33,12 @@ type Accent = {
 /** Essays are amber and lessons are sky, so the format shows at a glance. */
 const ACCENTS: Record<Daily, Accent> = {
 	essays: {
-		picked:
-			"border-amber-500 ring-amber-500 dark:border-amber-400 dark:ring-amber-400",
+		picked: "border-amber-500/60 dark:border-amber-400/50",
 		soft: "border-amber-500/70 bg-amber-500/5 dark:border-amber-400/60 dark:bg-amber-400/5",
 		dot: "bg-amber-500 dark:bg-amber-400",
 	},
 	questions: {
-		picked: "border-sky-500 ring-sky-500 dark:border-sky-400 dark:ring-sky-400",
+		picked: "border-sky-500/60 dark:border-sky-400/50",
 		soft: "border-sky-500/70 bg-sky-500/5 dark:border-sky-400/60 dark:bg-sky-400/5",
 		dot: "bg-sky-500 dark:bg-sky-400",
 	},
@@ -110,9 +109,9 @@ export function DailyEmail({
 		<section
 			aria-labelledby="daily-email"
 			// The padding shows an airmail stripe around the edge.
-			className="rounded-xl bg-[repeating-linear-gradient(135deg,color-mix(in_oklab,var(--color-amber-500)_65%,transparent)_0_12px,transparent_12px_20px,color-mix(in_oklab,var(--color-sky-500)_65%,transparent)_20px_32px,transparent_32px_40px)] p-0.5"
+			className="rounded-xl bg-[repeating-linear-gradient(135deg,color-mix(in_oklab,var(--color-amber-500)_65%,transparent)_0_12px,transparent_12px_20px,color-mix(in_oklab,var(--color-sky-500)_65%,transparent)_20px_32px,transparent_32px_40px)] p-px"
 		>
-			<div className="relative overflow-hidden rounded-[10px] bg-zinc-50 dark:bg-zinc-950">
+			<div className="relative overflow-hidden rounded-[11px] bg-zinc-50 dark:bg-zinc-950">
 				<Postmark
 					now={now}
 					className="pointer-events-none absolute top-3 -right-8 w-44 -rotate-6 text-zinc-400 sm:-right-10 sm:w-56 dark:text-zinc-600"
@@ -240,7 +239,7 @@ function Options<T>({
 								on
 									? quiet
 										? color.soft
-										: `bg-white ring-1 dark:bg-zinc-900/60 ${color.picked}`
+										: `bg-white dark:bg-zinc-900/60 ${color.picked}`
 									: quiet
 										? "border-transparent bg-zinc-100/70 enabled:hover:bg-zinc-100 dark:bg-zinc-900/50 dark:enabled:hover:bg-zinc-900"
 										: "border-zinc-200 bg-white/60 enabled:hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/40 dark:enabled:hover:border-zinc-600"

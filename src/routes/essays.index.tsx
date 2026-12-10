@@ -81,6 +81,23 @@ function EssayIndex() {
 				count={`${shown.length} of ${essays.length} · ${sent} sent`}
 			/>
 
+			{/* One mark per essay, in order: sent, next, or still to come. */}
+			<ol className="-mt-6 flex gap-0.5" aria-hidden>
+				{essays.map((e) => (
+					<li
+						key={e.slug}
+						title={e.title}
+						className={`h-1.5 flex-1 rounded-full ${
+							e.next
+								? "bg-amber-500 dark:bg-amber-400"
+								: e.sentAt !== null
+									? "bg-zinc-500"
+									: "bg-zinc-200 dark:bg-zinc-800"
+						}`}
+					/>
+				))}
+			</ol>
+
 			{shown.length === 0 && (
 				<p className="text-sm text-zinc-500">Nothing matches that.</p>
 			)}
@@ -93,7 +110,7 @@ function EssayIndex() {
 							params={{ slug: e.slug }}
 							className={`flex h-full flex-col rounded-lg border p-4 transition-colors ${
 								e.next
-									? "border-amber-500 ring-1 ring-amber-500 dark:border-amber-400 dark:ring-amber-400"
+									? "border-amber-500/60 hover:border-amber-500 dark:border-amber-400/50 dark:hover:border-amber-400"
 									: "border-zinc-200 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
 							}`}
 						>
