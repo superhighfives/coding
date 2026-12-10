@@ -113,7 +113,7 @@ function EssayIndex() {
 							className={`flex h-full flex-col rounded-lg border border-zinc-200 p-4 transition hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600 ${
 								// A sent essay fades, so what's still to come stands out.
 								e.sentAt !== null && !e.next
-									? "opacity-50 hover:opacity-100"
+									? "opacity-50"
 									: ""
 							}`}
 						>
