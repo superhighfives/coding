@@ -39,25 +39,22 @@ const sorted = intervals.toSorted((a, b) => a[0] - b[0]);
 
 ## The sweep
 
-For "how many at once?", split every interval into two events: +1 at its start and −1 at its end. Sort the events by time, and walk them keeping a running count:
+For "how many at once?", turn each interval into two events: +1 at its start and −1 at its end. Sort the events by time, then walk them in order and keep a running count. The count after each event is how many intervals are open at that moment.
 
-```ts
-function maxAtOnce(intervals: Interval[]): number {
-  const events: [time: number, change: number][] = [];
-  for (const [s, e] of intervals) events.push([s, 1], [e, -1]);
-  // At the same time, ends (-1) before starts (+1), for half-open intervals.
-  events.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  let now = 0;
-  let best = 0;
-  for (const [, change] of events) {
-    now += change;
-    best = Math.max(best, now);
-  }
-  return best;
-}
-```
+Trace three half-open meetings, `[9, 11)`, `[10, 12)` and `[11, 13)`:
 
-The tie-break matters. If one meeting ends at 10:00 and another starts at 10:00, handling the end first means they never count as overlapping.
+| Time | Event              | Count after |
+| ---- | ------------------ | ----------- |
+| 9    | `[9, 11)` starts   | 1           |
+| 10   | `[10, 12)` starts  | 2           |
+| 11   | `[9, 11)` ends     | 1           |
+| 11   | `[11, 13)` starts  | 2           |
+| 12   | `[10, 12)` ends    | 1           |
+| 13   | `[11, 13)` ends    | 0           |
+
+The tie at 11 is the part to get right. With half-open intervals, the meeting that ends at 11 is over before the one that starts at 11 begins, so its end goes first. Put the start first, and the count reads 3 for a moment that never happens. Closed intervals need the opposite order. Either way, write the rule into the sort's comparator, as a second key after the time.
+
+The sort is O(n log n) and the walk is O(n). What you keep during the walk depends on the question, such as the first time the count passes a limit, or the stretches where it is zero.
 
 ## When to reach for it
 

@@ -25,25 +25,26 @@ The thing to hold in your head is the **invariant**: "if the target is anywhere,
 
 ## Searching for a boundary
 
-Often you don't want an exact match, but the first place where something becomes true: the first item ≥ x, the first day a stock was above 100, the first bad version. Think of the array as a row of `false, false, false, true, true`, and find the first `true`:
+Often you don't want an exact match, but the first place where something becomes true: the first day a stock was above 100, the first bad version. Think of the candidates as a row of `false, false, false, true, true`, and find the first `true`:
 
 ```ts
-// First index i where test(sorted[i]) is true, or sorted.length if none.
-function firstTrue<T>(sorted: T[], test: (x: T) => boolean): number {
-  let lo = 0;
-  let hi = sorted.length; // note: one past the end
+// First n in [lo, hi) where ok(n) is true, or hi if there is none.
+// ok must be false, ..., false, then true, ..., true.
+function firstTrue(lo: number, hi: number, ok: (n: number) => boolean): number {
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2);
-    if (test(sorted[mid])) hi = mid; // mid might be the answer; keep it
-    else lo = mid + 1;               // mid is definitely not
+    if (ok(mid)) hi = mid; // mid might be the answer; keep it
+    else lo = mid + 1;     // mid is definitely not
   }
   return lo;
 }
 
-firstTrue([1, 3, 5, 7], (x) => x >= 4); // 2
+// Versions 0 to 99 of an app. A bug arrived in version 37.
+const broken = (version: number) => version >= 37;
+firstTrue(0, 100, broken); // 37
 ```
 
-This version works for exact matches too (find the first `x >= target`, then check it equals `target`), and it handles duplicates.
+`hi` starts one past the last candidate, so "none" has a natural answer: `hi` itself. The candidates can be anything you can number in order: versions, days, sizes, or the indexes of an array.
 
 ## Searching the answer, not the array
 
