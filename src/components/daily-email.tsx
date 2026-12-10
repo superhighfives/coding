@@ -33,12 +33,12 @@ type Accent = {
 /** Essays are amber and lessons are sky, so the format shows at a glance. */
 const ACCENTS: Record<Daily, Accent> = {
 	essays: {
-		picked: "border-amber-500/60 dark:border-amber-400/50",
+		picked: "border-amber-500 dark:border-amber-400",
 		soft: "border-amber-500/70 bg-amber-500/5 dark:border-amber-400/60 dark:bg-amber-400/5",
 		dot: "bg-amber-500 dark:bg-amber-400",
 	},
 	questions: {
-		picked: "border-sky-500/60 dark:border-sky-400/50",
+		picked: "border-sky-500 dark:border-sky-400",
 		soft: "border-sky-500/70 bg-sky-500/5 dark:border-sky-400/60 dark:bg-sky-400/5",
 		dot: "bg-sky-500 dark:bg-sky-400",
 	},

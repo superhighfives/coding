@@ -112,13 +112,15 @@ function EssayIndex() {
 							params={{ slug: e.slug }}
 							className="flex h-full flex-col rounded-lg border border-zinc-200 p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
 						>
-							{/* The same mark as in the bar above, so the two connect. */}
-							<span
-								aria-hidden
-								className={`mb-3 h-1 w-8 rounded-full ${markColor(e)}`}
-							/>
-							<span className="font-mono text-sm font-medium">
-								<span className="text-zinc-400">{e.number}</span> {e.title}
+							<span className="flex items-start justify-between gap-3 font-mono text-sm font-medium">
+								<span>
+									<span className="text-zinc-400">{e.number}</span> {e.title}
+								</span>
+								{/* The same color as its bar above, so the two connect. */}
+								<span
+									aria-hidden
+									className={`mt-1.5 size-2 shrink-0 rounded-full ${markColor(e)}`}
+								/>
 							</span>
 							<span className="mt-1.5 flex-1 text-sm text-zinc-500">
 								{/* The card is one link, so a link in the dek shows as its text. */}
