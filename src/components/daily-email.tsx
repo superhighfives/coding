@@ -142,7 +142,7 @@ export function DailyEmail({
 					<fieldset
 						aria-busy={pending !== null}
 						disabled={pending !== null}
-						className="space-y-8"
+						className="space-y-2"
 					>
 						<legend className="sr-only">What to send</legend>
 						<Options
@@ -226,7 +226,12 @@ function Options<T>({
 }) {
 	return (
 		<fieldset>
-			<legend className="mb-2 font-mono text-xs text-zinc-500">{label}</legend>
+			{/* The quiet row sits under the first like one grid, so its label is for screen readers only. */}
+			<legend
+				className={quiet ? "sr-only" : "mb-2 font-mono text-xs text-zinc-500"}
+			>
+				{label}
+			</legend>
 			<div className={`grid gap-2 ${className}`}>
 				{options.map((o) => {
 					const on = value === o.value;
