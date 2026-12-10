@@ -1,14 +1,23 @@
-import { indentRange, indentUnit } from "@codemirror/language";
+import {
+	ensureSyntaxTree,
+	indentRange,
+	indentUnit,
+} from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
 import { tsx } from "./tsx";
 
 // What ⌘S does in the editor: re-indent the whole draft.
 function reindent(doc: string): string {
-	const state = EditorState.create({
+	const created = EditorState.create({
 		doc,
 		extensions: [tsx(), indentUnit.of("  ")],
 	});
+	// A new state gets 20 ms to parse. Under the load of parallel test files
+	// that can run out, and the indenter would read a partial syntax tree.
+	// Finish the parse, then update the state so it holds the full tree.
+	ensureSyntaxTree(created, doc.length, Number.POSITIVE_INFINITY);
+	const state = created.update({}).state;
 	return state
 		.update({ changes: indentRange(state, 0, doc.length) })
 		.state.doc.toString();
