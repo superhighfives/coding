@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EmailRouteImport } from './routes/email'
 import { Route as EssaysIndexRouteImport } from './routes/essays.index'
 import { Route as EssaysSlugRouteImport } from './routes/essays.$slug'
 import { Route as QIdRouteImport } from './routes/q.$id'
@@ -20,6 +21,11 @@ import { Route as ApiCronDailyRouteImport } from './routes/api/cron.daily'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmailRoute = EmailRouteImport.update({
+  id: '/email',
+  path: '/email',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EssaysIndexRoute = EssaysIndexRouteImport.update({
@@ -55,6 +61,7 @@ const ApiCronDailyRoute = ApiCronDailyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/email': typeof EmailRoute
   '/essays/$slug': typeof EssaysSlugRoute
   '/q/$id': typeof QIdRoute
   '/read/$slug': typeof ReadSlugRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/email': typeof EmailRoute
   '/essays/$slug': typeof EssaysSlugRoute
   '/q/$id': typeof QIdRoute
   '/read/$slug': typeof ReadSlugRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/email': typeof EmailRoute
   '/essays/$slug': typeof EssaysSlugRoute
   '/q/$id': typeof QIdRoute
   '/read/$slug': typeof ReadSlugRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/email'
     | '/essays/$slug'
     | '/q/$id'
     | '/read/$slug'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/email'
     | '/essays/$slug'
     | '/q/$id'
     | '/read/$slug'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/email'
     | '/essays/$slug'
     | '/q/$id'
     | '/read/$slug'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EmailRoute: typeof EmailRoute
   EssaysSlugRoute: typeof EssaysSlugRoute
   QIdRoute: typeof QIdRoute
   ReadSlugRoute: typeof ReadSlugRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/email': {
+      id: '/email'
+      path: '/email'
+      fullPath: '/email'
+      preLoaderRoute: typeof EmailRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/essays/': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EmailRoute: EmailRoute,
   EssaysSlugRoute: EssaysSlugRoute,
   QIdRoute: QIdRoute,
   ReadSlugRoute: ReadSlugRoute,

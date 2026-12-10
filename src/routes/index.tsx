@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { DailyEmail } from "#/components/daily-email";
 import { Label, Score } from "#/components/ui";
 import { type BankRow, getOverview } from "#/lib/api";
 
@@ -9,8 +8,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { today, bank, skills, daily, focus, nextEssay, now } =
-		Route.useLoaderData();
+	const { today, bank, skills } = Route.useLoaderData();
 	const order = { Intro: 0, Easy: 1, Medium: 2, Hard: 3 } as Record<
 		string,
 		number
@@ -28,8 +26,6 @@ function Home() {
 	return (
 		<main className="space-y-12">
 			<h1 className="sr-only">Practice</h1>
-			<DailyEmail choice={{ daily, focus }} nextEssay={nextEssay} now={now} />
-
 			{inProgress.length > 0 && (
 				<section>
 					<Label>In progress · {inProgress.length}</Label>

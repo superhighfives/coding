@@ -64,6 +64,12 @@ function Shell({ children }: { children: ReactNode }) {
 							>
 								reading
 							</Link>
+							<Link
+								to="/email"
+								className="text-zinc-500 hover:text-zinc-900 data-[status=active]:text-zinc-900 dark:hover:text-zinc-100 dark:data-[status=active]:text-zinc-100"
+							>
+								email
+							</Link>
 						</nav>
 					</header>
 					{children}

@@ -124,12 +124,12 @@ export function DailyEmail({
 							<Mail className="size-5.5" aria-hidden />
 						</span>
 						<div>
-							<h2
+							<h1
 								id="daily-email"
 								className="font-mono text-sm font-medium tracking-tight"
 							>
 								The daily email
-							</h2>
+							</h1>
 							<p className="mt-0.5 text-sm text-zinc-500">
 								Arrives every day at 15:00 UTC. Reply to talk it through.
 							</p>

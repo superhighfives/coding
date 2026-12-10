@@ -114,6 +114,14 @@ export const getOverview = createServerFn({ method: "GET" })
 			tier: tierForCount(counts.get(s) ?? 0),
 			read: primaryReading(s)?.slug ?? null,
 		}));
+		return { today, bank: rows, skills };
+	});
+
+/** What the daily email sends, and the essay it sends next if it sends essays. */
+export const getDailyEmail = createServerFn({ method: "GET" })
+	.middleware([access])
+	.handler(async () => {
+		const { db } = appDeps();
 		const daily = await getDaily({ db });
 		const focus = await getFocus({ db });
 		const nextEssay =
@@ -121,9 +129,6 @@ export const getOverview = createServerFn({ method: "GET" })
 				? (pickEssay(essaysOfKind(focus), await essaySends(db))?.essay ?? null)
 				: null;
 		return {
-			today,
-			bank: rows,
-			skills,
 			daily,
 			focus,
 			nextEssay: nextEssay && {
