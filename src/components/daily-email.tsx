@@ -46,10 +46,11 @@ const ACCENTS: Record<Daily, Accent> = {
 };
 
 const GROUPS: { value: Kind | null; label: string; blurb: string }[] = [
+	{ value: null, label: "Surprise me", blurb: "Any of the three, mixed." },
 	{
-		value: "UI",
-		label: "UI",
-		blurb: "React state, effects and forms, and screens built from a mockup.",
+		value: "Classic",
+		label: "Classic",
+		blurb: "Algorithms and data structures, with a cost to aim for.",
 	},
 	{
 		value: "Build",
@@ -57,11 +58,10 @@ const GROUPS: { value: Kind | null; label: string; blurb: string }[] = [
 		blurb: "Small systems, such as a key-value store, grown a level at a time.",
 	},
 	{
-		value: "Classic",
-		label: "Classic",
-		blurb: "Algorithms and data structures, with a cost to aim for.",
+		value: "UI",
+		label: "UI",
+		blurb: "React state, effects and forms, and screens built from a mockup.",
 	},
-	{ value: null, label: "Surprise me", blurb: "Any of the three, mixed." },
 ];
 
 /** What the daily email, `next` and "Email me one now" send, and a way to send one. */
