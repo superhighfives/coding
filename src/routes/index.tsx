@@ -37,7 +37,11 @@ function Home() {
 								<Link
 									to="/q/$id"
 									params={{ id: q.id }}
-									className="flex h-full flex-col gap-2 rounded-lg border border-zinc-200 p-3 pr-9 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+									className={`flex h-full flex-col gap-2 rounded-lg border p-3 pr-9 transition-colors ${
+										q.id === today?.id
+											? "border-zinc-900 dark:border-zinc-100"
+											: "border-zinc-200 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+									}`}
 								>
 									<span className="font-mono text-sm font-medium">
 										<span className="text-zinc-400">{q.id}</span> {q.title}
@@ -47,7 +51,11 @@ function Home() {
 											level {q.active?.level}/{q.levels}
 										</Pill>
 										<Pill>{q.difficulty}</Pill>
-										{q.id === today?.id && <Pill>latest</Pill>}
+										{q.id === today?.id && (
+											<span className="rounded border border-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-zinc-900 dark:border-zinc-100 dark:text-zinc-100">
+												latest
+											</span>
+										)}
 									</span>
 								</Link>
 								<ClearButton id={q.id} title={q.title} />
