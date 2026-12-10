@@ -68,7 +68,7 @@ function EssayIndex() {
 		).matches;
 		document.getElementById(`essay-${slug}`)?.scrollIntoView({
 			behavior: reduce ? "auto" : "smooth",
-			block: "start",
+			block: "center",
 		});
 	}
 
@@ -173,7 +173,7 @@ function EssayIndex() {
 
 			<ol className="grid gap-3 sm:grid-cols-2">
 				{shown.map((e) => (
-					<li key={e.slug} id={`essay-${e.slug}`} className="scroll-mt-6">
+					<li key={e.slug} id={`essay-${e.slug}`}>
 						<Link
 							to="/essays/$slug"
 							params={{ slug: e.slug }}
