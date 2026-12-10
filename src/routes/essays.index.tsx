@@ -12,9 +12,9 @@ export const Route = createFileRoute("/essays/")({
 
 const KINDS: { value: Kind | null; label: string }[] = [
 	{ value: null, label: "All" },
-	{ value: "UI", label: "UI" },
-	{ value: "Build", label: "Build" },
 	{ value: "Classic", label: "Classic" },
+	{ value: "Build", label: "Build" },
+	{ value: "UI", label: "UI" },
 ];
 
 const KIND_COLOR: Record<Kind, string> = {
