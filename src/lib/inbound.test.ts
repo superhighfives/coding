@@ -336,14 +336,12 @@ describe("clearing progress", () => {
 				source: "web",
 				createdAt: at,
 			});
-			await db
-				.insert(emails)
-				.values({
-					messageId: `<clear-${id}>`,
-					runId: id,
-					kind: "question",
-					createdAt: at,
-				});
+			await db.insert(emails).values({
+				messageId: `<clear-${id}>`,
+				runId: id,
+				kind: "question",
+				createdAt: at,
+			});
 		}
 
 		expect(await clearActiveRun({ db }, "CTR")).toBe(true);
