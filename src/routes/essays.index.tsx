@@ -105,41 +105,48 @@ function EssayIndex() {
 			{/* One mark per essay, in order: sent, next, or still to come. Each one jumps to its card. */}
 			<ol aria-label="Essays in order" className="flex gap-0.5">
 				{essays.map((e, i) => (
-					<li key={e.slug} className="relative flex-1">
+					<li key={e.slug} className="flex-1">
+						{/* The negative margin stretches the hit area over the whole gap above and below. */}
 						<button
 							type="button"
-							onClick={() => jumpTo(e.slug)}
+							onClick={(ev) => {
+								// A mouse click shouldn't leave a focus tooltip behind.
+								if (ev.detail > 0) ev.currentTarget.blur();
+								jumpTo(e.slug);
+							}}
 							aria-label={`${String(i + 1).padStart(2, "0")} ${e.title}`}
-							className="group block w-full py-2 focus-visible:outline-none"
+							className="group -my-10 block w-full py-12 focus-visible:outline-none"
 						>
-							<span
-								className={`block h-1.5 rounded-full transition-transform group-hover:scale-y-150 group-focus-visible:scale-y-150 ${markColor(e)}`}
-							/>
-							<span
-								aria-hidden
-								className={`pointer-events-none absolute top-full z-10 -mt-0.5 hidden whitespace-nowrap rounded-md border bg-white px-2 py-1 font-mono text-[11px] shadow-sm group-hover:block group-focus-visible:block dark:bg-zinc-900 ${
-									e.next
-										? "border-sky-500/50 text-sky-700 dark:border-sky-400/40 dark:text-sky-400"
-										: "border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
-								} ${
-									// Keep the tooltip on screen at the ends of the row.
-									i < 4
-										? "left-0"
-										: i >= essays.length - 4
-											? "right-0"
-											: "left-1/2 -translate-x-1/2"
-								}`}
-							>
+							<span className="relative block">
 								<span
-									className={
+									className={`block h-1.5 rounded-full transition-transform group-hover:scale-y-150 group-focus-visible:scale-y-150 ${markColor(e)}`}
+								/>
+								<span
+									aria-hidden
+									className={`pointer-events-none absolute top-full z-10 mt-2 hidden whitespace-nowrap rounded-md border bg-white px-2 py-1 font-mono text-[11px] shadow-sm group-hover:block group-focus-visible:block dark:bg-zinc-900 ${
 										e.next
-											? "text-sky-700/60 dark:text-sky-400/60"
-											: "text-zinc-400"
-									}
+											? "border-sky-500/50 text-sky-700 dark:border-sky-400/40 dark:text-sky-400"
+											: "border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
+									} ${
+										// Keep the tooltip on screen at the ends of the row.
+										i < 4
+											? "left-0"
+											: i >= essays.length - 4
+												? "right-0"
+												: "left-1/2 -translate-x-1/2"
+									}`}
 								>
-									{String(i + 1).padStart(2, "0")}
-								</span>{" "}
-								{e.title}
+									<span
+										className={
+											e.next
+												? "text-sky-700/60 dark:text-sky-400/60"
+												: "text-zinc-400"
+										}
+									>
+										{String(i + 1).padStart(2, "0")}
+									</span>{" "}
+									{e.title}
+								</span>
 							</span>
 						</button>
 					</li>
