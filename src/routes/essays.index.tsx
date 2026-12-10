@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { IndexControls, matches } from "#/components/index-controls";
 import { InlineText, Pill } from "#/components/ui";
 import { getEssayIndex } from "#/lib/api";
@@ -49,6 +50,8 @@ function EssayIndex() {
 	const essays = Route.useLoaderData();
 	const search = Route.useSearch();
 	const navigate = Route.useNavigate();
+	// The bar tooltips open on the side away from the mouse, so it never covers them.
+	const [tipAbove, setTipAbove] = useState(false);
 	const query = search.q ?? "";
 	const kind = search.kind ?? null;
 
@@ -109,6 +112,10 @@ function EssayIndex() {
 						{/* The negative margin stretches the hit area over the whole gap above and below. */}
 						<button
 							type="button"
+							onMouseMove={(ev) => {
+								const r = ev.currentTarget.getBoundingClientRect();
+								setTipAbove(ev.clientY > r.top + r.height / 2);
+							}}
 							onClick={(ev) => {
 								// A mouse click shouldn't leave a focus tooltip behind.
 								if (ev.detail > 0) ev.currentTarget.blur();
@@ -123,7 +130,9 @@ function EssayIndex() {
 								/>
 								<span
 									aria-hidden
-									className={`pointer-events-none absolute top-full z-10 mt-2 hidden whitespace-nowrap rounded-md border bg-white px-2 py-1 font-mono text-[11px] shadow-sm group-hover:block group-focus-visible:block dark:bg-zinc-900 ${
+									className={`pointer-events-none absolute z-10 hidden whitespace-nowrap rounded-md border bg-white px-2 py-1 font-mono text-[11px] shadow-sm group-hover:block group-focus-visible:block dark:bg-zinc-900 ${
+										tipAbove ? "bottom-full mb-2" : "top-full mt-2"
+									} ${
 										e.next
 											? "border-sky-500/50 text-sky-700 dark:border-sky-400/40 dark:text-sky-400"
 											: "border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
@@ -139,13 +148,18 @@ function EssayIndex() {
 									<span
 										className={
 											e.next
-												? "text-sky-700/60 dark:text-sky-400/60"
+												? "text-sky-700 dark:text-sky-400"
 												: "text-zinc-400"
 										}
 									>
 										{String(i + 1).padStart(2, "0")}
 									</span>{" "}
 									{e.title}
+									{e.sentAt !== null && !e.next && (
+										<span className="ml-2 rounded border border-zinc-200 px-1 text-[10px] text-zinc-500 dark:border-zinc-700">
+											sent
+										</span>
+									)}
 								</span>
 							</span>
 						</button>
@@ -173,9 +187,7 @@ function EssayIndex() {
 							<span className="font-mono text-sm font-medium">
 								<span
 									className={
-										e.next
-											? "text-sky-700/60 dark:text-sky-400/60"
-											: "text-zinc-400"
+										e.next ? "text-sky-700 dark:text-sky-400" : "text-zinc-400"
 									}
 								>
 									{e.number}
