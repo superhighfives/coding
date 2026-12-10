@@ -10,16 +10,16 @@ type Choice = { daily: Daily; focus: Kind | null };
 
 const FORMATS: { value: Daily; label: string; blurb: string }[] = [
 	{
-		value: "essays",
-		label: "Essays",
-		blurb:
-			"A long read on one idea, built up from a small example. It ends with concepts to go deeper and questions to try.",
-	},
-	{
 		value: "questions",
 		label: "Lessons",
 		blurb:
 			"One question to solve on the site, with a short lesson on the ideas it uses. Each level gets a score, and help fades as you improve.",
+	},
+	{
+		value: "essays",
+		label: "Essays",
+		blurb:
+			"A long read on one idea, built up from a small example. It ends with concepts to go deeper and questions to try.",
 	},
 ];
 
