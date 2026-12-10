@@ -37,10 +37,10 @@ const sentOn = (ms: number) =>
 		timeZone: "UTC",
 	});
 
-/** An essay's mark: amber for next, faint for sent (like its card), gray for still to come. */
+/** An essay's mark: sky for next, faint for sent (like its card), gray for still to come. */
 const markColor = (e: { next: boolean; sentAt: number | null }) =>
 	e.next
-		? "bg-amber-500 dark:bg-amber-400"
+		? "bg-sky-500 dark:bg-sky-400"
 		: e.sentAt !== null
 			? "bg-zinc-200 dark:bg-zinc-800"
 			: "bg-zinc-400 dark:bg-zinc-600";
@@ -119,7 +119,7 @@ function EssayIndex() {
 								aria-hidden
 								className={`pointer-events-none absolute top-full z-10 -mt-0.5 hidden whitespace-nowrap rounded-md border bg-white px-2 py-1 font-mono text-[11px] shadow-sm group-hover:block group-focus-visible:block dark:bg-zinc-900 ${
 									e.next
-										? "border-amber-500/50 text-amber-700 dark:border-amber-400/40 dark:text-amber-400"
+										? "border-sky-500/50 text-sky-700 dark:border-sky-400/40 dark:text-sky-400"
 										: "border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
 								} ${
 									// Keep the tooltip on screen at the ends of the row.
@@ -133,7 +133,7 @@ function EssayIndex() {
 								<span
 									className={
 										e.next
-											? "text-amber-700/60 dark:text-amber-400/60"
+											? "text-sky-700/60 dark:text-sky-400/60"
 											: "text-zinc-400"
 									}
 								>
@@ -165,13 +165,13 @@ function EssayIndex() {
 						>
 							<span
 								className={`font-mono text-sm font-medium ${
-									e.next ? "text-amber-700 dark:text-amber-400" : ""
+									e.next ? "text-sky-700 dark:text-sky-400" : ""
 								}`}
 							>
 								<span
 									className={
 										e.next
-											? "text-amber-700/60 dark:text-amber-400/60"
+											? "text-sky-700/60 dark:text-sky-400/60"
 											: "text-zinc-400"
 									}
 								>
@@ -189,7 +189,7 @@ function EssayIndex() {
 								<Pill>{e.kind}</Pill>
 								<Pill>{e.minutes} min</Pill>
 								{e.next ? (
-									<span className="rounded border border-amber-500/50 px-1.5 py-0.5 font-mono text-[11px] text-amber-700 dark:border-amber-400/40 dark:text-amber-400">
+									<span className="rounded border border-sky-500/50 px-1.5 py-0.5 font-mono text-[11px] text-sky-700 dark:border-sky-400/40 dark:text-sky-400">
 										next up
 									</span>
 								) : (
