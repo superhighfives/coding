@@ -1,6 +1,13 @@
 import { and, desc, eq } from "drizzle-orm";
 import type { Db } from "#/db";
-import { attempts, type Feedback, runs, settings } from "#/db/schema";
+import {
+	attempts,
+	emails,
+	type Feedback,
+	messages,
+	runs,
+	settings,
+} from "#/db/schema";
 import { bankIndex, type Question, questionById } from "./bank";
 import { helpLevel } from "./fading";
 import type { Grader } from "./grader";
@@ -118,6 +125,26 @@ export async function startRun(
 		.values({ questionId, token: newToken(), startedAt: new Date(now(d)) })
 		.returning();
 	return { run, question };
+}
+
+/**
+ * Clears a question's progress: deletes its active run with the attempts,
+ * tutor messages and email links that point at it, in one batch. Earlier
+ * finished runs stay. False if the question has no active run.
+ */
+export async function clearActiveRun(
+	d: Store,
+	questionId: string,
+): Promise<boolean> {
+	const run = await activeRunFor(d, questionId);
+	if (!run) return false;
+	await d.db.batch([
+		d.db.delete(attempts).where(eq(attempts.runId, run.id)),
+		d.db.delete(messages).where(eq(messages.runId, run.id)),
+		d.db.delete(emails).where(eq(emails.runId, run.id)),
+		d.db.delete(runs).where(eq(runs.id, run.id)),
+	]);
+	return true;
 }
 
 export async function loadRun(

@@ -21,6 +21,7 @@ import type { GuideFile } from "./guides";
 import { handleInbound, isTrustedSender } from "./inbound";
 import { sendMail } from "./mailer";
 import {
+	clearActiveRun,
 	getDaily,
 	getFocus,
 	setDaily,
@@ -293,6 +294,68 @@ describe("inbound replies", () => {
 		expect(sent.at(-1)?.text).toContain(
 			"couldn't tell which essay or question",
 		);
+	});
+});
+
+describe("clearing progress", () => {
+	it("deletes the run in progress and what points at it, and keeps finished runs", async () => {
+		const at = new Date();
+		const [done] = await db
+			.insert(runs)
+			.values({
+				questionId: "CTR",
+				token: "clear-done",
+				status: "done",
+				score: 3,
+				startedAt: at,
+			})
+			.returning();
+		const { run } = await startRun({ db }, "CTR");
+		for (const id of [done.id, run.id]) {
+			await db.insert(attempts).values({
+				runId: id,
+				level: 1,
+				answer: "x",
+				score: 2,
+				feedback: {
+					score: 2,
+					summary: "",
+					works: [],
+					issues: [],
+					complexity: "",
+					goingFurther: "",
+				},
+				source: "web",
+				createdAt: at,
+			});
+			await db.insert(messages).values({
+				runId: id,
+				level: 1,
+				role: "you",
+				content: "hi",
+				source: "web",
+				createdAt: at,
+			});
+			await db
+				.insert(emails)
+				.values({
+					messageId: `<clear-${id}>`,
+					runId: id,
+					kind: "question",
+					createdAt: at,
+				});
+		}
+
+		expect(await clearActiveRun({ db }, "CTR")).toBe(true);
+		const left = await db.select().from(runs).where(eq(runs.questionId, "CTR"));
+		expect(left.map((r) => r.id)).toEqual([done.id]);
+		for (const table of [attempts, messages, emails]) {
+			const rows = await db.select().from(table);
+			expect(rows.some((r) => r.runId === run.id)).toBe(false);
+			expect(rows.some((r) => r.runId === done.id)).toBe(true);
+		}
+		// Nothing in progress now, so a second clear does nothing.
+		expect(await clearActiveRun({ db }, "CTR")).toBe(false);
 	});
 });
 

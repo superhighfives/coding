@@ -31,6 +31,7 @@ import { primaryReading, READINGS, TRACKS } from "./reading";
 import {
 	activeRunFor,
 	advance,
+	clearActiveRun,
 	getDaily,
 	getFocus,
 	loadRun,
@@ -517,6 +518,19 @@ export const showAnswer = createServerFn({ method: "POST" })
 		await revealAnswer(deps, run);
 		return { ok: true };
 	});
+
+/** Deletes a question's run in progress, from "In progress" on the home page. */
+export const clearProgress = createServerFn({ method: "POST" })
+	.middleware([access])
+	.validator((d: unknown) =>
+		z
+			.string()
+			.regex(/^[A-Z0-9]+$/)
+			.parse(d),
+	)
+	.handler(async ({ data: questionId }) => ({
+		cleared: await clearActiveRun(appDeps(), questionId),
+	}));
 
 export const skipLevel = createServerFn({ method: "POST" })
 	.middleware([access])

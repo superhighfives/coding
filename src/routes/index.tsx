@@ -1,6 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import { useState } from "react";
 import { Label, Score } from "#/components/ui";
-import { type BankRow, getOverview } from "#/lib/api";
+import { type BankRow, clearProgress, getOverview } from "#/lib/api";
 
 export const Route = createFileRoute("/")({
 	loader: () => getOverview(),
@@ -31,7 +33,7 @@ function Home() {
 					<Label>In progress · {inProgress.length}</Label>
 					<ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
 						{inProgress.map((q) => (
-							<li key={q.id}>
+							<li key={q.id} className="group flex items-center">
 								<Link
 									to="/q/$id"
 									params={{ id: q.id }}
@@ -49,6 +51,7 @@ function Home() {
 										latest
 									</span>
 								)}
+								<ClearButton id={q.id} title={q.title} />
 							</li>
 						))}
 					</ul>
@@ -199,5 +202,48 @@ function BankTable({ rows }: { rows: BankRow[] }) {
 				))}
 			</tbody>
 		</table>
+	);
+}
+
+/**
+ * The X beside a question in progress. It shows on hover or focus, and keeps
+ * its space so the row doesn't move. It deletes the run after a confirm.
+ */
+function ClearButton({ id, title }: { id: string; title: string }) {
+	const router = useRouter();
+	const [clearing, setClearing] = useState(false);
+
+	async function clear() {
+		const ok = window.confirm(
+			`Clear your progress on ${id} ${title}? This deletes this go at it: its attempts, feedback and tutor chat. Earlier finished goes stay.`,
+		);
+		if (!ok) return;
+		setClearing(true);
+		try {
+			await clearProgress({ data: id });
+			await router.invalidate();
+		} finally {
+			setClearing(false);
+		}
+	}
+
+	return (
+		<span className="relative ml-1">
+			<button
+				type="button"
+				onClick={clear}
+				disabled={clearing}
+				aria-label={`Clear progress on ${id} ${title}`}
+				className="peer grid size-5 place-items-center rounded text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-zinc-200 hover:text-zinc-900 focus-visible:opacity-100 disabled:cursor-wait dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+			>
+				<X className="size-3.5" aria-hidden />
+			</button>
+			<span
+				aria-hidden
+				className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[11px] text-zinc-700 shadow-sm peer-hover:block peer-focus-visible:block dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+			>
+				Clear progress
+			</span>
+		</span>
 	);
 }
