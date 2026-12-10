@@ -62,7 +62,7 @@ function Home() {
 					tutor) and the primer stops coming; four and the starter code stops
 					too. Everything stays available on request. Each skill links to{" "}
 					<Link to="/read" className="underline underline-offset-4">
-						its reading
+						its concept
 					</Link>
 					.
 				</p>

@@ -11,7 +11,9 @@ export const Route = createFileRoute("/read/$slug")({
 	head: ({ loaderData }) => ({
 		meta: [
 			{
-				title: loaderData ? `${loaderData.title} · Reading · coding` : "coding",
+				title: loaderData
+					? `${loaderData.title} · Concepts · coding`
+					: "coding",
 			},
 		],
 	}),
@@ -25,7 +27,7 @@ function ReadingPage() {
 			<header>
 				<p className="font-mono text-xs text-zinc-400">
 					<Link to="/read" className="hover:underline">
-						Reading
+						Concepts
 					</Link>{" "}
 					· {r.trackName}
 				</p>

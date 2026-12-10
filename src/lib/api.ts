@@ -170,6 +170,8 @@ export const getReadingIndex = createServerFn({ method: "GET" })
 				title: r.title,
 				summary: r.summary,
 				skills: r.skills,
+				// About 200 words a minute, as the essays' **Minutes:** assume.
+				minutes: Math.max(1, Math.round(r.body.split(/\s+/).length / 200)),
 			})),
 		})),
 	);

@@ -13,7 +13,7 @@ const FORMATS: { value: Daily; label: string; blurb: string }[] = [
 		value: "essays",
 		label: "Essays",
 		blurb:
-			"A long read on one idea, built up from a small example. It ends with reading to go deeper and questions to try.",
+			"A long read on one idea, built up from a small example. It ends with concepts to go deeper and questions to try.",
 	},
 	{
 		value: "questions",

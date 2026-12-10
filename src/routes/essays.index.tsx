@@ -1,17 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { IndexControls, matches } from "#/components/index-controls";
 import { InlineText, Pill } from "#/components/ui";
 import { getEssayIndex } from "#/lib/api";
 import type { Kind } from "#/lib/questions-md";
 
+// The search and kind live in the URL, so the back button and links keep them.
+interface EssaySearch {
+	q?: string;
+	kind?: Kind;
+}
+
+const isKind = (v: unknown): v is Kind =>
+	v === "UI" || v === "Build" || v === "Classic";
+
 export const Route = createFileRoute("/essays/")({
+	validateSearch: (search: Record<string, unknown>): EssaySearch => ({
+		q: typeof search.q === "string" && search.q ? search.q : undefined,
+		kind: isKind(search.kind) ? search.kind : undefined,
+	}),
 	loader: () => getEssayIndex(),
 	head: () => ({ meta: [{ title: "Essays · coding" }] }),
 	component: EssayIndex,
 });
 
-const KINDS: { value: Kind | null; label: string }[] = [
-	{ value: null, label: "All" },
+const KINDS: { value: Kind; label: string }[] = [
 	{ value: "Classic", label: "Classic" },
 	{ value: "Build", label: "Build" },
 	{ value: "UI", label: "UI" },
@@ -27,21 +39,30 @@ const sentOn = (ms: number) =>
 
 function EssayIndex() {
 	const essays = Route.useLoaderData();
-	const [kind, setKind] = useState<Kind | null>(null);
+	const search = Route.useSearch();
+	const navigate = Route.useNavigate();
+	const query = search.q ?? "";
+	const kind = search.kind ?? null;
+
+	function update(next: EssaySearch) {
+		navigate({ search: (prev) => ({ ...prev, ...next }), replace: true });
+	}
+
 	const sent = essays.filter((e) => e.sentAt !== null).length;
 	const shown = essays
 		.map((e, i) => ({ ...e, number: String(i + 1).padStart(2, "0") }))
-		.filter((e) => kind === null || e.kind === kind);
+		.filter((e) => kind === null || e.kind === kind)
+		.filter((e) => matches(query, `${e.title} ${e.dek} ${e.kind}`));
 
 	return (
 		<main className="space-y-10">
 			<header>
 				<h1 className="sr-only">Essays</h1>
 				<p className="max-w-prose text-sm text-zinc-500">
-					The daily email, one essay at a time, in the order they're sent. Each
-					one takes a single question, builds the ideas up from the start, and
-					ends with reading to go deeper and questions to push yourself. Choose
-					what you get on the{" "}
+					Long reads, about 9 minutes each, sent one a day in this order. Each
+					essay takes one question and builds the ideas up from the start, then
+					links the concepts to go deeper and questions to try. Choose what you
+					get on the{" "}
 					<Link to="/email" className="underline underline-offset-4">
 						email page
 					</Link>
@@ -49,22 +70,20 @@ function EssayIndex() {
 				</p>
 			</header>
 
-			<div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-				{KINDS.map((k) => (
-					<button
-						key={k.label}
-						type="button"
-						aria-pressed={kind === k.value}
-						onClick={() => setKind(k.value)}
-						className="rounded-full border border-zinc-300 px-3 py-1 text-zinc-500 transition-colors hover:border-zinc-500 hover:text-zinc-900 aria-pressed:border-zinc-900 aria-pressed:bg-zinc-900 aria-pressed:text-white dark:border-zinc-700 dark:hover:text-zinc-100 dark:aria-pressed:border-zinc-100 dark:aria-pressed:bg-zinc-100 dark:aria-pressed:text-zinc-900"
-					>
-						{k.label}
-					</button>
-				))}
-				<span className="ml-auto text-zinc-400">
-					{sent} of {essays.length} sent
-				</span>
-			</div>
+			<IndexControls
+				query={query}
+				onQuery={(q) => update({ q: q || undefined })}
+				placeholder="Search: state, heap, closure…"
+				label="Search the essays"
+				filters={KINDS}
+				filter={kind}
+				onFilter={(k) => update({ kind: k ?? undefined })}
+				count={`${shown.length} of ${essays.length} · ${sent} sent`}
+			/>
+
+			{shown.length === 0 && (
+				<p className="text-sm text-zinc-500">Nothing matches that.</p>
+			)}
 
 			<ol className="grid gap-3 sm:grid-cols-2">
 				{shown.map((e) => (

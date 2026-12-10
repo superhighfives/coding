@@ -62,7 +62,7 @@ function Shell({ children }: { children: ReactNode }) {
 								to="/read"
 								className="text-zinc-500 hover:text-zinc-900 data-[status=active]:text-zinc-900 dark:hover:text-zinc-100 dark:data-[status=active]:text-zinc-100"
 							>
-								reading
+								concepts
 							</Link>
 							<Link
 								to="/email"
