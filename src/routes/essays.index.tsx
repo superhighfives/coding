@@ -112,13 +112,13 @@ function EssayIndex() {
 							params={{ slug: e.slug }}
 							className={`flex h-full flex-col rounded-lg border border-zinc-200 p-4 transition hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600 ${
 								// A sent essay fades, so what's still to come stands out.
-								e.sentAt !== null && !e.next
-									? "opacity-50"
-									: ""
+								e.sentAt !== null && !e.next ? "opacity-50" : ""
 							}`}
 						>
 							<span className="flex items-start justify-between gap-3 font-mono text-sm font-medium">
-								<span>
+								<span
+									className={e.next ? "text-amber-700 dark:text-amber-400" : ""}
+								>
 									<span className="text-zinc-400">{e.number}</span> {e.title}
 								</span>
 								{/* Amber for the next one, like its bar above. */}
