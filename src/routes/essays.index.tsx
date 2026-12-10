@@ -37,13 +37,13 @@ const sentOn = (ms: number) =>
 		timeZone: "UTC",
 	});
 
-/** An essay's mark: amber for next, gray for sent, faint for still to come. */
+/** An essay's mark: amber for next, faint for sent (like its card), gray for still to come. */
 const markColor = (e: { next: boolean; sentAt: number | null }) =>
 	e.next
 		? "bg-amber-500 dark:bg-amber-400"
 		: e.sentAt !== null
-			? "bg-zinc-500"
-			: "bg-zinc-200 dark:bg-zinc-800";
+			? "bg-zinc-200 dark:bg-zinc-800"
+			: "bg-zinc-400 dark:bg-zinc-600";
 
 function EssayIndex() {
 	const essays = Route.useLoaderData();
