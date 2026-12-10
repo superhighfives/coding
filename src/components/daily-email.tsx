@@ -27,7 +27,6 @@ type Accent = {
 	picked: string;
 	/** A quieter "picked", for the second row. */
 	soft: string;
-	dot: string;
 };
 
 /** Essays are sky and lessons are amber, so the format shows at a glance. */
@@ -35,12 +34,10 @@ const ACCENTS: Record<Daily, Accent> = {
 	essays: {
 		picked: "border-sky-500 dark:border-sky-400",
 		soft: "border-transparent bg-sky-500/15 dark:bg-sky-400/15",
-		dot: "bg-sky-500 dark:bg-sky-400",
 	},
 	questions: {
 		picked: "border-amber-500 dark:border-amber-400",
 		soft: "border-transparent bg-amber-500/15 dark:bg-amber-400/15",
-		dot: "bg-amber-500 dark:bg-amber-400",
 	},
 };
 
@@ -255,21 +252,11 @@ function Options<T>({
 							}`}
 						>
 							<span
-								className={`flex items-center justify-between gap-2 font-mono font-medium ${
+								className={`font-mono font-medium ${
 									quiet ? `text-xs ${on ? "" : "text-zinc-500"}` : "text-sm"
 								}`}
 							>
 								{o.label}
-								<span
-									aria-hidden
-									className={`rounded-full ${quiet ? "size-1.5" : "size-2"} ${
-										on
-											? color.dot
-											: quiet
-												? "hidden"
-												: "bg-zinc-200 dark:bg-zinc-800"
-									}`}
-								/>
 							</span>
 							<span
 								className={`leading-relaxed text-zinc-500 ${quiet ? "text-[11px]" : "text-xs"}`}
