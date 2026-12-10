@@ -31150,7 +31150,7 @@ The input is "controlled": its value comes from `draft`, and every keystroke goe
 
 `name` and "is Add disabled" are derived. Both come from `draft`, so they're computed on each render instead of stored. If you stored them, you'd have to keep three values in step on every keystroke.
 
-A `<form>` with `onSubmit` gives you Enter for free, and the button doesn't need its own `onClick`. The `add` function checks `name` again even though the button is disabled, because Enter still submits the form when the button is disabled.
+A `<form>` with `onSubmit` gives you Enter for free, and the button doesn't need its own `onClick`. The `add` function checks `name` again even though the button is disabled. Enter does not submit a form whose submit button is disabled, so the check isn't needed today. It keeps `add` correct if something else ever calls it, and it costs one line.
 
 The items array is never changed in place. `[...items, newItem]` makes a new array, so React sees a new value and renders again. `items.push` would change the old array, React would see the same array, and nothing would update. The ids come from `crypto.randomUUID()`, not the index, so each row keeps its key when items are removed later.
 

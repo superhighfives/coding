@@ -31,8 +31,8 @@
 				},
 				{
 					"title": "Check edge cases and keys",
-					"task": "Run every example: padded text, empty Enter, and \"Bread\" added twice. Then ask: why does the guard in `add()` matter if the button is already disabled? And what should the `key` on each row be, and why not the array index?",
-					"reveal": "The guard matters because pressing Enter submits the form even when the submit button is disabled, so `add()` must protect itself. Adding \"Bread\" twice gives two rows with different ids, so duplicates just work. Use `key={item.id}`: ids stay attached to their items when later levels remove or reorder rows, whereas index keys would shift and can make React reuse the wrong row. Each add is O(1) work plus one list render, which is plenty fast here."
+					"task": "Run every example: padded text, empty Enter, and \"Bread\" added twice. Then ask: why keep the guard in `add()` if the button is already disabled? And what should the `key` on each row be, and why not the array index?",
+					"reveal": "Enter doesn't submit the form while its submit button is disabled, so the guard isn't needed today. It keeps `add()` correct if anything else ever calls it, and it costs one line. Adding \"Bread\" twice gives two rows with different ids, so duplicates just work. Use `key={item.id}`: ids stay attached to their items when later levels remove or reorder rows, whereas index keys would shift and can make React reuse the wrong row. Each add is O(1) work plus one list render, which is plenty fast here."
 				}
 			]
 		},
