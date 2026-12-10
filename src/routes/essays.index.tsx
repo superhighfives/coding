@@ -119,7 +119,16 @@ function EssayIndex() {
 								<span
 									className={e.next ? "text-amber-700 dark:text-amber-400" : ""}
 								>
-									<span className="text-zinc-400">{e.number}</span> {e.title}
+									<span
+										className={
+											e.next
+												? "text-amber-700/60 dark:text-amber-400/60"
+												: "text-zinc-400"
+										}
+									>
+										{e.number}
+									</span>{" "}
+									{e.title}
 								</span>
 								{/* Amber for the next one, like its bar above. */}
 								<span
