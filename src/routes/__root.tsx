@@ -40,7 +40,7 @@ function Shell({ children }: { children: ReactNode }) {
 							<Link to="/" className="font-semibold tracking-tight">
 								coding<span className="text-zinc-400">/</span>
 							</Link>
-							<span className="hidden text-amber-600 sm:inline dark:text-amber-400">
+							<span className="hidden text-zinc-400 sm:inline dark:text-zinc-500">
 								(one typescript problem a day)
 							</span>
 						</div>
