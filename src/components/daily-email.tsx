@@ -142,7 +142,7 @@ export function DailyEmail({
 					<fieldset
 						aria-busy={pending !== null}
 						disabled={pending !== null}
-						className="space-y-4"
+						className="space-y-8"
 					>
 						<legend className="sr-only">What to send</legend>
 						<Options
