@@ -164,7 +164,7 @@ export function DailyEmail({
 						/>
 					</fieldset>
 
-					<footer className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-zinc-300 pt-4 dark:border-zinc-700">
+					<footer className="mt-8! flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-zinc-300 pt-6 dark:border-zinc-700">
 						<p className="font-mono text-xs text-zinc-500">
 							{pending ? (
 								"Saving…"
