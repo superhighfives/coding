@@ -23,19 +23,28 @@ const FORMATS: { value: Daily; label: string; blurb: string }[] = [
 	},
 ];
 
-type Accent = { picked: string; dot: string; icon: string; postmark: string };
+type Accent = {
+	picked: string;
+	/** A quieter "picked", for the second row. */
+	soft: string;
+	dot: string;
+	icon: string;
+	postmark: string;
+};
 
 /** Essays are amber and lessons are sky, so the format shows at a glance. */
 const ACCENTS: Record<Daily, Accent> = {
 	essays: {
 		picked:
 			"border-amber-500 ring-amber-500 dark:border-amber-400 dark:ring-amber-400",
+		soft: "border-amber-500/40 bg-amber-500/5 dark:border-amber-400/30 dark:bg-amber-400/5",
 		dot: "bg-amber-500 dark:bg-amber-400",
 		icon: "bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-400",
 		postmark: "text-amber-600/70 dark:text-amber-400/60",
 	},
 	questions: {
 		picked: "border-sky-500 ring-sky-500 dark:border-sky-400 dark:ring-sky-400",
+		soft: "border-sky-500/40 bg-sky-500/5 dark:border-sky-400/30 dark:bg-sky-400/5",
 		dot: "bg-sky-500 dark:bg-sky-400",
 		icon: "bg-sky-100 text-sky-700 dark:bg-sky-400/10 dark:text-sky-400",
 		postmark: "text-sky-600/70 dark:text-sky-400/60",
@@ -112,11 +121,11 @@ export function DailyEmail({
 			<div className="relative overflow-hidden rounded-[10px] bg-zinc-50 dark:bg-zinc-950">
 				<Postmark
 					now={now}
-					className={`pointer-events-none absolute top-1 -right-8 w-44 -rotate-6 transition-colors sm:-right-10 sm:w-52 ${accent.postmark}`}
+					className={`pointer-events-none absolute top-3 -right-8 w-44 -rotate-6 transition-colors sm:-right-10 sm:w-56 ${accent.postmark}`}
 				/>
 
 				<div className="relative space-y-5 p-5 sm:p-6">
-					<header className="flex items-start gap-3 pr-36 sm:pr-52">
+					<header className="flex min-h-24 items-end gap-3 pr-36 sm:min-h-28 sm:pr-56">
 						<span
 							className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${accent.icon}`}
 						>
@@ -156,6 +165,7 @@ export function DailyEmail({
 							onChange={(focus) => choose({ ...shown, focus })}
 							className="grid-cols-2 sm:grid-cols-4"
 							accent={() => accent}
+							quiet
 						/>
 					</fieldset>
 
@@ -207,6 +217,7 @@ function Options<T>({
 	onChange,
 	className,
 	accent,
+	quiet = false,
 }: {
 	label: string;
 	options: { value: T; label: string; blurb: string }[];
@@ -215,6 +226,8 @@ function Options<T>({
 	className: string;
 	/** The colors for an option when it's picked. */
 	accent: (value: T) => Accent;
+	/** Smaller and softer, for a choice that matters less. */
+	quiet?: boolean;
 }) {
 	return (
 		<fieldset>
@@ -229,20 +242,38 @@ function Options<T>({
 							type="button"
 							aria-pressed={on}
 							onClick={() => onChange(o.value)}
-							className={`flex flex-col gap-1 rounded-lg border p-3 text-left transition-colors disabled:cursor-wait ${
+							className={`flex flex-col gap-1 rounded-lg border text-left transition-colors disabled:cursor-wait ${
+								quiet ? "px-3 py-2.5" : "p-3"
+							} ${
 								on
-									? `bg-white ring-1 dark:bg-zinc-900/60 ${color.picked}`
-									: "border-zinc-200 bg-white/60 enabled:hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/40 dark:enabled:hover:border-zinc-600"
+									? quiet
+										? color.soft
+										: `bg-white ring-1 dark:bg-zinc-900/60 ${color.picked}`
+									: quiet
+										? "border-transparent bg-zinc-100/70 enabled:hover:bg-zinc-100 dark:bg-zinc-900/50 dark:enabled:hover:bg-zinc-900"
+										: "border-zinc-200 bg-white/60 enabled:hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/40 dark:enabled:hover:border-zinc-600"
 							}`}
 						>
-							<span className="flex items-center justify-between gap-2 font-mono text-sm font-medium">
+							<span
+								className={`flex items-center justify-between gap-2 font-mono font-medium ${
+									quiet ? `text-xs ${on ? "" : "text-zinc-500"}` : "text-sm"
+								}`}
+							>
 								{o.label}
 								<span
 									aria-hidden
-									className={`size-2 rounded-full ${on ? color.dot : "bg-zinc-200 dark:bg-zinc-800"}`}
+									className={`rounded-full ${quiet ? "size-1.5" : "size-2"} ${
+										on
+											? color.dot
+											: quiet
+												? "hidden"
+												: "bg-zinc-200 dark:bg-zinc-800"
+									}`}
 								/>
 							</span>
-							<span className="text-xs leading-relaxed text-zinc-500">
+							<span
+								className={`leading-relaxed text-zinc-500 ${quiet ? "text-[11px]" : "text-xs"}`}
+							>
 								{o.blurb}
 							</span>
 						</button>
@@ -276,11 +307,11 @@ function Postmark({ now, className }: { now: number; className?: string }) {
 				<filter id={`${id}-ink`}>
 					<feTurbulence
 						type="fractalNoise"
-						baseFrequency="0.9"
+						baseFrequency="1.4"
 						numOctaves="2"
 						seed="4"
 					/>
-					<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" />
+					<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" />
 					<feComposite in="SourceGraphic" operator="in" />
 				</filter>
 				<path id={`${id}-top`} d="M22 58 A38 38 0 0 1 98 58" />
