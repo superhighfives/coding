@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DailyEmail } from "#/components/daily-email";
-import { Label, Pill, Score } from "#/components/ui";
+import { Label, Score } from "#/components/ui";
 import { type BankRow, getOverview } from "#/lib/api";
 
 export const Route = createFileRoute("/")({
@@ -20,60 +20,39 @@ function Home() {
 			order[a.difficulty] - order[b.difficulty] ||
 			a.id.localeCompare(b.id, undefined, { numeric: true }),
 	);
-	const inProgress = bank.filter((q) => q.active);
+	// The question started most recently comes first.
+	const inProgress = bank
+		.filter((q) => q.active)
+		.sort((a, b) => Number(b.id === today?.id) - Number(a.id === today?.id));
 
 	return (
 		<main className="space-y-12">
-			<section>
-				<Label>Latest</Label>
-				{today ? (
-					<Link
-						to="/q/$id"
-						params={{ id: today.id }}
-						className="group block rounded-lg border border-zinc-200 p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
-					>
-						<div className="flex items-baseline justify-between gap-4">
-							<h1 className="font-mono text-lg font-medium tracking-tight">
-								<span className="text-zinc-400">{today.id}</span> {today.title}
-							</h1>
-							<span
-								className="shrink-0 font-mono text-xs text-zinc-400"
-								title="Your best run: the average of your best score on each level. Levels you haven't reached count as 0."
-							>
-								Average <Score value={today.best} />
-							</span>
-						</div>
-						<p className="mt-2 flex flex-wrap gap-1.5">
-							<Pill>{today.topic}</Pill>
-							<Pill>{today.difficulty}</Pill>
-							<Pill>
-								{today.active
-									? `level ${today.active.level}/${today.levels}`
-									: "finished"}
-							</Pill>
-						</p>
-					</Link>
-				) : (
-					<p className="text-sm text-zinc-500">Nothing sent yet.</p>
-				)}
-			</section>
-
+			<h1 className="sr-only">Practice</h1>
 			<DailyEmail choice={{ daily, focus }} nextEssay={nextEssay} now={now} />
 
-			{inProgress.length > 1 && (
+			{inProgress.length > 0 && (
 				<section>
 					<Label>In progress · {inProgress.length}</Label>
-					<ul className="flex flex-wrap gap-x-6 gap-y-2">
+					<ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
 						{inProgress.map((q) => (
 							<li key={q.id}>
 								<Link
 									to="/q/$id"
 									params={{ id: q.id }}
-									className="font-mono text-sm underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 dark:decoration-zinc-700 dark:hover:decoration-zinc-100"
+									className={`font-mono text-sm underline underline-offset-4 ${
+										q.id === today?.id
+											? "decoration-zinc-900 dark:decoration-zinc-100"
+											: "decoration-zinc-300 hover:decoration-zinc-900 dark:decoration-zinc-700 dark:hover:decoration-zinc-100"
+									}`}
 								>
 									{q.id} {q.title}{" "}
 									<span className="text-zinc-400">L{q.active?.level}</span>
 								</Link>
+								{q.id === today?.id && (
+									<span className="ml-2 rounded bg-zinc-200 px-1.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+										latest
+									</span>
+								)}
 							</li>
 						))}
 					</ul>
