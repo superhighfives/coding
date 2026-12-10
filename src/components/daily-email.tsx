@@ -100,7 +100,11 @@ export function DailyEmail({
 
 	async function send() {
 		setSending("sending");
-		const result = await emailMeOne();
+		// A fast send would flash "Sending…" for a moment; hold it for a second.
+		const [result] = await Promise.all([
+			emailMeOne(),
+			new Promise((resolve) => setTimeout(resolve, 1000)),
+		]);
 		setSending(result.sent ? "sent" : "empty");
 		router.invalidate();
 	}
