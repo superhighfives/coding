@@ -16,21 +16,21 @@ Here is the filter:
 
 ```tsx
 function BookList({ books }: { books: string[] }) {
-	const [query, setQuery] = useState("");
-	const shown = books.filter((book) =>
-		book.toLowerCase().includes(query.toLowerCase()),
-	);
+  const [query, setQuery] = useState("");
+  const shown = books.filter((book) =>
+    book.toLowerCase().includes(query.toLowerCase()),
+  );
 
-	return (
-		<>
-			<input value={query} onChange={(e) => setQuery(e.target.value)} />
-			<ul>
-				{shown.map((book) => (
-					<li key={book}>{book}</li>
-				))}
-			</ul>
-		</>
-	);
+  return (
+    <>
+      <input value={query} onChange={(e) => setQuery(e.target.value)} />
+      <ul>
+        {shown.map((book) => (
+          <li key={book}>{book}</li>
+        ))}
+      </ul>
+    </>
+  );
 }
 ```
 
@@ -46,26 +46,26 @@ A common first try stores the filtered list as state, too:
 
 ```tsx
 function BookList({ books }: { books: string[] }) {
-	const [query, setQuery] = useState("");
-	const [shown, setShown] = useState(books);
+  const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(books);
 
-	function handleChange(value: string) {
-		setQuery(value);
-		setShown(
-			books.filter((b) => b.toLowerCase().includes(value.toLowerCase())),
-		);
-	}
+  function handleChange(value: string) {
+    setQuery(value);
+    setShown(
+      books.filter((b) => b.toLowerCase().includes(value.toLowerCase())),
+    );
+  }
 
-	return (
-		<>
-			<input value={query} onChange={(e) => handleChange(e.target.value)} />
-			<ul>
-				{shown.map((book) => (
-					<li key={book}>{book}</li>
-				))}
-			</ul>
-		</>
-	);
+  return (
+    <>
+      <input value={query} onChange={(e) => handleChange(e.target.value)} />
+      <ul>
+        {shown.map((book) => (
+          <li key={book}>{book}</li>
+        ))}
+      </ul>
+    </>
+  );
 }
 ```
 
@@ -87,37 +87,37 @@ Now suppose the search box and the results are two separate components. Siblings
 
 ```tsx
 function Library({ books }: { books: string[] }) {
-	const [query, setQuery] = useState("");
-	const shown = books.filter((b) =>
-		b.toLowerCase().includes(query.toLowerCase()),
-	);
+  const [query, setQuery] = useState("");
+  const shown = books.filter((b) =>
+    b.toLowerCase().includes(query.toLowerCase()),
+  );
 
-	return (
-		<>
-			<SearchBox value={query} onChange={setQuery} />
-			<Results items={shown} />
-		</>
-	);
+  return (
+    <>
+      <SearchBox value={query} onChange={setQuery} />
+      <Results items={shown} />
+    </>
+  );
 }
 
 function SearchBox({
-	value,
-	onChange,
+  value,
+  onChange,
 }: {
-	value: string;
-	onChange: (v: string) => void;
+  value: string;
+  onChange: (v: string) => void;
 }) {
-	return <input value={value} onChange={(e) => onChange(e.target.value)} />;
+  return <input value={value} onChange={(e) => onChange(e.target.value)} />;
 }
 
 function Results({ items }: { items: string[] }) {
-	return (
-		<ul>
-			{items.map((item) => (
-				<li key={item}>{item}</li>
-			))}
-		</ul>
-	);
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 
@@ -129,7 +129,7 @@ An **effect** is a function you give to `useEffect`. React runs it after the scr
 
 ```tsx
 useEffect(() => {
-	document.title = `${shown.length} books`;
+  document.title = `${shown.length} books`;
 }, [shown.length]);
 ```
 

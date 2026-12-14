@@ -176,3 +176,12 @@ describe("essay previews", () => {
 		expect(html).toMatch(/again<\/p>$/);
 	});
 });
+
+describe("essay code", () => {
+	it("indents with 2 spaces, never tabs", () => {
+		const tabbed = ESSAYS.filter((e) => e.body.includes("\t")).map(
+			(e) => e.slug,
+		);
+		expect(tabbed).toEqual([]);
+	});
+});

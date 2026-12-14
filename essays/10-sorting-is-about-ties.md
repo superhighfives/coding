@@ -57,11 +57,11 @@ Back to the bookshop. Here is the data:
 type Book = { title: string; author: string; year: number };
 
 const books: Book[] = [
-	{ title: "Persuasion", author: "Austen", year: 1817 },
-	{ title: "Beloved", author: "Morrison", year: 1987 },
-	{ title: "Emma", author: "Austen", year: 1815 },
-	{ title: "Jazz", author: "Morrison", year: 1992 },
-	{ title: "Sula", author: "Morrison", year: 1973 },
+  { title: "Persuasion", author: "Austen", year: 1817 },
+  { title: "Beloved", author: "Morrison", year: 1987 },
+  { title: "Emma", author: "Austen", year: 1815 },
+  { title: "Jazz", author: "Morrison", year: 1992 },
+  { title: "Sula", author: "Morrison", year: 1973 },
 ];
 ```
 
@@ -69,7 +69,7 @@ We want authors from A to Z, and each author's books oldest first. Compare by au
 
 ```ts
 const shelf = books.toSorted(
-	(a, b) => a.author.localeCompare(b.author) || a.year - b.year,
+  (a, b) => a.author.localeCompare(b.author) || a.year - b.year,
 );
 // Emma, Persuasion, Sula, Beloved, Jazz
 ```
@@ -125,7 +125,7 @@ It also has options. With `numeric: true`, it reads runs of digits as numbers, s
 
 ```ts
 ["file10", "file9", "file1"].toSorted((a, b) =>
-	a.localeCompare(b, undefined, { numeric: true }),
+  a.localeCompare(b, undefined, { numeric: true }),
 );
 // ["file1", "file9", "file10"]
 ```
@@ -144,8 +144,8 @@ After a few comparators, you see the same shape every time. A small helper can w
 
 ```ts
 function by<T, K extends keyof T>(key: K) {
-	return (a: T, b: T): number =>
-		a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0;
+  return (a: T, b: T): number =>
+    a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0;
 }
 ```
 
@@ -163,11 +163,11 @@ Here is a departures board. The times are zero-padded strings, so `<` puts them 
 type Departure = { to: string; at: string };
 
 const departures: Departure[] = [
-	{ to: "Leeds", at: "08:40" },
-	{ to: "York", at: "08:15" },
-	{ to: "Hull", at: "09:05" },
-	{ to: "Bath", at: "08:15" },
-	{ to: "Derby", at: "08:30" },
+  { to: "Leeds", at: "08:40" },
+  { to: "York", at: "08:15" },
+  { to: "Hull", at: "09:05" },
+  { to: "Bath", at: "08:15" },
+  { to: "Derby", at: "08:30" },
 ];
 
 const nextThree = departures.toSorted(by("at")).slice(0, 3);
@@ -184,9 +184,9 @@ const sorted = receipts.toSorted((a, b) => a - b); // [3, 7, 7, 19, 42, 42]
 
 const repeats: number[] = [];
 for (let i = 1; i < sorted.length; i++) {
-	if (sorted[i] === sorted[i - 1] && sorted[i] !== repeats.at(-1)) {
-		repeats.push(sorted[i]);
-	}
+  if (sorted[i] === sorted[i - 1] && sorted[i] !== repeats.at(-1)) {
+    repeats.push(sorted[i]);
+  }
 }
 // [7, 42]
 ```
@@ -196,9 +196,9 @@ Groups work the same way. Walk the sorted shelf, and start a new group each time
 ```ts
 const runs: Book[][] = [];
 for (const book of shelf) {
-	const last = runs.at(-1);
-	if (last && last[0].author === book.author) last.push(book);
-	else runs.push([book]);
+  const last = runs.at(-1);
+  if (last && last[0].author === book.author) last.push(book);
+  else runs.push([book]);
 }
 // [[Emma, Persuasion], [Sula, Beloved, Jazz]]
 ```

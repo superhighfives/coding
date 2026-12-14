@@ -46,11 +46,11 @@ The examples below use a small `Heap<T>` class with this shape:
 
 ```ts
 class Heap<T> {
-	// compare(a, b) is negative when a must be nearer the top than b.
-	constructor(compare: (a: T, b: T) => number);
-	push(item: T): void; // append, then sift up
-	pop(): T | undefined; // take the root, then sift down
-	peek(): T | undefined; // read index 0
+  // compare(a, b) is negative when a must be nearer the top than b.
+  constructor(compare: (a: T, b: T) => number);
+  push(item: T): void; // append, then sift up
+  pop(): T | undefined; // take the root, then sift down
+  peek(): T | undefined; // read index 0
 }
 ```
 
@@ -85,7 +85,7 @@ Two alarms can ring at the same minute. Add kettle at 420, next to wake:
 type Alarm = { at: number; label: string };
 
 const alarms = new Heap<Alarm>(
-	(a, b) => a.at - b.at || a.label.localeCompare(b.label),
+  (a, b) => a.at - b.at || a.label.localeCompare(b.label),
 );
 ```
 
@@ -121,12 +121,12 @@ A heap ordered by time is a **priority queue** of events. Timers, scheduled mess
 
 ```ts
 function ringDue(now: number): string[] {
-	const rang: string[] = [];
-	while ((alarms.peek()?.at ?? Infinity) <= now) {
-		const next = alarms.pop();
-		if (next) rang.push(next.label);
-	}
-	return rang;
+  const rang: string[] = [];
+  while ((alarms.peek()?.at ?? Infinity) <= now) {
+    const next = alarms.pop();
+    if (next) rang.push(next.label);
+  }
+  return rang;
 }
 ```
 
@@ -144,12 +144,12 @@ Instead, leave coffee in the heap, and write its label in a `Set` of cancelled a
 const cancelled = new Set<string>(["coffee"]);
 
 function nextAlarm(): Alarm | undefined {
-	let top = alarms.peek();
-	while (top && cancelled.has(top.label)) {
-		alarms.pop();
-		top = alarms.peek();
-	}
-	return top;
+  let top = alarms.peek();
+  while (top && cancelled.has(top.label)) {
+    alarms.pop();
+    top = alarms.peek();
+  }
+  return top;
 }
 ```
 

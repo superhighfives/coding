@@ -17,18 +17,18 @@ type Customer = { id: number; name: string };
 type Order = { id: number; customerId: number; total: number };
 
 const customers: Customer[] = [
-	{ id: 1, name: "Ada" },
-	{ id: 2, name: "Grace" },
+  { id: 1, name: "Ada" },
+  { id: 2, name: "Grace" },
 ];
 const orders: Order[] = [
-	{ id: 10, customerId: 2, total: 40 },
-	{ id: 11, customerId: 1, total: 15 },
-	{ id: 12, customerId: 2, total: 9 },
+  { id: 10, customerId: 2, total: 40 },
+  { id: 11, customerId: 1, total: 15 },
+  { id: 12, customerId: 2, total: 9 },
 ];
 
 const labels = orders.map((order) => {
-	const customer = customers.find((c) => c.id === order.customerId);
-	return `${order.id}: ${customer?.name ?? "unknown"}`;
+  const customer = customers.find((c) => c.id === order.customerId);
+  return `${order.id}: ${customer?.name ?? "unknown"}`;
 });
 ```
 
@@ -43,11 +43,11 @@ The fix is to do the lookup work once, store the answer, and reuse it. A `Map` i
 ```ts
 const nameById = new Map<number, string>();
 for (const c of customers) {
-	nameById.set(c.id, c.name);
+  nameById.set(c.id, c.name);
 }
 
 const fastLabels = orders.map(
-	(o) => `${o.id}: ${nameById.get(o.customerId) ?? "unknown"}`,
+  (o) => `${o.id}: ${nameById.get(o.customerId) ?? "unknown"}`,
 );
 ```
 
@@ -71,10 +71,10 @@ Counting is the simplest case. Suppose you want to know how many orders each cus
 ```ts
 const countByCustomer = new Map<number, number>();
 for (const o of orders) {
-	countByCustomer.set(
-		o.customerId,
-		(countByCustomer.get(o.customerId) ?? 0) + 1,
-	);
+  countByCustomer.set(
+    o.customerId,
+    (countByCustomer.get(o.customerId) ?? 0) + 1,
+  );
 }
 // Map { 2 => 2, 1 => 1 }
 ```

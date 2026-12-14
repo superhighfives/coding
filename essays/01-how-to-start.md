@@ -47,10 +47,10 @@ That is a real algorithm. It works. In code it is short:
 
 ```ts
 function firstUniqueSlow(word: string): string | null {
-	for (const letter of word) {
-		if (word.indexOf(letter) === word.lastIndexOf(letter)) return letter;
-	}
-	return null;
+  for (const letter of word) {
+    if (word.indexOf(letter) === word.lastIndexOf(letter)) return letter;
+  }
+  return null;
 }
 ```
 
@@ -79,10 +79,10 @@ Before the real code, write the steps as comments. Use the words you used on pap
 
 ```ts
 function firstUnique(word: string): string | null {
-	// count each letter
-	// read the word again, in order
-	// return the first letter with a count of 1
-	// null if there is none
+  // count each letter
+  // read the word again, in order
+  // return the first letter with a count of 1
+  // null if there is none
 }
 ```
 
@@ -90,14 +90,14 @@ Now each comment is a small problem. Fill in each one under it:
 
 ```ts
 function firstUnique(word: string): string | null {
-	const counts = new Map<string, number>();
-	for (const letter of word) {
-		counts.set(letter, (counts.get(letter) ?? 0) + 1);
-	}
-	for (const letter of word) {
-		if (counts.get(letter) === 1) return letter;
-	}
-	return null;
+  const counts = new Map<string, number>();
+  for (const letter of word) {
+    counts.set(letter, (counts.get(letter) ?? 0) + 1);
+  }
+  for (const letter of word) {
+    if (counts.get(letter) === 1) return letter;
+  }
+  return null;
 }
 ```
 

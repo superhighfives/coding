@@ -33,14 +33,14 @@ Back to the seven-day average. The window always holds the same number of days. 
 
 ```ts
 function movingAverage(temps: number[], days: number): number[] {
-	const averages: number[] = [];
-	let sum = 0;
-	for (let i = 0; i < temps.length; i++) {
-		sum += temps[i]; // today enters
-		if (i >= days) sum -= temps[i - days]; // the oldest day leaves
-		if (i >= days - 1) averages.push(sum / days);
-	}
-	return averages;
+  const averages: number[] = [];
+  let sum = 0;
+  for (let i = 0; i < temps.length; i++) {
+    sum += temps[i]; // today enters
+    if (i >= days) sum -= temps[i - days]; // the oldest day leaves
+    if (i >= days - 1) averages.push(sum / days);
+  }
+  return averages;
 }
 ```
 
@@ -66,18 +66,18 @@ Say you have a playlist of song lengths in minutes. You want the longest run of 
 
 ```ts
 function longestUnder(minutes: number[], limit: number): number {
-	let left = 0;
-	let total = 0;
-	let best = 0;
-	for (let right = 0; right < minutes.length; right++) {
-		total += minutes[right];
-		while (total > limit) {
-			total -= minutes[left];
-			left++;
-		}
-		best = Math.max(best, right - left + 1);
-	}
-	return best;
+  let left = 0;
+  let total = 0;
+  let best = 0;
+  for (let right = 0; right < minutes.length; right++) {
+    total += minutes[right];
+    while (total > limit) {
+      total -= minutes[left];
+      left++;
+    }
+    best = Math.max(best, right - left + 1);
+  }
+  return best;
 }
 ```
 
@@ -106,21 +106,21 @@ Change the rule. You want the longest run of songs by at most two different arti
 
 ```ts
 function longestWithTwoArtists(artists: string[]): number {
-	const counts = new Map<string, number>();
-	let left = 0;
-	let best = 0;
-	for (let right = 0; right < artists.length; right++) {
-		counts.set(artists[right], (counts.get(artists[right]) ?? 0) + 1);
-		while (counts.size > 2) {
-			const leaving = artists[left];
-			const count = counts.get(leaving)! - 1;
-			if (count === 0) counts.delete(leaving);
-			else counts.set(leaving, count);
-			left++;
-		}
-		best = Math.max(best, right - left + 1);
-	}
-	return best;
+  const counts = new Map<string, number>();
+  let left = 0;
+  let best = 0;
+  for (let right = 0; right < artists.length; right++) {
+    counts.set(artists[right], (counts.get(artists[right]) ?? 0) + 1);
+    while (counts.size > 2) {
+      const leaving = artists[left];
+      const count = counts.get(leaving)! - 1;
+      if (count === 0) counts.delete(leaving);
+      else counts.set(leaving, count);
+      left++;
+    }
+    best = Math.max(best, right - left + 1);
+  }
+  return best;
 }
 ```
 

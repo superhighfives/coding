@@ -39,9 +39,9 @@ Between them are **tokens**, the smallest pieces that mean something. A token is
 
 ```ts
 type Token =
-	| { kind: "open"; pos: number }
-	| { kind: "close"; pos: number }
-	| { kind: "word"; text: string; pos: number };
+  | { kind: "open"; pos: number }
+  | { kind: "close"; pos: number }
+  | { kind: "word"; text: string; pos: number };
 ```
 
 After `token.kind === "word"`, TypeScript knows `token.text` exists.
@@ -52,24 +52,24 @@ A scanner walks the string with one index. It **peeks** at the character, decide
 
 ```ts
 function scan(src: string): Token[] {
-	const tokens: Token[] = [];
-	let i = 0;
-	while (i < src.length) {
-		const ch = src[i];
-		if (ch === " ") {
-			i++;
-		} else if (ch === "(" || ch === ")") {
-			tokens.push({ kind: ch === "(" ? "open" : "close", pos: i });
-			i++;
-		} else if (/[a-z0-9]/i.test(ch)) {
-			const start = i;
-			while (i < src.length && /[a-z0-9]/i.test(src[i])) i++;
-			tokens.push({ kind: "word", text: src.slice(start, i), pos: start });
-		} else {
-			throw new SyntaxError(`unexpected "${ch}" at column ${i + 1}`);
-		}
-	}
-	return tokens;
+  const tokens: Token[] = [];
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === " ") {
+      i++;
+    } else if (ch === "(" || ch === ")") {
+      tokens.push({ kind: ch === "(" ? "open" : "close", pos: i });
+      i++;
+    } else if (/[a-z0-9]/i.test(ch)) {
+      const start = i;
+      while (i < src.length && /[a-z0-9]/i.test(src[i])) i++;
+      tokens.push({ kind: "word", text: src.slice(start, i), pos: start });
+    } else {
+      throw new SyntaxError(`unexpected "${ch}" at column ${i + 1}`);
+    }
+  }
+  return tokens;
 }
 ```
 
@@ -102,38 +102,38 @@ This method is **recursive descent**. Write one function for each rule. Where a 
 type Item = string | Item[];
 
 function parse(src: string): Item[] {
-	const tokens = scan(src);
-	let at = 0;
+  const tokens = scan(src);
+  let at = 0;
 
-	function fail(expected: string): never {
-		const column = (tokens[at]?.pos ?? src.length) + 1;
-		throw new SyntaxError(`expected ${expected} at column ${column}`);
-	}
+  function fail(expected: string): never {
+    const column = (tokens[at]?.pos ?? src.length) + 1;
+    throw new SyntaxError(`expected ${expected} at column ${column}`);
+  }
 
-	// list = "(" item* ")"
-	function list(): Item[] {
-		if (tokens[at]?.kind !== "open") fail('"("');
-		at++;
-		const items: Item[] = [];
-		while (tokens[at] && tokens[at].kind !== "close") items.push(item());
-		if (tokens[at]?.kind !== "close") fail('")"');
-		at++;
-		return items;
-	}
+  // list = "(" item* ")"
+  function list(): Item[] {
+    if (tokens[at]?.kind !== "open") fail('"("');
+    at++;
+    const items: Item[] = [];
+    while (tokens[at] && tokens[at].kind !== "close") items.push(item());
+    if (tokens[at]?.kind !== "close") fail('")"');
+    at++;
+    return items;
+  }
 
-	// item = word | list
-	function item(): Item {
-		const token = tokens[at];
-		if (token?.kind === "word") {
-			at++;
-			return token.text;
-		}
-		return list();
-	}
+  // item = word | list
+  function item(): Item {
+    const token = tokens[at];
+    if (token?.kind === "word") {
+      at++;
+      return token.text;
+    }
+    return list();
+  }
 
-	const result = list();
-	if (at < tokens.length) fail("end of input");
-	return result;
+  const result = list();
+  if (at < tokens.length) fail("end of input");
+  return result;
 }
 
 parse("(a (b c) d)"); // ["a", ["b", "c"], "d"]
@@ -199,16 +199,16 @@ type Entry = { count: number; name: string };
 const LINE = /^(?:(\d+)\s+(?:x\s+)?)?([a-z][a-z ]*)$/i;
 
 function readList(text: string): Entry[] {
-	const entries: Entry[] = [];
-	const lines = text.split("\n");
-	for (let n = 0; n < lines.length; n++) {
-		const line = lines[n].trim();
-		if (line === "") continue;
-		const match = LINE.exec(line);
-		if (!match) throw new SyntaxError(`can't read line ${n + 1}: "${line}"`);
-		entries.push({ count: Number(match[1] ?? 1), name: match[2] });
-	}
-	return entries;
+  const entries: Entry[] = [];
+  const lines = text.split("\n");
+  for (let n = 0; n < lines.length; n++) {
+    const line = lines[n].trim();
+    if (line === "") continue;
+    const match = LINE.exec(line);
+    if (!match) throw new SyntaxError(`can't read line ${n + 1}: "${line}"`);
+    entries.push({ count: Number(match[1] ?? 1), name: match[2] });
+  }
+  return entries;
 }
 ```
 

@@ -21,8 +21,8 @@ Here is a warm-up. Add up the digits of a whole number, so `4096` gives `4 + 0 +
 
 ```ts
 function digitSum(n: number): number {
-	if (n < 10) return n;
-	return (n % 10) + digitSum(Math.floor(n / 10));
+  if (n < 10) return n;
+  return (n % 10) + digitSum(Math.floor(n / 10));
 }
 ```
 
@@ -64,11 +64,11 @@ Take a folder stored as a plain object. Each key is a name. A string value is a 
 type Folder = { [name: string]: Folder | string };
 
 function countFiles(folder: Folder): number {
-	let total = 0;
-	for (const entry of Object.values(folder)) {
-		total += typeof entry === "string" ? 1 : countFiles(entry);
-	}
-	return total;
+  let total = 0;
+  for (const entry of Object.values(folder)) {
+    total += typeof entry === "string" ? 1 : countFiles(entry);
+  }
+  return total;
 }
 ```
 
@@ -78,12 +78,12 @@ Here is a small project, and the order the calls finish in:
 
 ```ts
 const project: Folder = {
-	"README.md": "# Hello",
-	src: {
-		"main.ts": "start()",
-		lib: { "math.ts": "add()", "text.ts": "trim()" },
-	},
-	assets: {},
+  "README.md": "# Hello",
+  src: {
+    "main.ts": "start()",
+    lib: { "math.ts": "add()", "text.ts": "trim()" },
+  },
+  assets: {},
 };
 countFiles(project); // 4
 ```
@@ -119,12 +119,12 @@ The most useful design question in recursive code is this: what does each call g
 type MenuItem = { label: string; items: MenuItem[] };
 
 function renderMenu(items: MenuItem[], depth = 0): string[] {
-	const lines: string[] = [];
-	for (const item of items) {
-		lines.push(`${"  ".repeat(depth)}${item.label}`);
-		lines.push(...renderMenu(item.items, depth + 1));
-	}
-	return lines;
+  const lines: string[] = [];
+  for (const item of items) {
+    lines.push(`${"  ".repeat(depth)}${item.label}`);
+    lines.push(...renderMenu(item.items, depth + 1));
+  }
+  return lines;
 }
 ```
 
@@ -174,8 +174,8 @@ Count the ways to climb `n` stairs when each step is one stair or two:
 
 ```ts
 function ways(n: number): number {
-	if (n <= 1) return 1;
-	return ways(n - 1) + ways(n - 2);
+  if (n <= 1) return 1;
+  return ways(n - 1) + ways(n - 2);
 }
 ```
 
@@ -199,15 +199,15 @@ The fix is to keep the stack yourself, in an array:
 
 ```ts
 function countFilesWithStack(root: Folder): number {
-	const stack: Folder[] = [root];
-	let total = 0;
-	for (let folder = stack.pop(); folder !== undefined; folder = stack.pop()) {
-		for (const entry of Object.values(folder)) {
-			if (typeof entry === "string") total += 1;
-			else stack.push(entry);
-		}
-	}
-	return total;
+  const stack: Folder[] = [root];
+  let total = 0;
+  for (let folder = stack.pop(); folder !== undefined; folder = stack.pop()) {
+    for (const entry of Object.values(folder)) {
+      if (typeof entry === "string") total += 1;
+      else stack.push(entry);
+    }
+  }
+  return total;
 }
 ```
 

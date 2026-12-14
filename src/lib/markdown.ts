@@ -1,5 +1,5 @@
 import { Marked } from "marked";
-import { highlight, type TokenWriter } from "./highlight";
+import { highlight, type TokenWriter, untab } from "./highlight";
 import { escapeHtml } from "./html";
 
 /**
@@ -63,7 +63,8 @@ const marked = new Marked({
 	renderer: {
 		code({ text, lang }) {
 			const name = lang?.match(/^\S*/)?.[0] ?? "";
-			const html = highlight(text, name, inlineStyles) ?? escapeHtml(text);
+			const html =
+				highlight(text, name, inlineStyles) ?? escapeHtml(untab(text));
 			return `<pre class="md-pre" style="background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:${MONO};font-size:13px;line-height:1.5;color:#18181b;margin:12px 0"><code>${html}</code></pre>`;
 		},
 		// marked gives the raw text: `<select>` would be a real select box.

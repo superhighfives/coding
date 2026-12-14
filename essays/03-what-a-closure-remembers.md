@@ -12,8 +12,8 @@ Suppose a page must count how many times a button is clicked. The simplest code 
 let clicks = 0;
 
 function countClick() {
-	clicks += 1;
-	return clicks;
+  clicks += 1;
+  return clicks;
 }
 
 countClick(); // 1
@@ -24,11 +24,11 @@ This works, but `clicks` is open to all code. Any other file can set it to `-100
 
 ```ts
 function makeCounter() {
-	let count = 0;
-	return () => {
-		count += 1;
-		return count;
-	};
+  let count = 0;
+  return () => {
+    count += 1;
+    return count;
+  };
 }
 
 const countClick = makeCounter();
@@ -93,7 +93,7 @@ The most common closure bug uses a loop and `var`. Read this first, and predict 
 
 ```ts
 for (var i = 0; i < 3; i++) {
-	setTimeout(() => console.log(i), 0);
+  setTimeout(() => console.log(i), 0);
 }
 ```
 
@@ -103,7 +103,7 @@ Change `var` to `let`:
 
 ```ts
 for (let i = 0; i < 3; i++) {
-	setTimeout(() => console.log(i), 0);
+  setTimeout(() => console.log(i), 0);
 }
 // logs 0, 1, 2
 ```

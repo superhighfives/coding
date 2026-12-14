@@ -31,9 +31,9 @@ A loop inside a loop, over the same items, takes `n × n` steps. That is O(n²),
 
 ```ts
 for (let i = 0; i < items.length; i++) {
-	for (let j = i + 1; j < items.length; j++) {
-		check(items[i], items[j]); // about n²/2 steps in total
-	}
+  for (let j = i + 1; j < items.length; j++) {
+    check(items[i], items[j]); // about n²/2 steps in total
+  }
 }
 ```
 
@@ -107,7 +107,7 @@ Spread is a quiet case. This code copies the whole array on every loop:
 ```ts
 let out: number[] = [];
 for (const x of items) {
-	out = [...out, x]; // copies every item so far
+  out = [...out, x]; // copies every item so far
 }
 ```
 
@@ -117,7 +117,7 @@ For four items, the copies are 0, 1, 2, and 3, which is 6 copies in total. For 1
 
 ```ts
 for (let i = 0; i < items.length; i++) {
-	if (items[i] < 0) items.splice(i, 1); // skips the item that moves into slot i
+  if (items[i] < 0) items.splice(i, 1); // skips the item that moves into slot i
 }
 ```
 

@@ -25,12 +25,12 @@ This essay uses "before" edges. Here are the rules as pairs:
 
 ```ts
 const before: [string, string][] = [
-	["socks", "shoes"],
-	["pants", "shoes"],
-	["pants", "belt"],
-	["shirt", "belt"],
-	["shirt", "jacket"],
-	["belt", "jacket"],
+  ["socks", "shoes"],
+  ["pants", "shoes"],
+  ["pants", "belt"],
+  ["shirt", "belt"],
+  ["shirt", "jacket"],
+  ["belt", "jacket"],
 ];
 const items = ["socks", "pants", "shirt", "shoes", "belt", "jacket", "watch"];
 ```
@@ -48,7 +48,7 @@ To make "waits on nothing" fast, count. For each task, store how many tasks it s
 ```ts
 const waitingOn = new Map(items.map((item) => [item, 0]));
 for (const [, later] of before) {
-	waitingOn.set(later, (waitingOn.get(later) ?? 0) + 1);
+  waitingOn.set(later, (waitingOn.get(later) ?? 0) + 1);
 }
 // socks 0, pants 0, shirt 0, shoes 2, belt 2, jacket 2, watch 0
 ```

@@ -33,6 +33,7 @@ A paragraph or two that sets the scene.
 - **Links:** write site links as paths: `[a Map](/read/map-and-set)`, `[Group by](/q/GRP)`, `[the essay on time](/essays/time-is-an-input)`. The email adds the site's address.
 - **Length:** 1,200 to 2,000 words. Keep paragraphs short, since it's read on a phone.
 - Use `##` subheadings, short ` ```ts ` examples, and small tables to trace code by hand.
+- Indent code with 2 spaces, never tabs.
 - **Never give an answer away.** Before you write, read every level of each Practice question: the prompt, the hints and the model answer. Then:
   - Use examples that aren't in `questions/questions.md`. Check by searching for the task, not only the title.
   - Show no code that is a question's model answer, or one with the names changed. If the topic's standard algorithm is the answer (a topological sort, a concurrency pool, a heap class), teach it in prose with a hand trace instead.

@@ -35,7 +35,7 @@ For half-open intervals, the test is one line:
 
 ```ts
 function overlaps(a: Show, b: Show): boolean {
-	return a.start < b.end && b.start < a.end;
+  return a.start < b.end && b.start < a.end;
 }
 ```
 
@@ -51,14 +51,14 @@ Back to the recorder. Sort the shows by start, walk them in order, and carry one
 
 ```ts
 function clashingShows(shows: readonly Show[]): string[] {
-	const sorted = shows.toSorted((a, b) => a.start - b.start);
-	const clashing: string[] = [];
-	let latestEnd = Number.NEGATIVE_INFINITY;
-	for (const show of sorted) {
-		if (show.start < latestEnd) clashing.push(show.title);
-		latestEnd = Math.max(latestEnd, show.end);
-	}
-	return clashing;
+  const sorted = shows.toSorted((a, b) => a.start - b.start);
+  const clashing: string[] = [];
+  let latestEnd = Number.NEGATIVE_INFINITY;
+  for (const show of sorted) {
+    if (show.start < latestEnd) clashing.push(show.title);
+    latestEnd = Math.max(latestEnd, show.end);
+  }
+  return clashing;
 }
 ```
 
@@ -91,21 +91,21 @@ type Visit = { badgeIn: number; badgeOut: number };
 type BadgeEvent = { time: number; change: 1 | -1 };
 
 function firstTimeAtLimit(
-	visits: readonly Visit[],
-	limit: number,
+  visits: readonly Visit[],
+  limit: number,
 ): number | null {
-	const events: BadgeEvent[] = visits.flatMap((v): BadgeEvent[] => [
-		{ time: v.badgeIn, change: 1 },
-		{ time: v.badgeOut, change: -1 },
-	]);
-	// At the same minute, badge-ins go first: both people are inside then.
-	events.sort((a, b) => a.time - b.time || b.change - a.change);
-	let inside = 0;
-	for (const { time, change } of events) {
-		inside += change;
-		if (inside >= limit) return time;
-	}
-	return null;
+  const events: BadgeEvent[] = visits.flatMap((v): BadgeEvent[] => [
+    { time: v.badgeIn, change: 1 },
+    { time: v.badgeOut, change: -1 },
+  ]);
+  // At the same minute, badge-ins go first: both people are inside then.
+  events.sort((a, b) => a.time - b.time || b.change - a.change);
+  let inside = 0;
+  for (const { time, change } of events) {
+    inside += change;
+    if (inside >= limit) return time;
+  }
+  return null;
 }
 ```
 

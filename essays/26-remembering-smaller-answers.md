@@ -26,8 +26,8 @@ Now look at the last of those houses, house `i - 1`. There are only two cases. Y
 
 ```ts
 function best(values: number[], i: number): number {
-	if (i <= 0) return 0;
-	return Math.max(best(values, i - 1), best(values, i - 2) + values[i - 1]);
+  if (i <= 0) return 0;
+  return Math.max(best(values, i - 1), best(values, i - 2) + values[i - 1]);
 }
 
 best(street, street.length); // 12
@@ -51,19 +51,19 @@ The smallest fix keeps the recursion and adds a memo. Before you work out an ans
 
 ```ts
 function bestMemo(
-	values: number[],
-	i: number,
-	memo = new Map<number, number>(),
+  values: number[],
+  i: number,
+  memo = new Map<number, number>(),
 ): number {
-	if (i <= 0) return 0;
-	const known = memo.get(i);
-	if (known !== undefined) return known;
-	const answer = Math.max(
-		bestMemo(values, i - 1, memo),
-		bestMemo(values, i - 2, memo) + values[i - 1],
-	);
-	memo.set(i, answer);
-	return answer;
+  if (i <= 0) return 0;
+  const known = memo.get(i);
+  if (known !== undefined) return known;
+  const answer = Math.max(
+    bestMemo(values, i - 1, memo),
+    bestMemo(values, i - 2, memo) + values[i - 1],
+  );
+  memo.set(i, answer);
+  return answer;
 }
 ```
 
@@ -85,11 +85,11 @@ The memo version still recurses, so a deep input can still run out of stack. The
 
 ```ts
 function bestTable(values: number[]): number[] {
-	const best = [0, values[0]];
-	for (let i = 2; i <= values.length; i++) {
-		best[i] = Math.max(best[i - 1], best[i - 2] + values[i - 1]);
-	}
-	return best;
+  const best = [0, values[0]];
+  for (let i = 2; i <= values.length; i++) {
+    best[i] = Math.max(best[i - 1], best[i - 2] + values[i - 1]);
+  }
+  return best;
 }
 ```
 
@@ -112,17 +112,17 @@ The table says 12, but not which houses. You don't need a second search. The tab
 
 ```ts
 function chosenHouses(values: number[], best: number[]): number[] {
-	const chosen: number[] = [];
-	let i = values.length;
-	while (i > 0) {
-		if (best[i] === best[i - 1]) {
-			i -= 1;
-		} else {
-			chosen.push(i - 1);
-			i -= 2;
-		}
-	}
-	return chosen.reverse();
+  const chosen: number[] = [];
+  let i = values.length;
+  while (i > 0) {
+    if (best[i] === best[i - 1]) {
+      i -= 1;
+    } else {
+      chosen.push(i - 1);
+      i -= 2;
+    }
+  }
+  return chosen.reverse();
 }
 
 chosenHouses(street, bestTable(street)); // [0, 2, 4]
@@ -136,9 +136,9 @@ When the smaller question needs two numbers, the table has two dimensions. Take 
 
 ```ts
 const grid = [
-	[1, 1, 8],
-	[2, 9, 9],
-	[1, 1, 1],
+  [1, 1, 8],
+  [2, 9, 9],
+  [1, 1, 1],
 ];
 ```
 
@@ -150,17 +150,17 @@ You reach a cell from above or from the left. So `cost[r][c]` is the cell's own 
 
 ```ts
 function cheapestTable(grid: number[][]): number[][] {
-	const cost: number[][] = [];
-	for (let r = 0; r < grid.length; r++) {
-		cost[r] = [];
-		for (let c = 0; c < grid[r].length; c++) {
-			const fromAbove = r > 0 ? cost[r - 1][c] : Infinity;
-			const fromLeft = c > 0 ? cost[r][c - 1] : Infinity;
-			const before = r === 0 && c === 0 ? 0 : Math.min(fromAbove, fromLeft);
-			cost[r][c] = before + grid[r][c];
-		}
-	}
-	return cost;
+  const cost: number[][] = [];
+  for (let r = 0; r < grid.length; r++) {
+    cost[r] = [];
+    for (let c = 0; c < grid[r].length; c++) {
+      const fromAbove = r > 0 ? cost[r - 1][c] : Infinity;
+      const fromLeft = c > 0 ? cost[r][c - 1] : Infinity;
+      const before = r === 0 && c === 0 ? 0 : Math.min(fromAbove, fromLeft);
+      cost[r][c] = before + grid[r][c];
+    }
+  }
+  return cost;
 }
 ```
 
@@ -182,18 +182,18 @@ Each row needs only the row above and the cells to its left. So you can throw ol
 
 ```ts
 function cheapestCost(grid: number[][]): number {
-	let row: number[] = [];
-	for (let r = 0; r < grid.length; r++) {
-		const next: number[] = [];
-		for (let c = 0; c < grid[r].length; c++) {
-			const fromAbove = r > 0 ? row[c] : Infinity;
-			const fromLeft = c > 0 ? next[c - 1] : Infinity;
-			const before = r === 0 && c === 0 ? 0 : Math.min(fromAbove, fromLeft);
-			next[c] = before + grid[r][c];
-		}
-		row = next;
-	}
-	return row[row.length - 1];
+  let row: number[] = [];
+  for (let r = 0; r < grid.length; r++) {
+    const next: number[] = [];
+    for (let c = 0; c < grid[r].length; c++) {
+      const fromAbove = r > 0 ? row[c] : Infinity;
+      const fromLeft = c > 0 ? next[c - 1] : Infinity;
+      const before = r === 0 && c === 0 ? 0 : Math.min(fromAbove, fromLeft);
+      next[c] = before + grid[r][c];
+    }
+    row = next;
+  }
+  return row[row.length - 1];
 }
 ```
 

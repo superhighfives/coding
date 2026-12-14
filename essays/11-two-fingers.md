@@ -18,12 +18,12 @@ The first idea checks every pair:
 
 ```ts
 function hasGapSlow(nums: number[], k: number): boolean {
-	for (let i = 0; i < nums.length; i++) {
-		for (let j = i + 1; j < nums.length; j++) {
-			if (nums[j] - nums[i] === k) return true;
-		}
-	}
-	return false;
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      if (nums[j] - nums[i] === k) return true;
+    }
+  }
+  return false;
 }
 ```
 
@@ -37,15 +37,15 @@ Put `i` on the first number and `j` on the second. Look at the gap between them:
 
 ```ts
 function hasGap(nums: number[], k: number): boolean {
-	let i = 0;
-	let j = 1;
-	while (j < nums.length) {
-		const gap = nums[j] - nums[i];
-		if (gap === k) return true;
-		if (gap < k) j++;
-		else i++;
-	}
-	return false;
+  let i = 0;
+  let j = 1;
+  while (j < nums.length) {
+    const gap = nums[j] - nums[i];
+    if (gap === k) return true;
+    if (gap < k) j++;
+    else i++;
+  }
+  return false;
 }
 ```
 
@@ -80,13 +80,13 @@ The second shape starts one finger at each end, and they walk toward each other.
 
 ```ts
 function reverseInPlace<T>(items: T[]): void {
-	let left = 0;
-	let right = items.length - 1;
-	while (left < right) {
-		[items[left], items[right]] = [items[right], items[left]];
-		left++;
-		right--;
-	}
+  let left = 0;
+  let right = items.length - 1;
+  while (left < right) {
+    [items[left], items[right]] = [items[right], items[left]];
+    left++;
+    right--;
+  }
 }
 ```
 
@@ -96,23 +96,23 @@ So fill the output from the back:
 
 ```ts
 function sortedSquares(nums: number[]): number[] {
-	const out = new Array<number>(nums.length);
-	let left = 0;
-	let right = nums.length - 1;
-	let write = nums.length - 1;
-	while (left <= right) {
-		const l = nums[left] * nums[left];
-		const r = nums[right] * nums[right];
-		if (l > r) {
-			out[write] = l;
-			left++;
-		} else {
-			out[write] = r;
-			right--;
-		}
-		write--;
-	}
-	return out;
+  const out = new Array<number>(nums.length);
+  let left = 0;
+  let right = nums.length - 1;
+  let write = nums.length - 1;
+  while (left <= right) {
+    const l = nums[left] * nums[left];
+    const r = nums[right] * nums[right];
+    if (l > r) {
+      out[write] = l;
+      left++;
+    } else {
+      out[write] = r;
+      right--;
+    }
+    write--;
+  }
+  return out;
 }
 ```
 
@@ -146,14 +146,14 @@ Say a negative sensor reading means an error. Drop the errors and keep the order
 
 ```ts
 function dropNegatives(readings: number[]): void {
-	let write = 0;
-	for (let read = 0; read < readings.length; read++) {
-		if (readings[read] >= 0) {
-			readings[write] = readings[read];
-			write++;
-		}
-	}
-	readings.length = write;
+  let write = 0;
+  for (let read = 0; read < readings.length; read++) {
+    if (readings[read] >= 0) {
+      readings[write] = readings[read];
+      write++;
+    }
+  }
+  readings.length = write;
 }
 ```
 

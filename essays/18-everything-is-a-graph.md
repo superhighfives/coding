@@ -32,13 +32,13 @@ Graph data usually arrives as a list of pairs. Here are the doors in the house, 
 
 ```ts
 const doors: [string, string][] = [
-	["hall", "kitchen"],
-	["hall", "library"],
-	["kitchen", "cellar"],
-	["library", "cellar"],
-	["library", "study"],
-	["study", "hall"],
-	["cellar", "vault"],
+  ["hall", "kitchen"],
+  ["hall", "library"],
+  ["kitchen", "cellar"],
+  ["library", "cellar"],
+  ["library", "study"],
+  ["study", "hall"],
+  ["cellar", "vault"],
 ];
 ```
 
@@ -46,13 +46,13 @@ To find the doors out of the library in a list of pairs, you scan every pair. Th
 
 ```ts
 function buildGraph(pairs: [string, string][]): Map<string, string[]> {
-	const graph = new Map<string, string[]>();
-	for (const [from, to] of pairs) {
-		const list = graph.get(from);
-		if (list) list.push(to);
-		else graph.set(from, [to]);
-	}
-	return graph;
+  const graph = new Map<string, string[]>();
+  for (const [from, to] of pairs) {
+    const list = graph.get(from);
+    if (list) list.push(to);
+    else graph.set(from, [to]);
+  }
+  return graph;
 }
 
 const rooms = buildGraph(doors);
@@ -72,18 +72,18 @@ Every search over a graph keeps two things:
 
 ```ts
 function explore(graph: Map<string, string[]>, start: string): string[] {
-	const frontier = [start];
-	const visited = new Set([start]);
-	const order: string[] = [];
-	for (const node of frontier) {
-		order.push(node);
-		for (const next of graph.get(node) ?? []) {
-			if (visited.has(next)) continue;
-			visited.add(next);
-			frontier.push(next);
-		}
-	}
-	return order;
+  const frontier = [start];
+  const visited = new Set([start]);
+  const order: string[] = [];
+  for (const node of frontier) {
+    order.push(node);
+    for (const next of graph.get(node) ?? []) {
+      if (visited.has(next)) continue;
+      visited.add(next);
+      frontier.push(next);
+    }
+  }
+  return order;
 }
 ```
 
@@ -108,7 +108,7 @@ Take from the other end, and the frontier becomes a **stack**:
 
 ```ts
 for (let node = frontier.pop(); node !== undefined; node = frontier.pop()) {
-	// same body as before
+  // same body as before
 }
 ```
 
@@ -145,15 +145,15 @@ A word ladder changes one word into another, one letter at a time, and every ste
 
 ```ts
 const words = [
-	"cold",
-	"bold",
-	"cord",
-	"card",
-	"core",
-	"word",
-	"care",
-	"ward",
-	"warm",
+  "cold",
+  "bold",
+  "cord",
+  "card",
+  "core",
+  "word",
+  "care",
+  "ward",
+  "warm",
 ];
 ```
 
@@ -161,27 +161,27 @@ No one hands you a list of pairs here. The edges are a rule: two words connect w
 
 ```ts
 function oneApart(a: string, b: string): boolean {
-	let diff = 0;
-	for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
-	return diff === 1;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+  return diff === 1;
 }
 
 function ladder(from: string, to: string): string[] | null {
-	const parent = new Map<string, string | null>([[from, null]]);
-	const frontier = [from];
-	for (const word of frontier) {
-		if (word === to) break;
-		for (const next of words) {
-			if (parent.has(next) || !oneApart(word, next)) continue;
-			parent.set(next, word);
-			frontier.push(next);
-		}
-	}
-	if (!parent.has(to)) return null;
-	const path: string[] = [];
-	for (let w: string | null = to; w !== null; w = parent.get(w) ?? null)
-		path.push(w);
-	return path.reverse();
+  const parent = new Map<string, string | null>([[from, null]]);
+  const frontier = [from];
+  for (const word of frontier) {
+    if (word === to) break;
+    for (const next of words) {
+      if (parent.has(next) || !oneApart(word, next)) continue;
+      parent.set(next, word);
+      frontier.push(next);
+    }
+  }
+  if (!parent.has(to)) return null;
+  const path: string[] = [];
+  for (let w: string | null = to; w !== null; w = parent.get(w) ?? null)
+    path.push(w);
+  return path.reverse();
 }
 ```
 

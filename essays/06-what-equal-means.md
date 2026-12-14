@@ -12,8 +12,8 @@ Say you draw shapes on a grid. A user clicks the same square twice, and you stor
 type Point = { x: number; y: number };
 
 const clicks: Point[] = [
-	{ x: 1, y: 2 },
-	{ x: 1, y: 2 },
+  { x: 1, y: 2 },
+  { x: 1, y: 2 },
 ];
 new Set(clicks).size; // 2
 ```
@@ -79,7 +79,7 @@ const keyOf = (p: Point) => `${p.x},${p.y}`;
 
 const byKey = new Map<string, Point>();
 for (const p of clicks) {
-	byKey.set(keyOf(p), p);
+  byKey.set(keyOf(p), p);
 }
 [...byKey.values()]; // one point: { x: 1, y: 2 }
 ```
@@ -130,8 +130,8 @@ If objects are shared by reference, how do you change one without surprising the
 
 ```ts
 const defaults = {
-	theme: "light",
-	editor: { fontSize: 14, wrap: true },
+  theme: "light",
+  editor: { fontSize: 14, wrap: true },
 };
 
 const mine = { ...defaults };
@@ -153,8 +153,8 @@ The fix is to copy each level that you change:
 
 ```ts
 const fixed = {
-	...defaults,
-	editor: { ...defaults.editor, fontSize: 18 },
+  ...defaults,
+  editor: { ...defaults.editor, fontSize: 18 },
 };
 fixed.editor === defaults.editor; // false: a new editor object
 defaults.editor.fontSize; // 14
@@ -180,9 +180,9 @@ Here is the bug that rule prevents:
 
 ```tsx
 function toggle(id: number) {
-	const todo = todos.find((t) => t.id === id);
-	if (todo) todo.done = !todo.done;
-	setTodos(todos); // same array: React may skip the render
+  const todo = todos.find((t) => t.id === id);
+  if (todo) todo.done = !todo.done;
+  setTodos(todos); // same array: React may skip the render
 }
 ```
 
@@ -192,9 +192,9 @@ The fix makes a new array, and a new object for the one todo that changed:
 
 ```tsx
 function toggle(id: number) {
-	setTodos((prev) =>
-		prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
-	);
+  setTodos((prev) =>
+    prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+  );
 }
 ```
 

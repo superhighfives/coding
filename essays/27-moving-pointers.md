@@ -55,9 +55,9 @@ To play a song next, make a new node and link it in after the current one:
 
 ```ts
 function insertAfter(node: Song, value: string): void {
-	const fresh: Song = { value, next: null };
-	fresh.next = node.next; // hold on to the rest
-	node.next = fresh; // then link the new node in
+  const fresh: Song = { value, next: null };
+  fresh.next = node.next; // hold on to the rest
+  node.next = fresh; // then link the new node in
 }
 ```
 
@@ -97,13 +97,13 @@ A dummy head removes it. Put a fake node in front of the real head, and every re
 
 ```ts
 function removeAll(head: Song | null, value: string): Song | null {
-	const dummy: Song = { value: "", next: head };
-	let node = dummy;
-	while (node.next !== null) {
-		if (node.next.value === value) node.next = node.next.next;
-		else node = node.next;
-	}
-	return dummy.next;
+  const dummy: Song = { value: "", next: head };
+  let node = dummy;
+  while (node.next !== null) {
+    if (node.next.value === value) node.next = node.next.next;
+    else node = node.next;
+  }
+  return dummy.next;
 }
 ```
 
@@ -115,23 +115,23 @@ Now say the user closes a browser tab, and you hold the tab's node. In a singly 
 
 ```ts
 class Tab {
-	prev: Tab = this;
-	next: Tab = this;
-	constructor(public id: string) {}
+  prev: Tab = this;
+  next: Tab = this;
+  constructor(public id: string) {}
 }
 
 function insertAfter(node: Tab, fresh: Tab): void {
-	fresh.prev = node;
-	fresh.next = node.next;
-	node.next.prev = fresh;
-	node.next = fresh;
+  fresh.prev = node;
+  fresh.next = node.next;
+  node.next.prev = fresh;
+  node.next = fresh;
 }
 
 function unlink(node: Tab): void {
-	node.prev.next = node.next;
-	node.next.prev = node.prev;
-	node.prev = node;
-	node.next = node;
+  node.prev.next = node.next;
+  node.next.prev = node.prev;
+  node.prev = node;
+  node.next = node;
 }
 ```
 
@@ -150,16 +150,16 @@ const ends = new Tab("");
 const byId = new Map<string, Tab>();
 
 function open(id: string): void {
-	const tab = new Tab(id);
-	insertAfter(ends.prev, tab);
-	byId.set(id, tab);
+  const tab = new Tab(id);
+  insertAfter(ends.prev, tab);
+  byId.set(id, tab);
 }
 
 function close(id: string): void {
-	const tab = byId.get(id);
-	if (tab === undefined) return;
-	unlink(tab);
-	byId.delete(id);
+  const tab = byId.get(id);
+  if (tab === undefined) return;
+  unlink(tab);
+  byId.delete(id);
 }
 ```
 

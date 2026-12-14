@@ -17,7 +17,7 @@ Here is the obvious loop. `fetchWeather` returns a promise, and `await` pauses u
 ```ts
 const results: string[] = [];
 for (const city of cities) {
-	results.push(await fetchWeather(city));
+  results.push(await fetchWeather(city));
 }
 ```
 
@@ -78,12 +78,12 @@ That is right when the parts are useless without each other, such as a checkout 
 
 ```ts
 const settled = await Promise.allSettled(
-	cities.map((city) => fetchWeather(city)),
+  cities.map((city) => fetchWeather(city)),
 );
 
 for (const [i, result] of settled.entries()) {
-	if (result.status === "fulfilled") console.log(result.value);
-	else console.log(`${cities[i]} failed: ${result.reason.message}`);
+  if (result.status === "fulfilled") console.log(result.value);
+  else console.log(`${cities[i]} failed: ${result.reason.message}`);
 }
 // Oslo: sunny
 // Lima failed: no data for Lima
@@ -143,11 +143,11 @@ An `AbortController` lets you cancel. It has a `signal`, which you pass to each 
 const controller = new AbortController();
 
 const avatars = Promise.all(
-	userIds.map((id) =>
-		fetch(`/api/avatars/${encodeURIComponent(id)}`, {
-			signal: controller.signal,
-		}),
-	),
+  userIds.map((id) =>
+    fetch(`/api/avatars/${encodeURIComponent(id)}`, {
+      signal: controller.signal,
+    }),
+  ),
 );
 
 // The user leaves the page:

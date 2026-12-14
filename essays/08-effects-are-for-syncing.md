@@ -26,13 +26,13 @@ Here is a tip line. The tip follows from the bill and the percentage. A common f
 
 ```tsx
 function Tip({ bill, percent }: { bill: number; percent: number }) {
-	const [tip, setTip] = useState(0);
+  const [tip, setTip] = useState(0);
 
-	useEffect(() => {
-		setTip((bill * percent) / 100);
-	}, [bill, percent]);
+  useEffect(() => {
+    setTip((bill * percent) / 100);
+  }, [bill, percent]);
 
-	return <p>Tip: ${tip}</p>;
+  return <p>Tip: ${tip}</p>;
 }
 ```
 
@@ -61,7 +61,7 @@ Now a "Follow" button. Clicking it should tell the server. This version puts the
 ```tsx
 // Avoid
 useEffect(() => {
-	if (following) void followUser(userId);
+  if (following) void followUser(userId);
 }, [following, userId]);
 ```
 
@@ -71,8 +71,8 @@ The handler already knows what happened:
 
 ```tsx
 function handleFollow() {
-	setFollowing(true);
-	void followUser(userId);
+  setFollowing(true);
+  void followUser(userId);
 }
 ```
 
@@ -84,13 +84,13 @@ Here is an effect with a real job. A chat room must stay connected to a server w
 
 ```tsx
 function ChatRoom({ roomId }: { roomId: string }) {
-	useEffect(() => {
-		const connection = createConnection(roomId);
-		connection.connect();
-		return () => connection.disconnect();
-	}, [roomId]);
+  useEffect(() => {
+    const connection = createConnection(roomId);
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId]);
 
-	return <h2>Welcome to {roomId}</h2>;
+  return <h2>Welcome to {roomId}</h2>;
 }
 ```
 
@@ -125,9 +125,9 @@ A common case is an object made during render:
 const options = { roomId, serverUrl };
 
 useEffect(() => {
-	const connection = createConnection(options);
-	connection.connect();
-	return () => connection.disconnect();
+  const connection = createConnection(options);
+  connection.connect();
+  return () => connection.disconnect();
 }, [options]);
 ```
 
@@ -141,8 +141,8 @@ Leaving out a dependency makes the effect read old values. Here is a stopwatch t
 const [seconds, setSeconds] = useState(0);
 
 useEffect(() => {
-	const id = setInterval(() => setSeconds(seconds + 1), 1000);
-	return () => clearInterval(id);
+  const id = setInterval(() => setSeconds(seconds + 1), 1000);
+  return () => clearInterval(id);
 }, []);
 ```
 
@@ -170,19 +170,19 @@ A fetch is a sync with the network, so an effect is a fair place for it. But a n
 
 ```tsx
 function Profile({ userId }: { userId: string }) {
-	const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(null);
 
-	useEffect(() => {
-		let ignore = false;
-		fetchUser(userId).then((result) => {
-			if (!ignore) setUser(result);
-		});
-		return () => {
-			ignore = true;
-		};
-	}, [userId]);
+  useEffect(() => {
+    let ignore = false;
+    fetchUser(userId).then((result) => {
+      if (!ignore) setUser(result);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [userId]);
 
-	return user ? <h2>{user.name}</h2> : <p>Loading…</p>;
+  return user ? <h2>{user.name}</h2> : <p>Loading…</p>;
 }
 ```
 
@@ -203,19 +203,19 @@ Once an effect works, give it a name. A custom hook is a function whose name sta
 
 ```tsx
 function useOnlineStatus(): boolean {
-	const [online, setOnline] = useState(() => navigator.onLine);
+  const [online, setOnline] = useState(() => navigator.onLine);
 
-	useEffect(() => {
-		const update = () => setOnline(navigator.onLine);
-		window.addEventListener("online", update);
-		window.addEventListener("offline", update);
-		return () => {
-			window.removeEventListener("online", update);
-			window.removeEventListener("offline", update);
-		};
-	}, []);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+    };
+  }, []);
 
-	return online;
+  return online;
 }
 ```
 

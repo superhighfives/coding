@@ -79,8 +79,8 @@ A recursive function calls itself. Here is a small one:
 
 ```ts
 function factorial(n: number): number {
-	if (n <= 1) return 1;
-	return n * factorial(n - 1);
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
 }
 ```
 
@@ -100,13 +100,13 @@ You can often move that stack into an array. Here is a function that adds every 
 type Nested = (number | Nested)[];
 
 function sumNested(list: Nested): number {
-	const stack: (number | Nested)[] = [list];
-	let total = 0;
-	for (let item = stack.pop(); item !== undefined; item = stack.pop()) {
-		if (typeof item === "number") total += item;
-		else for (const child of item) stack.push(child);
-	}
-	return total;
+  const stack: (number | Nested)[] = [list];
+  let total = 0;
+  for (let item = stack.pop(); item !== undefined; item = stack.pop()) {
+    if (typeof item === "number") total += item;
+    else for (const child of item) stack.push(child);
+  }
+  return total;
 }
 ```
 

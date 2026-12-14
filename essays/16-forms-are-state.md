@@ -36,7 +36,7 @@ const EMPTY: EventValues = { title: "", start: "", end: "" };
 const [values, setValues] = useState(EMPTY);
 
 function update(field: Field, value: string) {
-	setValues((v) => ({ ...v, [field]: value }));
+  setValues((v) => ({ ...v, [field]: value }));
 }
 ```
 
@@ -52,12 +52,12 @@ Write the rules as a plain function outside the component. It takes the values a
 type Errors = Partial<Record<Field, string>>;
 
 function validate(v: EventValues): Errors {
-	const errors: Errors = {};
-	if (!v.title.trim()) errors.title = "Give the event a title.";
-	if (!v.start) errors.start = "Choose a start date.";
-	if (!v.end) errors.end = "Choose an end date.";
-	else if (v.end < v.start) errors.end = "End on or after the start date.";
-	return errors;
+  const errors: Errors = {};
+  if (!v.title.trim()) errors.title = "Give the event a title.";
+  if (!v.start) errors.start = "Choose a start date.";
+  if (!v.end) errors.end = "Choose an end date.";
+  else if (v.end < v.start) errors.end = "End on or after the start date.";
+  return errors;
 }
 ```
 
@@ -69,8 +69,8 @@ The function has no React in it, so you can test it with plain values. The commo
 const [errors, setErrors] = useState<Errors>({});
 
 function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-	event.preventDefault();
-	setErrors(validate(values));
+  event.preventDefault();
+  setErrors(validate(values));
 }
 ```
 
@@ -106,7 +106,7 @@ const [submitted, setSubmitted] = useState(false);
 
 const errors = validate(values);
 const shown = (field: Field) =>
-	touched[field] || submitted ? errors[field] : undefined;
+  touched[field] || submitted ? errors[field] : undefined;
 ```
 
 A field is touched when it loses focus: `onBlur={() => setTouched((t) => ({ ...t, title: true }))}`. A submit sets `submitted` to true, so an error shows on a field the user skipped.
@@ -128,23 +128,23 @@ Sending the form is something the user did, so it goes in the submit handler, no
 
 ```tsx
 async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-	event.preventDefault();
-	if (pending) return;
-	setSubmitted(true);
-	if (Object.keys(errors).length > 0) return;
+  event.preventDefault();
+  if (pending) return;
+  setSubmitted(true);
+  if (Object.keys(errors).length > 0) return;
 
-	setPending(true);
-	setFailed(false);
-	try {
-		await onCreate({ ...values, title: values.title.trim() });
-		setValues(EMPTY);
-		setTouched({});
-		setSubmitted(false);
-	} catch {
-		setFailed(true);
-	} finally {
-		setPending(false);
-	}
+  setPending(true);
+  setFailed(false);
+  try {
+    await onCreate({ ...values, title: values.title.trim() });
+    setValues(EMPTY);
+    setTouched({});
+    setSubmitted(false);
+  } catch {
+    setFailed(true);
+  } finally {
+    setPending(false);
+  }
 }
 ```
 
@@ -163,21 +163,21 @@ The browser already knows a lot about forms. Use its elements and you get keyboa
 
 ```tsx
 <form onSubmit={handleSubmit} noValidate>
-	<label htmlFor={`${id}-title`}>Title</label>
-	<input
-		id={`${id}-title`}
-		required
-		value={values.title}
-		onChange={(e) => update("title", e.target.value)}
-		onBlur={() => setTouched((t) => ({ ...t, title: true }))}
-		aria-invalid={titleError ? true : undefined}
-		aria-describedby={titleError ? `${id}-title-error` : undefined}
-	/>
-	{titleError && <p id={`${id}-title-error`}>{titleError}</p>}
-	{/* …the two date fields follow the same shape, with type="date"… */}
-	<button type="submit" disabled={pending}>
-		{pending ? "Creating…" : "Create event"}
-	</button>
+  <label htmlFor={`${id}-title`}>Title</label>
+  <input
+    id={`${id}-title`}
+    required
+    value={values.title}
+    onChange={(e) => update("title", e.target.value)}
+    onBlur={() => setTouched((t) => ({ ...t, title: true }))}
+    aria-invalid={titleError ? true : undefined}
+    aria-describedby={titleError ? `${id}-title-error` : undefined}
+  />
+  {titleError && <p id={`${id}-title-error`}>{titleError}</p>}
+  {/* …the two date fields follow the same shape, with type="date"… */}
+  <button type="submit" disabled={pending}>
+    {pending ? "Creating…" : "Create event"}
+  </button>
 </form>;
 ```
 
@@ -199,13 +199,13 @@ React 19 adds another model. You give the form a function as its `action`. React
 
 ```tsx
 const [message, formAction, isPending] = useActionState(
-	async (_previous: string, formData: FormData) => {
-		const rating = Number(formData.get("rating"));
-		const comment = String(formData.get("comment") ?? "");
-		await sendFeedback(rating, comment);
-		return "Thanks for the feedback.";
-	},
-	"",
+  async (_previous: string, formData: FormData) => {
+    const rating = Number(formData.get("rating"));
+    const comment = String(formData.get("comment") ?? "");
+    await sendFeedback(rating, comment);
+    return "Thanks for the feedback.";
+  },
+  "",
 );
 ```
 

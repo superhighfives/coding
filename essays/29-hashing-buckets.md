@@ -27,22 +27,22 @@ Here is a spell-checker's word set, with a toy hash: the sum of the character co
 
 ```ts
 function toyHash(word: string): number {
-	let sum = 0;
-	for (const ch of word) sum += ch.charCodeAt(0);
-	return sum;
+  let sum = 0;
+  for (const ch of word) sum += ch.charCodeAt(0);
+  return sum;
 }
 
 class WordSet {
-	private buckets: string[][] = [[], [], [], [], []];
+  private buckets: string[][] = [[], [], [], [], []];
 
-	add(word: string): void {
-		const bucket = this.buckets[toyHash(word) % this.buckets.length];
-		if (!bucket.includes(word)) bucket.push(word);
-	}
+  add(word: string): void {
+    const bucket = this.buckets[toyHash(word) % this.buckets.length];
+    if (!bucket.includes(word)) bucket.push(word);
+  }
 
-	has(word: string): boolean {
-		return this.buckets[toyHash(word) % this.buckets.length].includes(word);
-	}
+  has(word: string): boolean {
+    return this.buckets[toyHash(word) % this.buckets.length].includes(word);
+  }
 }
 ```
 
@@ -84,11 +84,11 @@ djb2 is a small, well-known string hash. Start at 5381. For each character, mult
 
 ```ts
 function djb2(text: string): number {
-	let hash = 5381;
-	for (let i = 0; i < text.length; i++) {
-		hash = (Math.imul(hash, 33) + text.charCodeAt(i)) >>> 0;
-	}
-	return hash;
+  let hash = 5381;
+  for (let i = 0; i < text.length; i++) {
+    hash = (Math.imul(hash, 33) + text.charCodeAt(i)) >>> 0;
+  }
+  return hash;
 }
 
 console.log(djb2("cat")); // 193488125
@@ -113,7 +113,7 @@ Stability is useful outside of maps. Say each user gets an avatar color from the
 const COLORS = ["teal", "coral", "plum", "gold", "slate", "moss"];
 
 function avatarColor(username: string): string {
-	return COLORS[djb2(username) % COLORS.length];
+  return COLORS[djb2(username) % COLORS.length];
 }
 
 avatarColor("ada"); // "coral"
@@ -133,10 +133,10 @@ Browsers, Bun and Node have SHA-256 in `crypto.subtle`:
 
 ```ts
 async function sha256(bytes: BufferSource): Promise<string> {
-	const digest = await crypto.subtle.digest("SHA-256", bytes);
-	return [...new Uint8Array(digest)]
-		.map((b) => b.toString(16).padStart(2, "0"))
-		.join("");
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 const enc = new TextEncoder();

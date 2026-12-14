@@ -21,6 +21,9 @@ const PARSERS = new Map([
 	["css", cssParser],
 ]);
 
+/** Code shows with 2-space indents everywhere, whatever wrote it (Biome, Claude). */
+export const untab = (code: string) => code.replace(/\t/g, "  ");
+
 /** Writes one token as HTML. `classes` is Lezer's tok-* classes, or "" for plain text. */
 export type TokenWriter = (text: string, classes: string) => string;
 
@@ -37,10 +40,11 @@ export function highlight(
 ): string | null {
 	const langParser = PARSERS.get(lang);
 	if (!langParser) return null;
+	const spaced = untab(code);
 	let html = "";
 	highlightCode(
-		code,
-		langParser.parse(code),
+		spaced,
+		langParser.parse(spaced),
 		classHighlighter,
 		(text, classes) => {
 			html += write(text, classes);
@@ -57,11 +61,9 @@ const marked = new Marked({
 	renderer: {
 		code({ text, lang }) {
 			const name = lang?.match(/^\S*/)?.[0] ?? "";
-			const html = highlight(text, name);
-			// false falls back to marked's plain code block.
-			return html === null
-				? false
-				: `<pre><code class="language-${name}">${html}</code></pre>`;
+			const html = highlight(text, name) ?? escapeHtml(untab(text));
+			const cls = name ? ` class="language-${name}"` : "";
+			return `<pre><code${cls}>${html}</code></pre>`;
 		},
 		// GitHub's alert syntax: a quote that starts with [!WARNING] is a banner.
 		blockquote({ tokens }) {

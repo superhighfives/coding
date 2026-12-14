@@ -22,19 +22,19 @@ Data goes down as props. News goes up as callbacks:
 
 ```tsx
 function PlanCard({
-	plan,
-	onChoose,
+  plan,
+  onChoose,
 }: {
-	plan: Plan;
-	onChoose: (id: string) => void;
+  plan: Plan;
+  onChoose: (id: string) => void;
 }) {
-	return (
-		<div className="card">
-			<h3>{plan.name}</h3>
-			<p>${plan.price} a month</p>
-			<Button onClick={() => onChoose(plan.id)}>Choose</Button>
-		</div>
-	);
+  return (
+    <div className="card">
+      <h3>{plan.name}</h3>
+      <p>${plan.price} a month</p>
+      <Button onClick={() => onChoose(plan.id)}>Choose</Button>
+    </div>
+  );
 }
 ```
 
@@ -63,19 +63,19 @@ The fix is to stop asking the `Button` to know about its contents. Let it own th
 
 ```tsx
 function Button({
-	variant = "ghost",
-	className = "",
-	...rest
+  variant = "ghost",
+  className = "",
+  ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
-	variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost";
 }) {
-	return (
-		<button
-			type="button"
-			{...rest}
-			className={`button ${variant} ${className}`}
-		/>
-	);
+  return (
+    <button
+      type="button"
+      {...rest}
+      className={`button ${variant} ${className}`}
+    />
+  );
 }
 ```
 
@@ -83,8 +83,8 @@ function Button({
 
 ```tsx
 <Button variant="primary" disabled={saving} onClick={save}>
-	{saving ? <Spinner /> : <SaveIcon />}
-	Save
+  {saving ? <Spinner /> : <SaveIcon />}
+  Save
 </Button>;
 ```
 
@@ -100,36 +100,36 @@ When a frame has more than one hole, use named props that take JSX. These are of
 
 ```tsx
 function Card({
-	header,
-	footer,
-	children,
+  header,
+  footer,
+  children,
 }: {
-	header: ReactNode;
-	footer?: ReactNode;
-	children: ReactNode;
+  header: ReactNode;
+  footer?: ReactNode;
+  children: ReactNode;
 }) {
-	return (
-		<section className="card">
-			<header className="card-header">{header}</header>
-			<div className="card-body">{children}</div>
-			{footer !== undefined && (
-				<footer className="card-footer">{footer}</footer>
-			)}
-		</section>
-	);
+  return (
+    <section className="card">
+      <header className="card-header">{header}</header>
+      <div className="card-body">{children}</div>
+      {footer !== undefined && (
+        <footer className="card-footer">{footer}</footer>
+      )}
+    </section>
+  );
 }
 ```
 
 ```tsx
 <Card
-	header={<h2>Team plan</h2>}
-	footer={
-		<Button variant="primary" onClick={() => onChoose("team")}>
-			Upgrade
-		</Button>
-	}
+  header={<h2>Team plan</h2>}
+  footer={
+    <Button variant="primary" onClick={() => onChoose("team")}>
+      Upgrade
+    </Button>
+  }
 >
-	<p>Up to 20 seats, with shared billing.</p>
+  <p>Up to 20 seats, with shared billing.</p>
 </Card>;
 ```
 
@@ -145,56 +145,56 @@ The compound version lets the caller write the parts as JSX. The parent holds th
 
 ```tsx
 const MenuContext = createContext<{
-	open: boolean;
-	setOpen: (open: boolean) => void;
+  open: boolean;
+  setOpen: (open: boolean) => void;
 } | null>(null);
 
 function useMenu() {
-	const menu = use(MenuContext);
-	if (!menu) throw new Error("Menu parts must be inside <Menu>");
-	return menu;
+  const menu = use(MenuContext);
+  if (!menu) throw new Error("Menu parts must be inside <Menu>");
+  return menu;
 }
 
 function Menu({ children }: { children: ReactNode }) {
-	const [open, setOpen] = useState(false);
-	return (
-		<MenuContext value={{ open, setOpen }}>
-			<div className="menu">{children}</div>
-		</MenuContext>
-	);
+  const [open, setOpen] = useState(false);
+  return (
+    <MenuContext value={{ open, setOpen }}>
+      <div className="menu">{children}</div>
+    </MenuContext>
+  );
 }
 
 function MenuTrigger({ children }: { children: ReactNode }) {
-	const { open, setOpen } = useMenu();
-	return (
-		<Button aria-expanded={open} onClick={() => setOpen(!open)}>
-			{children}
-		</Button>
-	);
+  const { open, setOpen } = useMenu();
+  return (
+    <Button aria-expanded={open} onClick={() => setOpen(!open)}>
+      {children}
+    </Button>
+  );
 }
 
 function MenuItems({ children }: { children: ReactNode }) {
-	const { open } = useMenu();
-	return open ? <div role="menu">{children}</div> : null;
+  const { open } = useMenu();
+  return open ? <div role="menu">{children}</div> : null;
 }
 
 function MenuItem({
-	onSelect,
-	children,
+  onSelect,
+  children,
 }: {
-	onSelect: () => void;
-	children: ReactNode;
+  onSelect: () => void;
+  children: ReactNode;
 }) {
-	const { setOpen } = useMenu();
-	function handleClick() {
-		onSelect();
-		setOpen(false);
-	}
-	return (
-		<button type="button" role="menuitem" onClick={handleClick}>
-			{children}
-		</button>
-	);
+  const { setOpen } = useMenu();
+  function handleClick() {
+    onSelect();
+    setOpen(false);
+  }
+  return (
+    <button type="button" role="menuitem" onClick={handleClick}>
+      {children}
+    </button>
+  );
 }
 ```
 
@@ -202,12 +202,12 @@ The caller arranges the parts:
 
 ```tsx
 <Menu>
-	<MenuTrigger>Actions</MenuTrigger>
-	<MenuItems>
-		<MenuItem onSelect={rename}>Rename</MenuItem>
-		<hr />
-		<MenuItem onSelect={archive}>Archive</MenuItem>
-	</MenuItems>
+  <MenuTrigger>Actions</MenuTrigger>
+  <MenuItems>
+    <MenuItem onSelect={rename}>Rename</MenuItem>
+    <hr />
+    <MenuItem onSelect={archive}>Archive</MenuItem>
+  </MenuItems>
 </Menu>;
 ```
 

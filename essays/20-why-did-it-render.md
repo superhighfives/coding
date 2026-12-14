@@ -32,25 +32,25 @@ Here is a chat screen. The draft text lives in the room:
 
 ```tsx
 function ChatRoom({ messages }: { messages: Message[] }) {
-	const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState("");
 
-	return (
-		<>
-			<RoomHeader name="general" />
-			<MessageList messages={messages} />
-			<input value={draft} onChange={(e) => setDraft(e.target.value)} />
-		</>
-	);
+  return (
+    <>
+      <RoomHeader name="general" />
+      <MessageList messages={messages} />
+      <input value={draft} onChange={(e) => setDraft(e.target.value)} />
+    </>
+  );
 }
 
 function MessageList({ messages }: { messages: Message[] }) {
-	return (
-		<ul>
-			{messages.map((m) => (
-				<MessageRow key={m.id} message={m} />
-			))}
-		</ul>
-	);
+  return (
+    <ul>
+      {messages.map((m) => (
+        <MessageRow key={m.id} message={m} />
+      ))}
+    </ul>
+  );
 }
 ```
 
@@ -72,19 +72,19 @@ The state is too high. `RoomHeader` and the list do not read `draft`, but they l
 
 ```tsx
 function Composer({ onSend }: { onSend: (text: string) => void }) {
-	const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState("");
 
-	function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-		event.preventDefault();
-		onSend(draft);
-		setDraft("");
-	}
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onSend(draft);
+    setDraft("");
+  }
 
-	return (
-		<form onSubmit={handleSubmit}>
-			<input value={draft} onChange={(e) => setDraft(e.target.value)} />
-		</form>
-	);
+  return (
+    <form onSubmit={handleSubmit}>
+      <input value={draft} onChange={(e) => setDraft(e.target.value)} />
+    </form>
+  );
 }
 ```
 
@@ -96,27 +96,27 @@ Sometimes the state cannot move down, because the component that owns it wraps t
 
 ```tsx
 function LiveFrame({ children }: { children: ReactNode }) {
-	const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(() => new Date());
 
-	useEffect(() => {
-		const id = setInterval(() => setNow(new Date()), 1000);
-		return () => clearInterval(id);
-	}, []);
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
-	return (
-		<section>
-			<p>Updated {now.toLocaleTimeString()}</p>
-			{children}
-		</section>
-	);
+  return (
+    <section>
+      <p>Updated {now.toLocaleTimeString()}</p>
+      {children}
+    </section>
+  );
 }
 
 function Dashboard({ sales }: { sales: Sale[] }) {
-	return (
-		<LiveFrame>
-			<SalesChart data={sales} />
-		</LiveFrame>
-	);
+  return (
+    <LiveFrame>
+      <SalesChart data={sales} />
+    </LiveFrame>
+  );
 }
 ```
 
@@ -130,20 +130,20 @@ It needs no `memo`, and it often makes the code clearer too.
 
 ```tsx
 const MessageList = memo(function MessageList({
-	messages,
-	onReply,
+  messages,
+  onReply,
 }: {
-	messages: Message[];
-	onReply: (message: Message) => void;
+  messages: Message[];
+  onReply: (message: Message) => void;
 }) {
-	// …
+  // …
 });
 ```
 
 ```tsx
 <MessageList
-	messages={messages.filter((m) => !m.hidden)}
-	onReply={(m) => setReplyTo(m.id)}
+  messages={messages.filter((m) => !m.hidden)}
+  onReply={(m) => setReplyTo(m.id)}
 />;
 ```
 
@@ -170,12 +170,12 @@ Here is a list of notes, where each row keeps its own edit text:
 
 ```tsx
 function NoteRow({ note }: { note: Note }) {
-	const [text, setText] = useState(note.text);
-	return <input value={text} onChange={(e) => setText(e.target.value)} />;
+  const [text, setText] = useState(note.text);
+  return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
 {
-	notes.map((note, i) => <NoteRow key={i} note={note} />);
+  notes.map((note, i) => <NoteRow key={i} note={note} />);
 }
 ```
 
@@ -197,12 +197,12 @@ A context reader renders when the provider's value changes, and React compares t
 
 ```tsx
 function ThemeProvider({ children }: { children: ReactNode }) {
-	const [theme, setTheme] = useState<Theme>("light");
-	const value = {
-		theme,
-		toggle: () => setTheme((t) => (t === "light" ? "dark" : "light")),
-	};
-	return <ThemeContext value={value}>{children}</ThemeContext>;
+  const [theme, setTheme] = useState<Theme>("light");
+  const value = {
+    theme,
+    toggle: () => setTheme((t) => (t === "light" ? "dark" : "light")),
+  };
+  return <ThemeContext value={value}>{children}</ThemeContext>;
 }
 ```
 

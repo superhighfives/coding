@@ -32,12 +32,12 @@ Here is the whole tool. It finds the first `n` in a range where `ok(n)` is true:
 // First n in [lo, hi) where ok(n) is true, or hi if there is none.
 // ok must be false, false, ..., true, true across the range.
 function firstTrue(lo: number, hi: number, ok: (n: number) => boolean): number {
-	while (lo < hi) {
-		const mid = lo + Math.floor((hi - lo) / 2);
-		if (ok(mid)) hi = mid;
-		else lo = mid + 1;
-	}
-	return lo;
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
+    if (ok(mid)) hi = mid;
+    else lo = mid + 1;
+  }
+  return lo;
 }
 ```
 
@@ -96,7 +96,7 @@ Turn the question over. The last `n` where `n * n <= x` is one before the first 
 
 ```ts
 function intSqrt(x: number): number {
-	return firstTrue(0, x + 1, (n) => n * n > x) - 1;
+  return firstTrue(0, x + 1, (n) => n * n > x) - 1;
 }
 
 console.log([0, 1, 15, 16, 17, 1_000_000].map(intSqrt));
@@ -117,26 +117,26 @@ The useful fact: if a capacity works, every bigger one also works. So "does this
 
 ```ts
 function daysNeeded(weights: number[], capacity: number): number {
-	let days = 1;
-	let load = 0;
-	for (const w of weights) {
-		if (load + w > capacity) {
-			days++;
-			load = 0;
-		}
-		load += w;
-	}
-	return days;
+  let days = 1;
+  let load = 0;
+  for (const w of weights) {
+    if (load + w > capacity) {
+      days++;
+      load = 0;
+    }
+    load += w;
+  }
+  return days;
 }
 
 function smallestCapacity(weights: number[], days: number): number {
-	const heaviest = Math.max(...weights);
-	const total = weights.reduce((sum, w) => sum + w, 0);
-	return firstTrue(
-		heaviest,
-		total + 1,
-		(cap) => daysNeeded(weights, cap) <= days,
-	);
+  const heaviest = Math.max(...weights);
+  const total = weights.reduce((sum, w) => sum + w, 0);
+  return firstTrue(
+    heaviest,
+    total + 1,
+    (cap) => daysNeeded(weights, cap) <= days,
+  );
 }
 ```
 

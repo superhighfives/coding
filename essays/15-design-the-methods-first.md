@@ -18,13 +18,13 @@ Here is a small spec. A sports team keeps a roster. Each player has one shirt nu
 
 ```ts
 class Roster {
-	constructor(max: number);
-	add(name: string, shirt: number): AddResult;
-	remove(name: string): boolean;
-	whoWears(shirt: number): string | null;
-	shirtOf(name: string): number | null;
-	players(): string[]; // ordered by shirt number
-	get size(): number;
+  constructor(max: number);
+  add(name: string, shirt: number): AddResult;
+  remove(name: string): boolean;
+  whoWears(shirt: number): string | null;
+  shirtOf(name: string): number | null;
+  players(): string[]; // ordered by shirt number
+  get size(): number;
 }
 ```
 
@@ -48,19 +48,19 @@ An **invariant** is a rule that is true before and after every method call. Writ
 
 ```ts
 type AddResult =
-	| { ok: true }
-	| { ok: false; reason: "full" | "taken" | "on-team" };
+  | { ok: true }
+  | { ok: false; reason: "full" | "taken" | "on-team" };
 
 class Roster {
-	// Invariants: each name has one shirt, each shirt has one name,
-	// the two maps always agree, and there are at most #max players.
-	#shirtByName = new Map<string, number>();
-	#nameByShirt = new Map<number, string>();
-	readonly #max: number;
+  // Invariants: each name has one shirt, each shirt has one name,
+  // the two maps always agree, and there are at most #max players.
+  #shirtByName = new Map<string, number>();
+  #nameByShirt = new Map<number, string>();
+  readonly #max: number;
 
-	constructor(max: number) {
-		this.#max = max;
-	}
+  constructor(max: number) {
+    this.#max = max;
+  }
 }
 ```
 
@@ -79,14 +79,14 @@ The spec usually decides this for you. Read each method's comment for "throws" o
 
 ```ts
 add(name: string, shirt: number): AddResult {
-	if (!Number.isInteger(shirt) || shirt < 1 || shirt > 99) {
-		throw new RangeError(`shirt must be 1 to 99, got ${shirt}`);
-	}
-	if (this.#shirtByName.has(name)) return { ok: false, reason: "on-team" };
-	if (this.#nameByShirt.has(shirt)) return { ok: false, reason: "taken" };
-	if (this.size >= this.#max) return { ok: false, reason: "full" };
-	this.#assign(name, shirt);
-	return { ok: true };
+  if (!Number.isInteger(shirt) || shirt < 1 || shirt > 99) {
+    throw new RangeError(`shirt must be 1 to 99, got ${shirt}`);
+  }
+  if (this.#shirtByName.has(name)) return { ok: false, reason: "on-team" };
+  if (this.#nameByShirt.has(shirt)) return { ok: false, reason: "taken" };
+  if (this.size >= this.#max) return { ok: false, reason: "full" };
+  this.#assign(name, shirt);
+  return { ok: true };
 }
 ```
 
@@ -101,16 +101,16 @@ Look at the last lines of `add`. It does not touch the maps. It calls a private 
 ```ts
 // The only two places that change the maps.
 #assign(name: string, shirt: number): void {
-	this.#shirtByName.set(name, shirt);
-	this.#nameByShirt.set(shirt, name);
+  this.#shirtByName.set(name, shirt);
+  this.#nameByShirt.set(shirt, name);
 }
 
 #unassign(name: string): boolean {
-	const shirt = this.#shirtByName.get(name);
-	if (shirt === undefined) return false;
-	this.#shirtByName.delete(name);
-	this.#nameByShirt.delete(shirt);
-	return true;
+  const shirt = this.#shirtByName.get(name);
+  if (shirt === undefined) return false;
+  this.#shirtByName.delete(name);
+  this.#nameByShirt.delete(shirt);
+  return true;
 }
 ```
 
@@ -151,10 +151,10 @@ Store a derived value only when the spec makes reads hot: many reads between eac
 #sorted: string[] | null = null;
 
 players(): string[] {
-	this.#sorted ??= [...this.#nameByShirt]
-		.sort(([a], [b]) => a - b)
-		.map(([, name]) => name);
-	return [...this.#sorted];
+  this.#sorted ??= [...this.#nameByShirt]
+    .sort(([a], [b]) => a - b)
+    .map(([, name]) => name);
+  return [...this.#sorted];
 }
 ```
 
@@ -166,17 +166,17 @@ The `players()` above returns `[...this.#sorted]`, not `this.#sorted`. That spre
 
 ```ts
 class LeakyRoster {
-	#names: string[] = [];
+  #names: string[] = [];
 
-	add(name: string): boolean {
-		if (this.#names.length >= 3) return false;
-		this.#names.push(name);
-		return true;
-	}
+  add(name: string): boolean {
+    if (this.#names.length >= 3) return false;
+    this.#names.push(name);
+    return true;
+  }
 
-	players(): string[] {
-		return this.#names;
-	}
+  players(): string[] {
+    return this.#names;
+  }
 }
 
 const team = new LeakyRoster();

@@ -52,4 +52,11 @@ describe("highlight", () => {
 		expect(html).not.toContain("[!WARNING]");
 		expect(markdownToHtml("> A quote.")).toContain("<blockquote>");
 	});
+	it("shows tabs as 2 spaces, on the site and in email", () => {
+		const md = "```ts\nif (a) {\n\treturn 1;\n}\n```\n\n```txt\n\tplain\n```";
+		for (const html of [markdownToHtml(md), renderMarkdown(md)]) {
+			expect(html).not.toContain("\t");
+			expect(html).toContain("  plain");
+		}
+	});
 });

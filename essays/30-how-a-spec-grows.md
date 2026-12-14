@@ -43,24 +43,24 @@ Each level gives you examples. Keep them. Put each level's examples in its own s
 
 ```ts
 function check(label: string, actual: unknown, expected: unknown): void {
-	const ok = JSON.stringify(actual) === JSON.stringify(expected);
-	console.log(ok ? "ok  " : "FAIL", label);
+  const ok = JSON.stringify(actual) === JSON.stringify(expected);
+  console.log(ok ? "ok  " : "FAIL", label);
 }
 
 function level1(): void {
-	const box = new RecipeBox();
-	check(
-		"add",
-		box.add({ name: "soup", servings: 4, ingredients: ["leek"] }),
-		true,
-	);
-	check(
-		"add twice",
-		box.add({ name: "soup", servings: 2, ingredients: [] }),
-		false,
-	);
-	check("remove", box.remove("soup"), true);
-	check("get gone", box.get("soup"), null);
+  const box = new RecipeBox();
+  check(
+    "add",
+    box.add({ name: "soup", servings: 4, ingredients: ["leek"] }),
+    true,
+  );
+  check(
+    "add twice",
+    box.add({ name: "soup", servings: 2, ingredients: [] }),
+    false,
+  );
+  check("remove", box.remove("soup"), true);
+  check("get gone", box.get("soup"), null);
 }
 ```
 
@@ -105,15 +105,15 @@ The features that later levels add are not random. Most of them fall into a few 
 
 // Every change goes through here, so every change can be undone.
 #write(name: string, next: Recipe | undefined): void {
-	this.#undo.push([name, this.#recipes.get(name)]);
-	this.#set(name, next);
+  this.#undo.push([name, this.#recipes.get(name)]);
+  this.#set(name, next);
 }
 
 undo(): boolean {
-	const last = this.#undo.pop();
-	if (last === undefined) return false;
-	this.#set(...last);
-	return true;
+  const last = this.#undo.pop();
+  if (last === undefined) return false;
+  this.#set(...last);
+  return true;
 }
 ```
 

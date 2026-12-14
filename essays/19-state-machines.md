@@ -24,10 +24,10 @@ The fix is to name the states once, and let the type allow only those:
 
 ```ts
 type RequestState<T> =
-	| { status: "idle" }
-	| { status: "loading" }
-	| { status: "success"; data: T }
-	| { status: "error"; message: string };
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; message: string };
 ```
 
 There are now four states, not eight. "Loading and failed" cannot be written down. A retry sets `{ status: "loading" }`, and the old message goes with the old state.
@@ -36,16 +36,16 @@ Look at where the data lives, too. `data` is only on `"success"`, and `message` 
 
 ```ts
 function label(r: RequestState<string[]>): string {
-	switch (r.status) {
-		case "idle":
-			return "Type to search";
-		case "loading":
-			return "Loading…";
-		case "success":
-			return `${r.data.length} results`;
-		case "error":
-			return r.message;
-	}
+  switch (r.status) {
+    case "idle":
+      return "Type to search";
+    case "loading":
+      return "Loading…";
+    case "success":
+      return `${r.data.length} results`;
+    case "error":
+      return r.message;
+  }
 }
 ```
 
@@ -73,14 +73,14 @@ type DocState = "draft" | "review" | "published" | "archived";
 type DocEvent = "submit" | "approve" | "reject" | "archive";
 
 const MOVES: Record<DocState, Partial<Record<DocEvent, DocState>>> = {
-	draft: { submit: "review" },
-	review: { approve: "published", reject: "draft" },
-	published: { archive: "archived" },
-	archived: {},
+  draft: { submit: "review" },
+  review: { approve: "published", reject: "draft" },
+  published: { archive: "archived" },
+  archived: {},
 };
 
 function next(state: DocState, event: DocEvent): DocState | null {
-	return MOVES[state][event] ?? null;
+  return MOVES[state][event] ?? null;
 }
 ```
 
@@ -107,17 +107,17 @@ A table of names works when the states carry no data. Most real states do. A shi
 
 ```ts
 type Shipment =
-	| { status: "ordered"; orderedAt: number }
-	| { status: "shipped"; tracking: string }
-	| { status: "delivered"; deliveredAt: number }
-	| { status: "cancelled" }
-	| { status: "returned"; reason: string };
+  | { status: "ordered"; orderedAt: number }
+  | { status: "shipped"; tracking: string }
+  | { status: "delivered"; deliveredAt: number }
+  | { status: "cancelled" }
+  | { status: "returned"; reason: string };
 
 type ShipEvent =
-	| { type: "ship"; tracking: string }
-	| { type: "deliver"; now: number }
-	| { type: "cancel" }
-	| { type: "return"; reason: string; now: number };
+  | { type: "ship"; tracking: string }
+  | { type: "deliver"; now: number }
+  | { type: "cancel" }
+  | { type: "return"; reason: string; now: number };
 ```
 
 Compare one flat object, `{ status, tracking?, deliveredAt?, reason? }`. Every field is optional in every state, and a `cancelled` order with a tracking number is legal. With the union, a shipped package always has a tracking number, and `s.tracking` in the `"ordered"` branch is a compile error.
@@ -128,24 +128,24 @@ The transition function now builds the next state, with its data, instead of loo
 const RETURN_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 function transition(s: Shipment, e: ShipEvent): Shipment | null {
-	switch (s.status) {
-		case "ordered":
-			if (e.type === "ship") return { status: "shipped", tracking: e.tracking };
-			if (e.type === "cancel") return { status: "cancelled" };
-			return null;
-		case "shipped":
-			if (e.type === "deliver")
-				return { status: "delivered", deliveredAt: e.now };
-			return null;
-		case "delivered":
-			if (e.type === "return" && e.now < s.deliveredAt + RETURN_WINDOW_MS) {
-				return { status: "returned", reason: e.reason };
-			}
-			return null;
-		case "cancelled":
-		case "returned":
-			return null;
-	}
+  switch (s.status) {
+    case "ordered":
+      if (e.type === "ship") return { status: "shipped", tracking: e.tracking };
+      if (e.type === "cancel") return { status: "cancelled" };
+      return null;
+    case "shipped":
+      if (e.type === "deliver")
+        return { status: "delivered", deliveredAt: e.now };
+      return null;
+    case "delivered":
+      if (e.type === "return" && e.now < s.deliveredAt + RETURN_WINDOW_MS) {
+        return { status: "returned", reason: e.reason };
+      }
+      return null;
+    case "cancelled":
+    case "returned":
+      return null;
+  }
 }
 ```
 
@@ -157,22 +157,22 @@ A pure `transition` function is easy to test: give it a state and an event, and 
 
 ```ts
 class Order {
-	#state: Shipment;
+  #state: Shipment;
 
-	constructor(now: number) {
-		this.#state = { status: "ordered", orderedAt: now };
-	}
+  constructor(now: number) {
+    this.#state = { status: "ordered", orderedAt: now };
+  }
 
-	get status(): Shipment["status"] {
-		return this.#state.status;
-	}
+  get status(): Shipment["status"] {
+    return this.#state.status;
+  }
 
-	apply(event: ShipEvent): boolean {
-		const next = transition(this.#state, event);
-		if (next === null) return false;
-		this.#state = next;
-		return true;
-	}
+  apply(event: ShipEvent): boolean {
+    const next = transition(this.#state, event);
+    if (next === null) return false;
+    this.#state = next;
+    return true;
+  }
 }
 ```
 
@@ -203,23 +203,23 @@ type Color = "green" | "yellow" | "red";
 type Light = { color: Color; until: number };
 
 const NEXT: Record<Color, Color> = {
-	green: "yellow",
-	yellow: "red",
-	red: "green",
+  green: "yellow",
+  yellow: "red",
+  red: "green",
 };
 const LASTS: Record<Color, number> = {
-	green: 30_000,
-	yellow: 5_000,
-	red: 25_000,
+  green: 30_000,
+  yellow: 5_000,
+  red: 25_000,
 };
 
 function tick(light: Light, now: number): Light {
-	let { color, until } = light;
-	while (now >= until) {
-		color = NEXT[color];
-		until += LASTS[color];
-	}
-	return { color, until };
+  let { color, until } = light;
+  while (now >= until) {
+    color = NEXT[color];
+    until += LASTS[color];
+  }
+  return { color, until };
 }
 ```
 

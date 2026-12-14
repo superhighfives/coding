@@ -10,7 +10,7 @@ Imagine a function that decides whether a saved copy of a web page is still fres
 
 ```ts
 function isFresh(fetchedAt: number): boolean {
-	return Date.now() - fetchedAt < 60_000;
+  return Date.now() - fetchedAt < 60_000;
 }
 ```
 
@@ -20,7 +20,7 @@ The fix is one extra parameter:
 
 ```ts
 function isFresh(fetchedAt: number, now: number): boolean {
-	return now - fetchedAt < 60_000;
+  return now - fetchedAt < 60_000;
 }
 ```
 
@@ -50,15 +50,15 @@ Here is the smallest class that uses a deadline: one login session. It stores on
 
 ```ts
 class Session {
-	#expiresAt: number;
+  #expiresAt: number;
 
-	constructor(now: number, ttlMs: number) {
-		this.#expiresAt = now + ttlMs;
-	}
+  constructor(now: number, ttlMs: number) {
+    this.#expiresAt = now + ttlMs;
+  }
 
-	isValid(now: number): boolean {
-		return now < this.#expiresAt;
-	}
+  isValid(now: number): boolean {
+    return now < this.#expiresAt;
+  }
 }
 ```
 
@@ -94,22 +94,22 @@ The fix is to store a list of changes for each key, in time order:
 
 ```ts
 class VersionedStore {
-	#history = new Map<string, [time: number, value: string][]>();
+  #history = new Map<string, [time: number, value: string][]>();
 
-	set(key: string, value: string, now: number): void {
-		const changes = this.#history.get(key) ?? [];
-		changes.push([now, value]);
-		this.#history.set(key, changes);
-	}
+  set(key: string, value: string, now: number): void {
+    const changes = this.#history.get(key) ?? [];
+    changes.push([now, value]);
+    this.#history.set(key, changes);
+  }
 
-	valueAt(key: string, t: number): string | null {
-		let found: string | null = null;
-		for (const [time, value] of this.#history.get(key) ?? []) {
-			if (time > t) break;
-			found = value;
-		}
-		return found;
-	}
+  valueAt(key: string, t: number): string | null {
+    let found: string | null = null;
+    for (const [time, value] of this.#history.get(key) ?? []) {
+      if (time > t) break;
+      found = value;
+    }
+    return found;
+  }
 }
 ```
 

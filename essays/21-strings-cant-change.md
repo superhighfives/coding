@@ -62,11 +62,11 @@ So how do you make the masked card? You build a new string. The clearest way is 
 
 ```ts
 function maskCard(card: string): string {
-	const parts: string[] = [];
-	for (let i = 0; i < card.length; i++) {
-		parts.push(i < card.length - 4 ? "*" : card[i]);
-	}
-	return parts.join("");
+  const parts: string[] = [];
+  for (let i = 0; i < card.length; i++) {
+    parts.push(i < card.length - 4 ? "*" : card[i]);
+  }
+  return parts.join("");
 }
 
 maskCard("4111222233334444"); // "************4444"
@@ -84,12 +84,12 @@ Here is another example. Title-case a double-barreled name, with the input as un
 
 ```ts
 function titleCase(name: string): string {
-	return name
-		.trim()
-		.toLowerCase()
-		.split("-")
-		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-		.join("-");
+  return name
+    .trim()
+    .toLowerCase()
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("-");
 }
 
 titleCase("  mary-JANE "); // "Mary-Jane"
@@ -119,7 +119,7 @@ typed.normalize("NFC") === pasted.normalize("NFC"); // true
 
 ```ts
 function usernameKey(name: string): string {
-	return name.trim().normalize("NFC").toLowerCase();
+  return name.trim().normalize("NFC").toLowerCase();
 }
 
 usernameKey("  ZOË ") === usernameKey(pasted); // true
@@ -143,21 +143,21 @@ A separator at the start or end gives an empty string there. Two separators in a
 
 ```ts
 "red, green,,blue"
-	.split(",")
-	.map((tag) => tag.trim())
-	.filter((tag) => tag !== ""); // ["red", "green", "blue"]
+  .split(",")
+  .map((tag) => tag.trim())
+  .filter((tag) => tag !== ""); // ["red", "green", "blue"]
 ```
 
 Sometimes you don't need `split` at all. To make a URL slug from a blog title, you can describe the characters you want to replace, and let `replace` do the work:
 
 ```ts
 function slugify(title: string): string {
-	return title
-		.normalize("NFD") // split each accent from its letter
-		.replace(/[\u0300-\u036f]/g, "") // drop the accents
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-|-$/g, "");
+  return title
+    .normalize("NFD") // split each accent from its letter
+    .replace(/[\u0300-\u036f]/g, "") // drop the accents
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 slugify("  Crème Brûlée: A Field Guide! "); // "creme-brulee-a-field-guide"
@@ -197,9 +197,9 @@ With `slice` at 9, the output ends with half an emoji, which shows as a box or a
 
 ```ts
 function truncate(text: string, max: number): string {
-	const parts = [...graphemes.segment(text)].map((s) => s.segment);
-	if (parts.length <= max) return text;
-	return parts.slice(0, max - 1).join("") + "…";
+  const parts = [...graphemes.segment(text)].map((s) => s.segment);
+  if (parts.length <= max) return text;
+  return parts.slice(0, max - 1).join("") + "…";
 }
 ```
 
