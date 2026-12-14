@@ -39,6 +39,7 @@ A paragraph or two that sets the scene.
   - Don't put a question's hint 1 next to its link. A link line says what the question asks or what to watch for, never how to solve it.
   - Explaining a technique in prose is fine, even if a hint names it. That is what the essay is for.
   - A concept the essay links must follow the same rules, or the essay can't hide what the concept shows.
+- Teach the idea, not the interview. Don't open with an interview or frame the essay around one. Advice for working against the clock goes in a `## When time is short` section that opens: "In a coding interview, or any time you have a short window to build this or explain it to someone:".
 - Don't end with questions for the reader. The email invites a reply.
 - Write in American English.
 

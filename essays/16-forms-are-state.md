@@ -6,7 +6,7 @@
 **Practice:** LST, SGN, NTF
 **Kind:** UI
 
-Most mockups in a React UI interview have a form somewhere. Forms look easy, so people start typing at once. Twenty minutes later, they have six `useState` calls, an error that will not go away, and a button that sends the request twice.
+Most screens have a form somewhere. Forms look easy, so people start typing at once. Twenty minutes later, they have six `useState` calls, an error that will not go away, and a button that sends the request twice.
 
 The values the user types are the state. Everything else is an opinion about those values: "this field is wrong", "this form has changed", "you can submit now". Opinions are calculations. Store the values, and compute the opinions on each render.
 
@@ -211,9 +211,11 @@ const [message, formAction, isPending] = useActionState(
 
 The form uses `<form action={formAction}>`, and the inputs are uncontrolled, with a `name` on each one. After a successful action, React resets the form's uncontrolled fields.
 
-This fits a form with no live rules, where you read the values once, at submit. When errors must update as the user types, you need the values in state anyway. In an interview, pick one model and say why.
+This fits a form with no live rules, where you read the values once, at submit. When errors must update as the user types, you need the values in state anyway. Pick one model for a form, and say why.
 
-## In the interview
+## When time is short
+
+In a coding interview, or any time you have a short window to build this or explain it to someone:
 
 - **Write the state first.** List the values, then ask of each new idea, "Can I compute this from the values?" Errors, valid and changed usually can. Touched, submitted and pending usually cannot.
 - **Start with the semantic elements.** A `<form>`, a `<label>` for each input and a real submit button take a minute to write.

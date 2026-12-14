@@ -6,7 +6,7 @@
 **Practice:** TAB, FAQ, GAL, THR
 **Kind:** UI
 
-In a React UI interview, you rarely start from an empty file. You get a small codebase with a `Button`, a `Card` and some styles, and a mockup of a screen to build. Half the test is the new screen. The other half is how you use what is already there.
+You rarely build a screen from an empty file. You get a small codebase with a `Button`, a `Card` and some styles, and a mockup of the screen to build. Half the work is the new screen. The other half is how you use what is already there.
 
 The worst move is to open the shared `Button` and add a prop for each thing the mockup needs. It works for ten minutes. Then the component has six flags, and nobody can say what it renders. This essay is about the habits that prevent that.
 
@@ -234,14 +234,14 @@ Take a `RecipePage` that fetches a recipe, scales the amounts when you change th
 
 Don't split only because a file is long. A 60-line component used once, whose parts all read the same three state values, gets worse when you split it. Each new part needs those values as props, and the reader has to jump between files to follow one click. Split when a part has its own state, its own effect, or a second place that uses it. Otherwise, a clear name for a block of JSX inside the component is often enough.
 
-## In the interview
+## When time is short
 
-You have about 45 minutes of coding, and the screen grows level by level.
+In a coding interview, or any time you have a short window to build this or explain it to someone:
 
 - **Read the existing components first.** If the codebase has a `Button` that spreads native props, you already have `disabled`, `aria-*` and `children`. Use them before you add anything.
 - **Don't add flags to shared components.** If the mockup needs a new look, pass `className` or children, or wrap the component in a new one for your screen.
-- **Write the call site first.** Write the JSX you wish you could write, then build the components to match. A call site with six booleans is a sign to change the design now, not at level 3.
-- **Say the trade-offs.** "I passed the footer as a slot so the card doesn't need to know about buttons" is the kind of sentence an interviewer listens for.
+- **Write the call site first.** Write the JSX you wish you could write, then build the components to match. A call site with six booleans is a sign to change the design now, not three features later.
+- **Say the trade-offs.** "I passed the footer as a slot so the card doesn't need to know about buttons" tells the listener why the design is the shape it is.
 
 [TAB](/q/TAB) starts from a component that takes an array, and each level asks more of its API, so notice which props you wish you had. [FAQ](/q/FAQ) is the gentlest of these: you render groups from plain data, then add behavior one level at a time. [GAL](/q/GAL) starts with a grid component that takes its data as a prop, then adds a piece that sits over the page. [THR](/q/THR) is the hardest, because the data is nested and each level asks which component owns which state.
 

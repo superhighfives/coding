@@ -6,7 +6,7 @@
 **Practice:** FAQ, CTY, GAL, TBL, TST
 **Kind:** UI
 
-In a timed React screen, `useEffect` causes the most trouble. You reach for it when something "should happen when X changes". Then the screen flickers, a request goes out twice, or a number gets stuck. Most of these bugs come from one wrong idea: that an effect runs code when a value changes.
+In React, `useEffect` causes the most trouble. You reach for it when something "should happen when X changes". Then the screen flickers, a request goes out twice, or a number gets stuck. Most of these bugs come from one wrong idea: that an effect runs code when a value changes.
 
 An effect does a narrower job. It keeps a component in step with something that React does not control.
 
@@ -223,9 +223,9 @@ The caller reads like a sentence: `const online = useOnlineStatus();`. The setup
 
 A good hook name describes the outside thing, such as `useChatRoom`. A name like `useOnMount` describes a schedule, which is the wrong idea again.
 
-## In the interview
+## When time is short
 
-You have about 45 minutes of coding, and the screen grows level by level.
+In a coding interview, or any time you have a short window to build this or explain it to someone:
 
 - **Count the outside systems.** A fake API, a timer and a browser API are each one. Everything else is state, handlers and values derived in render.
 - **Write the cleanup at the same time as the setup.** Every timer, listener, connection and request needs a way to stop.

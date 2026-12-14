@@ -6,7 +6,7 @@
 **Practice:** TBL, TST, KAN
 **Kind:** UI
 
-In a React interview, the screen works, and then the interviewer asks, "What happens when I type in this box?" A good answer names which components run again and why. A weak answer reaches for `memo` and hopes.
+The screen works, and then someone asks, "What happens when I type in this box?" A good answer names which components run again and why. A weak answer reaches for `memo` and hopes.
 
 React is not random about this. Every render has a cause, and there are only three. This essay traces them, then goes through the fixes in the order you should try them.
 
@@ -160,7 +160,7 @@ const reply = useCallback((m: Message) => setReplyTo(m.id), []);
 
 `useMemo` keeps a value, and `useCallback` keeps a function, until a dependency changes. A state setter such as `setReplyTo` is already the same function on every render, so the list of dependencies is empty.
 
-Use these three together, and only when it matters. They add code and comparisons, and help only when a child is slow, its parent renders often, and its props are mostly the same. If any of those is false, leave them out. In an interview, it is better to say "I would memo this list if the profiler showed it was slow" than to wrap every component.
+Use these three together, and only when it matters. They add code and comparisons, and help only when a child is slow, its parent renders often, and its props are mostly the same. If any of those is false, leave them out. It is better to say "I would memo this list if the profiler showed it was slow" than to wrap every component.
 
 ## Keys decide whose state is whose
 
@@ -218,11 +218,13 @@ Fix the slowest component first, then record again. Often one move of state remo
 
 ## The compiler, and a different cost
 
-The React Compiler is a build step that adds `memo`, `useMemo` and `useCallback` for you. In a project that uses it, most of the manual work above goes away. It does not choose your keys or move your state, and the editor in an interview may not have it. Know what it does, and be ready to do the work by hand.
+The React Compiler is a build step that adds `memo`, `useMemo` and `useCallback` for you. In a project that uses it, most of the manual work above goes away. It does not choose your keys or move your state, and the project in front of you may not have it. Know what it does, and be ready to do the work by hand.
 
 Bundle size is a different cost. It is the code the browser downloads and runs before the page responds, not how often components render. `memo` does not make it smaller. Splitting the code and loading heavy parts later does. The [Bundle size](/read/bundle-size) reading covers it.
 
-## In the interview
+## When time is short
+
+In a coding interview, or any time you have a short window to build this or explain it to someone:
 
 - **Say the cause.** "This renders because its parent renders" is a better first sentence than any fix.
 - **Try the fixes in order.** Move state down, then lift content into `children`, then `memo` with stable props.

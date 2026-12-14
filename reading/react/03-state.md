@@ -9,19 +9,31 @@ Props come from outside. State is a component's own memory: what's typed in a bo
 ```tsx
 function Counter() {
   const [count, setCount] = useState(0);
-  return <button onClick={() => setCount(count + 1)}>Clicked {count} times</button>;
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Clicked {count} times
+    </button>
+  );
 }
 ```
 
 `setCount` doesn't change `count` straight away. It asks React to render again, and on that render `count` has the new value. Inside the current handler, `count` is still the old one.
 
-When the new value depends on the old one, pass a function:
+That is fine for one update per click, as above. It goes wrong when one handler updates twice:
+
+```tsx
+setCount(count + 1);
+setCount(count + 1); // count is still 0, so this adds 1, not 2
+```
+
+Pass a function instead. React calls it with the latest value, including updates queued before it:
 
 ```tsx
 setCount((c) => c + 1);
+setCount((c) => c + 1); // adds 2
 ```
 
-This is always right, even if several updates are queued together.
+When the new value depends on the old one, the function form is always right. The plain form is right only when nothing else updates the same state first.
 
 ## Never change state in place
 
