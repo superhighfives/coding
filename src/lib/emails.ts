@@ -249,7 +249,7 @@ function build(subject: string, md: string, appUrl: string, path = ""): Email {
 ${DARK_STYLE}</head>
 <body class="e-bg" style="margin:0;padding:0;background:#ffffff">
 <div class="e-text" style="max-width:640px;margin:0 auto;padding:24px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#18181b">
-${renderMarkdown(md)}
+${renderMarkdown(md).replace(/<a href=/g, `<a class="e-accent" style="color:${ACCENT}" href=`)}
 <p class="e-muted" style="margin-top:32px;font-size:12px;color:#71717a;font-family:ui-monospace,Menlo,monospace"><a class="e-muted" href="${escapeHtml(link)}" style="color:#71717a">${escapeHtml(link.replace(/^https?:\/\//, ""))}</a></p>
 </div></body></html>`;
 	return { subject, text, html };

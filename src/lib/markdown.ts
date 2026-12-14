@@ -66,8 +66,9 @@ const marked = new Marked({
 			const html = highlight(text, name, inlineStyles) ?? escapeHtml(text);
 			return `<pre class="md-pre" style="background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:${MONO};font-size:13px;line-height:1.5;color:#18181b;margin:12px 0"><code>${html}</code></pre>`;
 		},
+		// marked gives the raw text: `<select>` would be a real select box.
 		codespan({ text }) {
-			return `<code class="md-code" style="background:#f4f4f5;border-radius:4px;padding:1px 4px;font-family:${MONO};font-size:0.875em">${text}</code>`;
+			return `<code class="md-code" style="background:#f4f4f5;border-radius:4px;padding:1px 4px;font-family:${MONO};font-size:0.875em">${escapeHtml(text)}</code>`;
 		},
 	},
 });

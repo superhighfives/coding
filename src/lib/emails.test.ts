@@ -56,6 +56,17 @@ describe("emails", () => {
 		expect(e.html).toMatch(/<code[^>]*>Map<\/code>/);
 	});
 
+	it("shows inline code as text, not as the HTML it names", () => {
+		const e = discussionEmail({
+			q,
+			subject: "x",
+			appUrl,
+			reply: "Use a `<select>` with `<option>` items.",
+		});
+		expect(e.html).toContain("&lt;select&gt;</code>");
+		expect(e.html).not.toContain("<select>");
+	});
+
 	it("replies with one Re:", () => {
 		expect(replySubject("CTR · Counter [#abc234]")).toBe(
 			"Re: CTR · Counter [#abc234]",
