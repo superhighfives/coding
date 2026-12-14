@@ -1,4 +1,6 @@
+import { marked } from "marked";
 import { bankIndex } from "./bank";
+import { escapeHtml } from "./html";
 import type { Kind } from "./questions-md";
 import { READINGS } from "./reading";
 
@@ -146,4 +148,27 @@ export function essayFromSubject(subject: string): Essay | undefined {
 		.match(/^Essay · (.+)$/)?.[1]
 		?.trim();
 	return title ? ESSAYS.find((e) => e.title === title) : undefined;
+}
+
+/**
+ * An essay's HTML for the site, with a closed preview of each essay it links:
+ * the title and "In short", after the first paragraph or list item that links
+ * it. Email keeps plain links, because Gmail drops <details>.
+ */
+export function withEssayPreviews(html: string, self: string): string {
+	const shown = new Set([self]);
+	return html.replace(
+		/<(p|li)>([\s\S]*?)<\/\1>/g,
+		(block, tag: string, inner: string) => {
+			let previews = "";
+			for (const [, slug] of inner.matchAll(/href="\/essays\/([a-z0-9-]+)"/g)) {
+				const e = findEssay(slug);
+				if (!e || shown.has(slug)) continue;
+				shown.add(slug);
+				previews += `<details><summary>Essay · ${escapeHtml(e.title)}</summary><p>${marked.parseInline(e.dek, { async: false })}</p><p><a href="/essays/${slug}">Read it · ${e.minutes} minutes</a></p></details>`;
+			}
+			if (!previews) return block;
+			return tag === "p" ? block + previews : `<li>${inner}${previews}</li>`;
+		},
+	);
 }

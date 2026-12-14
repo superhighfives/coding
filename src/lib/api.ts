@@ -14,7 +14,13 @@ import { verifyAccess } from "./access";
 import { bankIndex, metaByNum, questionById } from "./bank";
 import { appDeps } from "./context";
 import { essaySends, sendDaily } from "./daily";
-import { ESSAYS, essayLinks, essaysOfKind, pickEssay } from "./essays";
+import {
+	ESSAYS,
+	essayLinks,
+	essaysOfKind,
+	pickEssay,
+	withEssayPreviews,
+} from "./essays";
 import { type Tier, tierFor, tierForCount } from "./fading";
 import { guideForLevel } from "./guides";
 import { markdownToHtml } from "./highlight";
@@ -279,7 +285,7 @@ export const getEssay = createServerFn({ method: "GET" })
 			dek: essay.dek,
 			minutes: essay.minutes,
 			// Highlighted here so the browser never loads the parser.
-			html: markdownToHtml(essay.body),
+			html: withEssayPreviews(markdownToHtml(essay.body), essay.slug),
 			reading: links.reading,
 			practice: links.practice.map((q) => ({
 				...q,

@@ -9,6 +9,7 @@ import {
 	essaySubject,
 	findEssay,
 	pickEssay,
+	withEssayPreviews,
 } from "./essays";
 import { READINGS } from "./reading";
 
@@ -151,5 +152,27 @@ describe("the essay email", () => {
 	it("makes every site link a full address", () => {
 		expect(e.text).not.toMatch(/\]\(\//);
 		expect(e.html).not.toMatch(/href="\//);
+	});
+});
+
+describe("essay previews", () => {
+	const link = (slug: string) => `<a href="/essays/${slug}">x</a>`;
+
+	it("previews each other essay once, after the first block that links it", () => {
+		const html = withEssayPreviews(
+			[
+				`<p>${link("the-map-habit")} and ${link("the-map-habit")} and ${link("how-to-start")}</p>`,
+				`<ul><li>${link("counting-the-work")}</li></ul>`,
+				`<p>${link("the-map-habit")} again</p>`,
+			].join(""),
+			"how-to-start",
+		);
+		const map = findEssay("the-map-habit");
+		expect(html.match(/<details>/g)).toHaveLength(2);
+		expect(html).toContain(`<summary>Essay · ${map?.title}</summary>`);
+		expect(html).toMatch(
+			/<li><a [^>]*>x<\/a><details>[\s\S]*<\/details><\/li>/,
+		);
+		expect(html).toMatch(/again<\/p>$/);
 	});
 });

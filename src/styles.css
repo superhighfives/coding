@@ -189,7 +189,7 @@ html:is(.resizing-x, .resizing-y) iframe {
 	@apply bg-zinc-200/70 dark:bg-zinc-700/60;
 }
 
-/* "Try it" answers in the reading. */
+/* Previews of linked essays, on an essay page. */
 .md details {
 	@apply my-4 rounded-md border border-zinc-200 px-4 dark:border-zinc-800;
 }
