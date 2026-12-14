@@ -1,7 +1,7 @@
 import { type Essay, type EssayLinks, essaySubject } from "./essays";
 import { escapeHtml } from "./html";
 import type { Lesson } from "./lesson";
-import { renderInline, renderMarkdown } from "./markdown";
+import { MARKDOWN_DARK_CSS, renderInline, renderMarkdown } from "./markdown";
 import type { Level } from "./questions-md";
 
 /**
@@ -94,6 +94,25 @@ const UI =
 const MUTED = "#71717a";
 const ACCENT = "#b45309";
 
+/**
+ * Dark mode, in the site's dark colors. The inline styles are the light
+ * colors; these win with !important where the client reads
+ * prefers-color-scheme. Gmail doesn't, and keeps the light colors.
+ */
+const DARK_STYLE = `<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<style>
+:root{color-scheme:light dark;supported-color-schemes:light dark}
+@media (prefers-color-scheme: dark){
+.e-bg{background:#09090b!important}
+.e-text{color:#d4d4d8!important}
+.e-head{color:#fafafa!important}
+.e-muted{color:#a1a1aa!important}
+.e-accent{color:#fbbf24!important}
+.e-rule,hr{border-color:#27272a!important}
+${MARKDOWN_DARK_CSS}
+}
+</style>`;
+
 /** Essays link to the site by path ("/read/arrays"); email needs the full address. */
 const absolute = (md: string, appUrl: string) =>
 	md.replace(/\]\(\//g, `](${appUrl}/`);
@@ -140,14 +159,15 @@ export function essayEmail(
 	].join("\n\n");
 
 	const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>${escapeHtml(essay.title)}</title></head>
-<body style="margin:0;padding:0;background:#ffffff">
-<div style="max-width:600px;margin:0 auto;padding:28px 20px;font-family:${SERIF};font-size:17px;line-height:1.65;color:#27272a">
-<p style="margin:0 0 10px;font:600 12px/1.4 ${UI};letter-spacing:0.08em;text-transform:uppercase;color:${ACCENT}">${escapeHtml(kicker)} <a href="${escapeHtml(url)}" style="float:right;color:${MUTED};font-weight:400;letter-spacing:0;text-transform:none">Read on the web</a></p>
-<h1 style="margin:0 0 12px;font:600 30px/1.2 ${SERIF};color:#18181b">${escapeHtml(essay.title)}</h1>
-<p style="margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #e4e4e7;font-size:20px;line-height:1.5;color:${MUTED}">${renderInline(essay.dek)}</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(essay.title)}</title>
+${DARK_STYLE}</head>
+<body class="e-bg" style="margin:0;padding:0;background:#ffffff">
+<div class="e-text" style="max-width:600px;margin:0 auto;padding:28px 20px;font-family:${SERIF};font-size:17px;line-height:1.65;color:#27272a">
+<p class="e-accent" style="margin:0 0 10px;font:600 12px/1.4 ${UI};letter-spacing:0.08em;text-transform:uppercase;color:${ACCENT}">${escapeHtml(kicker)} <a class="e-muted" href="${escapeHtml(url)}" style="float:right;color:${MUTED};font-weight:400;letter-spacing:0;text-transform:none">Read on the web</a></p>
+<h1 class="e-head" style="margin:0 0 12px;font:600 30px/1.2 ${SERIF};color:#18181b">${escapeHtml(essay.title)}</h1>
+<p class="e-muted e-rule" style="margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #e4e4e7;font-size:20px;line-height:1.5;color:${MUTED}">${renderInline(essay.dek)}</p>
 ${styleProse(renderMarkdown(body))}
-<div style="margin-top:32px;padding-top:8px;border-top:1px solid #e4e4e7">
+<div class="e-rule" style="margin-top:32px;padding-top:8px;border-top:1px solid #e4e4e7">
 ${styleProse(renderMarkdown(tail))}
 </div>
 </div></body></html>`;
@@ -179,12 +199,12 @@ function styleProse(html: string): string {
 	return html
 		.replace(
 			/<h2>/g,
-			`<h2 style="margin:28px 0 10px;font:600 21px/1.3 ${SERIF};color:#18181b">`,
+			`<h2 class="e-head" style="margin:28px 0 10px;font:600 21px/1.3 ${SERIF};color:#18181b">`,
 		)
-		.replace(/<a href=/g, `<a style="color:${ACCENT}" href=`)
+		.replace(/<a href=/g, `<a class="e-accent" style="color:${ACCENT}" href=`)
 		.replace(
 			/<hr>/g,
-			'<hr style="border:0;border-top:1px solid #e4e4e7;margin:24px 0">',
+			'<hr class="e-rule" style="border:0;border-top:1px solid #e4e4e7;margin:24px 0">',
 		);
 }
 
@@ -225,11 +245,12 @@ function build(subject: string, md: string, appUrl: string, path = ""): Email {
 	const link = `${appUrl}${path}`;
 	const text = `${md}\n\n***\n${link}`;
 	const html = `<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
-<body style="margin:0;padding:0;background:#ffffff">
-<div style="max-width:640px;margin:0 auto;padding:24px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#18181b">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+${DARK_STYLE}</head>
+<body class="e-bg" style="margin:0;padding:0;background:#ffffff">
+<div class="e-text" style="max-width:640px;margin:0 auto;padding:24px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#18181b">
 ${renderMarkdown(md)}
-<p style="margin-top:32px;font-size:12px;color:#71717a;font-family:ui-monospace,Menlo,monospace"><a href="${escapeHtml(link)}" style="color:#71717a">${escapeHtml(link.replace(/^https?:\/\//, ""))}</a></p>
+<p class="e-muted" style="margin-top:32px;font-size:12px;color:#71717a;font-family:ui-monospace,Menlo,monospace"><a class="e-muted" href="${escapeHtml(link)}" style="color:#71717a">${escapeHtml(link.replace(/^https?:\/\//, ""))}</a></p>
 </div></body></html>`;
 	return { subject, text, html };
 }

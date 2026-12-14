@@ -30,13 +30,31 @@ const TOKEN_STYLES = new Map([
 	["tok-punctuation", "color:#71717a"],
 ]);
 
+// The web view's dark-mode colors, for MARKDOWN_DARK_CSS.
+const TOKEN_DARK = new Map([
+	["tok-comment", "#71717a"],
+	["tok-keyword", "#fb7185"],
+	["tok-string", "#7dd3fc"],
+	["tok-string2", "#6ee7b7"],
+	["tok-number", "#93c5fd"],
+	["tok-bool", "#93c5fd"],
+	["tok-atom", "#93c5fd"],
+	["tok-typeName", "#fcd34d"],
+	["tok-className", "#fcd34d"],
+	["tok-namespace", "#fcd34d"],
+	["tok-definition", "#c4b5fd"],
+	["tok-propertyName", "#c4b5fd"],
+	["tok-variableName", "#6ee7b7"],
+	["tok-operator", "#a1a1aa"],
+	["tok-punctuation", "#a1a1aa"],
+]);
+
+// One class per token, the same one its inline style comes from, so light
+// and dark agree on a token with more than one class.
 const inlineStyles: TokenWriter = (text, classes) => {
-	const style = classes
-		.split(" ")
-		.map((c) => TOKEN_STYLES.get(c))
-		.find((s) => s !== undefined);
-	return style
-		? `<span style="${style}">${escapeHtml(text)}</span>`
+	const tok = classes.split(" ").find((c) => TOKEN_STYLES.has(c));
+	return tok
+		? `<span class="${tok}" style="${TOKEN_STYLES.get(tok)}">${escapeHtml(text)}</span>`
 		: escapeHtml(text);
 };
 
@@ -46,10 +64,10 @@ const marked = new Marked({
 		code({ text, lang }) {
 			const name = lang?.match(/^\S*/)?.[0] ?? "";
 			const html = highlight(text, name, inlineStyles) ?? escapeHtml(text);
-			return `<pre style="background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:${MONO};font-size:13px;line-height:1.5;color:#18181b;margin:12px 0"><code>${html}</code></pre>`;
+			return `<pre class="md-pre" style="background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:${MONO};font-size:13px;line-height:1.5;color:#18181b;margin:12px 0"><code>${html}</code></pre>`;
 		},
 		codespan({ text }) {
-			return `<code style="background:#f4f4f5;border-radius:4px;padding:1px 4px;font-family:${MONO};font-size:0.875em">${text}</code>`;
+			return `<code class="md-code" style="background:#f4f4f5;border-radius:4px;padding:1px 4px;font-family:${MONO};font-size:0.875em">${text}</code>`;
 		},
 	},
 });
@@ -62,9 +80,22 @@ const TABLE_STYLES: [RegExp, string][] = [
 		/<table>/g,
 		'<table style="border-collapse:collapse;margin:12px 0;font-size:14px">',
 	],
-	[/<th(?=[ >])/g, `<th style="${CELL};background:#f4f4f5"`],
-	[/<td(?=[ >])/g, `<td style="${CELL}"`],
+	[/<th(?=[ >])/g, `<th class="md-th" style="${CELL};background:#f4f4f5"`],
+	[/<td(?=[ >])/g, `<td class="md-td" style="${CELL}"`],
 ];
+
+/**
+ * Dark-mode colors for what renderMarkdown writes, for a <style> in the
+ * email's head. Clients that read prefers-color-scheme (Apple Mail, Outlook
+ * for Mac and iOS) use it; the rest keep the inline light colors.
+ */
+export const MARKDOWN_DARK_CSS = [
+	".md-pre{background:#18181b!important;border-color:#27272a!important;color:#f4f4f5!important}",
+	".md-code{background:#27272a!important}",
+	".md-th,.md-td{border-color:#3f3f46!important}",
+	".md-th{background:#18181b!important}",
+	...[...TOKEN_DARK].map(([tok, color]) => `.${tok}{color:${color}!important}`),
+].join("\n");
 
 export function renderMarkdown(md: string): string {
 	return TABLE_STYLES.reduce(

@@ -32,10 +32,13 @@ describe("highlight", () => {
 
 	it("colors email code with inline styles, since clients drop classes", () => {
 		const html = renderMarkdown('```ts\nconst a = "<b>"; // note\n```');
-		expect(html).toContain('<span style="color:#e11d48">const</span>');
+		expect(html).toContain(
+			'<span class="tok-keyword" style="color:#e11d48">const</span>',
+		);
 		expect(html).toContain("&lt;b&gt;");
 		expect(html).toContain("font-style:italic");
-		expect(html).not.toContain("class=");
+		// Classes are only for dark mode; every token keeps its inline light color.
+		expect(html).not.toMatch(/class="tok-[^"]*">/);
 	});
 
 	it("turns a [!WARNING] quote into a banner, and leaves other quotes alone", () => {
