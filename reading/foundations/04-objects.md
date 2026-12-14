@@ -84,20 +84,3 @@ Object.fromEntries([["a", 1], ["b", 2]]); // { a: 1, b: 2 }
 
 > [!WARNING]
 > **Be careful with keys you don't control.** Every object already has keys such as `constructor`, and `__proto__` sets the object's prototype instead of adding a key. With keys from users, URLs or JSON, `counts[key]` can read a function or ignore a write. In a hand-written deep merge, the same keys can change `Object.prototype` for the whole program (prototype pollution). Use a `Map`, or `Object.create(null)` if you need a plain object.
-
-## Try it
-
-Given `const stock = { apples: 3, pears: 0, plums: 7 }`, build a new object with only the items that are in stock, without changing `stock`.
-
-<details>
-<summary>One way to do it</summary>
-
-```ts
-const inStock = Object.fromEntries(
-  Object.entries(stock).filter(([, count]) => count > 0),
-); // { apples: 3, plums: 7 }
-```
-
-`entries` gives `[key, value]` pairs, `filter` keeps the ones with stock (the empty slot in `[, count]` skips the key), and `fromEntries` turns the pairs back into an object.
-
-</details>

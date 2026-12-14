@@ -70,15 +70,4 @@ describe("the reading in reading/", () => {
 		const missing = SKILLS.filter((s) => primaryReading(s) === undefined);
 		expect(missing).toEqual([]);
 	});
-
-	it("keeps the Markdown inside every <details> renderable", () => {
-		for (const r of READINGS) {
-			const prose = r.body.replace(/^```[\s\S]*?^```/gm, "");
-			const opens = prose.match(/<details>/g)?.length ?? 0;
-			const closes = prose.match(/<\/details>/g)?.length ?? 0;
-			expect(closes, r.slug).toBe(opens);
-			// Markdown inside an HTML block needs a blank line after </summary>.
-			expect(prose, r.slug).not.toMatch(/<\/summary>\n(?!\n)/);
-		}
-	});
 });

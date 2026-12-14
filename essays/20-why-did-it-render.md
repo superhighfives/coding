@@ -233,4 +233,4 @@ In a coding interview, or any time you have a short window to build this or expl
 
 [TBL](/q/TBL) is a good place to start, because the page grows over four levels and each level adds state. Before each level, guess what a change will render. [TST](/q/TST) has timers and, later, state that many parts of the page share, so the questions in this essay come up at almost every level. [KAN](/q/KAN) is the hardest. It puts many components on the screen at once, which makes it a good place to record a profile and count the renders.
 
-The [Rendering cost](/read/rendering-cost) reading has a short exercise on these fixes, and [Context](/read/context) shows the provider patterns in full.
+The [Rendering cost](/read/rendering-cost) reading shows each of these fixes in code, and [Context](/read/context) shows the provider patterns in full.

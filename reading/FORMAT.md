@@ -25,24 +25,12 @@ A paragraph or two that sets the scene.
 
 ## Watch out for
 …
-
-## Try it
-A small exercise that isn't one of the questions.
-
-<details>
-<summary>One way to do it</summary>
-
-```ts
-// the answer
-```
-
-</details>
 ````
 
 - **Skills:** zero to three from the skill list in [questions/FORMAT.md](../questions/FORMAT.md). This is how a piece ties to the lessons. Its page lists every question with one of these skills, and each question page links back to it. Leave the line out for pieces with no matching skill (Big O, React).
 - **In short:** required. Shows on the index.
 - Use examples that aren't the questions, so a concept never gives an answer away.
-- Keep the blank lines around the content inside `<details>`, or the Markdown in it won't render.
+- Don't add an exercise. The page lists the questions that practice each skill.
 - When an example is risky with untrusted input, add a warning banner after it: a quote that starts with `[!WARNING]`, then a bold one-line rule and why. Don't use a banner for general tips.
 
 `src/lib/reading.test.ts` checks that every file parses and that every skill has at least one piece.

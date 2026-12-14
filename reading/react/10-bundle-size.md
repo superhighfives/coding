@@ -61,18 +61,3 @@ Frameworks with server functions or server components make this the default. It'
 
 > [!WARNING]
 > **Everything that client code imports goes to the browser.** That includes an API key in a shared config file, and server-only helpers that a component imports by accident. In Vite, every `import.meta.env.VITE_*` variable is public. Keep secrets in server environment variables, and read them only in server-only code, such as a server function.
-
-## Try it
-
-The editor is only needed once someone starts a question. Sketch how you'd delay loading it until then, and what the user sees while it loads.
-
-<details>
-<summary>One way to do it</summary>
-
-Make the editor a lazy component: `const Editor = lazy(() => import("#/components/editor").then((m) => ({ default: m.Editor })))`. (`lazy` expects a default export, so the `.then` adapts a named one.) Render it inside `<Suspense fallback={...}>`, with a fallback the same height as the editor, so the page doesn't jump when it arrives.
-
-To hide the wait, start the import when the user hovers or focuses the "Start" button. By the time they click, it's usually there.
-
-The trade-off: the question page would load faster for someone only reading, but there's a short wait at the moment they want to type. Measure both before deciding.
-
-</details>
