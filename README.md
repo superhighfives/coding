@@ -32,11 +32,11 @@ Submit whatever you've got from the editor on the web view. Here's a first go at
 
 ```ts
 function countWords(sentence: string): Map<string, number> {
-	const counts = new Map<string, number>();
-	for (const word of sentence.toLowerCase().split(" ")) {
-		counts.set(word, (counts.get(word) ?? 0) + 1);
-	}
-	return counts;
+  const counts = new Map<string, number>();
+  for (const word of sentence.toLowerCase().split(" ")) {
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return counts;
 }
 ```
 
