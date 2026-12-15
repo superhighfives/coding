@@ -124,6 +124,8 @@ function Dashboard({ sales }: { sales: Sale[] }) {
 
 It needs no `memo`, and it often makes the code clearer too.
 
+The effect in `LiveFrame` does not set state itself. It starts a timer, and the timer calls `setNow` once a second. That is syncing with something outside React, which is what an effect is for. Setting state in the effect body to copy or compute a value is the mistake. [The essay on effects](/essays/effects-are-for-syncing) shows the difference.
+
 ## memo, and why it fails
 
 `memo` wraps a component so that a parent render skips it if every prop is the same by `Object.is`. Go back to the chat. Say the list must stay in `ChatRoom`, and the room renders for other reasons, such as a "someone is typing" flag:
