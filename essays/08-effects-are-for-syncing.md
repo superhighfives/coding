@@ -186,7 +186,9 @@ function Profile({ userId }: { userId: string }) {
 }
 ```
 
-Each run of the effect has its own `ignore` variable. The cleanup sets that run's flag, and the `.then` callback closes over the same flag. Suppose the user opens Ana, then Ben, and Ana's answer is slow. This is a production build, so there is no StrictMode run:
+`ignore` is a plain local variable, not a React feature. Each run of the effect declares a new one, and that run's cleanup and `.then` callback share it.
+
+Suppose the user opens Ana, then Ben, and Ana's answer is slow. Assume a production build, with no StrictMode run:
 
 | Time  | Event                      | Ana's `ignore` | Ben's `ignore` | `user` |
 | ----- | -------------------------- | -------------- | -------------- | ------ |
@@ -221,13 +223,13 @@ function useOnlineStatus(): boolean {
 
 The caller reads like a sentence: `const online = useOnlineStatus();`. The setup, the cleanup and the dependencies live in one place, with a name that says what is synced. Each caller gets its own state, because hooks share logic, not state. For subscriptions like this one, React also has `useSyncExternalStore`, which works with server rendering too. [Custom hooks and render props](/read/custom-hooks-and-render-props) covers the patterns.
 
-A good hook name describes the outside thing, such as `useChatRoom`. A name like `useOnMount` describes a schedule, which is the wrong idea again.
+Name a hook for what it syncs, not for when it runs. A `useOnMount` hook is fine for work that truly happens once. But if its code reads `roomId`, it does not reconnect when `roomId` changes. `useChatRoom(roomId)` takes the room as an input, so a new room syncs again.
 
 ## When time is short
 
-In a coding interview, or any time you have a short window to build this or explain it to someone:
+In a coding interview, or any time you must build or explain this fast:
 
-- **Count the outside systems.** A fake API, a timer and a browser API are each one. Everything else is state, handlers and values derived in render.
+- **List what lives outside React.** A server (even a pretend one), a timer and a browser feature can each need an effect. Everything else is state, event handlers or values you calculate in render.
 - **Write the cleanup at the same time as the setup.** Every timer, listener, connection and request needs a way to stop.
 - **Fetch high and once.** If a parent and its children each fetch in their own effects, each one waits for the one above to render. That is a [waterfall](/read/waterfalls). Start independent requests together, near the top of the screen.
 - **Expect StrictMode.** A double request in the console is a test, not a bug. Make sure the result is the same.
