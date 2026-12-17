@@ -41,7 +41,7 @@ function Shell({ children }: { children: ReactNode }) {
 								coding<span className="text-zinc-400">/</span>
 							</Link>
 							<span className="hidden text-zinc-400 sm:inline dark:text-zinc-500">
-								(one typescript problem a day)
+								(daily typescript and react practice)
 							</span>
 						</div>
 						<nav className="flex items-center gap-4">
