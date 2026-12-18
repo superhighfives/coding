@@ -10,7 +10,7 @@ Tomorrow you will open a question and see an empty function. The prompt makes se
 
 That is normal. It happens to people who write code every day. The fix is not to think harder about code. The fix is to stop thinking about code for a few minutes.
 
-This essay shows one habit that gets you from the prompt to a first line. It is the same order the [working a problem](/read/working-a-problem) reading uses. Here we go through it once, slowly, on a real example.
+This essay shows one habit that gets you from the prompt to a first line. It follows the [working a problem](/read/working-a-problem) reading, slowly, on a real example.
 
 ## Say it back first
 
@@ -30,7 +30,7 @@ Then look for the edges. The prompt doesn't answer all of them, so decide and wr
 - "Only once" means in the whole word, not only in the part that comes after.
 - Upper and lower case are different letters. `"S"` and `"s"` don't match. (A different prompt could say the opposite. Read it.)
 
-This takes a minute. It also removes a lot of bugs before they exist. Many lost points come from a rule you skimmed past.
+This takes a minute. It also removes a lot of bugs before they exist.
 
 ## Solve it on paper
 
@@ -71,7 +71,38 @@ This is the core idea:
 
 Here is another example, to show that the structure changes with the problem. A door log reads `in Ana`, `in Ben`, `out Ana`, `in Cy`. Who is still inside at the end? By hand, you write a list of names. You add a name when someone comes in. You cross out a name when someone leaves. You never need a count, and the order doesn't matter. You only ask "is this name on the list?" and you add or remove it. That is a `Set`.
 
-The reading has a table of these: what you needed while you worked the example, and what to use for it. A pile where you always take the top item is a stack. A line where the first in goes out first is a queue. You don't need to learn the table. Work the example and look at your paper.
+## Ask your paper
+
+The tally sheet and the door log differ in one way: what you wrote next to each item. The door log has only names. The tally sheet has a number next to each letter.
+
+```ts
+const inside = new Set<string>();
+inside.add("Ana");
+inside.has("Ana"); // true
+
+const counts = new Map<string, number>();
+counts.set("s", 3);
+counts.get("s"); // 3
+```
+
+If you only ask "have I seen this?", use a `Set`. If you ask "what do I know about this?", such as a count, a position or a total, use a `Map`. If the log also counted Ana's visits, you would need a `Map`.
+
+Order works the same way. When you need something you wrote down, which one do you take? To check the brackets in `( [ ] )`, you write down each opener. Each closer must match the newest opener, so you cross off the last thing you wrote. Newest first is a **stack**, like a pile of plates. A printer that gets jobs A, B and C prints A first. Oldest first is a **queue**, like a line at a shop.
+
+The full table pairs what your paper showed with the tool that fits:
+
+| On paper, you…                          | Use             |
+| --------------------------------------- | --------------- |
+| looked things up by name, or counted    | `Map`           |
+| only asked "have I seen this?"          | `Set`           |
+| took the newest item first              | stack           |
+| took the oldest item first              | queue           |
+| always took the smallest or most urgent | heap            |
+| searched a sorted list                  | binary search   |
+| opened things inside other things       | recursion       |
+| followed links from item to item        | graph + BFS/DFS |
+
+You don't need to learn the table. Work the example, look at your paper, and find the row that matches.
 
 ## Plan in comments, then write
 
@@ -126,7 +157,7 @@ Then try the awkward inputs you wrote down at the start:
 | `"aabb"` | `a => 2, b => 2`, so no letter has a count of 1. | `null` |
 | `"Ss"`   | `S => 1, s => 1`, so it stops at `S`.            | `"S"`  |
 
-The last row checks the case decision from the start. If the prompt had said case doesn't matter, this row would catch it.
+The last row checks the case decision from the start.
 
 Most bugs show up in this step: an off-by-one, a missing `return`, a variable that should have been reset. Tracing feels slow, but it is faster than guessing.
 
@@ -150,16 +181,16 @@ None of these need code. That is the point. Code is the last step, not the first
 
 ## Your first three questions
 
-The practice questions below start gently. Use each one to practice the habit, not only to get the answer.
+Use each question below to practice the habit, not only to get the answer.
 
 [Running totals](/q/SUM) is the best place to start. Work the first example on paper and look at how little you write down as you go. Pay attention to the tie rule. Decide what "earliest" means for your steps before you write any code.
 
-[Count the words](/q/WRD) is a tally, like the one in this essay, but over words, not letters. Before you count, decide on paper what a "word" is. The prompt has rules about spaces and case, so test those rules on the awkward examples. The second level adds a tie rule too. Work a tie by hand before you write the comparison.
+[Count the words](/q/WRD) is a tally, like the one in this essay, but over words, not letters. Before you count, decide on paper what a "word" is. Test the prompt's rules about spaces and case on the awkward examples. The second level adds a tie rule too. Work a tie by hand before you write the comparison.
 
-[Shopping cart](/q/CRT) is a class, not a single function. Play shopkeeper on paper. After each call in the example, write down what the cart holds. The shape of that note tells you what to store. Then look at the totals in the example and check them by hand, in cents.
+[Shopping cart](/q/CRT) is a class, not a single function. Play shopkeeper on paper. After each call in the example, write down what the cart holds. The shape of that note tells you what to store. Check the example's totals by hand, in cents.
 
 ## The short version
 
-When the editor is blank, close it for a few minutes. Say the problem back, and write the edges down. Solve a small example on paper, slowly, and notice what you do. The steps are your algorithm. The notes you kept are your data structure. Then plan in comments, fill in each comment, trace it by hand, and look for the work you repeated.
+When the editor is blank, close it for a few minutes. Say the problem back, and write the edges down. Solve a small example on paper, slowly, and notice what you do. The steps are your algorithm. The notes you kept are your data structure. Then plan in comments, fill them in, trace it by hand, and look for the work you repeated.
 
 Do it on every question for a week. After that, the empty function stops being a wall. It becomes the place where you copy what you already did on paper.
