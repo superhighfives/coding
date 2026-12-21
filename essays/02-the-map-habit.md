@@ -110,7 +110,14 @@ const key = "constructor";
 console.log(counts[key]); // prints a function, not undefined
 ```
 
-The object already has a `constructor` property, so the lookup finds it. A count that starts with `?? 0` never runs. A `Map` does not have this trap. `new Map<string, number>().get("constructor")` returns `undefined`, as you expect.
+The object already has a `constructor` property, so the lookup returns that function. This can happen when you count the words in a text. The function is not `undefined`, so `?? 0` keeps the function and does not use the `0`. Then `+ 1` adds 1 to a function. JavaScript turns the function into text and puts `1` at the end, so the count becomes a string, not a number:
+
+```ts
+counts[key] = (counts[key] ?? 0) + 1;
+console.log(counts[key]); // "function Object() { [native code] }1"
+```
+
+A `Map` does not have this trap, because it holds only the keys you put in it. `new Map<string, number>().get("constructor")` returns `undefined` the first time, so `?? 0` gives `0` as you expect.
 
 **Order and size.** A `Map` keeps keys in the order you added them, and `map.size` tells you how many entries it has. With an object, you must read `Object.keys(obj).length` to get the size. The order rules for objects also have exceptions, such as numeric-looking keys, which come first in sorted order.
 
