@@ -127,7 +127,7 @@ The [objects reading](/read/objects) covers the object side. Use an object for a
 
 A `Map` is fast because it does not search the keys one by one. It turns each key into a number with a function called a hash function. That number tells the map where to look. The map jumps straight to the right slot, so the work for one lookup stays about the same, even with many entries.
 
-You do not need the details to use a `Map`. Remember two things. Lookup is O(1) on average, which means it takes about the same time for any size. And the key must give the same hash every time, which is why objects and arrays are poor keys. They are compared by identity, not by their contents. Two identical-looking arrays are two different keys:
+You do not need the details to use a `Map`. Remember two things. Lookup is O(1) on average, which means it takes about the same time for any size. And a `Map` compares objects and arrays by identity, not by their contents. The same array always finds its entry, but a new array with the same values is a different key:
 
 ```ts
 const seen = new Map<number[], string>();
