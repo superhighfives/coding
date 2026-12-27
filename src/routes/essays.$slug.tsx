@@ -37,6 +37,15 @@ function EssayPage() {
 				</p>
 			</header>
 
+			<section className="rounded-lg border border-zinc-200 p-5 dark:border-zinc-800">
+				<Label>The short version</Label>
+				<div
+					className="md"
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: rendered on the server from essays/ in the repo
+					dangerouslySetInnerHTML={{ __html: e.short }}
+				/>
+			</section>
+
 			<div
 				className="md"
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: rendered on the server from essays/ in the repo

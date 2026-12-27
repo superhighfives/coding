@@ -6,6 +6,35 @@
 **Practice:** SUM, STR, LUS, RTL
 **Kind:** Classic
 
+## The short version
+
+A sliding window keeps a running answer for a stretch of the input, instead of adding up the stretch again each time. What you need to know:
+
+- A **prefix sum** is a list of running totals with a 0 at the front. The total of any range is then one subtraction.
+- In a window of fixed size, each step adds the item that enters and subtracts the item that leaves.
+- In a window that grows and shrinks, `right` adds an item on every step. `left` removes items while the rule is broken.
+- Pick state you can update in O(1) when an item enters or leaves: a sum, a count Map, a Set, or a queue of times.
+- Each item enters once and leaves at most once, so the loop inside a loop is still O(n).
+
+```ts
+// Rain for five days: [4, 0, 7, 2, 5]
+const prefix = [0, 4, 4, 11, 13, 18];
+prefix[4] - prefix[1]; // 9, the rain on days 2 to 4
+```
+
+```ts
+for (let right = 0; right < minutes.length; right++) {
+  total += minutes[right];
+  while (total > limit) {
+    total -= minutes[left];
+    left++;
+  }
+  best = Math.max(best, right - left + 1);
+} // longestUnder([25, 10, 30, 15, 5, 40], 60) gives 4
+```
+
+---
+
 Picture a weather dashboard. It shows a line for the average temperature over the last seven days, and it draws one point for each day of the year.
 
 The first version is easy. For each day, add up the seven days that end there and divide by seven. Now make it a 30-day average over ten years of hourly readings. Each point adds up 720 numbers, for about 87,000 points. Two windows next to each other share all but two items, so almost all of that work is repeated.
@@ -154,6 +183,6 @@ If an index can move backward, or an item can enter twice, that argument fails, 
 
 [Running totals](/q/SUM) is the warm-up: carry one value through one loop. [Best stretch](/q/STR) has a fixed window and a growing one. [Longest unique substring](/q/LUS) asks what state a window over a string needs, and the "abba" example in it rewards a careful trace. [Rate limiter](/q/RTL) moves a window over time, and its later levels ask what to keep when the rules change.
 
-## The short version
+## To sum up
 
 When a question asks about a stretch of the input, don't recompute the stretch. Keep a running answer and update it at the edges. Fix the size if the question fixes it. Otherwise grow on the right and shrink on the left while the rule is broken. Choose state you can update in O(1) when an item enters or leaves: a sum, a count Map, a Set, or a queue of timestamps. Each item enters once and leaves once, so the whole pass is O(n).

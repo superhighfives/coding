@@ -6,6 +6,29 @@
 **Practice:** SUM, PAL, MID
 **Kind:** Classic
 
+## The short version
+
+This essay is about two indexes, or "fingers", that move through one list by rules, in place of a loop inside a loop. What you need to know:
+
+- A nested loop checks every pair, which is O(n²). Two fingers that only move forward take one pass, O(n).
+- There are two shapes. One finger behind the other, or one at each end, walking toward the middle.
+- A move is safe only if you can say what it rules out. That sentence is the **invariant**: a rule that is true each time the loop starts.
+- Pick `<` or `<=` by asking: when the fingers meet, does that item still need work?
+- If the data is not sorted, the sort costs O(n log n), and it is often the largest cost.
+
+```ts
+let left = 0;
+let right = items.length - 1;
+while (left < right) {
+  [items[left], items[right]] = [items[right], items[left]];
+  left++;
+  right--;
+}
+// [1, 2, 3] becomes [3, 2, 1]
+```
+
+---
+
 Search a list by hand, and you don't compare each number with every other number. You put a finger on each of two numbers, look, and move one finger. A few moves later, you have the answer.
 
 Code often does the slow version: a loop inside a loop that checks every pair. This essay is about the finger version: its two shapes, the rule that makes it correct, and the cost it can hide.
@@ -192,6 +215,6 @@ Sometimes a `Map` does better, in one pass with no sort. Two fingers win when th
 - [Palindromes](/q/PAL) puts the both-ends shape on a string, where not every character counts. Decide the loop condition with the shortest inputs first.
 - [Meet in the middle](/q/MID) is two levels of finger work on sorted data. Before you write each loop, write the sentence that says why each move is safe.
 
-## The short version
+## To sum up
 
 Two indexes that move by rules can replace a nested loop. Start them at the two ends when the question is about both ends, or when sorted data gives each move one clear effect. Put one behind the other to compare neighbors at a distance, or to read and write in place. Each move is safe only if you can say what it rules out. That sentence is the invariant. Pick `<` or `<=` by asking whether the item where the fingers meet still needs work. The loop is O(n), but count the O(n log n) sort if the data doesn't arrive sorted.

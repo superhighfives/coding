@@ -124,7 +124,7 @@ export function createDiscussant(opts: ClaudeOptions): Discussant {
 			messages: [
 				{
 					role: "user",
-					content: `${context(input)}\n\n# The lesson they read\n\n${input.lesson.body}\n\n# The questions at the end of it\n\n${questions}\n\n# The conversation so far\n\n${convo}\n\nWrite your reply to them.`,
+					content: `${context(input)}\n\n# The short version they read first\n\n${input.lesson.tldr}\n\n# The lesson they read\n\n${input.lesson.body}\n\n# The questions at the end of it\n\n${questions}\n\n# The conversation so far\n\n${convo}\n\nWrite your reply to them.`,
 				},
 			],
 		});

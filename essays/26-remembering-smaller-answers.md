@@ -6,6 +6,25 @@
 **Practice:** VND, COI, WBK, EDT, DIF
 **Kind:** Classic
 
+## The short version
+
+How dynamic programming (DP) makes slow recursion fast by storing each smaller answer once. What you need to know:
+
+- First write the smaller question as one exact sentence: "`best(i)` is the most you can collect from the first `i` houses."
+- Find the ways the last step could go. For the houses: skip the last house, or take it and skip its neighbor.
+- Plain recursion asks the same questions again and again. A memo, a `Map` from question to answer, runs each one once. For 30 houses, 4,356,617 calls drop to 61.
+- A table fills answers from the smallest up, in an order where every cell you need is ready. Walk back through the table to find the choices.
+- A greedy method takes the best-looking step and never looks back. Try to break it with a small example before you trust it.
+
+```ts
+const street = [2, 7, 9, 3, 1];
+// best[i] = Math.max(best[i - 1], best[i - 2] + values[i - 1])
+bestTable(street); // [0, 2, 7, 11, 11, 12]
+chosenHouses(street, bestTable(street)); // [0, 2, 4]
+```
+
+---
+
 [The essay on recursion](/essays/recursion-is-trust) ended with a warning. A recursive function can be correct and still be far too slow, because it asks the same smaller questions many times. Counting the ways up 30 stairs took more than two and a half million calls.
 
 Dynamic programming, or DP, is the fix: when a smaller question comes up again, remember its answer. Most of the work is not the remembering. It is deciding exactly what the smaller question is. The [dynamic programming reading](/read/dynamic-programming) shows the steps on Fibonacci, and the [recursion reading](/read/recursion) covers the base it stands on.

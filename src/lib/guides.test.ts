@@ -14,6 +14,7 @@ describe("the written lessons and guides", () => {
 		for (const q of bank) {
 			const file = await guideFile(q.id);
 			if (!file?.lesson) missing.push(`${q.id} lesson`);
+			else if (!file.lesson.tldr) missing.push(`${q.id} lesson short version`);
 			for (const l of q.levels) {
 				if (!file?.levels[l.n]) missing.push(`${q.id} level ${l.n}`);
 			}

@@ -6,6 +6,26 @@
 **Practice:** FLT, WLK, BST, LCA, SUB, AUT
 **Kind:** Classic
 
+## The short version
+
+To write a recursive function, answer the smallest case, then trust the call to work on a smaller piece. What you need to know:
+
+- The **base case** is the smallest input you can answer straight away.
+- The **recursive case** assumes the call already works on a smaller input, and uses that answer to finish the job. You don't trace every call in your head.
+- The trust is safe when the base case is right and each call moves closer to it. That second rule is called **progress**.
+- Information goes up through return values, and down through arguments, such as a `depth` for indenting a menu.
+- Trust has two limits. Calls that overlap repeat work, so store each answer. Very deep input overflows the call stack, so keep your own stack in an array.
+
+```ts
+function digitSum(n: number): number {
+  if (n < 10) return n; // base case
+  return (n % 10) + digitSum(Math.floor(n / 10));
+}
+digitSum(4096); // 19
+```
+
+---
+
 Most people meet recursion the same way. Someone shows a function that calls itself, and they try to follow it. One call opens another, and after four levels the trace falls apart.
 
 That is the wrong method. Nobody writes a recursive function by tracing every call. You write it by trusting one call. This essay explains that trust, why it is safe, and where it stops being enough.

@@ -6,6 +6,30 @@
 **Practice:** GST, ANA, BNK, LDB, FSY
 **Kind:** Build
 
+## The short version
+
+This essay is about comparators, and the rule most sorts forget: what to do when two items tie. What you need to know:
+
+- With no comparator, `sort` compares items as strings, so `[10, 9, 1]` becomes `[1, 10, 9]`.
+- A **comparator** takes two items and returns a number. Negative puts `a` first, positive puts `b` first, and zero is a tie.
+- Chain rules with `||`, from the most important to the least. Zero is falsy, so a tie falls through to the next rule.
+- The sort is **stable**: items that tie keep the order they had before. Choose that order on purpose.
+- Use `localeCompare` for text that people read, and `toSorted` to sort a copy, not the caller's array.
+
+```ts
+[10, 9, 1].sort(); // [1, 10, 9]
+[10, 9, 1].sort((a, b) => a - b); // [1, 9, 10]
+```
+
+```ts
+const shelf = books.toSorted(
+  (a, b) => a.author.localeCompare(b.author) || a.year - b.year,
+);
+// Emma, Persuasion, Sula, Beloved, Jazz
+```
+
+---
+
 A bookshop page lists books by author. It looks right in every test. Then a customer says that two books by the same author change places from one day to the next.
 
 The sort is not broken. It does what the code tells it to do. The code says "by author", and it says nothing about two books by the same author. So those books keep the order they had when they arrived, and the database sends them in a different order on different days.
@@ -226,6 +250,6 @@ Sort when the order is the answer, or when the order makes the rest of the code 
 
 Each one states its tie rule in the prompt. Read that line first.
 
-## The short version
+## To sum up
 
 A comparator answers "which one goes first?" for two items, with a negative, zero or positive number. Zero is a tie, and a tie is a decision. Chain rules with `||`, from the most important to the least. Use `localeCompare` for text people read. Sort a copy with `toSorted`. Stability keeps the order you had, so choose that order on purpose. And once the items are in order, many problems need only one more pass.

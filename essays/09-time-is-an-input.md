@@ -6,6 +6,27 @@
 **Practice:** EXP, KVS, LDB, RTL, TSS
 **Kind:** Build
 
+## The short version
+
+This essay is about code that depends on the time, and why the time should be a parameter. What you need to know:
+
+- Don't call `Date.now()` inside the logic. Pass `now` in, so the same inputs always give the same answer, and tests need no fake clock.
+- Store the deadline, `now + ttlMs`, not the duration. A TTL, or time to live, is how long something stays valid. Then "still valid?" is one comparison.
+- Decide if the end time counts as valid, and write the choice down. `now < expiresAt` means the deadline itself is already expired.
+- **Lazy expiry** checks an entry when someone reads it. A **sweep** removes old entries to save memory, but reads must still check.
+- Watch the units. `Date.now()` counts milliseconds, and many headers and tokens count seconds.
+
+```ts
+function isFresh(fetchedAt: number, now: number): boolean {
+  return now - fetchedAt < 60_000;
+}
+
+isFresh(1000, 1000); // true
+isFresh(1000, 61000); // false
+```
+
+---
+
 Imagine a function that decides whether a saved copy of a web page is still fresh. Here is a first try:
 
 ```ts
@@ -147,6 +168,6 @@ Keep one path for reads and one for writes. Later levels of a practice question 
 
 The most common bug across all of these is units. `Date.now()` counts milliseconds. `max-age` and `exp` count seconds. Put the unit in the name, such as `ttlMs` or `maxAgeSeconds`, and convert in one place.
 
-## The short version
+## To sum up
 
 Time is an input, like any other number a function needs. Pass it in, and the code becomes deterministic. Store deadlines, not durations, and decide whether the end time is included. Check expiry when you read, and sweep only to save memory. Keep history if someone may ask about the past.

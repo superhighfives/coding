@@ -22,6 +22,8 @@ export interface Essay {
 	practice: string[];
 	/** The kind of question it prepares you for. "Send me" can ask for one kind. */
 	kind: Kind;
+	/** The "## The short version" section, without its heading: read first. */
+	tldr: string;
 	body: string;
 }
 
@@ -30,6 +32,8 @@ const list = (value: string | undefined) =>
 		.split(",")
 		.map((s) => s.trim())
 		.filter(Boolean);
+
+const SHORT = "## The short version";
 
 /** Parses one file. `name` is its file name, e.g. `01-the-map-habit.md`. */
 export function parseEssay(name: string, md: string): Essay {
@@ -57,6 +61,13 @@ export function parseEssay(name: string, md: string): Essay {
 	if (kind !== "UI" && kind !== "Build" && kind !== "Classic")
 		throw new Error(`${name}: **Kind:** must be UI, Build or Classic`);
 
+	// The short version runs from its heading to a --- line. Its code blocks
+	// never hold one, so there's no need to skip them.
+	const rest = lines.slice(i);
+	const end = rest.findIndex((l) => l.trim() === "---");
+	if (rest[0]?.trim() !== SHORT || end === -1)
+		throw new Error(`${name}: start the body with ${SHORT}, ended by ---`);
+
 	return {
 		slug,
 		title: lines[titleAt].slice(2).trim(),
@@ -65,7 +76,11 @@ export function parseEssay(name: string, md: string): Essay {
 		reading: list(fields.get("Reading")),
 		practice: list(fields.get("Practice")),
 		kind,
-		body: lines.slice(i).join("\n").trim(),
+		tldr: rest.slice(1, end).join("\n").trim(),
+		body: rest
+			.slice(end + 1)
+			.join("\n")
+			.trim(),
 	};
 }
 

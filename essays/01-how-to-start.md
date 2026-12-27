@@ -6,6 +6,28 @@
 **Practice:** SUM, WRD, CRT
 **Kind:** Classic
 
+## The short version
+
+When you face a blank editor, solve a small example by hand before you write any code. What you need to know:
+
+- Say the problem back and write the signature. Decide each edge case, such as an empty input, and write it down.
+- Solve a small example on paper, slowly. The steps you take are the algorithm.
+- What you keep on paper is the data structure. A tally of letters is a `Map`. A list of names that you only check is a `Set`.
+- Plan in comments, then fill in each comment with code. Trace the code by hand on a small input.
+- Look for work you repeated by hand. When you remove it, the code often gets faster.
+
+```ts
+// Find the first letter that appears only once.
+const counts = new Map<string, number>();
+for (const letter of "swiss") {
+  counts.set(letter, (counts.get(letter) ?? 0) + 1);
+}
+counts.get("s"); // 3
+counts.get("w"); // 1, so the answer is "w"
+```
+
+---
+
 Tomorrow you will open a question and see an empty function. The prompt makes sense. The examples make sense. But your mind goes quiet when you look at the editor, and you don't know what the first line should be.
 
 That is normal. It happens to people who write code every day. The fix is not to think harder about code. The fix is to stop thinking about code for a few minutes.
@@ -189,7 +211,7 @@ Use each question below to practice the habit, not only to get the answer.
 
 [Shopping cart](/q/CRT) is a class, not a single function. Play shopkeeper on paper. After each call in the example, write down what the cart holds. The shape of that note tells you what to store. Check the example's totals by hand, in cents.
 
-## The short version
+## To sum up
 
 When the editor is blank, close it for a few minutes. Say the problem back, and write the edges down. Solve a small example on paper, slowly, and notice what you do. The steps are your algorithm. The notes you kept are your data structure. Then plan in comments, fill them in, trace it by hand, and look for the work you repeated.
 

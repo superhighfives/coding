@@ -67,6 +67,14 @@ describe("essays", () => {
 		expect(off).toEqual([]);
 	});
 
+	it("start with a short version: a few bullets and a code example", () => {
+		const off = ESSAYS.filter((e) => {
+			const n = e.tldr.split(/\s+/).filter(Boolean).length;
+			return n < 80 || n > 260 || !e.tldr.includes("```ts");
+		}).map((e) => e.slug);
+		expect(off).toEqual([]);
+	});
+
 	it("fit in an email that Gmail shows whole", () => {
 		// Gmail clips a message whose HTML is over about 102 KB.
 		const big = ESSAYS.map((e) => ({
@@ -98,6 +106,7 @@ describe("picking the next essay", () => {
 			reading: [],
 			practice: [],
 			kind: "Classic",
+			tldr: "",
 			body: "",
 		}),
 	);

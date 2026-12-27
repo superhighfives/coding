@@ -63,6 +63,7 @@ vi.mock("./bank", async () => {
 // SAMPLE_BANK's questions aren't in questions/guides/, so their lessons are made here.
 vi.mock("./guides", () => {
 	const lesson = (title: string) => ({
+		tldr: `SHORT version for ${title}`,
 		body: `## The problem\n\nLESSON body for ${title}`,
 		questions: [
 			{ question: `QUESTION one for ${title}`, notes: "NOTES one" },

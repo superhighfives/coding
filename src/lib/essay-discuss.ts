@@ -97,7 +97,7 @@ export function createEssayDiscussant(
 			messages: [
 				{
 					role: "user",
-					content: `# The essay: ${essay.title}\n\n${essay.dek}\n\n${essay.body}\n\n# Reading on the site\n\n${reading}\n\n# Questions to practice on the site\n\n${practice}\n\n# The conversation so far\n\n${convo}\n\nWrite your reply to them.`,
+					content: `# The essay: ${essay.title}\n\n${essay.dek}\n\n## The short version\n\n${essay.tldr}\n\n${essay.body}\n\n# Reading on the site\n\n${reading}\n\n# Questions to practice on the site\n\n${practice}\n\n# The conversation so far\n\n${convo}\n\nWrite your reply to them.`,
 				},
 			],
 		});

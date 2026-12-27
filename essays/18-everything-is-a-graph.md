@@ -6,6 +6,29 @@
 **Practice:** RCH, ISL, GRD, PRM, WEB
 **Kind:** Classic
 
+## The short version
+
+Many problems become a graph once you name the nodes and the edges, and then one loop answers them. What you need to know:
+
+- A graph is a set of **nodes** and the **edges** between them. An edge can go one way (**directed**) or both ways (**undirected**).
+- Store it as an **adjacency list**: a `Map` from each node to the nodes one edge away. Read it with `graph.get(node) ?? []`.
+- The loop keeps a **frontier** of nodes found but not yet looked at, and a **visited** set. Mark a node when you add it, not when you take it.
+- Take from the front (a queue) for **breadth-first search**, which finds the fewest steps. Take from the back (a stack) for **depth-first search**.
+- Each node and each edge is read once, so the work is O(V + E).
+
+```ts
+for (const node of frontier) {
+  for (const next of graph.get(node) ?? []) {
+    if (visited.has(next)) continue;
+    visited.add(next);
+    frontier.push(next);
+  }
+}
+// From "hall": hall, kitchen, library, cellar, study, vault
+```
+
+---
+
 Picture a small text adventure. You stand in the hall. A door leads to the kitchen, another to the library, and a trapdoor in the cellar drops into a vault. The player asks a simple question: can I get to the vault from here, and how?
 
 That looks like a map of a house, not computer science. But it is a graph problem, and so are many others. Once you see the graph, you already know the loop that solves it.

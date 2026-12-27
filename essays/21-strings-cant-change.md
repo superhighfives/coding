@@ -6,6 +6,31 @@
 **Practice:** WRD, PAL, URL, LUS, TOK
 **Kind:** Classic
 
+## The short version
+
+A string reads like an array of characters, but you can only read it, never change it in place. What you need to know:
+
+- Every string method returns a new string and leaves the old one alone. If you don't use the result, the call does nothing.
+- To build a string, push parts to an array and `join` them, or use `+=`. Both are fine for speed.
+- Use `slice`, not `substring`. `slice` works the same on arrays and strings.
+- Normalize case, spaces and Unicode once, where the text comes in. Then compare the normalized keys.
+- `length` counts UTF-16 code units. A **grapheme** is what a person sees as one character, and `Intl.Segmenter` counts those.
+
+```ts
+const name = "keyboard";
+name.toUpperCase(); // "KEYBOARD"
+name; // still "keyboard"
+```
+
+```ts
+"/blog//posts/".split("/"); // ["", "blog", "", "posts", ""]
+"".split(","); // [""]
+"👍".length; // 2
+[..."👍"].length; // 1
+```
+
+---
+
 A checkout page shows a saved card as `************4444`. The first version of the code loops over the number and sets each digit to `*`, except the last four. In TypeScript it doesn't compile. In an old JavaScript file it runs with no error, and the full card number goes to the page.
 
 The loop is fine. The data type is the problem. A string has indexes, a `length` and a `slice`, so it looks like an array. But you can only read it. Every change makes a new string.
@@ -244,6 +269,6 @@ parseInt("ff", 16); // 255
 - [Longest unique substring](/q/LUS) defines "character" in its prompt. Read that line with the table above in mind, then see [the essay on windows](/essays/a-window-that-slides).
 - [Tokenizer](/q/TOK) builds new strings from smaller strings on every level. Know which length you are counting.
 
-## The short version
+## To sum up
 
 A string reads like an array but can't change. Every method returns a new string, so use the result. To build one, push parts to an array and `join`, or use `+=`, which is cheap in modern engines. Use `slice`, not `substring`. Normalize case, spaces and Unicode once, where text comes in, and compare the keys. `split` gives empty strings at the edges and between repeated separators. `length` counts code units, `[...s]` counts code points, and `Intl.Segmenter` counts what people see. Cut text that people read by graphemes.

@@ -285,6 +285,7 @@ export const getEssay = createServerFn({ method: "GET" })
 			dek: essay.dek,
 			minutes: essay.minutes,
 			// Highlighted here so the browser never loads the parser.
+			short: markdownToHtml(essay.tldr),
 			html: withEssayPreviews(markdownToHtml(essay.body), essay.slug),
 			reading: links.reading,
 			practice: links.practice.map((q) => ({

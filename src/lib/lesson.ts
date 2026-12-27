@@ -17,6 +17,8 @@ import type { Kind, Level } from "./questions-md";
  */
 
 export interface Lesson {
+	/** The short version, read first: what to know, with a code example or two. Markdown. */
+	tldr: string;
 	body: string; // markdown
 	questions: LessonQuestion[];
 }
@@ -41,6 +43,7 @@ export function context(input: LessonInput): string {
 }
 
 const LessonSchema = z.object({
+	tldr: z.string(),
 	body: z.string(),
 	questions: z
 		.array(z.object({ question: z.string(), notes: z.string() }))
@@ -63,13 +66,19 @@ The rules that matter most:
 - Don't mention the questions at the end, or what they ask, inside the lesson body. The body is read first, and the questions are added after it.
 - Teach, don't solve. Build up every piece they need, and walk through the approach on an example, but don't write the complete solution to any level. Short fragments that show one idea are fine.
 
+tldr: the short version, shown above the lesson, for a reader with little time or energy. Someone who reads only this should know what the problem asks and the two or three ideas it needs. Use this shape, in markdown with no headings:
+- One sentence that says what we're building, in plain words.
+- Three to five bullets under "What you need to know:", one idea each, one or two short sentences per bullet. Explain any term in the bullet that uses it.
+- One or two tiny \`\`\`ts examples (three to eight lines each) that show the key idea on an input that isn't this problem, with the result in a comment.
+About 120 to 220 words. No solution, and no mention of the questions at the end.
+
 Write the body in markdown, with ## headings and no title (the email adds one). Use this shape:
 1. The problem in plain words. What we're building, an everyday situation where you'd need it, and what each level asks, in a sentence or two each, with an example input and output. Introduce the function's name and signature here and explain each parameter and the return type.
-2. One section for each idea the problem needs, in the order they're needed: what it is, why it exists, a tiny example that isn't this problem, how it applies here, and the usual mistake. Usually three to six ideas.
+2. One section for each idea the problem needs, in the order they're needed: what it is, why it exists, a tiny example that isn't this problem, how it applies here, and the usual mistake. Usually three to five ideas.
 3. "Walking through it": trace the approach for level 1 by hand on a small example, step by step. Then say what changes for each later level, and trace the part that's new.
 4. "Words to know": a short glossary of every term the lesson introduced, one line each.
 
-Length: as long as it takes to explain everything well, usually 1,500 to 3,000 words. Keep paragraphs short, since it's read on a phone. Write warmly and directly, like a patient senior engineer pairing with them. Use American English. Don't mention interviews or hiring.
+Length: 1,000 to 1,800 words. Choose the ideas that matter most and explain them well, rather than cover every detail. The reader can ask about anything else by reply. Keep paragraphs short, since it's read on a phone. Write warmly and directly, like a patient senior engineer pairing with them. Use American English. Don't mention interviews or hiring.
 
 questions: two to four questions for the end of the lesson, usually three. They answer by email in a few sentences of prose, with no code. Each question:
 - uses only ideas the lesson explained, and stands on its own: restate the situation inside the question ("If two file types both appear twice, which comes first in the counts, and why?"), rather than refer to a level or a case by name.

@@ -6,6 +6,36 @@
 **Practice:** GES, ROT, TSS, HSH, PAG
 **Kind:** Build
 
+## The short version
+
+Binary search finds the first "yes" in any range where a yes/no question flips once, with or without an array. What you need to know:
+
+- The question must be **monotonic**: once it is true, it stays true for every bigger input.
+- Use one template with a **half-open** range `[lo, hi)`, where `lo` is a candidate and `hi` is not. It returns `hi` when there is no "yes."
+- The invariant: everything before `lo` is "no," and everything from `hi` onward is "yes." Round `mid` down, and use `hi = mid` and `lo = mid + 1`.
+- For the last "yes," find the first "no" and step back one.
+- With no array, search the answers, such as the smallest truck capacity that works. A million candidates take about 20 steps.
+
+```ts
+function firstTrue(lo: number, hi: number, ok: (n: number) => boolean): number {
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
+    if (ok(mid)) hi = mid;
+    else lo = mid + 1;
+  }
+  return lo; // the first n where ok(n) is true, or hi
+}
+```
+
+```ts
+function intSqrt(x: number): number {
+  return firstTrue(0, x + 1, (n) => n * n > x) - 1;
+}
+intSqrt(17); // 4
+```
+
+---
+
 A test passed in version 0 of your app. It fails in version 15. One change between them broke it. You could run the test on each version in turn. Or you could test version 8, learn which half holds the change, and throw the other half away.
 
 That is what `git bisect` does. It needs no sorted array and no target value. Each version answers a yes/no question ("does the test fail?"), and the answers go "no, no, yes, yes" without ever flipping back.
@@ -175,6 +205,6 @@ So count both sides. If you insert often and search rarely, collect the items an
 - [Consistent hashing](/q/HSH) puts a search inside a bigger design, where the data changes as servers come and go.
 - [Paginated API](/q/PAG) starts with no search at all. Later levels show where one fits when the data changes between requests.
 
-## The short version
+## To sum up
 
 Binary search finds the first "yes" in any range where a yes/no question flips once. Use one template with a half-open range `[lo, hi)`. Its invariant: everything before `lo` is "no," and everything from `hi` onward is "yes." Round `mid` down, and use `hi = mid` and `lo = mid + 1`. For the last "yes," find the first "no" and step back one. When there is no array, search the answers. A million candidates take about 20 steps. Searching a sorted array is cheap, but keeping it sorted on every insert is not.

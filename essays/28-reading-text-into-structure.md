@@ -6,6 +6,26 @@
 **Practice:** CFG, LOG, EXR, JSN, VMS
 **Kind:** Build
 
+## The short version
+
+How to turn text that nests or quotes into data, in two small steps. What you need to know:
+
+- `split` knows only its separator, and a regex can't count open brackets. Both break on quotes and nesting.
+- A scanner walks the characters with one index. It peeks, decides which token starts there, and consumes it. A token is a small typed object with a kind, its text and its position.
+- A parser reads the tokens with its own index. Write the grammar first, then one function per rule. This is recursive descent.
+- Rules that name each other become functions that call each other, so the call stack matches the open brackets. For precedence, give each level its own rule, with the tightest deepest.
+- Errors say what the parser expected and the column where it didn't find it. When nothing nests, read line by line and report the line number.
+
+```ts
+// list = "(" item* ")"
+// item = word | list
+parse("(a (b c) d)"); // ["a", ["b", "c"], "d"]
+parse("(a (b c d)"); // expected ")" at column 11
+parse("(a b) c"); // expected end of input at column 7
+```
+
+---
+
 A shop adds a search box. People type `tag:red -sold "two words"`: items tagged red, not sold, with that exact phrase. The first version splits on spaces:
 
 ```ts
@@ -224,6 +244,6 @@ The same habits apply. Decide the shape of a line before the code. Use `^` and `
 - [JSON parser](/q/JSN) is recursive descent on a real format. Its last level is about error messages.
 - [Stack VM](/q/VMS) reads programs from text in its last level. Notice how much simpler that format is than one that nests.
 
-## The short version
+## To sum up
 
 When text nests or quotes, `split` and one regex lose track. Read in two steps. A scanner walks the characters, peeks, consumes, and makes small typed tokens with positions. A parser reads the tokens with its own index. Write the grammar first, then one function per rule. Rules that name each other become functions that call each other, and the call stack matches the brackets. Give each precedence level its own rule, tightest deepest. Report what you expected and the column where you didn't find it. When nothing nests, read line by line and report the line number.

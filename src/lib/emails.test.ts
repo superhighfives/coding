@@ -6,6 +6,7 @@ import { parseQuestions } from "./questions-md";
 const [q] = parseQuestions(SAMPLE_BANK);
 const appUrl = "https://example.com/coding";
 const lesson = {
+	tldr: "We count words. What you need to know:\n\n- A `Map` maps each key to a value.",
 	body: "## The problem\n\nA `Map` keeps a count for each word.",
 	questions: [
 		{ question: "Why a `Map` over an object?", notes: "SECRET NOTES one" },
@@ -21,6 +22,11 @@ describe("emails", () => {
 		const e = questionEmail(q, "abc234", appUrl, lesson);
 		expect(e.subject).toBe("CTR · Counter [#abc234]");
 		expect(e.text).toContain("A `Map` keeps a count for each word.");
+		// The short version comes first, before the full lesson.
+		expect(e.text.indexOf("## The short version")).toBeLessThan(
+			e.text.indexOf("## The full lesson"),
+		);
+		expect(e.text).toContain("- A `Map` maps each key to a value.");
 		expect(e.text).toContain("## Questions for you");
 		expect(e.text).toContain("1. Why a `Map` over an object?");
 		expect(e.text).toContain("2. What should an unseen word return?");

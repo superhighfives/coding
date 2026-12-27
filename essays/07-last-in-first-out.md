@@ -6,6 +6,32 @@
 **Practice:** UND, RCH, BRK, CMD, EXR
 **Kind:** Build
 
+## The short version
+
+This essay is about the stack, a list that gives back the newest item first, and the queue, which gives back the oldest. What you need to know:
+
+- A **stack** adds and removes at one end. `push` adds to the end of an array, and `pop` removes from the end. This order is called LIFO, "last in, first out".
+- Undo, the back button and balanced brackets all ask the same question: what is the newest thing still open? The top of a stack holds it.
+- A **queue** takes from the front instead. This order is FIFO, "first in, first out". A breadth-first search uses a queue to visit the nearest items first.
+- Recursion uses a hidden stack, the call stack. You can often move it into an array that you control.
+- Keep the top at the end of the array. `shift` and `unshift` work at the front, which is slow on a large array.
+
+```ts
+const history: string[] = [];
+history.push("typed hello");
+history.push("made it bold");
+history.pop(); // "made it bold": the last thing added
+```
+
+```ts
+const line: string[] = [];
+line.push("Ana");
+line.push("Ben");
+line.shift(); // "Ana": the first one in
+```
+
+---
+
 Press Ctrl+Z in a text editor. The last change goes away first. Press it again and the change before that goes. You never reach the first change while a later one still exists. That order has a name, and a plain JavaScript array can hold it.
 
 ## Last in, first out

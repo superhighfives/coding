@@ -6,6 +6,29 @@
 **Practice:** TAB, FAQ, GAL, THR
 **Kind:** UI
 
+## The short version
+
+This essay is about designing React components like functions: few inputs, one job, and no state they don't own. What you need to know:
+
+- Data goes down as props. News goes up as callbacks. The parent owns the state and decides what a click does.
+- Each boolean prop doubles the cases a component must handle. Four flags give 16 cases, and most are never tested.
+- Prefer **composition**: the component gives a frame, and the caller fills it with `children` or with slot props, which are props that take JSX.
+- **Compound components** are parts that share state through context, such as a menu, its trigger and its items.
+- A **controlled** component shows the value the parent passes. An **uncontrolled** one keeps its own. Pick one mode for its whole life.
+
+```tsx
+// Configuration: the Button must predict every use
+<Button label="Save" icon="save" showIcon iconRight isLoading isCompact />;
+
+// Composition: the caller says what goes inside
+<Button variant="primary" disabled={saving} onClick={save}>
+  {saving ? <Spinner /> : <SaveIcon />}
+  Save
+</Button>;
+```
+
+---
+
 You rarely build a screen from an empty file. You get a small codebase with a `Button`, a `Card` and some styles, and a mockup of the screen to build. Half the work is the new screen. The other half is how you use what is already there.
 
 The worst move is to open the shared `Button` and add a prop for each thing the mockup needs. It works for ten minutes. Then the component has six flags, and nobody can say what it renders. This essay is about the habits that prevent that.

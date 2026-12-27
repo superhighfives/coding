@@ -6,6 +6,32 @@
 **Practice:** TAB, LST, SHP, CTY, KAN
 **Kind:** UI
 
+## The short version
+
+In React, store only the facts you can't work out from other data, and keep them in the closest component that needs them. What you need to know:
+
+- **State** is data a component remembers between renders. A **derived value** is data you calculate from state and props on each render. Don't store a derived value.
+- Two pieces of state that must agree will drift apart. `useState(books)` reads the prop once, so a stored copy of the list doesn't follow later changes.
+- When two sibling components need the same state, move it to their closest common parent. Pass it down as props, the data a parent gives a child. This is called lifting state up.
+- Use an effect only to sync with something outside React, such as a timer, the network or the page title. Put work that a user action starts in an event handler.
+- Use context for a few values that many components need, such as a theme. Plain props are easier to follow.
+
+```tsx
+const [query, setQuery] = useState("");
+// Derived: worked out again on each render, never stored
+const shown = books.filter((book) =>
+  book.toLowerCase().includes(query.toLowerCase()),
+);
+```
+
+```tsx
+useEffect(() => {
+  document.title = `${shown.length} books`;
+}, [shown.length]); // runs again when the count changes
+```
+
+---
+
 Say you have a list of book titles and a box that narrows the list as you type. Two things change on the screen: the text in the box and the list under it. Only one of them is new information. The text comes from the user. The list comes from the books and the text. Knowing which is which decides where the data should live.
 
 ## Store the smallest set of facts

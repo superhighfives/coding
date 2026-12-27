@@ -6,6 +6,33 @@
 **Practice:** CRT, PRK, INV, LIB, FSY
 **Kind:** Build
 
+## The short version
+
+Build a class from the outside in: the methods choose the fields, and one write path protects the rules. What you need to know:
+
+- Write each method as a question, and say what it costs. The fields that answer those questions fast are the design.
+- An **invariant** is a rule that is true before and after every method call. Write the invariants above the fields, and make the fields `#` private.
+- Check input before any change. Throw for a bug, and return a result for a normal "no".
+- Send every change through one or two private helpers, so a new rule is one line in one place.
+- Compute derived values such as `size`. Return copies of the arrays you own.
+
+```ts
+// The only two places that change the maps.
+#assign(name: string, shirt: number): void {
+  this.#shirtByName.set(name, shirt);
+  this.#nameByShirt.set(shirt, name);
+}
+```
+
+```ts
+const team = new LeakyRoster(); // at most 3 players
+team.add("Kim");
+team.players().push("Sam", "Lee", "Ana");
+team.players().length; // 4, because players() gave away its array
+```
+
+---
+
 A timed "build a class" task starts with a short spec. Level 1 asks for three or four methods. The clock is running, so the instinct is to type `class`, add an array, and start filling it.
 
 That works for level 1. Then level 2 adds a rule, level 3 adds a second way to look things up, and level 4 adds history. The array you picked in the first minute now fights every change.
@@ -206,6 +233,6 @@ When a level breaks your design, change the design. Move a field, split a map, a
 - [Library checkout](/q/LIB) adds rules level by level. Find the one place each rule can break before you write the new method.
 - [In-memory file system](/q/FSY) is the longest of these. It grows from a few lookups to much more state, so keep the invariant comment up to date at each level.
 
-## The short version
+## To sum up
 
 Start from the methods. Write each one as a question and say what it costs, and the fields follow. Make them `#` private, and write the invariants above them. Check input before any change: throw for a bug, return a result for a normal "no". Send every change through one or two private helpers, so a new rule is one line. Compute derived values, and cache them only when reads are hot, cleared in the write path. Return copies, never your own arrays.

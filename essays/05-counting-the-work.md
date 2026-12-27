@@ -6,6 +6,27 @@
 **Practice:** GES, MID, TWO, ROT, TSS
 **Kind:** Classic
 
+## The short version
+
+Big O estimates how the work in code grows as the input grows, so you can compare two ideas before you run them. What you need to know:
+
+- One loop over `n` items is O(n). A loop inside a loop over the same items is O(n²), so ten times the input means a hundred times the work.
+- Cutting the search range in half at each step is O(log n). For 1,000 sorted numbers, about ten steps are enough.
+- Sorting costs O(n log n). That is more than one pass but much less than a nested loop, and it can make later searches fast.
+- Some built-in methods hide a loop: `includes`, `indexOf`, `find`, `splice`, `shift` and spread. One of them inside a loop makes a nested loop.
+- Big O ignores constants. It shows the shape of the work, not how fast the code runs today. Pick a shape, then measure.
+
+```ts
+// Slow: includes scans b again for every name in a
+const slow = a.filter((name) => b.includes(name));
+
+// Fast: build a Set once, then each lookup is about one step
+const bNames = new Set(b);
+const common = a.filter((name) => bNames.has(name));
+```
+
+---
+
 Suppose you have two lists of names, and you want the names that appear in both. A short line of code does it:
 
 ```ts

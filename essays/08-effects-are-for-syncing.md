@@ -6,6 +6,36 @@
 **Practice:** FAQ, CTY, GAL, TBL, TST
 **Kind:** UI
 
+## The short version
+
+This essay is about when to use `useEffect` in React, and when to put the code somewhere else. What you need to know:
+
+- An effect keeps a component in step with something outside React, such as a server, a timer or a browser feature.
+- If you can calculate a value from props and state, calculate it in render. If a user action caused it, put it in the event handler.
+- Write the **cleanup**, the function the effect returns, with the setup. In development, StrictMode runs setup, cleanup, setup to test it.
+- The dependency array lists every value the effect reads. The code chooses it, not you.
+- A late fetch can overwrite a newer one. A local `ignore` flag, set in the cleanup, lets only the latest run set state.
+
+```tsx
+// Avoid: an extra render with the old tip
+useEffect(() => {
+  setTip((bill * percent) / 100);
+}, [bill, percent]);
+
+// Better: one render, always right
+const tip = (bill * percent) / 100;
+```
+
+```tsx
+useEffect(() => {
+  const connection = createConnection(roomId);
+  connection.connect();
+  return () => connection.disconnect();
+}, [roomId]);
+```
+
+---
+
 In React, `useEffect` causes the most trouble. You reach for it when something "should happen when X changes". Then the screen flickers, a request goes out twice, or a number gets stuck. Most of these bugs come from one wrong idea: that an effect runs code when a value changes.
 
 An effect does a narrower job. It keeps a component in step with something that React does not control.

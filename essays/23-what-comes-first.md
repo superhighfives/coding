@@ -6,6 +6,35 @@
 **Practice:** DEP, CRS, SHT, VCS
 **Kind:** Build
 
+## The short version
+
+When tasks depend on other tasks, you need an order that respects every rule. What you need to know:
+
+- Each rule is a directed edge in a graph. Pick one direction, "needs" or "before", and use it everywhere. Mixed directions give an order that is exactly backward.
+- An order that respects every edge is a **topological order**. One exists exactly when the graph has no **cycle**, a loop of tasks that wait on each other.
+- Kahn's method starts with the tasks that wait on nothing. It counts each task's **in-degree**, the number of tasks it still waits on.
+- If the method stops with tasks left over, there is a cycle. Report the loop itself, such as `pants -> shoes -> pants`.
+- Many orders can be valid. Pick a tie rule, so two runs on the same rules give the same answer.
+
+```ts
+const before: [string, string][] = [
+  ["socks", "shoes"],
+  ["pants", "shoes"],
+  ["shirt", "belt"],
+];
+// "socks before shoes": follow the arrows to walk forward in time
+```
+
+```ts
+const waitingOn = new Map(items.map((item) => [item, 0]));
+for (const [, later] of before) {
+  waitingOn.set(later, (waitingOn.get(later) ?? 0) + 1);
+}
+// with all six rules: socks 0, pants 0, shirt 0, shoes 2, belt 2, jacket 2, watch 0
+```
+
+---
+
 It is early, and you are getting dressed. Socks go on before shoes. So do pants, unless you like a challenge. The belt waits for the pants and the shirt. The jacket waits for the shirt and the belt. The watch can go on whenever you like.
 
 You do this without thinking. A computer needs a method to turn the rules into one line of steps. The result is called a **topological order**, and it shows up in build tools, package installs, spreadsheets and course plans. The method is short. Most bugs come from the parts around it: which way the arrows point, what happens when rules contradict, and which of many correct answers you return.

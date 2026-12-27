@@ -9,7 +9,7 @@ The daily email sends one essay. An essay is a long read on one question, such a
 
 An essay looks like this:
 
-```md
+````md
 # Why so many problems come down to a Map
 
 **In short:** One or two sentences: the question, and why it matters.
@@ -18,12 +18,26 @@ An essay looks like this:
 **Practice:** WRD, GRP, ANA, LRU
 **Kind:** Classic
 
+## The short version
+
+One sentence on what the essay is about. What you need to know:
+
+- Three to five bullets, one idea each.
+
+```ts
+// One or two tiny examples from the essay, with the result in a comment.
+```
+````
+
+---
+
 A paragraph or two that sets the scene.
 
 ## A subheading
 
 …
-```
+
+````
 
 - **In short:** required. It shows under the title, in the email and on the index.
 - **Minutes:** required. About how long it takes to read.
@@ -31,6 +45,7 @@ A paragraph or two that sets the scene.
 - **Practice:** two to six question IDs from `questions/questions.md`, easiest first. They show as "Push yourself", with your best score.
 - **Kind:** required. `UI`, `Build` or `Classic`: the kind of question it prepares you for. Use the kind that most of its practice questions have. When "Send me" asks for one kind, the daily email sends only essays of that kind.
 - **Links:** write site links as paths: `[a Map](/read/map-and-set)`, `[Group by](/q/GRP)`, `[the essay on time](/essays/time-is-an-input)`. The email adds the site's address.
+- **The short version:** required, first, and ended by a `---` line. It's for a reader with little time or energy: someone who reads only this should get the main idea. One sentence, then "What you need to know:" and three to five bullets, then one or two short ` ```ts ` examples taken from the essay. 80 to 260 words. It shows in a box above the essay, and doesn't count toward its length.
 - **Length:** 1,200 to 2,000 words. Keep paragraphs short, since it's read on a phone.
 - Use `##` subheadings, short ` ```ts ` examples, and small tables to trace code by hand.
 - Indent code with 2 spaces, never tabs.
@@ -44,4 +59,5 @@ A paragraph or two that sets the scene.
 - Don't end with questions for the reader. The email invites a reply.
 - Write in American English.
 
-Run `bun scripts/essay-coverage.ts` to see what no essay links yet. `src/lib/essays.test.ts` checks that every essay parses, links only to pages that exist, is 1,200 to 2,000 words long, and fits in an email that Gmail shows whole.
+Run `bun scripts/essay-coverage.ts` to see what no essay links yet. `src/lib/essays.test.ts` checks that every essay parses, starts with a short version, links only to pages that exist, is 1,200 to 2,000 words long, and fits in an email that Gmail shows whole.
+````

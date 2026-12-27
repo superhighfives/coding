@@ -6,6 +6,26 @@
 **Practice:** FLG, URL, DFL, HSH
 **Kind:** Build
 
+## The short version
+
+How a hash function turns any key into a place to look. What you need to know:
+
+- A hash function turns a key into a number. That number modulo the bucket count picks a bucket, so a lookup checks one bucket, not every key.
+- The hash must be stable: the same key always gives the same number. It should spread: different keys land evenly. A bad spread, such as by first letter, makes lookups slow.
+- Two keys in one bucket is a collision, and it is normal. A hash is not unique, so the table still compares keys for equality.
+- In JavaScript, `Math.imul` and `>>> 0` keep a hash in 32 bits and positive. Stable hashes assign things with no stored state, and a strong hash such as SHA-256 is a fingerprint for content.
+- `hash % n` moves most keys when `n` changes. A hash is not encryption.
+
+```ts
+djb2("cat"); // 193488125
+djb2("act"); // 193486013, so order matters
+djb2("Ab"); // 5862152
+djb2("BA"); // 5862152, a collision
+-1 >>> 0; // 4294967295
+```
+
+---
+
 A small library has 26 shelves and a rule: a book goes on the shelf for the first letter of its title. To find a book, you don't walk every shelf. You read the title, go to one shelf, and look only there.
 
 The rule works until you count the books. The "S" shelf is full and the "X" shelf is empty. That is hashing in one picture: a rule turns a key into a place, and a good rule spreads the keys evenly.
@@ -174,6 +194,6 @@ That is why a `Map` still compares keys after it finds the bucket, and why `Word
 - [Duplicate files](/q/DFL) uses fingerprints on a file system, where each read costs time.
 - [Consistent hashing](/q/HSH) starts where the section on changing the bucket count stops.
 
-## The short version
+## To sum up
 
 A hash turns a key into a number, and the number picks a bucket. It must be stable, and it should spread keys evenly. A bad hash, such as the first letter, makes lookups slow. In JavaScript, `Math.imul` and `>>> 0` keep a hash in 32 bits and positive. Stable hashes give assignment with no stored state, and strong hashes give fingerprints. `hash % n` moves most keys when `n` changes. A hash is not encryption and not unique, so equality still decides the match.

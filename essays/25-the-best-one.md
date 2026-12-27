@@ -6,6 +6,29 @@
 **Practice:** TOP, KTH, RTY, RTE, BAT
 **Kind:** Classic
 
+## The short version
+
+How a heap finds the best item without sorting the rest. What you need to know:
+
+- If the data is small and fixed, a scan or a sort is enough, and it is easier to read.
+- A min-heap is an array where each parent is smaller than or equal to its children. So the smallest item is always at index 0.
+- `push` and `pop` cost O(log n), because each swap moves one level in a tree about log₂ n levels tall.
+- The comparator picks min or max. It must also break ties, because a heap is not stable: it loses arrival order.
+- To keep the best k, keep at most k items with the weakest on top. To delete, mark the item in a `Set` and skip it when it reaches the top.
+
+```ts
+const laps = [83.4, 81.9, 85.0, 82.2, 81.7];
+Math.min(...laps); // 81.7
+laps.toSorted((a, b) => a - b).slice(0, 3); // [81.7, 81.9, 82.2]
+
+// Earliest first. At the same minute, by label.
+const alarms = new Heap<Alarm>(
+  (a, b) => a.at - b.at || a.label.localeCompare(b.label),
+);
+```
+
+---
+
 A phone has a clock app with forty alarms. Some repeat, some are one-off, and the user adds and deletes them all day. The app has one job at any moment: know which alarm rings next.
 
 The first version sorts the array after every change. That works, but each sort orders all forty alarms when the app only reads the first one. With four thousand timers on a server, the waste starts to matter.
@@ -177,6 +200,6 @@ The scan wins the first row. For small data the second row is close, and the sor
 
 [Top k frequent words](/q/TOP) asks you to write the heap class yourself, and to compare it with a plain sort in your explanation. Its prompt states a tie rule, so put it in the comparator. [Kth largest element](/q/KTH) has a cost target in its first level, so read it before you choose a structure. [Task queue with retries](/q/RTY) is a build question where the spec says what happens when priorities are equal. [Cheapest route](/q/RTE) puts a heap inside a graph search, so read [everything is a graph](/essays/everything-is-a-graph) first. [Batch scheduler](/q/BAT) adds a new pressure at each level, so decide at each level whether the order changes over time.
 
-## The short version
+## To sum up
 
 If the data is fixed and small, sort it or scan it. If items keep arriving and you keep asking for the best one, use a heap: an array where each parent beats its children, so the top is at index 0 and each push or pop is O(log n). The comparator decides min or max, and ties need their own rule. To keep the best k, keep k with the weakest on top. To run events in time order, pop while the top is due. To delete, mark the item and skip it at the top.

@@ -6,6 +6,32 @@
 **Practice:** TBL, TST, KAN
 **Kind:** UI
 
+## The short version
+
+This essay is about why a React component runs again, and how to stop renders you don't need. What you need to know:
+
+- A render is React calling your component function. It's usually cheap, and it changes the DOM only where the result differs.
+- There are three causes: the component's own state changed, its parent rendered, or a context it reads changed.
+- Try the fixes in order. Move state down to the lowest component that needs it, then pass slow parts in as `children`, then use `memo`.
+- `memo` skips a render only when every prop is the same object as last time. A new array or arrow function on each render defeats it.
+- Use stable ids as keys. With index keys, a row's state can move to the wrong item.
+
+```tsx
+<MessageList
+  messages={messages.filter((m) => !m.hidden)}
+  onReply={(m) => setReplyTo(m.id)}
+/>;
+// new array and new function each time, so memo does nothing
+```
+
+```tsx
+const visible = useMemo(() => messages.filter((m) => !m.hidden), [messages]);
+const reply = useCallback((m: Message) => setReplyTo(m.id), []);
+// same objects between renders, so memo can skip the list
+```
+
+---
+
 The screen works, and then someone asks, "What happens when I type in this box?" A good answer names which components run again and why. A weak answer reaches for `memo` and hopes.
 
 React is not random about this. Every render has a cause, and there are only three. This essay traces them, then goes through the fixes in the order you should try them.

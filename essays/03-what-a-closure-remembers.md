@@ -6,6 +6,35 @@
 **Practice:** SLP, EVT, DBN, POL
 **Kind:** Classic
 
+## The short version
+
+A closure is a function that keeps the variables it could see when it was made, even after the outer function returns. What you need to know:
+
+- Each call to the outer function makes new variables. Two counters from `makeCounter` never share a count.
+- A closure keeps the variable, not a copy of its value. A callback that runs later reads the value at that time.
+- With `var`, a loop has one variable for all passes, so the timers all log the last value. Use `let`, which gives each pass its own variable.
+- If the code copies a value into a new variable first, the closure reads the copy. That copy can go stale, like old state in a React effect.
+- Debounce and an unsubscribe function both use a closure to hold state between calls, such as a timer id or a listener.
+
+```ts
+function makeCounter() {
+  let count = 0;
+  return () => (count += 1);
+}
+const a = makeCounter();
+a(); // 1
+a(); // 2
+```
+
+```ts
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+// logs 0, 1, 2 (with var: 3, 3, 3)
+```
+
+---
+
 Suppose a page must count how many times a button is clicked. The simplest code uses a variable outside the function:
 
 ```ts

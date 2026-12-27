@@ -6,6 +6,31 @@
 **Practice:** DFL, POL, WEB, CSV, RTR
 **Kind:** Build
 
+## The short version
+
+Async code lets you start many jobs before any of them finishes, and you must choose how many to start at once. What you need to know:
+
+- A promise starts its work when you create it, not when you `await` it. An `await` inside a loop makes each job wait for the last one.
+- `Promise.all` runs the jobs together and keeps results in input order. It rejects on the first failure, and the other jobs keep running.
+- `Promise.allSettled` never rejects. It gives one record for each job, so the good answers survive one failure.
+- Start everything at once, and rate limits, open connections and memory break. Set a **concurrency** cap: at most N jobs run at any moment.
+- One thread runs your code. Concurrency helps only with work that waits, such as network requests.
+
+```ts
+const results = await Promise.all(cities.map((city) => fetchWeather(city)));
+// Oslo 300ms, Lima 100ms, Pune 200ms: done in 300ms, not 600ms
+// results stay in input order: Oslo, Lima, Pune
+```
+
+```ts
+const settled = await Promise.allSettled(
+  cities.map((city) => fetchWeather(city)),
+);
+// Lima fails, but Oslo and Pune still come back as "fulfilled"
+```
+
+---
+
 A weather page shows ten cities. Each city needs one request, and each request takes a few hundred milliseconds. Write the obvious loop, and the page takes three seconds to load. Change two lines, and it takes a third of a second.
 
 Now make it ten thousand cities. The same two lines send ten thousand requests at once, and the server starts to say no. The fast version and the broken version are the same code. Only the size of the list changed. Async work is hard not because of the syntax, but because you must decide how much to start, and when.

@@ -6,6 +6,27 @@
 **Practice:** REV, LRU, BUF, MEM
 **Kind:** Build
 
+## The short version
+
+How a linked list changes order by moving references instead of shifting items. What you need to know:
+
+- An array keeps order by position. An insert at the front or in the middle shifts every later item, which is O(n).
+- A linked list keeps order in links. Each node holds a value and a reference to the next node. A reference is the address of one object, not a copy.
+- Once you hold a node, an insert after it is O(1). Finding the node is a walk from the head, which is O(n).
+- Before you overwrite a reference, make sure something else holds what it pointed at. Swap the two lines below, and the rest of the list is lost.
+- A dummy head or a sentinel removes the special case at the ends. Add `prev` to unlink a node you hold, and a `Map` from key to node to find it without a walk.
+
+```ts
+function insertAfter(node: Song, value: string): void {
+  const fresh: Song = { value, next: null };
+  fresh.next = node.next; // hold on to the rest
+  node.next = fresh; // then link the new node in
+}
+// A → B → C, insert X after B: A → B → X → C
+```
+
+---
+
 You're listening to a playlist. You tap "Play next" on a song, and the app puts it right after the current one.
 
 If the playlist is an array, that tap moves every later song along by one slot. A linked list does the same job by changing two references. This essay is about how that works, the order the changes must happen in, and when the trade isn't worth it.
@@ -197,6 +218,6 @@ One fix keeps nodes in arrays, with numbers in place of references: `next[i]` is
 - [Text editor buffer](/q/BUF) is about where edits happen and what each one costs. Count that cost before you change your design.
 - [Memory allocator](/q/MEM) changes its data on almost every call. For each structure you consider, count what a find, an insert and a remove cost.
 
-## The short version
+## To sum up
 
 A linked list keeps order in references, not positions. If you hold a node, you insert after it in O(1), where an array shifts every later item. Before you overwrite a reference, make sure something else holds what it pointed at. A dummy head or a sentinel removes the special case at the ends. Add `prev` to remove a node you hold, and a `Map` to find one without a walk. If you can't get the node cheaply, an array is often faster and always simpler.

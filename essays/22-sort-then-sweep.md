@@ -6,6 +6,31 @@
 **Practice:** MRG, MTG, CAL, HTL
 **Kind:** Classic
 
+## The short version
+
+Most questions about intervals, like bookings, shifts and TV shows, have one shape: sort by start time, then make one pass. What you need to know:
+
+- An interval is a start and an end. Decide first if it is **half-open** (the end is not in it) or **closed** (the end is in it). That decides every `<` and `<=`.
+- Two intervals overlap when each one starts before the other one ends.
+- After you sort by start, carry a small amount of state through one pass: the latest end so far, a running count, or a heap of end times.
+- When two events have the same time, the comparator decides the answer. Write that rule down and trace it by hand.
+- The sort costs O(n log n) and the pass costs O(n). Checking every pair costs O(n²).
+
+```ts
+function overlaps(a: Show, b: Show): boolean {
+  return a.start < b.end && b.start < a.end;
+}
+// Film [1200, 1320) and Late [1320, 1380): false, they only touch
+```
+
+```ts
+// At the same minute, badge-ins go first: both people are inside then.
+events.sort((a, b) => a.time - b.time || b.change - a.change);
+// flip it, and the count can miss the limit
+```
+
+---
+
 A TV recorder has one tuner. Someone sets it to record five shows tonight, in no special order. Which shows will it miss, because the tuner is busy with another show when they start?
 
 The first version compares each show with every other show. For a season of programs on fifty channels, that is millions of pairs, and most of them can never clash.
@@ -152,6 +177,6 @@ Checking every pair is O(n²): for a thousand intervals, about 500,000 pairs aga
 
 [Merge intervals](/q/MRG) uses closed intervals, so read its examples for what touching means before you write a comparison. [Meeting rooms](/q/MTG) states its own rule at equal times, and its second level is where a heap earns its place. [Calendar scheduler](/q/CAL) and [Hotel booking](/q/HTL) are build questions with several levels. One uses minutes and the other uses date strings, so check that your comparisons work on both kinds of value.
 
-## The short version
+## To sum up
 
 Decide first if your intervals are half-open or closed, because that decides every `<` and `<=`. Two intervals overlap when each starts before the other ends. Sort by start, then walk once and carry the smallest state that answers the question: the latest end, a running count of events, or a heap of end times. When two events have the same time, the comparator decides the answer, so write that rule down and trace it. The sort is O(n log n), and the pass after it is O(n).

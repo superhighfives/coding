@@ -6,6 +6,31 @@
 **Practice:** DUP, DEQ, THR
 **Kind:** Classic
 
+## The short version
+
+In JavaScript, `===` compares primitives by their content and objects by reference, which is like an address. What you need to know:
+
+- **Primitives** are strings, numbers, booleans, `null`, `undefined`, `bigint` and `symbol`. Two primitives with the same content are `===`.
+- Two separate objects are never `===`, even with the same content. No built-in check compares objects by content, and a `Date` is an object too.
+- To treat objects with the same content as one, build a **key**: a primitive that stands for the object, such as an id or `` `${p.x},${p.y}` ``.
+- Spread copies one level only. Nested objects stay shared, so copy each level on the path to the change.
+- React uses `Object.is` to decide if state changed. If you change state in place, React may skip the render. Make a new object instead.
+
+```ts
+[1, 2] === [1, 2]; // false: two arrays, two addresses
+const a = { x: 1 };
+const b = a;
+a === b; // true: one object, two names
+```
+
+```ts
+const mine = { ...defaults };
+mine.editor.fontSize = 18;
+defaults.editor.fontSize; // 18: editor is shared
+```
+
+---
+
 Say you draw shapes on a grid. A user clicks the same square twice, and you store both clicks as points. Later you want the distinct points, so you put them in a `Set`:
 
 ```ts

@@ -6,6 +6,27 @@
 **Practice:** LST, SGN, NTF
 **Kind:** UI
 
+## The short version
+
+A form is a few values in state, and the rest, such as its errors, is computed from those values on each render. What you need to know:
+
+- A **controlled** input shows a value from state, and each keystroke asks React to change it. Keep all the fields in one object.
+- Errors are derived. Call `validate(values)` in render. If you store its result, the message goes stale when a field changes.
+- What the user has seen is state: `touched` for each field, and `submitted`. Use them to decide when to show an error.
+- Submit is an event. Call `event.preventDefault()`, block a double submit with `pending`, keep the values on failure, and reset on success.
+- Use `<form>`, `<label htmlFor>` and a real submit button. Inside a form, a `<button>` with no `type` submits it.
+
+```tsx
+validate({ title: "Party", start: "2026-12-10", end: "2026-12-08" });
+// { end: "End on or after the start date." }
+
+const errors = validate(values); // in render, not in state
+const shown = (field: Field) =>
+  touched[field] || submitted ? errors[field] : undefined;
+```
+
+---
+
 Most screens have a form somewhere. Forms look easy, so people start typing at once. Twenty minutes later, they have six `useState` calls, an error that will not go away, and a button that sends the request twice.
 
 The values the user types are the state. Everything else is an opinion about those values: "this field is wrong", "this form has changed", "you can submit now". Opinions are calculations. Store the values, and compute the opinions on each render.

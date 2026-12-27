@@ -6,6 +6,27 @@
 **Practice:** TKT, SNK, VND, AUC, RTY
 **Kind:** Build
 
+## The short version
+
+A status field is a small state machine: a short list of states, and a short list of moves between them. What you need to know:
+
+- Booleans that can disagree, like `isLoading` and `isError`, allow states that mean nothing. Replace them with one union of named states.
+- A **discriminated union** gives every member the same `status` field with a different value. Check `status`, and TypeScript knows which data exists.
+- Put each piece of data on the state that owns it. A shipped package always has a tracking number.
+- Write the allowed moves as data, in a **transition table**. Any move not in the table fails by default.
+- Send every change through one function, and pass `now` in when time causes a move.
+
+```ts
+type RequestState<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; message: string };
+// "loading and failed" can't be written down
+```
+
+---
+
 A search box fetches results. The first version of its state often looks like this:
 
 ```ts
@@ -255,6 +276,6 @@ If no row changes, the move was not allowed, or another request got there first.
 - [Auction house](/q/AUC) passes a timestamp into every call, and each level adds a rule. Keep a diagram next to the code, and update it at each level.
 - [Task queue with retries](/q/RTY) lists its statuses in the prompt from level 2. Draw the diagram from the rules, and redraw it when level 3 changes them.
 
-## The short version
+## To sum up
 
 A status field is a state machine, whether you draw it or not. Draw it. Replace booleans that can disagree with one union, and put each state's data on that state only. Write the allowed moves as data, and let every other move fail by default. Send every change through one `transition` function. Decide what a terminal state does with a late event. When time causes a move, pass `now` in and store the deadline in the state.

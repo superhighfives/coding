@@ -52,8 +52,9 @@ function onTheSite(q: QuestionInfo, appUrl: string): string {
 }
 
 /**
- * The daily question email, when the home page asks for questions: a lesson
- * on the ideas behind the problem, then a few questions to answer by reply.
+ * The daily question email, when the home page asks for questions: the short
+ * version, a lesson on the ideas behind the problem, then a few questions to
+ * answer by reply.
  * The code happens on the site. Without a lesson (Claude failed), the problem
  * in a paragraph and a request for an approach.
  */
@@ -69,6 +70,10 @@ export function questionEmail(
 		`_${meta}_`,
 		...(lesson
 			? [
+					"## The short version",
+					lesson.tldr,
+					"***",
+					"## The full lesson",
 					lesson.body,
 					"***",
 					"## Questions for you",
@@ -118,7 +123,7 @@ const absolute = (md: string, appUrl: string) =>
 	md.replace(/\]\(\//g, `](${appUrl}/`);
 
 /**
- * The daily email: an essay to read, then "Go deeper" (reading) and "Push
+ * The daily email: the short version and an essay to read, then "Go deeper" (reading) and "Push
  * yourself" (questions on the site). Reply to talk it through. `review` marks
  * an essay coming round again; `next` is tomorrow's.
  */
@@ -147,6 +152,7 @@ export function essayEmail(
 	]
 		.filter(Boolean)
 		.join("\n\n");
+	const short = `## The short version\n\n${absolute(essay.tldr, appUrl)}\n\n***`;
 	const body = absolute(essay.body, appUrl);
 
 	const text = [
@@ -154,6 +160,7 @@ export function essayEmail(
 		`# ${essay.title}`,
 		essay.dek,
 		`Read it on the web: ${url}`,
+		short,
 		body,
 		tail,
 	].join("\n\n");
@@ -166,7 +173,7 @@ ${DARK_STYLE}</head>
 <p class="e-accent" style="margin:0 0 10px;font:600 12px/1.4 ${UI};letter-spacing:0.08em;text-transform:uppercase;color:${ACCENT}">${escapeHtml(kicker)} <a class="e-muted" href="${escapeHtml(url)}" style="float:right;color:${MUTED};font-weight:400;letter-spacing:0;text-transform:none">Read on the web</a></p>
 <h1 class="e-head" style="margin:0 0 12px;font:600 30px/1.2 ${SERIF};color:#18181b">${escapeHtml(essay.title)}</h1>
 <p class="e-muted e-rule" style="margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #e4e4e7;font-size:20px;line-height:1.5;color:${MUTED}">${renderInline(essay.dek)}</p>
-${styleProse(renderMarkdown(body))}
+${styleProse(renderMarkdown(`${short}\n\n${body}`))}
 <div class="e-rule" style="margin-top:32px;padding-top:8px;border-top:1px solid #e4e4e7">
 ${styleProse(renderMarkdown(tail))}
 </div>

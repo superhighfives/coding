@@ -6,6 +6,35 @@
 **Practice:** WRD, DUP, GRP, TWO, ANA, LRU
 **Kind:** Classic
 
+## The short version
+
+A `Map` lets one pass over the data remember what earlier items told you, so you don't search again in a nested loop. What you need to know:
+
+- A loop inside a loop over the same items is O(n²). Double the input and the work goes up four times. A `find` inside a loop is a hidden inner loop.
+- A `Map` holds pairs of a key and a value. A lookup by key takes about the same time at any size: O(1) on average.
+- Counting and grouping are the same move. Walk the input once, read the entry for a key, update it, and store it back.
+- Use a `Map`, not a plain object, when the keys come from the data. An object already has keys such as `constructor`.
+- A `Map` compares array and object keys by identity. Turn a compound key into a string, such as `` `${row},${col}` ``.
+
+```ts
+const countByCustomer = new Map<number, number>();
+for (const o of orders) {
+  countByCustomer.set(
+    o.customerId,
+    (countByCustomer.get(o.customerId) ?? 0) + 1,
+  );
+}
+// Map { 2 => 2, 1 => 1 }
+```
+
+```ts
+const seen = new Map<number[], string>();
+seen.set([1, 2], "x");
+seen.get([1, 2]); // undefined: a new array, a different key
+```
+
+---
+
 Say you run a small shop. You have a list of customers and a list of orders. You want to print each order next to the customer's name. The first version most people write works. It is also slow in a way that shows up later, when the shop grows.
 
 ## A slow loop

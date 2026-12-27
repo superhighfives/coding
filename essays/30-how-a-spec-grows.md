@@ -6,6 +6,27 @@
 **Practice:** KVS, BNK, LIB, PUB
 **Kind:** Build
 
+## The short version
+
+How to work a build task that grows over several levels without breaking what already works. What you need to know:
+
+- Read every level you can see before you code. Note exact output formats, error cases, ties and edges, and watch for words such as "history" or "undo".
+- Pass level 1 fast with the simplest correct structure, such as one `Map` keyed by name. Don't add an index or a cache that nobody asked for.
+- Keep each level's examples in a function, and run all of them after every change.
+- Refactor between levels, not during. First change the structure while every example passes, then add the feature.
+- Send every change through one private write path, and take time as a parameter. Then a new rule is one check, and undo is one record for each write. Budget the clock, and keep earlier levels green.
+
+```ts
+function check(label: string, actual: unknown, expected: unknown): void {
+  const ok = JSON.stringify(actual) === JSON.stringify(expected);
+  console.log(ok ? "ok  " : "FAIL", label);
+}
+
+check("remove", box.remove("soup"), true); // logs "ok   remove"
+```
+
+---
+
 Some timed assessments give you one class and four levels. A common format allows about 90 minutes. Level 1 asks for a few methods. Each later level adds a feature to the same class, and the tests for earlier levels often keep running.
 
 The [essay on designing the methods first](/essays/design-the-methods-first) is about the class: which fields, which rules, one write path. This essay is about the process around it. How do you read the spec, spend the clock, and move from one level to the next without breaking what already works?

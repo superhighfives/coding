@@ -86,7 +86,7 @@ async function write() {
 
 	const missing = (q: ParsedQuestion) => {
 		const file = read(q.id);
-		return !file.lesson || q.levels.some((l) => !file.levels[l.n]);
+		return !file.lesson?.tldr || q.levels.some((l) => !file.levels[l.n]);
 	};
 	const todo = questions
 		.filter((q) => (only ? only.includes(q.id) : true))
@@ -104,7 +104,7 @@ async function write() {
 			skills: q.skills,
 			levels: q.levels,
 		};
-		if (!read(q.id).lesson) {
+		if (!read(q.id).lesson?.tldr) {
 			jobs.push({
 				label: `${q.id} lesson`,
 				run: async () => {
