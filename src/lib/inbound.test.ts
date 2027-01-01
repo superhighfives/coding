@@ -90,7 +90,7 @@ let counter = 0;
 const env = {
 	OWNER_EMAIL: OWNER,
 	FROM_EMAIL: "coding@mail.example.com",
-	FROM_NAME: "coding",
+	FROM_NAME: "Charlie Gleason",
 	APP_URL: "https://example.com/coding",
 	EMAIL: {
 		send: async (m: { to: string; subject: string; text?: string }) => {

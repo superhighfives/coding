@@ -13,7 +13,7 @@
 		// accepted from OWNER_EMAIL.
 		"OWNER_EMAIL": "hi@charliegleason.com",
 		"FROM_EMAIL": "coding@mail.superhighfives.com",
-		"FROM_NAME": "coding",
+		"FROM_NAME": "Charlie Gleason",
 		"APP_URL": "https://coding.superhighfives.com",
 		// Cloudflare Access, for the web view. Until both are set the web view
 		// refuses everyone (email still works). See SETUP.md, step 5.

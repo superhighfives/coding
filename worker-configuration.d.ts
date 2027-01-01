@@ -6,7 +6,7 @@ interface __BaseEnv_Env {
 	EMAIL: SendEmail;
 	OWNER_EMAIL: "hi@charliegleason.com";
 	FROM_EMAIL: "coding@mail.superhighfives.com";
-	FROM_NAME: "coding";
+	FROM_NAME: "Charlie Gleason";
 	APP_URL: "https://coding.superhighfives.com";
 	ACCESS_TEAM_DOMAIN: "charliegleason.cloudflareaccess.com";
 	ACCESS_AUD: "bf3851ea6167d810156409e1382d62d4f806a3253f8b18acac21768792eb6bc0";

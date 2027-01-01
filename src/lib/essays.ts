@@ -154,14 +154,15 @@ export function pickEssay(
 	return { essay: oldest, review: true };
 }
 
-/** "Essay · <title>", so a reply's subject still finds the essay. */
-export const essaySubject = (e: Pick<Essay, "title">) => `Essay · ${e.title}`;
+/** "<title> · Coding", so a reply's subject still finds the essay. */
+export const essaySubject = (e: Pick<Essay, "title">) => `${e.title} · Coding`;
 
+/** Also reads the old "Essay · <title>", so replies to earlier emails still work. */
 export function essayFromSubject(subject: string): Essay | undefined {
-	const title = subject
-		.replace(/^(\s*re:\s*)+/i, "")
-		.match(/^Essay · (.+)$/)?.[1]
-		?.trim();
+	const bare = subject.replace(/^(\s*re:\s*)+/i, "");
+	const title = (
+		bare.match(/^(.+) · Coding$/)?.[1] ?? bare.match(/^Essay · (.+)$/)?.[1]
+	)?.trim();
 	return title ? ESSAYS.find((e) => e.title === title) : undefined;
 }
 

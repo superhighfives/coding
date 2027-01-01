@@ -92,6 +92,7 @@ describe("essays", () => {
 	it("are found again from a reply's subject", () => {
 		for (const e of ESSAYS) {
 			expect(essayFromSubject(`Re: ${essaySubject(e)}`)?.slug).toBe(e.slug);
+			expect(essayFromSubject(`Re: Essay · ${e.title}`)?.slug).toBe(e.slug);
 		}
 	});
 });
@@ -148,7 +149,7 @@ describe("the essay email", () => {
 	});
 
 	it("is the essay, with links to go deeper and push yourself", () => {
-		expect(e.subject).toBe(`Essay · ${essay.title}`);
+		expect(e.subject).toBe(`${essay.title} · Coding`);
 		expect(e.text).toContain(essay.dek);
 		expect(e.text).toContain("## Go deeper");
 		expect(e.text).toContain("## Push yourself");

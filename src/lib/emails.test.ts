@@ -20,7 +20,7 @@ const lesson = {
 describe("emails", () => {
 	it("teaches the ideas, asks questions, and sends you to the site for the code", () => {
 		const e = questionEmail(q, "abc234", appUrl, lesson);
-		expect(e.subject).toBe("CTR · Counter [#abc234]");
+		expect(e.subject).toBe("CTR · Counter · Coding [#abc234]");
 		expect(e.text).toContain("A `Map` keeps a count for each word.");
 		// The short version comes first, before the full lesson.
 		expect(e.text.indexOf("## The short version")).toBeLessThan(

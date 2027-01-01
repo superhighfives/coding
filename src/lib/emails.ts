@@ -27,7 +27,7 @@ export interface QuestionInfo {
 }
 
 export function subjectFor(q: QuestionInfo, token: string): string {
-	return `${q.id} · ${q.title} [#${token}]`;
+	return `${q.id} · ${q.title} · Coding [#${token}]`;
 }
 
 /** The first paragraph of prose: the intro's, or level 1's for one-level questions. */
